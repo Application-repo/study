@@ -249,7 +249,7 @@ wraps.forEach(w=>{
   const roots=Object.keys(nodes).filter(id=>!inc[id]);if(!roots.length)roots.push(start);
   const st={rev:new Set(roots),open:new Set()};w._st=st;
   const notes=[...w.querySelectorAll(".nt")];
-  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo"))go(n)})});
+  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo")){go(n);if(w._head)w._head(n.dataset.node)}})});
   const terms=w.querySelector(".terms");if(terms){terms.querySelector(".th").addEventListener("click",()=>{if(moved)return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)})}
   function paint(){
     for(const id in nodes){nodes[id].classList.toggle("ixh",!st.rev.has(id));nodes[id].classList.toggle("ixc",st.rev.has(id)&&!st.open.has(id))}
@@ -259,11 +259,15 @@ wraps.forEach(w=>{
     layout(w);
   }
   w._paint=paint;
-  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved)return;
+  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved)return;if(w._tap&&w._tap(id))return;
     let target=null;
     if(!st.open.has(id)){st.open.add(id);kids[id].forEach(k=>st.rev.add(k));const k0=kids[id].find(k=>nodes[k]);if(k0)target=nodes[k0]}
     else{const ns=notes.filter(n=>n.dataset.node===id);const anyClosed=ns.some(n=>!n.classList.contains("ixo"));ns.forEach(n=>n.classList.toggle("ixo",anyClosed));if(anyClosed&&ns[0])target=ns[0]}
     paint();if(target)go(target,target.tagName==="g")});
+  // used by the narrator: open a box and its notes, and bring them into view
+  w._show=id=>{if(!nodes[id])return;for(const a in kids)if(kids[a].includes(id)&&st.rev.has(a))st.open.add(a);st.rev.add(id);st.open.add(id);kids[id].forEach(k=>st.rev.add(k));notes.filter(n=>n.dataset.node===id).forEach(n=>n.classList.add("ixo"));paint()};
+  w._terms=()=>{if(terms){st.open.add(roots[0]);terms.classList.add("ixo");paint()}};
+  w._nodes=nodes;w._kids=kids;w._roots=roots;
   const bar=document.createElement("div");bar.className="ixbar";
   bar.innerHTML='<span>Tap the dark box to start · tap a box again to open its notes</span><button data-a="all">Show all</button><button data-a="notes">Open all notes</button><button data-a="reset">Collapse all</button>';
   w.insertBefore(bar,w.querySelector(".body"));
@@ -334,5 +338,6 @@ addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
 ready=true;wraps.forEach(ink);
 addEventListener("resize",()=>{apply();wraps.forEach(layout)});
 document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+if(window.VOICE)window.startVoice(wraps,{moved:()=>moved,zoom:()=>S.z,scale,setZoom:z=>{S.z=Math.max(1,Math.min(4,z));apply();wraps.forEach(layout)}});
 })();
 </script></body></html>
