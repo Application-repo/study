@@ -297,7 +297,7 @@ function saveHL(k){
 }
 function vpaint(){if(!cur)return;const on=done.has(cur);vdone.textContent=on?"Done ✓":"Done";vdone.setAttribute("aria-pressed",on)}
 let want=null;
-function openPdf(k,to){want=to||null;if(to){mode="steps";}cover=false;coverBtn();
+function openPdf(k,to){if(closeV.f)closeV.f();want=to||null;if(to){mode="steps";}cover=false;coverBtn();
   const it=all.find(i=>i[0]===k);cur=k;zoom=1;doc=null;curBuf=null;
   document.getElementById("vtitle").textContent=it[1]+" · "+it[2];
   vw.style.setProperty("--plum",["#a3321f","#8a4b00","#2f6b1a","#0b6158","#0b5a8f","#2d4aa8","#5a34a6","#a02a62"][PAL.indexOf(hue(k))]);
@@ -351,7 +351,7 @@ function inkPaint(box){
   for(const s of list){const [r,gg,b]=COLORS[s.c]||COLORS.yellow;g.strokeStyle=`rgb(${r},${gg},${b})`;g.lineWidth=s.w*W;g.beginPath();
     s.pts.forEach(([x,y],i)=>i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H));if(s.pts.length===1)g.lineTo(s.pts[0][0]*W+.5,s.pts[0][1]*H);g.stroke()}
 }
-function closeV(){if(!cur||closeV.b)return;const fin=()=>{closeV.b=0;vw.classList.remove("open");document.body.style.overflow=APP.panelOpen&&APP.panelOpen()?"hidden":"";loadId++;if(io)io.disconnect();vp.innerHTML="";vsteps.innerHTML="";doc=null;curBuf=null;const k=cur;cur=null;const a=document.querySelector("#r-"+k+" a");if(a&&!(APP.panelOpen&&APP.panelOpen()))a.focus({preventScroll:true})};if(APP.shut)APP.shut();const an=APP.grow&&APP.grow(cur,true);if(an){closeV.b=1;an.finished.then(()=>{fin();an.cancel()},fin)}else fin()}
+function closeV(){if(!cur||closeV.b)return;let an=null,over=0;const fin=()=>{if(over)return;over=1;closeV.b=0;closeV.f=null;if(an)an.cancel();vw.classList.remove("open");document.body.style.overflow=APP.panelOpen&&APP.panelOpen()?"hidden":"";loadId++;if(io)io.disconnect();vp.innerHTML="";vsteps.innerHTML="";doc=null;curBuf=null;const k=cur;cur=null;const a=document.querySelector("#r-"+k+" a");if(a&&!(APP.panelOpen&&APP.panelOpen()))a.focus({preventScroll:true})};if(APP.shut)APP.shut();an=APP.grow&&APP.grow(cur,true);if(an){closeV.b=1;closeV.f=fin;an.finished.then(fin,fin)}else fin()}
 let cover=false;const vhide=document.getElementById("vhide");function coverBtn(){vhide.setAttribute("aria-pressed",cover);vhide.textContent=cover?"Show answers":"Hide answers"}
 function sendCover(){const f=vsteps.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage({ix:"cover",on:cover},"*")}
 vhide.addEventListener("click",()=>{cover=!cover;coverBtn();sendCover();const m=document.getElementById("vnote");m.textContent=cover?"Tap a hidden answer to reveal it.":"";});
