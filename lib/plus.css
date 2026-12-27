@@ -52,3 +52,25 @@
 #pic{display:block;width:min(100%,400px);margin:0 auto 18px;border-radius:26px;box-shadow:0 12px 40px rgba(19,35,63,.3)}
 
 .hill{fill:var(--bg)!important}#sb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* scene */
+header{--hi:#13233f;background:none!important;color:var(--hi);isolation:isolate}#scene{position:absolute;inset:0;z-index:-1;overflow:hidden}#scene>i{position:absolute;inset:0;transition:opacity 1.5s}
+header .track{background:rgba(255,255,255,.55)}header.dk{--hi:#fff}header.dk .track{background:rgba(255,255,255,.22)}header .bar button{background:#fff;color:#13233f}header .bar #next{background:#ff6b57;color:#2a0d08}header .bar button[aria-pressed=true]{background:#ffe066}
+header.dk #sky g[fill=none]{stroke:#dfe8ff!important}header .cl{z-index:-1;transition:opacity 1s,filter 1s}header.dk .cl{opacity:.2!important}header.dsk .cl{filter:sepia(.5) saturate(2.2) hue-rotate(-35deg) brightness(1.02)}
+header.dk #sky .em{opacity:.32}header.dk #sky .on .em{opacity:0}#sky image:not(.em){filter:none!important}
+.sun{position:absolute;width:92px;height:92px;border-radius:50%;margin:-46px;background:radial-gradient(circle at 38% 36%,#fffbe0,#ffe066 55%,#ffc93d);box-shadow:0 0 60px 26px rgba(255,226,120,.6)}.dsk .sun{background:radial-gradient(circle at 40% 36%,#fff0c2,#ffb04d 55%,#ff7a45);box-shadow:0 0 80px 40px rgba(255,150,80,.5)}
+.moon{position:absolute;width:74px;height:74px;margin:-37px;filter:drop-shadow(0 0 16px rgba(220,230,255,.55))}.sr{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite alternate}@keyframes tw{from{opacity:.25}to{opacity:.95}}
+.wd{display:flex;gap:4px;padding-top:12px;position:relative}.wd button{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:none;color:var(--hi);font-weight:600;font-size:15px}.wd button[aria-pressed=true]{background:#fff;color:#13233f}
+.fish{position:absolute;left:0;animation:swim 34s linear infinite}@keyframes swim{from{transform:translateX(-140px)}to{transform:translateX(105vw)}}.fish.r{animation-name:swim2}@keyframes swim2{from{transform:translateX(105vw) scaleX(-1)}to{transform:translateX(-160px) scaleX(-1)}}
+.bub{position:absolute;bottom:-30px;border-radius:50%;border:1.500px solid rgba(255,255,255,.75);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75),rgba(255,255,255,.08) 45%);animation:rise 11s linear infinite}@keyframes rise{to{transform:translate(18px,-820px)}}
+.ray{position:absolute;top:-10%;width:90px;height:85%;background:linear-gradient(rgba(255,255,255,.32),transparent);transform-origin:50% 0;filter:blur(8px);animation:ry 9s ease-in-out infinite alternate}@keyframes ry{from{opacity:.4}to{opacity:1}}
+.pln{position:absolute;border-radius:50%}
+#zz{font:600 26px Fredoka,Inter,sans-serif}#zz text{animation:zz 3s ease-in-out infinite;opacity:0}@keyframes zz{20%{opacity:1}100%{opacity:0;transform:translate(16px,-32px)}}
+.sleepy #arm{animation-play-state:paused}
+.gc{border:0;border-radius:22px;min-height:44px;padding:0 18px;background:#13233f;color:#fff;font-weight:600}
+#pop{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(10,20,45,.72);padding:20px;animation:up .3s}#pop>div{background:#fff;color:#13233f;border-radius:32px;padding:24px;max-width:360px;text-align:center}#pop img{width:230px;margin:-6px auto 4px;display:block;animation:puff .8s cubic-bezier(.3,1.7,.5,1)}#pop h2{font-size:30px}#pop p{margin:8px 0 18px}
+#grow{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:var(--g);pointer-events:none}#grow svg{width:110px;height:110px;fill:none;stroke:#13233f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+body.empty main,body.empty #today,body.empty .pedonly{display:none!important}#wtx{font-size:18px}
+@media(max-width:760px){.wd{padding-top:8px}.wd button{padding:0 11px}.hero{padding-top:12px!important}}
+.pb1{right:-46px;top:-50px;width:190px;height:190px}@media(max-width:760px){.pb1{width:104px;height:104px;right:-34px;top:-30px}}
+body.empty #total,body.empty #cheer,body.empty header .track,body.empty header .bar,body.empty #sync{display:none}body.empty header{min-height:100svh}body.empty .hill{height:70px}
+body.empty .hero{align-items:start}body.empty #sky{margin-top:-6vh}@media(max-width:760px){body.empty #sky{margin-top:0}}
