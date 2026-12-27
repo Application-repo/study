@@ -96,6 +96,7 @@ body.hide li.is-done{display:none}
 .d{flex:none;min-width:66px;min-height:44px;padding:0 9px;font-size:15px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;transition:transform .15s}
 .d:active,.y:active{transform:scale(.88)}
 li.is-done .d{background:#13233f;border-color:#13233f;color:#fff}
+.game{display:flex;align-items:center;gap:14px;background:#ff6b57;color:#2a0d08;text-decoration:none;border-radius:20px;padding:14px 16px;margin-bottom:14px;transition:transform .18s}.game:hover{transform:translateY(-3px)}.game svg{flex:none;width:52px;height:52px;fill:#ffd9b8;stroke:#2a0d08;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.game b{display:block;font:600 21px/1.2 Fredoka,Inter,sans-serif}
 li.flash{animation:fl .5s 3 alternate}@keyframes fl{to{transform:scale(1.04)}}
 .cf0{position:fixed;z-index:99;pointer-events:none;left:0;top:0;width:10px;height:14px;border-radius:3px}
 </style>
@@ -164,10 +165,10 @@ mark.hy{background:#ffe874;color:#1d1626;padding:0 2px;border-radius:3px}mark.hr
 #vnote{font-size:13px;color:var(--mute);flex:1 1 140px}
 #vmsg{text-align:center;padding:40px 16px;color:var(--mute)}
 </style>
-<style>.vt{border-bottom:4px solid #ffe066}.vt2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.vt2>*{flex:none!important}.vt2 button{white-space:nowrap}#vnote:empty{display:none}
+<style>.vt{border-bottom:4px solid #ffe066}#vgame{display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#ff6b57;color:#2a0d08;font-weight:600;text-decoration:none}#vgame[hidden]{display:none}.vt2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.vt2>*{flex:none!important}.vt2 button{white-space:nowrap}#vnote:empty{display:none}
 @media(max-width:600px){.vt{gap:8px 6px}.vt b{flex:1 1 calc(100% - 60px)}#vz{display:none}#vmode{margin-right:auto}#vmode button{min-width:0;padding:0 12px}.vt2{order:0;padding:5px 10px}.vt #vdone{min-width:76px}}</style>
 <div id="vw" role="dialog" aria-modal="true" aria-label="Chapter viewer">
-<div class="vt"><button id="vclose" aria-label="Close">✕</button><b id="vtitle"></b><div id="vmode"><button data-m="steps" aria-pressed="true">Interactive</button><button data-m="pdf" aria-pressed="false">PDF</button></div><button id="vout" aria-label="Zoom out">−</button><span id="vz">100%</span><button id="vin" aria-label="Zoom in">+</button><button id="vdone" aria-pressed="false">Done</button></div>
+<div class="vt"><button id="vclose" aria-label="Close">✕</button><b id="vtitle"></b><a id="vgame" href="milestones.html" hidden>Play</a><div id="vmode"><button data-m="steps" aria-pressed="true">Interactive</button><button data-m="pdf" aria-pressed="false">PDF</button></div><button id="vout" aria-label="Zoom out">−</button><span id="vz">100%</span><button id="vin" aria-label="Zoom in">+</button><button id="vdone" aria-pressed="false">Done</button></div>
 <div class="vt2"><button id="vpen" aria-pressed="false">Highlight</button><div id="swatches"><button data-c="yellow" aria-pressed="true" aria-label="Yellow" style="background:#ffee58"></button><button data-c="green" aria-pressed="false" aria-label="Green" style="background:#aaf596"></button><button data-c="pink" aria-pressed="false" aria-label="Pink" style="background:#ffafdc"></button><button data-c="blue" aria-pressed="false" aria-label="Blue" style="background:#a0dcff"></button></div><button id="vundo" disabled aria-label="Undo (Ctrl+Z)">↶ Undo</button><button id="vredo" disabled aria-label="Redo (Ctrl+Y)">↷ Redo</button><button id="vclear" disabled>Remove all highlights</button><button id="vexp">Export PDF</button><span id="vnote" role="status"></span></div>
 <div id="vpages"><div id="vmsg">Opening…</div></div>
 <div id="vsteps"></div>
@@ -228,7 +229,7 @@ germ:'<path d="M12 3 2.500 20h19z"/><path d="M12 9v5M12 17h.01"/>',
 kidney:'<path d="M10 4C5 3 3 8 4 13s5 8 7 6-1-4 0-6 3-2 3-5-2-4-4-4zM12 12c4 0 6 2 6 9"/>',
 star:'<path d="m12 3 2.700 5.800 6.300.800-4.600 4.400 1.200 6.300L12 17.200 6.400 20.300 7.600 14 3 9.600l6.300-.800z"/>'};
 const IC={ch01:"steth",ch02:"growth",ch03:"blocks",ch04:"teen",ch05:"syringe",ch06:"siren",ch07:"drip",ch08:"therm",ch09:"bug",ch10:"germ",ch11:"lungs",ch12:"heart",ch13:"belly",ch14:"kidney",ch15:"blood",ch16:"ribbon",ch17:"bolt",ch18:"sugar",ch19:"bone",ch20:"skin",ch21:"baby",ch22:"dna",ch23:"shield",ch24:"home",ch25:"xray",ch26:"star",osce01:"baby",osce02:"heart",osce03:"belly",osce04:"lungs",osce05:"leg",osce06:"arm",osce07:"scale",osce08:"sun",osce09:"move",osce10:"puffer",osce11:"therm",osce12:"bowl",osce13:"chart",osce14:"drip",osce15:"syringe",osce16:"apple",osce17:"fire",osce18:"talk",osce19:"puffer"};
-document.getElementById("list").innerHTML=groups.map(([id,name,items,note])=>`<section id="${id}"><div class="wrap"><div class="sh"><h2>${name}</h2><span id="c-${id}"></span></div>${note?`<p class="note">${note}</p>`:""}<div class="mini"><div id="m-${id}"></div></div><ol>${items.map(([k,n,t])=>`<li id="r-${k}" style="--c:${hue(k)}"><a href="pdf/${k}.pdf"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${P[IC[k]]}</svg></span><span><span class="num">${n}</span>${t}</span></a><button class="y" data-k="${k}" aria-pressed="false" aria-label="Mark ${n} yellow"></button><button class="d" data-k="${k}" aria-pressed="false" aria-label="Done, ${n}">Done</button></li>`).join("")}</ol></div></section>`).join("");
+document.getElementById("list").innerHTML=groups.map(([id,name,items,note])=>`<section id="${id}"><div class="wrap"><div class="sh"><h2>${name}</h2><span id="c-${id}"></span></div>${note?`<p class="note">${note}</p>`:""}<div class="mini"><div id="m-${id}"></div></div>${id==="mid"?`<a class="game" href="milestones.html"><svg viewBox="0 0 24 24" aria-hidden="true">${P.baby}</svg><span><b>Play the Milestones game</b>Watch him grow from 1 month to 5 years, then guess his age</span></a>`:""}<ol>${items.map(([k,n,t])=>`<li id="r-${k}" style="--c:${hue(k)}"><a href="pdf/${k}.pdf"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${P[IC[k]]}</svg></span><span><span class="num">${n}</span>${t}</span></a><button class="y" data-k="${k}" aria-pressed="false" aria-label="Mark ${n} yellow"></button><button class="d" data-k="${k}" aria-pressed="false" aria-label="Done, ${n}">Done</button></li>`).join("")}</ol></div></section>`).join("");
 // the picture: one balloon per chapter, tied to the bear's basket
 {let b="",l="";const pos=all.map((_,i)=>{const r=19.5*Math.sqrt(i+.4),t=i*2.39996;return[200+r*Math.cos(t)*1.12,140+r*Math.sin(t)*.9]});
  pos.map((p,i)=>[p,i]).sort((a,c)=>a[0][1]-c[0][1]).forEach(([[x,y],i])=>{const k=all[i][0];l+=`<path d="M${x.toFixed(1)} ${(y+21).toFixed(1)}Q${(200+(x-200)*.45).toFixed(1)} 292 ${200+(i%7-3)*7} 330"/>`;
@@ -295,7 +296,7 @@ function openPdf(k){
   const it=all.find(i=>i[0]===k);cur=k;zoom=1;doc=null;curBuf=null;
   document.getElementById("vtitle").textContent=it[1]+" · "+it[2];
   vw.style.setProperty("--plum",["#a3321f","#8a4b00","#2f6b1a","#0b6158","#0b5a8f","#2d4aa8","#5a34a6","#a02a62"][PAL.indexOf(hue(k))]);
-  vw.classList.add("open");document.body.style.overflow="hidden";vpaint();
+  document.getElementById("vgame").hidden=k!=="ch03";vw.classList.add("open");document.body.style.overflow="hidden";vpaint();
   btns();vp.innerHTML="";vsteps.innerHTML="";setMode(mode);
 }
 async function loadPdf(k){

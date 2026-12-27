@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestones game</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffd9a0">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png">
+<style>
+@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(lib/fredoka.woff2)}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(lib/inter-400.woff2)}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(lib/inter-600.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#16213d);--card:light-dark(#fff,#21305a);--ink:light-dark(#13233f,#eef3ff);--mute:light-dark(#5a6377,#afbcdb);--gm:#ff8a75;--fm:#ffb04d;--la:#58c1f7;--so:#8fd65a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Inter,sans-serif;font-weight:600;margin:0;line-height:1.1}
+button{font:inherit;font-weight:600;color:inherit;cursor:pointer;border:0;min-height:44px;border-radius:22px;padding:0 16px;background:var(--card);transition:transform .12s}
+button:active{transform:scale(.95)}:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;max-width:1180px;margin:auto}
+.top a{color:inherit;font-weight:600;text-decoration:none;display:grid;place-items:center;min-height:44px;padding:0 14px 0 0}
+.top h1{font-size:26px;flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:#ff6b57;color:#2a0d08}
+.main{max-width:1180px;margin:auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+.stage{position:sticky;top:8px;z-index:5}
+#scene{width:100%;display:block;border-radius:22px;background:#ffe3b3}
+.age{display:flex;align-items:center;gap:8px;margin-top:10px}
+.age h2{font-size:30px;flex:1;text-align:center}.age button{width:48px;padding:0;font-size:22px}
+input[type=range]{width:100%;accent-color:#ff6b57;height:34px;margin:2px 0 0;touch-action:pan-y}
+.hook{background:#2e9b57;color:#fff;border-radius:14px;padding:9px 13px;font-weight:600;margin-top:4px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.acts button[aria-pressed=true]{background:#ffe066;color:#13233f}
+.dom{background:var(--card);border-radius:18px;padding:12px;margin-bottom:12px;border-top:8px solid var(--c)}
+.dom h3{font-size:19px;margin-bottom:8px;display:flex;justify-content:space-between}.dom h3 span{color:var(--mute);font-size:15px}
+.pt{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border-radius:13px;padding:8px 12px;margin-top:6px;background:color-mix(in srgb,var(--c) 20%,var(--card));line-height:1.3}
+.pt i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);opacity:.55;display:grid;place-items:center;font:600 13px/1 Inter}
+.pt.seen i{background:#2e9b57;border-color:#2e9b57;opacity:1}.pt.seen i::after{content:"✓";color:#fff}
+.pt.on{outline:3px solid var(--c)}
+.hidew .pt:not(.show) b{filter:blur(7px);user-select:none}.pt b{font-weight:600}
+.trap{background:light-dark(#fdecec,#4a2230);border-radius:18px;padding:12px 14px;margin-bottom:12px}.trap h3{font-size:18px;color:light-dark(#a82a2a,#ff9d9d);margin-bottom:6px}.trap p{margin:6px 0}
+.more{background:var(--card);border-radius:18px;padding:12px 14px}.more p{margin:6px 0}
+.quiz{background:var(--card);border-radius:22px;padding:18px}
+.quiz h2{font-size:24px}.quiz ul{list-style:none;margin:12px 0;padding:0}.quiz li{background:light-dark(#fff1d6,#2c3d6e);border-radius:13px;padding:10px 13px;margin-top:7px;font-weight:600}
+.quiz li small{display:block;color:var(--mute);font-weight:400}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.opts button{min-height:56px;border-radius:16px;background:light-dark(#d9effc,#34508f);font-size:17px}
+.opts .ok{background:#2e9b57!important;color:#fff}.opts .no{background:#d5473c!important;color:#fff}.opts button:disabled{cursor:default}
+.why{border-radius:14px;padding:12px;margin-top:12px;background:light-dark(#e9f7ee,#1d4634)}.why.bad{background:light-dark(#fdecec,#4a2230)}
+.next{background:#ff6b57;color:#2a0d08;margin-top:12px;width:100%;min-height:52px}
+.score{display:flex;justify-content:space-between;color:var(--mute);font-weight:600;margin-bottom:8px}
+.claim{font:600 24px/1.25 Fredoka,Inter;margin:14px 0;background:light-dark(#fff1d6,#2c3d6e);border-radius:18px;padding:22px 16px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 12px 30px}.top{padding:6px 12px}.top h1{font-size:21px}.tabs{width:100%}.tabs button{flex:1;padding:0 6px;font-size:15px}
+.stage{top:0;background:var(--bg);padding-bottom:6px;margin:0 -12px;padding-inline:12px}#scene{border-radius:16px;max-height:36vh}.age{margin-top:4px}.age h2{font-size:23px}.hook{font-size:14.5px;padding:7px 11px;margin-top:0}input[type=range]{height:28px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="./">‹ Study list</a><h1>Milestones</h1><div class="tabs"><button data-t="grow" aria-pressed="true">Grow the baby</button><button data-t="guess" aria-pressed="false">Guess my age</button><button data-t="refer" aria-pressed="false">Normal or refer?</button></div></div>
+<div class="main">
+<div class="stage"><svg id="scene" viewBox="0 0 640 360" role="img" aria-label="A child acting out the skill"></svg>
+<div id="growbar"><div class="age"><button id="prev" aria-label="Younger">‹</button><h2 id="agel"></h2><button id="nxt" aria-label="Older">›</button></div>
+<input type="range" id="sl" min="0" max="11" value="0" step="1" aria-label="Age"><div class="hook" id="hook"></div></div></div>
+<div id="side"></div>
+</div>
+<script>
+{
+// ---------- content: Harriet Lane rows from the master notes, section 3.2 (every point)
+// each point = [text, action]; action = {p:pose, say, prop, a:animation, m:mouth}
+const A=[
+{l:"1 month",p:"prone1",hook:"One month: head up, and he looks at your face",
+ gm:[["Raises his head when lying on his tummy",{p:"prone2h",m:"o"}]],
+ fm:[["Fixes his eyes on an object",{a:"fix"}],["Follows it to the midline",{a:"mid"}],["Tight grasp",{p:"held",prop:"rattle",a:"grip"}]],
+ la:[["Alerts to sound",{prop:"bell",m:"o"}]],
+ so:[["Regards (looks at) a face",{prop:"parent",m:"o"}]],trap:[],more:[]},
+{l:"2 months",p:"prone2",hook:"Two months, two midlines: head IN the midline, eyes PAST the midline, plus the first smile",
+ gm:[["Holds his head in the midline",{p:"held"}],["Lifts his chest off the table on his tummy",{p:"prone2",a:"push"}]],
+ fm:[["No longer clenches his fists tightly",{a:"open"}],["Follows an object past the midline",{a:"past"}]],
+ la:[["Smiles socially (when stroked or talked to)",{m:"smile",prop:"parent",hearts:1}]],
+ so:[["Recognizes a parent",{prop:"parent",m:"smile"}]],
+ trap:["The social smile sits in the language column in Harriet Lane. No smile by 2–3 months is a warning sign."],more:[]},
+{l:"3 months",p:"prone3",hook:"Three months: forearms, open hands, and cooing",
+ gm:[["Props on his forearms on his tummy",{p:"prone3",a:"push"}],["Holds his head up steadily",{p:"held"}]],
+ fm:[["Hands open at rest",{a:"open"}],["Follows an object in a circle",{a:"circle"}],["Responds to visual threat (blinks)",{a:"blink"}]],
+ la:[["Coos: long, musical vowel sounds",{say:"Ooooh… aaaah",m:"o"}]],
+ so:[["Reaches for familiar people or objects",{a:"reach",prop:"parent",m:"smile"}],["Anticipates feeding",{prop:"bottle",m:"open"}]],trap:[],more:[]},
+{l:"4 months",p:"prone4",hook:"At 4 he is ROLLING with LAUGHTER: he rolls and laughs, and the head lag is gone",
+ gm:[["Rolls over",{p:"supine",a:"roll"}],["Supports himself on his wrists",{p:"prone4",a:"push"}],["Shifts his weight",{p:"prone4",a:"shift"}]],
+ fm:[["Reaches with both arms together",{p:"supine",a:"both",prop:"mobile"}],["Brings his hands to the midline",{p:"supinem"}]],
+ la:[["Laughs",{say:"Ha ha ha!",m:"open"}],["Turns toward a voice",{prop:"parent",say2:"Hi baby!",m:"smile"}]],
+ so:[["Enjoys looking around",{a:"look",m:"smile"}]],
+ trap:["Head lag at 5 months is abnormal. It should be gone by 4–5 months.","Sitting WITH support comes at about 4–6 months."],more:[]},
+{l:"6 months",p:"sit",hook:"Six = S: Sits, Swaps hands, Sounds (babble), Stranger known",
+ gm:[["Sits without support",{p:"sit"}],["Puts his feet in his mouth when lying on his back",{p:"feet",m:"open"}]],
+ fm:[["Reaches with one hand",{p:"sit",a:"reach",prop:"ball"}],["Raking grasp (whole hand)",{p:"sit",prop:"rake",a:"rake"}],["Transfers objects hand to hand",{p:"sit",a:"swap"}]],
+ la:[["Babbles",{say:"Ah-goo! Razz!",m:"open"}],["Turns sideways toward a bell",{prop:"bell",a:"turn"}]],
+ so:[["Recognizes that someone is a stranger",{prop:"stranger",m:"flat"}]],
+ trap:["He KNOWS a stranger at 6 months but CRIES at one around 9 months. Both are normal.","If “sits unsupported” isn't an option for 6 months, choose “sits with support.”"],more:[]},
+{l:"9 months",p:"crawl",hook:"Sound first, meaning later: “mama, dada” to ANYONE at 9, with meaning at 12",
+ gm:[["Pivots when sitting",{p:"sit",a:"turn"}],["Crawls well",{p:"crawl",a:"crawl"}],["Pulls to stand",{p:"hold",prop:"table"}],["Cruises (walks holding furniture)",{p:"hold",prop:"table",a:"cruise"}]],
+ fm:[["Immature pincer grasp",{p:"sit",prop:"raisin",a:"pick"}],["Pokes with his forefinger",{p:"sit",a:"poke",prop:"hole"}],["Holds his bottle",{p:"sit",prop:"bottleh",m:"o"}],["Throws objects",{p:"sit",a:"throw"}]],
+ la:[["Says “mama, dada” to anyone (no meaning yet)",{p:"sit",say:"Mama dada mama",m:"open"}],["Uses gestures",{p:"sit",a:"up"}],["Waves bye-bye",{p:"sit",a:"wave",say:"👋",m:"smile"}],["Understands “no”",{p:"sit",say2:"No!",prop:"parent",m:"flat"}]],
+ so:[["Starts exploring his environment",{p:"crawl",a:"crawl"}],["Plays gesture games (pat-a-cake)",{p:"sit",a:"clap",m:"smile"}]],
+ trap:["“Mama, dada” without meaning = 9 months. With meaning, plus one more word = 12 months.","Pincer: IMMATURE at 9 months, MATURE at 12.","Crying at strangers around 9 months is normal, so reassure.","Cruises + pincer + “mama” + bye-bye with no 9 in the options: choose 10 months."],more:[]},
+{l:"12 months",p:"walk",hook:"One year = ONE of each: one step alone, one or two real words, one-step command",
+ gm:[["Walks alone",{p:"walk",a:"walk",m:"smile"}]],
+ fm:[["Mature pincer grasp",{p:"sit",prop:"raisin",a:"pick"}],["Can make a crayon mark",{p:"sit",prop:"paper:mark",a:"draw"}],["Lets go of objects on purpose",{p:"sit",a:"drop"}]],
+ la:[["Uses 2 words other than “mama, dada” or names",{say:"Ball! Milk!",m:"open"}],["Jargoning: strings of made-up words with tone",{say:"Babu dagi loo?!",m:"open"}],["One-step command WITH a gesture",{prop:"parent",say2:"Give me 🫴",a:"give"}]],
+ so:[["Imitates actions",{a:"clap",m:"smile"}],["Comes when called",{prop:"parent",say2:"Come here!",p:"walk",a:"walk"}],["Cooperates with dressing",{p:"stand",a:"up",m:"smile"}]],
+ trap:["11 months and not walking yet is normal. Review him at 18 months."],more:[]},
+{l:"15 months",p:"walk",hook:"Towers grow 2 – 3 – 7: he starts with 2 blocks at 15 months",
+ gm:[["Creeps up stairs",{p:"creep",prop:"stairs",a:"crawl0"}],["Walks backward on his own",{p:"walk",a:"back"}]],
+ fm:[["Scribbles in imitation",{p:"sit",prop:"paper:scribble",a:"draw"}],["Tower of 2 blocks in imitation",{p:"sit",prop:"tower:2",a:"build"}]],
+ la:[["Uses 4–6 words",{p:"stand",say:"Ball, dog, no, up",m:"open"}],["One-step command WITHOUT a gesture",{prop:"parent",say2:"Bring the ball",a:"give",p:"stand"}]],
+ so:[["Uses a spoon and cup (15–18 months)",{p:"sit",prop:"spoon",a:"eat",m:"open"}]],
+ trap:["Same command, one difference: WITH a gesture at 12 months, WITHOUT one at 15.","A 15-month-old who only cruises is still normal."],more:[]},
+{l:"18 months",p:"run",hook:"At 18 months: pages in clumps, 3 blocks, 5 body parts",
+ gm:[["Runs",{p:"run",a:"run",m:"smile"}],["Throws objects while standing without falling",{p:"stand",a:"throw"}]],
+ fm:[["Scribbles by himself",{p:"sit",prop:"paper:scribble",a:"draw"}],["Tower of 3 blocks",{p:"sit",prop:"tower:3",a:"build"}],["Turns 2–3 pages at a time",{p:"sit",prop:"book:3"}]],
+ la:[["Mature jargoning, with real words mixed in",{p:"stand",say:"Dagi want ball loo!",m:"open"}],["7–10 word vocabulary",{p:"stand",say:"7–10 words",m:"open"}],["Knows 5 body parts",{p:"stand",a:"nose",say:"Nose!",m:"open"}]],
+ so:[["Copies parents' tasks (sweeping, dusting)",{p:"stand",prop:"broom",a:"sweep"}],["Plays in the company of other children",{p:"sit",prop:"friend",a:"play"}]],
+ trap:["Not walking at 18 months in a boy: refer and check CK (creatine kinase) for Duchenne."],more:[]},
+{l:"2 years",p:"stand",hook:"Two-two-two: 2 feet per step, 2-word sentences, 2-step commands",
+ gm:[["Walks up and down steps without help, two feet per step",{p:"step2",prop:"stairs",a:"climb"}]],
+ fm:[["Imitates a pencil stroke",{p:"sit",prop:"paper:line",a:"draw"}],["Tower of 7 blocks",{p:"sit",prop:"tower:7",a:"build"}],["Turns pages one at a time",{p:"sit",prop:"book:1"}],["Takes off his shoes and pants",{p:"sit",prop:"shoes",a:"rake"}]],
+ la:[["Mixes up pronouns (I, you, me)",{say:"Me want! You go me!",m:"open"}],["Follows two-step commands",{prop:"parent",say2:"Get the ball, then sit",a:"give"}],["50-word vocabulary",{say:"50 words!",m:"open"}],["Two-word sentences",{say:"Want milk",m:"open"}]],
+ so:[["Parallel play: beside other children, not with them",{p:"sit",prop:"parallel",a:"play"}]],
+ trap:["5 words and no body parts at 2 years = red flag. 50 words with 2-word phrases = normal."],more:["Strangers understand HALF of his speech.","Toilet training usually happens between 2 and 4 years."]},
+{l:"3 years",p:"trike",prop:"trike",hook:"Three = three: 3-word sentences, a 3-wheeled tricycle, and a circle at 3",
+ gm:[["Alternates feet going UP steps",{p:"stepup",prop:"stairs",a:"climb"}],["Pedals a tricycle",{p:"trike",prop:"trike",a:"pedal",m:"smile"}]],
+ fm:[["Copies a circle",{p:"sit",prop:"paper:circle",a:"draw"}],["Undresses completely",{p:"stand",a:"up"}],["Dresses partially",{p:"stand",prop:"shirt",a:"reach"}],["Dries his hands if reminded",{p:"stand",prop:"towel",a:"clap"}],["Unbuttons",{p:"stand",a:"button"}]],
+ la:[["At least 250 words",{p:"stand",say:"250 words!",m:"open"}],["Three-word sentences",{p:"stand",say:"I want juice",m:"open"}],["Uses plurals",{p:"stand",say:"Two cats!",m:"open"}],["Knows all pronouns",{p:"stand",say:"I, you, he, she",m:"open"}],["Repeats two digits",{p:"stand",say:"5… 8!",m:"open"}]],
+ so:[["Group play",{p:"stand",prop:"group",a:"play",m:"smile"}],["Shares toys",{p:"stand",prop:"friend",a:"give",m:"smile"}],["Takes turns",{p:"stand",prop:"friend",say:"Your turn!",m:"smile"}],["Knows his full name, age and gender",{p:"stand",say:"I'm Sami, I'm 3, I'm a boy",m:"smile"}]],
+ trap:["Stairs: alternates feet UP at 3, DOWN at 4."],more:["Strangers understand THREE-QUARTERS of his speech.","Stands on one foot for about 2 seconds (3–4 years)."]},
+{l:"4 years",p:"hop",hook:"Down is harder than up: alternating feet DOWN at 4. Shapes: a square at 4",
+ gm:[["Hops",{p:"hop",a:"hop",m:"smile"}],["Skips",{p:"run",a:"skip",m:"smile"}],["Alternates feet going DOWN steps",{p:"stepdn",prop:"stairs",a:"climb"}]],
+ fm:[["Copies a square",{p:"sit",prop:"paper:square",a:"draw"}],["Buttons his clothes",{p:"stand",a:"button"}],["Dresses himself completely",{p:"stand",prop:"shirt",a:"up",m:"smile"}],["Catches a ball",{p:"stand",a:"catch",m:"smile"}]],
+ la:[["Knows colors",{p:"stand",say:"Red! Blue! Green!",prop:"colors",m:"open"}],["Says a song or poem from memory",{p:"stand",say:"🎵 la la la 🎵",m:"open"}],["Asks questions",{p:"stand",say:"Why? Why? Why?",m:"open"}]],
+ so:[["Tells “tall tales”",{p:"stand",say:"I saw a dragon!",m:"open",a:"up"}],["Cooperative play with a group",{p:"stand",prop:"group",a:"play",m:"smile"}]],
+ trap:["Skips at 4, but skips with ALTERNATING feet at 5."],more:["Strangers understand ALMOST ALL of his speech."]},
+{l:"5 years",p:"run",hook:"Shapes add a corner a year: circle 3, square 4, TRIANGLE 5",
+ gm:[["Skips with alternating feet",{p:"run",a:"skip",m:"smile"}],["Jumps over low obstacles",{p:"jump",a:"jump",prop:"hurdle",m:"smile"}]],
+ fm:[["Copies a triangle",{p:"sit",prop:"paper:triangle",a:"draw"}],["Ties his shoes",{p:"sit",prop:"shoes",a:"rake"}],["Spreads with a knife",{p:"stand",prop:"bread",a:"sweep"}]],
+ la:[["Prints his first name",{p:"sit",prop:"paper:name",a:"draw"}],["Asks what a word means",{p:"stand",say:"What does “enormous” mean?",m:"open"}]],
+ so:[["Plays competitive games",{p:"stand",prop:"group",a:"up",say:"I won!",m:"open"}],["Follows the rules",{p:"stand",prop:"friend",say:"That's not allowed!",m:"open"}],["Likes to help with household tasks",{p:"stand",prop:"broom",a:"sweep",m:"smile"}]],
+ trap:["Full name + riding a bicycle + knowing left from right: choose 6 years."],more:["Stands on one foot for about 5 seconds.","Play ladder: parallel 2, group 3, cooperative 4, competitive 5."]}];
+const DOM=[["gm","Gross motor"],["fm","Vision and fine motor"],["la","Language"],["so","Social"]];
+// ---------- normal or refer (master notes 3.4: Harriet Lane red flags + age warning signs + traps)
+const R=[["15-month-old who cruises but doesn't walk yet",0,"Normal. Reassure and review at 18 months.",7],["Boy, 18 months, not walking",1,"Refer, and check CK (creatine kinase) urgently: this could be Duchenne muscular dystrophy.",8],["Girl, 2 years, not walking",1,"The limit is 18 months for boys and 2 years for girls. Past it, refer.",9],["11-month-old not walking; his cousin already walks",0,"Normal. Never judge one child by another. Review if he isn't walking at 18 months.",6],
+["12-month-old who can't sit without support",1,"Sitting unsupported by 12 months is the limit.",6],["3-year-old who can't run",1,"Running by 2½ years is the limit.",10],["5-month-old who can't hold an object placed in his hand",1,"Hold by 5 months (corrected for prematurity).",3],["7-month-old who doesn't reach for objects",1,"Reach by 6 months (corrected for prematurity).",4],
+["20-month-old who never points to show you things",1,"Pointing to share interest is due by 16–18 months. Missing it can be an early sign of autism.",8],["2-year-old with 5 words who knows no body parts",1,"Language delay. Exclude hearing loss first.",9],["2-year-old with 50 words and two-word phrases",0,"Exactly on time.",9],["3-year-old with 250 words",0,"Exactly on time.",10],["6-year-old who can't say “th”",0,"Normal. “Th,” “r” and “s” are mastered by 6–8 years.",11],
+["9-month-old who cries when he sees a stranger",0,"Normal stranger anxiety. Reassure.",5],["Child who walks and talks, then loses words he had",1,"Losing skills at ANY age is urgent: think Rett, autism, or a brain disease that is getting worse.",8],["18-month-old with no speech who doesn't gesture",1,"No speech by 18 months needs a referral and an urgent hearing test.",8],["Parent worried about his vision or hearing, any age",1,"A parent's concern about vision or hearing is enough to refer.",4],["Floppy baby whose tone stays low",1,"Persistent low tone is a red flag.",3],
+["12-month-old who uses only his right hand",1,"Hand preference before about 18 months means weakness on the other side (hemiplegic cerebral palsy).",6],["Persistent walking on tiptoes",1,"Persistent toe walking is a red flag. Occasional toe walking in a young, otherwise normal child is usually fine.",9],["Head size crossing two centile lines",1,"Refer. So is a head above the 99.6th or below the 0.4th centile.",4],["3-month-old with no social smile",1,"The smile is due at 2 months. No smile by 2–3 months is a warning sign.",2],["5-month-old with head lag",1,"Head lag should be gone by 4–5 months.",3],["6-month-old who doesn't turn to sound",1,"Not turning to sound or his name by 6 months: check hearing.",4],["5-month-old whose fists stay clenched",1,"Persistent fisting at 4–6 months is a warning sign.",3],
+["10-month-old who doesn't babble or gesture",1,"No babble or gestures by 9–12 months is a warning sign.",5],["3-year-old whose speech is mostly not understood",1,"Strangers should understand three-quarters at 3 years.",10],["3-year-old with no pretend play",1,"No pretend play at 3 is a warning sign.",10],["18-month-old who doesn't follow simple commands",1,"A one-step command is due at 12–15 months.",8],["2-year-old playing beside other children, not with them",0,"That's parallel play, normal at 2.",9],["9-month-old who says “mama” to everyone",0,"Normal at 9 months. Meaning comes at 12.",5],["2-year-old whose speech strangers half understand",0,"Half at 2, three-quarters at 3, almost all at 4.",9]];
+
+// ---------- the child: a small jointed figure, drawn every frame
+const T=[0,.06,.12,.18,.28,.4,.5,.57,.63,.73,.87,1];
+const dims=t=>({r:30+8*t,T:36+28*t,A:16+14*t,L:15+24*t,w:21+7*t,t});
+// angles in degrees, 0 = forward (right), 90 = up. th torso, hd head, a/b near and far arm, l/m near and far leg, up = lift
+const POSE={
+prone1:{th:4,hd:22,a:[-40,55],b:[-30,60],l:[-176,-184],m:[-182,-176]},prone2h:{th:9,hd:58,a:[-50,40],b:[-40,45],l:[-178,-184],m:[-182,-176]},
+prone2:{th:20,hd:66,a:[-62,12],b:[-52,16],l:[-180,-184],m:[-184,-178]},prone3:{th:29,hd:80,a:[-92,0],b:[-78,2],l:[-182,-184],m:[-186,-180]},prone4:{th:40,hd:84,a:[-86,-86],b:[-72,-78],l:[-184,-184],m:[-188,-180]},
+held:{th:82,hd:88,a:[-78,-60],b:[-50,-20],l:[-2,-10],m:[9,-16]},
+supine:{th:176,hd:172,a:[80,86],b:[66,78],l:[62,-20],m:[82,8]},supinem:{th:176,hd:172,a:[70,120],b:[58,132],l:[62,-20],m:[82,8]},feet:{th:170,hd:160,a:[62,110],b:[50,100],l:[118,176],m:[106,168]},
+sit:{th:90,hd:88,a:[-62,-8],b:[-50,4],l:[-3,-8],m:[7,-14]},crawl:{th:14,hd:58,a:[-98,-86],b:[-72,-84],l:[-72,-178],m:[-104,-182]},creep:{th:44,hd:70,a:[-30,-10],b:[-10,-30],l:[-40,-125],m:[-88,-150],up:14},
+hold:{th:86,hd:88,a:[-24,12],b:[-10,8],l:[-86,-92],m:[-98,-88]},stand:{th:90,hd:90,a:[-74,-66],b:[-108,-100],l:[-84,-90],m:[-96,-90]},walk:{th:88,hd:90,a:[-6,46],b:[186,134],l:[-70,-86],m:[-110,-98]},
+run:{th:76,hd:82,a:[-128,-40],b:[-30,50],l:[-42,-88],m:[-122,-186]},hop:{th:88,hd:90,a:[-8,40],b:[188,140],l:[-88,-92],m:[-52,-148]},jump:{th:84,hd:88,a:[4,44],b:[172,134],l:[-44,-120],m:[-60,-132],up:36},
+trike:{th:84,hd:88,a:[-28,4],b:[-22,6],l:[-30,-88],m:[-58,-104],up:20},step2:{th:88,hd:90,a:[-60,-40],b:[-110,-90],l:[-84,-90],m:[-94,-90],up:24},stepup:{th:84,hd:88,a:[-40,-10],b:[-130,-100],l:[-22,-92],m:[-92,-96],up:24},stepdn:{th:90,hd:86,a:[-20,20],b:[-150,-120],l:[-62,-78],m:[-66,-124],up:30}};
+const rad=a=>a*Math.PI/180,fx=n=>n.toFixed(1);
+const flat=p=>[p.th,p.hd,...p.a,...p.b,...p.l,...p.m,p.up||0];
+const G=316;
+function joints(d,v){const go=([x,y],a,l)=>[x+Math.cos(rad(a))*l,y-Math.sin(rad(a))*l];
+ const hip=[0,0],nk=go(hip,v[0],d.T),hd=go(nk,v[1],d.r*.98+2),sh=go(hip,v[0],d.T*.82);
+ const j={hip,nk,hd,sh};[["a",2,d.A,sh],["b",4,d.A,sh],["l",6,d.L,hip],["m",8,d.L,hip]].forEach(([k,i,len,o])=>{const e=go(o,v[i],len);j[k]=[o,e,go(e,v[i+1],len)]});
+ const hw=d.w*.36;let low=Math.max(hip[1]+d.w*.62,nk[1]+d.w*.5,hd[1]+d.r,...["a","b","l","m"].flatMap(k=>[j[k][1][1]+hw,j[k][2][1]+hw]));j.low=low;return j}
+function body(d,v,x,f,o={}){
+ const j=joints(d,v),dy=G-(v[10]||0)-j.low,q=([a,b])=>fx(a+x)+" "+fx(b+dy),W=d.w;
+ const sk=o.sk||"#f0b98d",sd=o.sd||"#dfa073",sh=o.sh||"#ff8a75",pt=o.pt||"#4d79c9",hr=o.hr||"#4a2d1c";
+ const limb=(p,c1,c2,w)=>`<path d="M${q(p[0])}L${q(p[1])}L${q(p[2])}" stroke="${c2}" stroke-width="${fx(w)}"/><path d="M${q(p[0])}L${q(p[1])}" stroke="${c1}" stroke-width="${fx(w+2)}"/>`;
+ const foot=(p,a,c)=>{const e=[p[2][0]+Math.cos(rad(a+90))*W*.3,p[2][1]-Math.sin(rad(a+90))*W*.3];return `<path d="M${q(p[2])}L${q(e)}" stroke="${c}" stroke-width="${fx(W*.44)}"/>`};
+ const old=d.t>.45,leg=old&&!o.long?sk:pt,shoe=old?"#fff":pt,[hx,hy]=[j.hd[0]+x,j.hd[1]+dy],r=d.r,e=f.e||[0,0],bl=f.bl?.1:1;
+ const M={smile:`<path d="M${fx(hx-r*.2)} ${fx(hy+r*.36)}q${fx(r*.28)} ${fx(r*.3)} ${fx(r*.56)} 0" stroke-width="2.6"/>`,open:`<path d="M${fx(hx-r*.18)} ${fx(hy+r*.34)}h${fx(r*.52)}q-${fx(r*.04)} ${fx(r*.4)}-${fx(r*.26)} ${fx(r*.4)}t-${fx(r*.26)}-${fx(r*.4)}z" fill="#a8322c" stroke="none"/><ellipse cx="${fx(hx+r*.08)}" cy="${fx(hy+r*.62)}" rx="${fx(r*.13)}" ry="${fx(r*.08)}" fill="#ff8f8f" stroke="none"/>`,o:`<ellipse cx="${fx(hx+r*.08)}" cy="${fx(hy+r*.46)}" rx="${fx(r*.1)}" ry="${fx(r*.12)}" fill="#a8322c" stroke="none"/>`,flat:`<path d="M${fx(hx-r*.1)} ${fx(hy+r*.48)}q${fx(r*.18)}-${fx(r*.14)} ${fx(r*.36)} 0" stroke-width="2.4"/>`};
+ const eye=s=>{const ex=hx+r*(.1+s*.33),ey=hy+r*.04;return `<ellipse cx="${fx(ex)}" cy="${fx(ey)}" rx="${fx(r*.17)}" ry="${fx(r*.2*bl)}" fill="#fff" stroke="none"/><ellipse cx="${fx(ex+e[0]*r*.07)}" cy="${fx(ey+e[1]*r*.07)}" rx="${fx(r*.115)}" ry="${fx(r*.14*bl)}" fill="#3a2316" stroke="none"/><circle cx="${fx(ex+e[0]*r*.07+r*.04)}" cy="${fx(ey-r*.05)}" r="${fx(r*.04*bl)}" fill="#fff" stroke="none"/><path d="M${fx(ex-r*.13)} ${fx(ey-r*.3)}q${fx(r*.13)}-${fx(r*.09)} ${fx(r*.26)} 0" stroke="${hr}" stroke-width="2"/>`};
+ const hair=d.t<.15?`<path d="M${fx(hx-3)} ${fx(hy-r)}q-6-9 2-12M${fx(hx+2)} ${fx(hy-r)}q8-6 5-13" stroke="${hr}" stroke-width="2.6"/>`:`<path d="M${fx(hx-r*1.02)} ${fx(hy+r*(d.t*.35-.1))}A${fx(r*1.03)} ${fx(r*1.05)} 0 0 1 ${fx(hx+r*1.01)} ${fx(hy-r*.12)}Q${fx(hx+r*.7)} ${fx(hy-r*.62)} ${fx(hx+r*.18)} ${fx(hy-r*.5)}Q${fx(hx-r*.5)} ${fx(hy-r*.42)} ${fx(hx-r*.72)} ${fx(hy-r*.1)}z" fill="${hr}" stroke="none"/>`;
+ const sx=[j.hip[0]+x,j.nk[0]+x];
+ B.hand=[j.a[2][0]+x,j.a[2][1]+dy];B.hand2=[j.b[2][0]+x,j.b[2][1]+dy];B.head=[hx,hy,r];B.hip=[j.hip[0]+x,j.hip[1]+dy];
+ return `<ellipse cx="${fx((sx[0]+sx[1])/2)}" cy="${G+3}" rx="${fx(28+Math.abs(sx[0]-sx[1])*.7+W*.5)}" ry="6" fill="#13233f" opacity=".16"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">${limb(j.b,sh,sd,W*.42)}<circle cx="${q(j.b[2]).split(" ")[0]}" cy="${q(j.b[2]).split(" ")[1]}" r="${fx(W*.27)}" fill="${sd}"/><g opacity="1">${limb(j.m,pt,old&&!o.long?sd:pt,W*.52)}${foot(j.m,v[9],old?"#e4e8f0":pt)}</g>
+ <path d="M${q(j.hip)}L${q(j.nk)}" stroke="${sh}" stroke-width="${fx(W*1.18)}"/><path d="M${q(j.hip)}l.1 0" stroke="${pt}" stroke-width="${fx(W*1.2)}"/>${limb(j.l,pt,leg,W*.54)}${foot(j.l,v[7],shoe)}
+ <circle cx="${fx(hx-r*.96)}" cy="${fx(hy+r*.12)}" r="${fx(r*.2)}" fill="${sd}"/><circle cx="${fx(hx)}" cy="${fx(hy)}" r="${fx(r)}" fill="${o.sk?sk:"url(#hg)"}"/>${hair}
+ <g stroke="#5a2f1a">${eye(-1)}${eye(1)}<path d="M${fx(hx+r*.05)} ${fx(hy+r*.22)}q${fx(r*.07)} ${fx(r*.07)} ${fx(r*.13)} 0" stroke="${sd}" stroke-width="2.4"/>${M[f.m]||M.flat}</g><circle cx="${fx(hx-r*.42)}" cy="${fx(hy+r*.36)}" r="${fx(r*.15)}" fill="#ff7f6b" opacity=".4"/><circle cx="${fx(hx+r*.62)}" cy="${fx(hy+r*.36)}" r="${fx(r*.15)}" fill="#ff7f6b" opacity=".4"/>
+ ${limb(j.a,sh,sk,W*.44)}<circle cx="${q(j.a[2]).split(" ")[0]}" cy="${q(j.a[2]).split(" ")[1]}" r="${fx(W*(f.fist?.24:.3))}" fill="${sk}"/>${f.fist?"":`<path d="M${q(j.a[2])}l${fx(W*.34)}-${fx(W*.2)}m-${fx(W*.34)} ${fx(W*.2)}l${fx(W*.4)} 1m-${fx(W*.4)}-1l${fx(W*.3)} ${fx(W*.24)}" stroke="${sk}" stroke-width="${fx(W*.13)}"/>`}</g>`}
+const B={hand:[0,0],hand2:[0,0],head:[0,0,0],hip:[0,0]};
+const kid=(x,p,c,i=9)=>{const s={...B},r=body(dims(T[i]),flat(POSE[p]),x,{m:"smile",e:[-1,0]},{sh:c,pt:"#6b5aa8",hr:"#1f1510"});Object.assign(B,s);return r};
+const adult=(x,c,m)=>{const s={...B},d={r:36,T:92,A:44,L:62,w:36,t:1},v=flat({...POSE.stand,a:[-100,-60],b:[-80,-90]});let r=body(d,v,x,{m,e:[1,.6]},{long:1,sh:c,pt:"#39466b",hr:c==="#8a94a8"?"#2b2b30":"#3a2316",sk:"#e3a77b",sd:"#cf9164"});Object.assign(B,s);return `<g transform="translate(${2*x} 0) scale(-1 1)">${r}</g>`};
+// ---------- things around him
+const shape={mark:"M452 205l14 10",scribble:"M425 200q18-34 24 4t24-4 18 10-40 20-22-12",line:"M430 232L492 176",circle:"M461 176a29 29 0 1 0 .1 0z",square:"M432 178h58v56h-58z",triangle:"M461 172l33 60h-66z",name:""};
+const BL=["#ff8a75","#58c1f7","#ffb04d","#8fd65a","#b691ff","#3fd0b6","#ff93bf"];
+function prop(s,t){if(!s)return"";const [k,a]=s.split(":");
+ switch(k){
+ case"tower":return Array.from({length:+a},(_,i)=>{const y=G-22*(i+1),f=Math.max(0,1-(t-.25-i*.28)*4);return t<.25+i*.28?"":`<g transform="translate(0 ${fx(-f*f*50)})"><rect x="${430+(i%2)*3}" y="${y}" width="24" height="21" rx="4" fill="${BL[i]}" stroke="#13233f" stroke-opacity=".25"/></g>`}).join("")+`<text x="442" y="${G+26}" text-anchor="middle" class="lb">${a} blocks</text>`;
+ case"paper":{const pr=Math.min(1,t/1.6);return `<path d="M420 316l20-160M502 316l-20-160" stroke="#a8713d" stroke-width="7" stroke-linecap="round"/><rect x="408" y="148" width="106" height="104" rx="8" fill="#fff" stroke="#d8c5a5" stroke-width="3"/>`+(a==="name"?`<text x="461" y="212" text-anchor="middle" font-family="Fredoka" font-size="34" fill="#e2483d">${"SAMI".slice(0,Math.ceil(pr*4))}</text>`:`<path d="${shape[a]}" fill="none" stroke="#e2483d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="${pr} 2"/>`)}
+ case"parent":return adult(505,"#7f6bd1","smile");case"stranger":return adult(505,"#8a94a8","flat")+`<text x="432" y="62" text-anchor="middle" class="big">?</text>`;
+ case"bell":return `<g transform="rotate(${fx(Math.sin(t*16)*16)} 470 120)"><path d="M446 168q8-8 8-28a16 16 0 0 1 32 0q0 20 8 28z" fill="#ffc62e" stroke="#c78d00" stroke-width="2"/><circle cx="470" cy="172" r="6" fill="#c78d00"/></g><path d="M424 130q-10 16 0 32M516 130q10 16 0 32" stroke="#c78d00" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ case"rattle":return `<g transform="translate(${fx(B.hand[0])} ${fx(B.hand[1])}) rotate(${fx(Math.sin(t*9)*18)})"><path d="M0 0L8-22" stroke="#3f8bd0" stroke-width="6" stroke-linecap="round"/><circle cx="11" cy="-31" r="11" fill="#ff8a75"/></g>`;
+ case"bottle":return `<g transform="translate(${fx(B.head[0]+92-Math.min(1,t)*40)} ${fx(B.head[1]+12)})"><rect x="0" y="-13" width="50" height="26" rx="8" fill="#fff" stroke="#8fb7d6" stroke-width="2.5"/><rect x="16" y="-10" width="31" height="20" rx="5" fill="#fff3d9"/><path d="M0-8h-8l-9 5v6l9 5h8z" fill="#ffb98a"/></g>`;
+ case"bottleh":return `<g transform="translate(${fx(B.head[0]+B.head[2]*.35)} ${fx(B.head[1]+B.head[2]*.5)}) rotate(-24)"><path d="M0-6l9-3v18l-9-3z" fill="#ffb98a"/><rect x="9" y="-12" width="44" height="24" rx="8" fill="#fff" stroke="#8fb7d6" stroke-width="2.5"/></g>`;
+ case"mobile":return `<g transform="translate(20 72)"><path d="M250-80v140M205 66h90" stroke="#a8713d" stroke-width="4"/>${[[210,"#ff8a75"],[250,"#58c1f7"],[290,"#8fd65a"]].map(([x,c],i)=>`<path d="M${x} 66v${40+i*7}" stroke="#a8713d" stroke-width="2"/><circle cx="${fx(x+Math.sin(t*3+i)*4)}" cy="${114+i*7}" r="13" fill="${c}"/>`).join("")}</g>`;
+ case"ball":return `<circle cx="${fx(B.hand[0]+22)}" cy="${fx(B.hand[1]-3)}" r="14" fill="#e2483d"/><path d="M${fx(B.hand[0]+9)} ${fx(B.hand[1]-3)}h26" stroke="#fff" stroke-width="3"/>`;
+ case"rake":return [0,1,2].map(i=>`<rect x="${402+i*17}" y="${G-14}" width="13" height="13" rx="3" fill="${BL[i]}"/>`).join("");
+ case"raisin":return `<circle cx="${fx(t%2<1?405:B.hand[0]+5)}" cy="${fx(t%2<1?G-4:B.hand[1])}" r="5" fill="#5b2b52"/><text x="405" y="${G+26}" text-anchor="middle" class="lb">thumb + finger</text>`;
+ case"hole":return `<rect x="402" y="${G-52}" width="52" height="50" rx="8" fill="#58c1f7"/><circle cx="420" cy="${G-28}" r="8" fill="#13233f" opacity=".6"/>`;
+ case"table":return `<rect x="378" y="${G-78}" width="150" height="13" rx="6" fill="#b9783d"/><path d="M392 ${G-66}v66M514 ${G-66}v66" stroke="#94592a" stroke-width="10"/><circle cx="468" cy="${G-92}" r="13" fill="#e2483d"/>`;
+ case"stairs":return `<path d="M350 ${G}v-26h52v-26h52v-26h52v-26h70v104z" fill="#d99a5b"/><path d="M350 ${G-26}h52m0-26h52m0-26h52m0-26h70" stroke="#a8713d" stroke-width="5" fill="none"/>`;
+ case"spoon":return `<path d="M${fx(B.hand[0])} ${fx(B.hand[1])}l22-12" stroke="#8a94a8" stroke-width="4" stroke-linecap="round"/><ellipse cx="${fx(B.hand[0]+25)}" cy="${fx(B.hand[1]-14)}" rx="8" ry="6" fill="#ffc62e" stroke="#8a94a8" stroke-width="2"/><path d="M410 ${G-24}h44q-4 23-22 23t-22-23z" fill="#58c1f7"/><path d="M476 ${G-30}h24l-3 29h-18z" fill="#ff93bf"/><path d="M500 ${G-24}q12 8-2 16" stroke="#ff93bf" stroke-width="4" fill="none"/>`;
+ case"book":{const n=+a,ph=t%1.6/1.6,an=Math.PI*Math.min(1,ph*1.5);return `<path d="M400 ${G-10}q30-16 55 0q26-16 55 0v-46q-29-16-55 0q-25-16-55 0z" fill="#fff" stroke="#3f8bd0" stroke-width="4"/>${Array.from({length:n},(_,i)=>`<path d="M455 ${G-10}L${fx(455+50*Math.cos(an-i*.12))} ${fx(G-14-34*Math.sin(an-i*.12))}v-44L455 ${G-56}z" fill="#ffe9a8" stroke="#c9a24a"/>`).join("")}<text x="455" y="${G+26}" text-anchor="middle" class="lb">${n>1?"2–3 pages at once":"one page at a time"}</text>`}
+ case"broom":return `<path d="M${fx(B.hand[0]-4)} ${fx(B.hand[1]-40)}L${fx(B.hand[0]+30)} ${G-24}" stroke="#a8713d" stroke-width="6" stroke-linecap="round"/><path d="M${fx(B.hand[0]+20)} ${G-26}h22l12 26h-42z" fill="#ffc62e"/>`;
+ case"friend":return kid(455,"sit","#3fd0b6")+`<rect x="392" y="${G-20}" width="20" height="19" rx="4" fill="#b691ff"/>`;
+ case"parallel":return kid(465,"sit","#3fd0b6")+`<path d="M392 ${G-120}v118" stroke="#13233f" stroke-width="3" stroke-dasharray="7 8" opacity=".5"/><rect x="516" y="${G-20}" width="20" height="19" rx="4" fill="#b691ff"/><rect x="352" y="${G-20}" width="20" height="19" rx="4" fill="#ffb04d"/><text x="392" y="${G+26}" text-anchor="middle" class="lb">beside, not with</text>`;
+ case"group":return kid(430,"stand","#3fd0b6")+kid(515,"walk","#ffb04d")+`<circle cx="${fx(375+Math.sin(t*4)*18)}" cy="${fx(G-14-Math.abs(Math.sin(t*8))*30)}" r="13" fill="#e2483d"/>`;
+ case"trike":{const x=B.hip[0],w=Math.sin(0);return `<g transform="translate(${fx(x-270)} 0)"><path d="M262 ${G-28}L300 ${G-24}L332 ${G-34}l-8-34M314 ${G-70}h20" stroke="#e2483d" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${[[248,18],[272,18],[334,24]].map(([c,r])=>`<circle cx="${c}" cy="${G-r}" r="${r-3}" fill="none" stroke="#13233f" stroke-width="5"/><path d="M${c} ${G-r}l${fx(Math.cos(t*7)*(r-4))} ${fx(Math.sin(t*7)*(r-4))}" stroke="#8a94a8" stroke-width="3"/>`).join("")}</g>`}
+ case"shoes":return [0,1].map(i=>`<path d="M${410+i*44} ${G-2}v-20h14l6 9q14 1 14 11z" fill="#e2483d"/><path d="M${424+i*44} ${G-15}l8 4" stroke="#fff" stroke-width="3"/>`).join("");
+ case"shirt":return `<path d="M430 190l22-12q11 9 22 0l22 12-10 20-10-5v45h-26v-45l-10 5z" fill="#58c1f7" stroke="#2b78aa" stroke-width="2"/>`;
+ case"towel":return `<path d="M430 150h70" stroke="#a8713d" stroke-width="6" stroke-linecap="round"/><path d="M440 150h46v72q-12 6-23 0t-23 0z" fill="#ff93bf"/>`;
+ case"colors":return ["#e2483d","#2b86d8","#46b04a"].map((c,i)=>`<circle cx="${425+i*48}" cy="${230-i%2*18}" r="19" fill="${c}"/>`).join("");
+ case"hurdle":return `<path d="M285 ${G}v-20h70v20" stroke="#e2483d" stroke-width="7" fill="none"/>`;
+ case"bread":return `<rect x="378" y="${G-78}" width="120" height="13" rx="6" fill="#b9783d"/><path d="M392 ${G-66}v66M484 ${G-66}v66" stroke="#94592a" stroke-width="10"/><rect x="396" y="${G-92}" width="48" height="13" rx="6" fill="#ecc07a"/><path d="M400 ${G-93}h${fx(Math.min(40,t*22))}" stroke="#d5473c" stroke-width="5" stroke-linecap="round"/><path d="M${fx(B.hand[0])} ${fx(B.hand[1])}l26-3" stroke="#8a94a8" stroke-width="5" stroke-linecap="round"/>`}
+ return""}
+const bubble=(x,y,s,left)=>{const w=Math.max(54,[...s].length*10.6+30),bx=Math.min(632-w,Math.max(8,left?x-w:x));y=Math.max(y,10);return `<g><rect x="${fx(bx)}" y="${fx(y)}" width="${fx(w)}" height="40" rx="18" fill="#fff" stroke="#13233f" stroke-width="2.500"/><text x="${fx(bx+w/2)}" y="${fx(y+27)}" text-anchor="middle" font-family="Fredoka,Inter" font-size="19" fill="#13233f">${s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</text></g>`};
+const ROOM=`<defs><radialGradient id="hg" cx=".62" cy=".34" r=".8"><stop offset="0" stop-color="#ffd2ab"/><stop offset=".6" stop-color="#f3bd92"/><stop offset="1" stop-color="#d99b6d"/></radialGradient><linearGradient id="wl" x2="0" y2="1"><stop stop-color="#ffe7bd"/><stop offset="1" stop-color="#ffd28f"/></linearGradient></defs><style>.lb{font:600 15px Inter,sans-serif;fill:#5a3310}.big{font:600 44px Fredoka;fill:#d5473c}</style>
+<rect width="640" height="360" fill="url(#wl)"/><rect y="296" width="640" height="64" fill="#d89a5e"/><path d="M0 296h640" stroke="#b67a42" stroke-width="5"/><path d="M90 296l-26 64M220 296l-10 64M350 296v64M480 296l12 64M600 296l30 64" stroke="#c48748" stroke-width="2"/>
+<g><rect x="520" y="30" width="96" height="104" rx="8" fill="#8fd8f8" stroke="#fff" stroke-width="8"/><circle cx="590" cy="62" r="14" fill="#ffe066"/><path d="M526 116q22-24 44-6t42-4v24h-86z" fill="#8fd65a"/><path d="M568 34v98M524 84h90" stroke="#fff" stroke-width="5"/></g><ellipse cx="300" cy="326" rx="225" ry="24" fill="#f27f6e"/><ellipse cx="300" cy="325" rx="190" ry="18" fill="#ffb3a3"/>`;
+const scene=document.getElementById("scene");scene.innerHTML=ROOM+'<g id="ruler"></g><g id="live"></g>';
+const live=document.getElementById("live");
+let CAM=[90,163,350,197],idx=0,t=T[0],V=flat(POSE.prone1),act=null,t0=0,last=0,X=270;
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
+function play(a,sec=3.6){act={...a};t0=performance.now();act.end=t0+sec*1000}
+function frame(now){requestAnimationFrame(frame);if(now-last<30||document.hidden)return;last=now;
+ const c=act||{},el=act?(now-t0)/1000:now/1000;if(act&&now>act.end&&!act.keep)act=null;
+ const row=A[idx],P0=POSE[c.p||row.p],tv=flat(P0),k=calm.matches?1:.2;t+=(T[idx]-t)*k;const d=dims(t);
+ const w=calm.matches?0:1,s=(f,m)=>Math.sin(el*f)*m*w;let f={m:c.m||(idx>0?"smile":"flat"),e:[.3,0],fist:idx===0},x=270,extra="",a=c.a||(!act&&row.p==="trike"?"pedal":"");
+ const add=(i,v)=>tv[i]+=v;
+ const cyc=(sp,L,Ar)=>{add(6,s(sp,L));add(8,-s(sp,L));add(7,s(sp,L*.6));add(9,-s(sp,L*.6));add(2,-s(sp,Ar));add(4,s(sp,Ar))};
+ if(!act){tv[1]+=s(1.6,2.5);f.e=[Math.sin(now/1300)*.8,0]}
+ if(a==="walk"){cyc(7,20,8);x+=s(1.4,45)}else if(a==="back"){cyc(6,18,6);x-=((el*22)%90)*w-20}else if(a==="run"){cyc(13,38,26);x+=s(1.8,60);add(10,Math.abs(s(13,7)))}else if(a==="skip"){cyc(8,34,26);x+=s(1.6,55);add(10,Math.abs(s(8,22)))}
+ else if(a==="crawl"){cyc(7,16,16);x+=s(1.3,50)}else if(a==="crawl0"){cyc(4,10,12);x=310+Math.min(60,el*16)*w;add(10,Math.min(52,el*14)*w)}else if(a==="cruise"){cyc(5,10,0);x+=s(1.2,14)}
+ else if(a==="climb"){const st=Math.min(3,Math.floor(el*1.1)),fr=c.p==="stepdn"?3-st:st;x=352+fr*52-(c.p==="stepdn"?0:0);add(10,fr*26);if(c.p!=="step2")cyc(5.5,12,8)}
+ else if(a==="hop"){add(10,Math.abs(s(7,26)))}else if(a==="jump"){x=230+((el*70)%170)*w;const u=((el*70)%170)/170;tv[10]=8+Math.sin(u*Math.PI)*52*w}
+ else if(a==="pedal"){add(6,s(7,14));add(7,s(7,16));add(8,-s(7,14));add(9,-s(7,16));x+=s(1.1,30)}
+ else if(a==="roll"){const u=Math.min(1,el/1.4);const p=flat(POSE.prone3);if(u<.5)p.forEach((v,i)=>tv[i]=v);x=250+u*40}
+ else if(a==="push"){add(0,s(3,4));add(1,s(3,3))}else if(a==="shift"){add(0,s(3,5));x+=s(3,9);tv[2]+=Math.max(0,s(3,50))}
+ else if(a==="reach"||a==="give"){tv[2]=-14+s(3,8);tv[3]=6;if(a==="give")extra=`<circle cx="${fx(B.hand[0]+14)}" cy="${fx(B.hand[1]-4)}" r="12" fill="#e2483d"/>`}
+ else if(a==="both"){tv[2]=88+s(4,8);tv[3]=88;tv[4]=76+s(4,8);tv[5]=84}else if(a==="clap"){tv[2]=-34+s(9,14);tv[3]=24;tv[4]=-20-s(9,14);tv[5]=20}
+ else if(a==="up"){tv[2]=16+s(5,10);tv[3]=60;tv[4]=164-s(5,10);tv[5]=120}else if(a==="wave"){tv[2]=-4;tv[3]=58+s(11,26)}else if(a==="swap"){tv[2]=-34;tv[3]=14;tv[4]=-22;tv[5]=22;const u=(Math.sin(el*3)+1)/2;extra=`<rect x="${fx(B.hand[0]*(1-u)+(B.hand2[0]+14)*u-6)}" y="${fx(B.hand[1]*(1-u)+(B.hand2[1]-8)*u-14)}" width="20" height="20" rx="4" fill="#58c1f7" stroke="#13233f" stroke-opacity=".3"/><text x="300" y="${G+26}" text-anchor="middle" class="lb">hand to hand</text>`}
+ else if(a==="throw"){const u=el%1.5;tv[2]=u<.5?130:-10;tv[3]=u<.5?100:0;const q=Math.max(0,u-.5);extra=`<circle cx="${fx(q?B.hand[0]+q*230:B.hand[0])}" cy="${fx(q?B.hand[1]-q*170+q*q*260:B.hand[1]-8)}" r="12" fill="#e2483d"/>`}
+ else if(a==="catch"){tv[2]=0;tv[3]=20;tv[4]=8;tv[5]=26;const u=Math.min(1,(el%1.8)/1);extra=`<circle cx="${fx(560-u*(560-B.hand[0]-14))}" cy="${fx(150+u*(B.hand[1]-160)-Math.sin(u*3.14)*50)}" r="15" fill="#e2483d"/>`}
+ else if(a==="drop"){tv[2]=-10;tv[3]=6;const u=el%1.6;f.fist=u<.6;const q=Math.max(0,u-.6);extra=`<rect x="${fx(B.hand[0]+2)}" y="${fx(Math.min(G-20,B.hand[1]-6+q*q*420))}" width="20" height="20" rx="4" fill="#8fd65a"/>`}
+ else if(a==="rake"||a==="pick"){tv[2]=-44+s(4,7);tv[3]=-26+s(4,12);if(a==="pick"){f.fist=true;tv[2]=t0&&el%2<1?-40:-20;tv[3]=el%2<1?-34:40}}else if(a==="poke"){f.fist=true;tv[2]=-34+s(6,5);tv[3]=-10}
+ else if(a==="draw"){tv[2]=-10+s(9,7);tv[3]=26+s(12,12);extra=`<path d="M${fx(B.hand[0])} ${fx(B.hand[1])}l16-9" stroke="#e2483d" stroke-width="6" stroke-linecap="round"/>`}
+ else if(a==="build"){tv[2]=-20+s(6,16);tv[3]=20+s(6,10)}else if(a==="eat"){const u=(Math.sin(el*3)+1)/2;tv[2]=-40+u*20;tv[3]=u*110-10}else if(a==="nose"){tv[2]=-10;tv[3]=112}
+ else if(a==="button"){tv[2]=-70+s(6,6);tv[3]=150;extra=`<circle cx="${fx(B.hip[0]+12)}" cy="${fx(B.hip[1]-24)}" r="4" fill="#fff"/><circle cx="${fx(B.hip[0]+12)}" cy="${fx(B.hip[1]-40)}" r="4" fill="#fff"/>`}else if(a==="sweep"){tv[2]=-36+s(5,14);tv[3]=-10}else if(a==="play"){tv[2]=-26+s(5,16);tv[3]=10+s(5,14)}
+ else if(a==="turn"){x+=s(3,6);tv[0]+=s(3,7);f.e=[1,0]}else if(a==="grip"){f.fist=true;tv[2]=-8;tv[3]=14+s(9,10)}else if(a==="open"){f.fist=el%1.4<.7}else if(a==="look"){tv[1]+=s(2,9);f.e=[Math.sin(el*2),0]}
+ if(["fix","mid","past","circle","blink"].includes(a)){let bx,by;const hx=B.head[0],hy=B.head[1];
+  if(a==="fix"){bx=hx+105;by=hy-6}else if(a==="mid"){bx=hx+125-Math.min(1,el/2)*118;by=hy-66}else if(a==="past"){bx=hx+125-Math.min(1,el/2.4)*240;by=hy-66}else if(a==="circle"){bx=hx+10+Math.cos(el*2.4)*88;by=hy-4+Math.sin(el*2.4)*82}else{const u=el%1.6;bx=hx+140-Math.min(1,u/.5)*82;by=hy;f.bl=u>.38&&u<.85}
+  const L=Math.hypot(bx-hx,by-hy)||1;f.e=[(bx-hx)/L*1.1,(by-hy)/L*1.1];extra=`<circle cx="${fx(bx)}" cy="${fx(by)}" r="13" fill="#e2483d" stroke="#fff" stroke-width="3"/>`;if(a==="mid"||a==="past")extra+=`<path d="M${fx(hx+3)} ${fx(hy-98)}v34" stroke="#13233f" stroke-width="3" stroke-dasharray="5 5"/><text x="${fx(hx+3)}" y="${fx(hy-104)}" text-anchor="middle" class="lb">midline</text>`}
+ if(["parent","stranger","bell"].includes((c.prop||"").split(":")[0]))f.e=[1,-.5];
+ if(Math.floor(now/170)%26===0&&!f.bl&&w)f.bl=true;
+ const pk=(c.prop||"").split(":")[0];if(["tower","paper","book","rake","shoes","raisin","hole"].includes(pk))x+=48;if(pk==="table")x+=62;if(pk==="bread")x+=36;
+ // camera: close on small babies, wider when someone else is in the room
+ {const big=["parent","stranger"].includes(pk),wd=["stairs","group","friend","parallel"].includes(pk)||["run","skip","jump"].includes(a)||(c.say||"").length>16,z=calm.matches?1:.12,W=big||pk==="stairs"?640:wd||["hop","jump"].includes(a)?600:pk==="bell"||["fix","mid","past","circle","blink"].includes(a)?500:350+T[idx]*150+(c.prop||c.say?60:0),Hh=W*.5625,cx=big?320:wd?345:c.prop||c.say?335:X,vx=Math.max(0,Math.min(640-W,cx-W/2)),vy=360-Hh;
+  CAM=CAM.map((v,i)=>v+([vx,vy,W,Hh][i]-v)*z);scene.setAttribute("viewBox",CAM.map(fx).join(" "))}
+ V=V.map((v,i)=>v+(tv[i]-v)*(calm.matches?1:.28));X+=(x-X)*(calm.matches?1:.3);
+ const pr=c.prop||(!act?row.prop:""),back=/^(stairs|table|paper|parent|stranger|friend|group|parallel|trike|hurdle|bread|mobile|towel)/.test(pr||"");
+ const he=body(d,V,X,f),pp=prop(pr,el);
+ let o=(back?pp:"")+he+(back?"":pp)+extra;
+ if(c.hearts)o+=[0,1,2].map(i=>{const u=(el*.6+i*.33)%1;return `<path transform="translate(${fx(B.head[0]-34+i*32)} ${fx(B.head[1]-44-u*46)}) scale(.9)" opacity="${fx(1-u)}" d="M0 6C-12-4-6-12 0-6 6-12 12-4 0 6z" fill="#e2483d"/>`}).join("");
+ if(c.say)o+=bubble(Math.min(B.head[0]+B.head[2]+2,CAM[0]+CAM[2]-[...c.say].length*10.6-38),Math.max(CAM[1]+4,B.head[1]-B.head[2]-38),c.say);
+ if(c.say2)o+=bubble(478,14,c.say2,1);
+ live.innerHTML=o}
+requestAnimationFrame(frame);
+
+// ---------- screens
+const $=i=>document.getElementById(i),side=$("side");let tab="grow",hideW=false,timer=0;
+const seen=new Set();try{(JSON.parse(localStorage.getItem("pedsMile"))||[]).forEach(k=>seen.add(k))}catch(e){}
+const total=A.reduce((n,r)=>n+DOM.reduce((m,[k])=>m+r[k].length,0),0);
+function grow(){const r=A[idx];$("agel").textContent=r.l;$("sl").value=idx;$("sl").setAttribute("aria-valuetext",r.l);$("hook").textContent=r.hook;$("prev").disabled=!idx;$("nxt").disabled=idx===11;
+ const n=DOM.reduce((m,[k])=>m+r[k].length,0),here=DOM.reduce((m,[k])=>m+r[k].filter((_,i)=>seen.has(idx+k+i)).length,0);
+ side.innerHTML=`<div class="acts"><button id="show">Show me all ${n}</button><button id="hw" aria-pressed="${hideW}">Hide the words</button></div>`+DOM.map(([k,nm])=>`<section class="dom" style="--c:var(--${k})"><h3>${nm}<span>${r[k].length}</span></h3>${r[k].map(([x],i)=>`<button class="pt${seen.has(idx+k+i)?" seen":""}" data-k="${k}" data-i="${i}"><i></i><b>${x}</b></button>`).join("")}</section>`).join("")+(r.trap.length?`<section class="trap"><h3>Exam traps</h3>${r.trap.map(x=>`<p>${x}</p>`).join("")}</section>`:"")+(r.more.length?`<section class="more"><h3>Also know</h3>${r.more.map(x=>`<p>${x}</p>`).join("")}</section>`:"")+`<p style="color:var(--mute)" id="cnt">${here} of ${n} seen at this age · ${seen.size} of ${total} in all</p>`;
+ side.classList.toggle("hidew",hideW)}
+function tapPt(b){const k=b.dataset.k,i=+b.dataset.i;side.querySelectorAll(".pt.on").forEach(x=>x.classList.remove("on"));b.classList.add("on","seen","show");seen.add(idx+k+i);try{localStorage.setItem("pedsMile",JSON.stringify([...seen]))}catch(e){}play(A[idx][k][i][1]);
+ const r=A[idx],n=DOM.reduce((m,[q])=>m+r[q].length,0),h=side.querySelectorAll(".pt.seen").length;$("cnt").textContent=h+" of "+n+" seen at this age · "+seen.size+" of "+total+" in all"}
+function setAge(i){idx=Math.max(0,Math.min(11,i));clearTimeout(timer);act=null;grow()}
+$("sl").addEventListener("input",e=>setAge(+e.target.value));$("prev").onclick=()=>setAge(idx-1);$("nxt").onclick=()=>setAge(idx+1);
+side.addEventListener("click",e=>{const p=e.target.closest(".pt");if(p){clearTimeout(timer);tapPt(p);return}
+ if(e.target.id==="hw"){hideW=!hideW;grow()}
+ if(e.target.id==="show"){clearTimeout(timer);const L=[...side.querySelectorAll(".pt")];let i=0;const go=()=>{if(i>=L.length||tab!=="grow")return;L[i].scrollIntoView({block:"nearest",behavior:calm.matches?"auto":"smooth"});tapPt(L[i++]);timer=setTimeout(go,3300)};go()}});
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let st={n:0,ok:0,run:0},bag=[],miss=[];
+function guess(){if(!bag.length)bag=sh([...Array(12).keys()]);const ans=bag.pop();idx=5;const r=A[ans],ds=sh(DOM.filter(([k])=>r[k].length));
+ const pick=(i,k)=>{const L=A[i][k],q=L[Math.random()*L.length|0];return{x:q[0],a:q[1],i}};const L=[pick(ans,ds[0][0]),pick(ans,ds[1][0])];if(ans>0)L.push(pick(ans-1,ds[2][0]));
+ let o=[ans];for(const z of sh([-3,-2,-1,1,2,3]).sort((a,b)=>Math.abs(a)-Math.abs(b)))if(o.length<4&&A[ans+z])o.push(ans+z);o.sort((a,b)=>a-b);
+ play(L[0].a,9e5);
+ side.innerHTML=`<div class="quiz"><div class="score"><span>${st.ok} / ${st.n} correct</span><span>Streak: ${st.run}</span></div><h2>How old is he?</h2><ul>${sh(L).map(q=>`<li data-i="${q.i}">${q.x}</li>`).join("")}</ul><div class="opts">${o.map(i=>`<button data-o="${i}">${A[i].l}</button>`).join("")}</div><div id="res" role="status"></div></div>`;
+ side.querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const g=+b.dataset.o,ok=g===ans;st.n++;ok?(st.ok++,st.run++):(st.run=0);
+  side.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(+x.dataset.o===ans)x.classList.add("ok");else if(x===b)x.classList.add("no")});
+  side.querySelectorAll(".quiz li").forEach(l=>l.insertAdjacentHTML("beforeend",`<small>${A[l.dataset.i].l}</small>`));idx=ans;play({...L[0].a,m:ok?"smile":"flat"},5);
+  $("res").innerHTML=`<div class="why${ok?"":" bad"}"><b>${ok?"Yes!":"He's "+r.l+"."}</b> ${ans>0?"The most advanced skill gives the age. ":""}<br>${r.hook}</div><button class="next">Next child</button>`;const nb=side.querySelector(".next");nb.onclick=guess;nb.scrollIntoView({block:"nearest"})}}
+let deck=[],rs={n:0,ok:0};
+function refer(){if(!deck.length){if(rs.n&&!miss.length){side.innerHTML=`<div class="quiz"><h2>Done: ${rs.ok} of ${rs.n} right first time</h2><p>You cleared every card, including the ones you missed.</p><p><b>Motor limits:</b> hold 5, reach 6, sit 12, walk 18, run 30 (months).</p><button class="next">Play again</button></div>`;side.querySelector(".next").onclick=()=>{rs={n:0,ok:0};deck=sh(R);refer()};idx=11;play({p:"stand",a:"up",m:"smile"},9e5);return}
+  deck=miss.length?sh(miss.splice(0)).map(c=>[...c.slice(0,4),1]):sh(R)}
+ const c=deck.pop();idx=c[3];play({p:"flat",...{p:A[idx].p},m:"flat"},9e5);
+ side.innerHTML=`<div class="quiz"><div class="score"><span>${c[4]?"One you missed":"Card "+(rs.n+1)+" of "+R.length}</span><span>${rs.ok} right</span></div><h2>Normal, or refer?</h2><div class="claim">${c[0]}</div><div class="opts"><button data-r="0">Normal</button><button data-r="1">Refer now</button></div><div id="res" role="status"></div></div>`;
+ side.querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const ok=+b.dataset.r===c[1];if(!c[4]){rs.n++;if(ok)rs.ok++}if(!ok)miss.push(c);
+  side.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(+x.dataset.r===c[1])x.classList.add("ok");else if(x===b)x.classList.add("no")});play({p:A[idx].p,m:c[1]?"flat":"smile"},9e5);
+  $("res").innerHTML=`<div class="why${ok?"":" bad"}"><b>${ok?"Right.":"Not quite."}</b> ${c[2]}</div><button class="next">Next</button>`;const nb=side.querySelector(".next");nb.onclick=refer;nb.scrollIntoView({block:"nearest"})}}
+function show(x){tab=x;clearTimeout(timer);act=null;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===x));$("growbar").hidden=x!=="grow";side.classList.remove("hidew");
+ if(x==="grow")grow();if(x==="guess"){st={n:0,ok:0,run:0};guess()}if(x==="refer"){rs={n:0,ok:0};miss=[];deck=sh(R);refer()}}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.t)});
+document.addEventListener("keydown",e=>{if(tab==="grow"&&e.target.id!=="sl"){if(e.key==="ArrowRight")setAge(idx+1);if(e.key==="ArrowLeft")setAge(idx-1)}});
+grow();
+window.MT={A,DOM,POSE,setAge,play,total,R};
+}
+</script>
+</body>
+</html>
