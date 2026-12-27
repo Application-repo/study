@@ -983,6 +983,8 @@ body.ixpen .ban,body.ixpen .mapbox,body.ixpen .terms,body.ixpen .nt{cursor:cross
 const S={z:1};let ready=false;
 const wraps=[...document.querySelectorAll(".wrap")];
 const root=document.getElementById("root"),sizer=document.getElementById("sizer");
+// a chapter with audio scrolls inside its own frame, so the player outside it can never be moved or zoomed away
+let SC=document.scrollingElement;if(window.VOICE){SC=document.createElement("div");SC.id="scr";sizer.before(SC);SC.append(sizer);document.body.classList.add("sc")}
 function fit(){return Math.min(1,(window.innerWidth-8)/root.offsetWidth)}
 function scale(){return fit()*S.z}
 function apply(){const s=scale();root.style.transform="scale("+s+")";sizer.style.width=root.offsetWidth*s+"px";sizer.style.height=root.offsetHeight*s+"px";if(parent!==window)parent.postMessage({ix:"zoomed",z:S.z},"*")}
@@ -1025,8 +1027,8 @@ wraps.forEach(w=>{
 });
 function go(el,near){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=12;
   if(near){if(r.top>=m&&r.bottom<=innerHeight-m&&r.left>=0&&r.right<=innerWidth)return;
-    scrollTo({top:scrollY+r.top-innerHeight/2+r.height/2,left:scrollX+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
-  scrollTo({top:scrollY+r.top-m,left:scrollX+r.left-Math.max(m,(innerWidth-r.width)/2),behavior:"smooth"})})}
+    SC.scrollTo({top:SC.scrollTop+r.top-innerHeight/2+r.height/2,left:SC.scrollLeft+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
+  SC.scrollTo({top:SC.scrollTop+r.top-m,left:SC.scrollLeft+r.left-Math.max(m,(innerWidth-r.width)/2),behavior:"smooth"})})}
 function layout(w){
   const s=scale(),body=w.querySelector(".body"),mb=w.querySelector(".mapbox"),B=body.getBoundingClientRect(),pos={};
   w.querySelectorAll(".mapbox g.node").forEach(g=>{const r=g.getBoundingClientRect();pos[g.querySelector("title").textContent]=((r.top+r.bottom)/2-B.top)/s});
@@ -1066,13 +1068,13 @@ function put(o,e){const R=o.el.getBoundingClientRect(),s=scale(),x=Math.max(0,Ma
 document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===false)return;moved=false;
   const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
   if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:put(el._an,e),k:null};return}
-  drag={x:e.clientX,y:e.clientY,l:scrollX,t:scrollY,id:e.pointerId}});
+  drag={x:e.clientX,y:e.clientY,l:SC.scrollLeft,t:SC.scrollTop,id:e.pointerId}});
 document.addEventListener("pointermove",e=>{
   if(live){if(e.pointerId!==live.id)return;
     if(!live.k){if(Math.hypot(e.clientX-live.x,e.clientY-live.y)<6)return;moved=true;live.k={p:live.o.p,c:color,w:+(16/(PW*scale())).toFixed(5),pts:[live.first]}}
     const a=put(live.o,e),l=live.k.pts[live.k.pts.length-1];if(Math.hypot((a[0]-l[0])*PW,(a[1]-l[1])*live.o.H)*scale()>2){live.k.pts.push(a);ink(wraps[live.o.p-1])}return}
   if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
-  if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");scrollTo(drag.l-dx,drag.t-dy)});
+  if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");SC.scrollTo(drag.l-dx,drag.t-dy)});
 function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
   drag=null;document.body.classList.remove("ixdrag")}
 document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
@@ -1080,10 +1082,16 @@ document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(
   if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
 addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
   if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
-  if(d.ix==="setzoom"){const cx=(scrollX+innerWidth/2)/sizer.offsetWidth,cy=(scrollY+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
+  if(d.ix==="setzoom"){const cx=(SC.scrollLeft+innerWidth/2)/sizer.offsetWidth,cy=(SC.scrollTop+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);SC.scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
 ready=true;wraps.forEach(ink);
 addEventListener("resize",()=>{apply();wraps.forEach(layout)});
 document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
-if(window.VOICE)window.startVoice(wraps,{moved:()=>moved,zoom:()=>S.z,scale,setZoom:z=>{S.z=Math.max(1,Math.min(4,z));apply();wraps.forEach(layout)}});
+if(window.VOICE){ // two fingers zoom the map only, never the whole page
+ let p=null,raf=0;const at=t=>({d:Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),x:(t[0].clientX+t[1].clientX)/2,y:(t[0].clientY+t[1].clientY)/2});
+ SC.addEventListener("touchstart",e=>{if(e.touches.length!==2||pen)return;const a=at(e.touches),R=sizer.getBoundingClientRect();p={d:a.d,z:S.z,x:a.x,y:a.y,fx:(a.x-R.left)/R.width,fy:(a.y-R.top)/R.height};moved=true},{passive:true});
+ SC.addEventListener("touchmove",e=>{if(e.touches.length<2)return;e.preventDefault();if(!p)return;const a=at(e.touches);cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(!p)return;S.z=Math.max(1,Math.min(6,p.z*a.d/p.d));apply();const R=sizer.getBoundingClientRect();SC.scrollLeft+=R.left+p.fx*R.width-a.x;SC.scrollTop+=R.top+p.fy*R.height-a.y})},{passive:false});
+ const end=e=>{if(p&&e.touches.length<2){p=null;wraps.forEach(layout)}};SC.addEventListener("touchend",end);SC.addEventListener("touchcancel",end);
+ ["gesturestart","gesturechange"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}))}
+if(window.VOICE)window.startVoice(wraps,{SC,moved:()=>moved,zoom:()=>S.z,scale,setZoom:z=>{S.z=Math.max(1,Math.min(4,z));apply();wraps.forEach(layout)}});
 })();
 </script></body></html>

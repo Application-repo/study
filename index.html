@@ -124,7 +124,7 @@ li.flash{animation:fl .5s 3 alternate}@keyframes fl{to{transform:scale(1.04)}}
 #swatches{display:flex;gap:6px}
 #swatches button{width:40px;padding:0;border:2px solid var(--line)}
 #swatches button[aria-pressed=true]{border-color:var(--ink);box-shadow:none;transform:scale(1.1)}
-#vmode{display:flex;border:1px solid rgba(255,255,255,.4);border-radius:22px;overflow:hidden}
+.vt,.vt2,.vt *,.vt2 *{touch-action:manipulation}#vmode{display:flex;border:1px solid rgba(255,255,255,.4);border-radius:22px;overflow:hidden}
 #vmode button{border:0;border-radius:0;min-width:64px}
 #vmode button[aria-pressed=true]{background:var(--lime);color:#1d1626}
 #vsteps{display:none;flex:1;overflow:hidden;background:#E9E6EF}
@@ -383,6 +383,8 @@ function showSteps(k){
   vsteps.innerHTML='<iframe title="Interactive map" src="map/'+k+'.html"></iframe>';
   const f=vsteps.querySelector("iframe");f.addEventListener("load",()=>{fontZoom();sendHL()});
 }
+function sendVV(){const f=vsteps.querySelector("iframe"),v=window.visualViewport;if(!f||!v)return;const r=f.getBoundingClientRect();f.contentWindow.postMessage({ix:"vv",s:v.scale,x:v.offsetLeft-r.left,y:v.offsetTop-r.top,w:v.width,h:v.height},"*")}
+if(window.visualViewport)["resize","scroll"].forEach(n=>visualViewport.addEventListener(n,sendVV));
 function okStroke(s){return s&&Number.isInteger(s.p)&&s.p>0&&COLORS[s.c]&&s.w>0&&s.w<1&&Array.isArray(s.pts)&&s.pts.length>0&&s.pts.every(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1]))}
 function sendHL(){const f=vsteps.querySelector("iframe");if(cur&&f&&f.contentWindow)f.contentWindow.postMessage({ix:"hl-state",pen,color:penColor,list:strokes(cur)},"*")}
 addEventListener("message",e=>{const f=vsteps.querySelector("iframe"),d=e.data||{};if(!f||e.source!==f.contentWindow||mode!=="steps")return;
