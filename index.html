@@ -26,7 +26,7 @@ button{font:inherit;cursor:pointer}
 </head>
 <body>
 <style>
-header{background:var(--sky);position:relative;overflow:hidden}
+header{background:linear-gradient(light-dark(#4db1ee,#0a1433),light-dark(#a6dcfa,#1c2c60) 62%,light-dark(#e2f4fd,#33437c));position:relative;overflow:hidden}
 .wrap{max-width:1120px;margin:0 auto;padding-inline:16px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;align-items:center;padding-block:28px 64px;position:relative}
 header h1{font-size:clamp(34px,5.6vw,58px)}
@@ -39,36 +39,36 @@ header p{margin:12px 0 18px;max-width:44ch;font-size:17px}
 .bar button{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:light-dark(#fff,#2b3d70);color:var(--ink);font-weight:600;transition:transform .15s}
 .bar button:hover{transform:translateY(-2px)}.bar button:active{transform:scale(.95)}
 .bar #next{background:#ff6b57;color:#2a0d08}
+.bar button:disabled{opacity:.75;cursor:default}
 .bar button[aria-pressed=true]{background:#ffe066;color:#13233f}
 #sync{font-size:13px;margin-top:12px}
 #sky{width:100%;height:auto;display:block;overflow:visible}
-.cl{position:absolute;fill:var(--cloud);width:190px;opacity:.85;animation:drift 70s linear infinite}
-@keyframes drift{from{transform:translateX(-220px)}to{transform:translateX(100vw)}}
+.cl{position:absolute;left:0;width:300px;animation:drift 70s linear infinite}
+@keyframes drift{from{transform:translateX(-320px)}to{transform:translateX(100vw)}}
 .bl{transform-box:fill-box;transform-origin:50% 100%;cursor:pointer}
 .bl .sk{animation:sway 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 130%}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-.bl ellipse,.bl .kn{fill:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.1));stroke:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.35));stroke-width:1.2;transition:fill .4s}
-.bl .sh2{opacity:0}.bl.on ellipse,.bl.on .kn{fill:var(--c);stroke:none}.bl.on .sh2{opacity:.6;fill:#fff;stroke:none}
+.bl .co{opacity:0;transition:opacity .5s}.bl.on .co{opacity:1}.bl .em{opacity:.6;filter:brightness(1.18);transition:opacity .5s}.bl.on .em{opacity:0}
 .bl.pop{animation:puff .8s cubic-bezier(.3,1.7,.5,1)}
 @keyframes puff{from{transform:scale(.2)}to{transform:scale(1)}}
 #ride{transition:transform 1.2s cubic-bezier(.3,1.3,.5,1)}
 #bob{animation:bob 5s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
-#arm{transform-box:fill-box;transform-origin:10% 90%;animation:wave 1.6s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}
-#eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#arm{transform-box:view-box;transform-origin:224px 362px;animation:wave 1.7s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@media(prefers-color-scheme:dark){.cl{opacity:.22!important}#sky image:not(.em){filter:brightness(.88)}#sky .em{opacity:.3}#sky .on .em{opacity:0}}
 .hill{position:absolute;left:0;bottom:-1px;width:100%;height:46px;fill:light-dark(#ffe9a8,#2b2750)}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-block:22px 44px}#sky{max-width:360px;margin:0 auto}}
 </style>
 <header>
-<svg class="cl" style="top:26px" viewBox="0 -14 190 74" aria-hidden="true"><path d="M30 58a24 24 0 0 1 4-47 34 34 0 0 1 62-2 28 28 0 0 1 48 12 19 19 0 0 1 8 37z"/></svg>
-<svg class="cl" style="top:46%;width:130px;animation-duration:95s;animation-delay:-50s" viewBox="0 -14 190 74" aria-hidden="true"><path d="M30 58a24 24 0 0 1 4-47 34 34 0 0 1 62-2 28 28 0 0 1 48 12 19 19 0 0 1 8 37z"/></svg>
+<img class="cl" src="img/cloud0.webp" alt="" style="top:4px">
+<img class="cl" src="img/cloud1.webp" alt="" style="top:52%;width:210px;animation-duration:95s;animation-delay:-50s"><img class="cl" src="img/cloud0.webp" alt="" style="top:24%;width:170px;opacity:.8;animation-duration:120s;animation-delay:-88s">
 <div class="wrap hero"><div>
 <h1>Pediatrics final study list</h1>
 <p>Every chapter you finish fills a balloon and lifts the bear higher. Tap a title to open it, then tap Done.</p>
 <span id="total">0 / 45</span><div id="cheer" role="status"></div>
 <div class="track"><div class="fill" id="tfill"></div></div>
-<div class="bar"><button id="next">Jump to next</button><button id="hide" aria-pressed="false">Hide done</button><button id="inst" hidden>Install app</button><button id="bk">Back up</button><button id="rs">Restore</button><input type="file" id="rf" accept=".json" hidden></div>
+<div class="bar"><button id="next">Jump to next</button><button id="hide" aria-pressed="false">Hide done</button><button id="inst" hidden>Install app</button><button id="off" hidden>Save all for offline</button><button id="bk">Back up</button><button id="rs">Restore</button><input type="file" id="rf" accept=".json" hidden></div>
 <div id="sync">Loading your progress…</div>
-</div><svg id="sky" viewBox="0 0 400 440" aria-hidden="true"></svg></div>
+</div><svg id="sky" viewBox="0 0 400 456" aria-hidden="true"></svg></div>
 <svg class="hill" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V26C200 0 380 2 600 22s420 22 600-4v28z"/></svg>
 </header>
 <style>
@@ -85,6 +85,7 @@ li{display:flex;align-items:center;gap:8px;padding:10px;background:var(--bg);bor
 li:hover{transform:translateY(-3px)}
 li a{flex:1;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:600;font-size:15px;line-height:1.25;overflow-wrap:break-word;hyphens:auto}
 .ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--c);display:grid;place-items:center}
+.ic{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 84%,#13233f));box-shadow:inset 0 2px 2px rgba(255,255,255,.7),inset 0 -3px 5px rgba(19,35,63,.16),0 3px 7px rgba(19,35,63,.2)}
 .ic svg{width:34px;height:34px;fill:none;stroke:#13233f;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
 li:hover .ic svg{transform:rotate(-8deg) scale(1.12)}
 .num{display:block;font-size:13px;color:var(--mute)}
@@ -230,15 +231,10 @@ const IC={ch01:"steth",ch02:"growth",ch03:"blocks",ch04:"teen",ch05:"syringe",ch
 document.getElementById("list").innerHTML=groups.map(([id,name,items,note])=>`<section id="${id}"><div class="wrap"><div class="sh"><h2>${name}</h2><span id="c-${id}"></span></div>${note?`<p class="note">${note}</p>`:""}<div class="mini"><div id="m-${id}"></div></div><ol>${items.map(([k,n,t])=>`<li id="r-${k}" style="--c:${hue(k)}"><a href="pdf/${k}.pdf"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${P[IC[k]]}</svg></span><span><span class="num">${n}</span>${t}</span></a><button class="y" data-k="${k}" aria-pressed="false" aria-label="Mark ${n} yellow"></button><button class="d" data-k="${k}" aria-pressed="false" aria-label="Done, ${n}">Done</button></li>`).join("")}</ol></div></section>`).join("");
 // the picture: one balloon per chapter, tied to the bear's basket
 {let b="",l="";const pos=all.map((_,i)=>{const r=19.5*Math.sqrt(i+.4),t=i*2.39996;return[200+r*Math.cos(t)*1.12,140+r*Math.sin(t)*.9]});
- pos.map((p,i)=>[p,i]).sort((a,c)=>a[0][1]-c[0][1]).forEach(([[x,y],i])=>{const k=all[i][0];l+=`<path d="M${x.toFixed(1)} ${(y+19).toFixed(1)}Q${(200+(x-200)*.45).toFixed(1)} 292 ${200+(i%7-3)*7} 330"/>`;
-  b+=`<g class="bl" id="b-${k}" style="--c:${hue(k)}"><g class="sk" style="animation-delay:-${(i*.37%4).toFixed(2)}s"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="15" ry="18"/><path class="kn" d="M${(x-3).toFixed(1)} ${(y+21).toFixed(1)}l3-4 3 4z"/><ellipse class="sh2" cx="${(x-5).toFixed(1)}" cy="${(y-7).toFixed(1)}" rx="2.600" ry="4.500"/></g></g>`});
+ pos.map((p,i)=>[p,i]).sort((a,c)=>a[0][1]-c[0][1]).forEach(([[x,y],i])=>{const k=all[i][0];l+=`<path d="M${x.toFixed(1)} ${(y+21).toFixed(1)}Q${(200+(x-200)*.45).toFixed(1)} 292 ${200+(i%7-3)*7} 330"/>`;
+  b+=`<g class="bl" id="b-${k}" style="--c:${hue(k)}"><g class="sk" style="animation-delay:-${(i*.37%4).toFixed(2)}s"><image class="em" href="img/b8.webp" x="${(x-19.2).toFixed(1)}" y="${(y-23).toFixed(1)}" width="38.4" height="46"/><image class="co" href="img/b${PAL.indexOf(hue(k))}.webp" x="${(x-19.2).toFixed(1)}" y="${(y-23).toFixed(1)}" width="38.4" height="46"/></g></g>`});
  document.getElementById("sky").innerHTML=`<g id="ride"><g id="bob"><g fill="none" stroke="light-dark(#13233f,#c9d6ff)" stroke-width=".7" opacity=".45" style="stroke:var(--ink)">${l}</g>${b}
- <g><circle cx="177" cy="329" r="10" fill="#b8713a"/><circle cx="223" cy="329" r="10" fill="#b8713a"/><circle cx="177" cy="329" r="5" fill="#f2c79a"/><circle cx="223" cy="329" r="5" fill="#f2c79a"/>
- <g id="arm"><path d="M224 372q22-8 26-28" stroke="#b8713a" stroke-width="13" stroke-linecap="round" fill="none"/></g>
- <ellipse cx="200" cy="384" rx="30" ry="26" fill="#b8713a"/><circle cx="200" cy="346" r="27" fill="#c98247"/><ellipse cx="200" cy="355" rx="12" ry="9" fill="#f2c79a"/><ellipse cx="200" cy="351" rx="4.500" ry="3.200" fill="#13233f"/><path d="M194 358q6 5 12 0" stroke="#13233f" stroke-width="1.800" fill="none" stroke-linecap="round"/>
- <g id="eyes"><circle cx="190" cy="342" r="3" fill="#13233f"/><circle cx="210" cy="342" r="3" fill="#13233f"/></g><circle cx="181" cy="352" r="4" fill="#ff8a75" opacity=".6"/><circle cx="219" cy="352" r="4" fill="#ff8a75" opacity=".6"/>
- <path d="M186 370q0 16 14 16t14-16" stroke="#13233f" stroke-width="2.500" fill="none"/><circle cx="200" cy="389" r="4.500" fill="#dfe6f0" stroke="#13233f" stroke-width="2"/>
- <path d="M160 392h80l-9 36q-1 5-6 5h-50q-5 0-6-5z" fill="#ffb04d"/><path d="M163 405h74M167 419h66M180 393l4 39M200 393v40M220 393l-4 39" stroke="#c97a1f" stroke-width="2.200" fill="none"/><rect x="154" y="387" width="92" height="10" rx="5" fill="#ff8a3d"/></g></g></g>`;
+ <g><image id="arm" href="img/arm.webp" x="125" y="272" width="163.4" height="190"/><image href="img/bear.webp" x="125" y="272" width="163.4" height="190"/></g></g></g>`;
  document.getElementById("sky").addEventListener("click",e=>{const g=e.target.closest(".bl");if(g)jump(g.id.slice(2))})}
 const calm=matchMedia("(prefers-reduced-motion:reduce)");
 function confetti(el,n){if(calm.matches||!el)return;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
@@ -447,6 +443,12 @@ rf.addEventListener("change",async()=>{const f=rf.files[0];rf.value="";if(!f)ret
     for(const k in d.hl||{})if(ok(k)&&Array.isArray(d.hl[k])){const have=new Set(strokes(k).map(x=>JSON.stringify(x)));d.hl[k].filter(okStroke).forEach(x=>have.has(JSON.stringify(x))||strokes(k).push(x))}
     paint();saveLocal();localStorage.setItem(YKEY,JSON.stringify([...mark]));localStorage.setItem(HKEY,JSON.stringify(hl));sync.textContent="Backup added to this device."
   }catch(e){sync.textContent="That isn't a backup file from this site."}});
+// one tap keeps every PDF on this device
+const off=document.getElementById("off"),pdfs=all.map(i=>"pdf/"+i[0]+".pdf");
+(async()=>{if(!("caches"in window)||!("serviceWorker"in navigator))return;try{const c=await caches.open("pdfs-1");let n=0;for(const u of pdfs)if(await c.match(u))n++;off.hidden=false;if(n===pdfs.length){off.textContent="Saved offline ✓";off.disabled=true}}catch(e){}})();
+off.addEventListener("click",async()=>{off.disabled=true;let n=0,bad=0;const c=await caches.open("pdfs-1"),q=[...pdfs];
+  const work=async()=>{for(let u;u=q.shift();){try{if(!await c.match(u)){const x=await fetch(u);if(!x.ok)throw 0;if(!await c.match(u))await c.put(u,x)}n++}catch(e){bad++}off.textContent="Saving "+n+" / "+pdfs.length}};
+  await Promise.all([work(),work(),work()]);off.disabled=!bad;off.textContent=bad?"Try again":"Saved offline ✓";sync.textContent=bad?bad+(bad===1?" file":" files")+" didn't download. Check your connection, then tap Try again.":"Everything is on this device now. It all opens without internet."});
 let ask=null;const inst=document.getElementById("inst");
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;inst.hidden=false});
 inst.addEventListener("click",async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;inst.hidden=true});
