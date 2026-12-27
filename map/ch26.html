@@ -1,0 +1,656 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ch. 26 · Final Review: Rapid Review &amp; Numbers</title><style>
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #1F2937; width: 297mm; }
+.wrap { position: relative; padding: 7mm 7mm 4mm; }
+.ban { background: linear-gradient(90deg, #4A2A9E, #6D4BD8); color: #fff; border-radius: 3mm; padding: 3mm 4.5mm; display: flex; align-items: center; gap: 4mm; }
+.ban .lo { background: rgba(255,255,255,.18); border-radius: 2mm; padding: 1.5mm 2.5mm; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+.ban .t { font-weight: 700; font-size: 14pt; line-height: 1.15; flex: 1; } .ban .t small { display: block; font-weight: 400; font-size: 8.5pt; opacity: .9; margin-top: .6mm; }
+.ban .r { font-size: 7.4pt; opacity: .9; width: 78mm; text-align: right; }
+.body { position: relative; margin-top: 4mm; }
+.mapbox { margin: 0 auto; border: 1.2px solid #6D4BD8; border-radius: 3mm; padding: 2.5mm; background: #fff; }
+.mapbox svg { display: block; margin: 0 auto; height: auto; }
+.nt { position: absolute; width: 71mm; background: #F4F5F8; border: 1px solid #DCDFE6; border-radius: 2.4mm; padding: 1.8mm 2.2mm; }
+.cbox { position: absolute; column-count: 2; column-gap: 3mm; } .cbox .nt { position: static; width: auto; break-inside: avoid; margin-bottom: 3mm; border-top: 3px solid #3B5BB5; }
+.cbox .nt.xw { column-span: all; background: #FFFBEA; border-color: #EBD9A0; border-top-color: #C98A00; }
+.nt.L { left: 0; border-right: 3px solid #6D4BD8; } .nt.R { right: 0; border-left: 3px solid #6D4BD8; }
+.hd { font-weight: 700; color: #4A2A9E; font-size: 8.8pt; margin-bottom: 1mm; display: flex; align-items: center; gap: 1.4mm; }
+.nb { display: inline-flex; width: 5mm; height: 5mm; border-radius: 50%; align-items: center; justify-content: center; font-size: 7.6pt; border: 1.3px solid #6D4BD8; color: #6D4BD8; flex: none; position: relative; }
+.nb.bk { background: #2E9B57; border-color: #2E9B57; color: #fff; }
+.nb.sm { background: #2F6FC0; border-color: #2F6FC0; color: #fff; }
+.q.sm { background: #E4EEFB; border-left: 2.6px solid #2F6FC0; } .q.sm b { color: #1F4E8C; } .sx { display: block; color: #3B4A63; font-size: 6.9pt; margin-top: 0.4mm; }
+.nb.nw { background: #FFF3D4; }
+.q { border-radius: 1.4mm; padding: .9mm 1.6mm; margin: .7mm 0; line-height: 1.32; }
+.q.bk { background: #E3F2E6; border-left: 2.6px solid #2E9B57; } .q.nw { background: #FFF2CC; border-left: 2.6px solid #E3B12A; }
+.q b { color: #5B3CC4; } .cnt { display: none !important; } .cnt { display: inline-block; margin-left: 1mm; background: #2E9B57; color: #fff; font-size: 6.4pt; font-weight: 700; border-radius: 1.2mm; padding: 0 1mm; }
+.why { color: #374151; margin: .9mm 0; line-height: 1.34; }
+table.it { width: 100%; border-collapse: collapse; margin-top: .6mm; } table.it td { padding: .55mm .9mm; vertical-align: top; border-top: 1px solid #E2E4EA; line-height: 1.3; }
+table.it td:first-child { font-weight: 700; width: 25mm; color: #2A2A2A; } table.it tr.bk td { background: #E6F5EB; } table.it tr.bk td:first-child { box-shadow: inset 2.6px 0 0 #2E9B57; }
+.mem { margin-top: 1mm; background: #E9F7EE; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .mem b { color: #1F7A44; font-size: 6.8pt; letter-spacing: .4px; }
+.cf { margin-top: 1mm; background: #FDECEC; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .cf b { color: #B23B3B; font-size: 6.8pt; letter-spacing: .4px; }
+.terms { position: absolute; background: #FFF9EC; border: 1px dashed #E2C27A; border-radius: 2.4mm; padding: 2mm 2.6mm; columns: 2; column-gap: 4mm; font-size: 7.4pt; line-height: 1.32; }
+.terms .th { column-span: all; font-weight: 700; color: #9A6A00; font-size: 7pt; letter-spacing: .5px; margin-bottom: 1mm; } .terms b { color: #7A4F00; } .terms div { break-inside: avoid; }
+mark.hy { -webkit-box-decoration-break: clone; background: #FFE874; padding: 0 .4mm; border-radius: .6mm; color: inherit; } mark.hr { background: #E5484D; color: #fff; padding: 0 .5mm; border-radius: .6mm; }
+.chip { background: #2E9B57; color: #fff; font-weight: 700; padding: 0 1mm; border-radius: 1mm; white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.45; }
+.foot { margin-top: 3mm; font-size: 7pt; color: #4F4870; display: flex; flex-wrap: wrap; gap: 3.5mm; align-items: center; border-top: 1px solid #E3E7F0; padding-top: 1.8mm; }
+.foot .k { display: inline-flex; align-items: center; gap: 1mm; }
+@font-face{font-family:Inter;font-weight:400;font-display:block;src:url(../lib/inter-400.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:block;src:url(../lib/inter-600.woff2)}@font-face{font-family:Inter;font-weight:700;font-display:block;src:url(../lib/inter-700.woff2)}
+html,body{margin:0;background:#E9E6EF}body{width:auto;overflow-x:auto}
+#sizer{position:relative;margin:4px auto}#root{position:absolute;left:0;top:0;width:297mm;transform-origin:0 0}
+.wrap{background:#fff;margin-bottom:6mm}
+.ixh{display:none!important}g.node.ixh,g.edge.ixh{display:inline!important;visibility:hidden}
+g.ixn{cursor:pointer}g.ixc>path,g.ixc>polygon,g.ixc>ellipse{stroke:#D9B84A!important;stroke-width:1.6px!important;filter:drop-shadow(0 0 1.2px rgba(245,197,66,.55))}
+.nt .hd{cursor:pointer}.nt .hd::after{content:"▸";margin-left:auto;color:#8b7fa3;transition:transform .2s}.nt.ixo .hd::after{transform:rotate(90deg)}
+.nt:not(.ixo)>*:not(.hd){display:none}.nt:not(.ixo) .hd{margin-bottom:0}
+.terms .th{cursor:pointer}.terms:not(.ixo)>div:not(.th){display:none}.terms:not(.ixo){columns:1}
+.ixbar{display:flex;gap:3mm;align-items:center;flex-wrap:wrap;margin-top:3mm;font-size:8pt;color:#5b4a7a}
+.ixbar span{flex:1}.ixbar button{font:600 8pt Inter,sans-serif;border:1px solid #b9a8dc;background:#f4effc;color:#3d2466;border-radius:3mm;padding:1.6mm 3mm;cursor:pointer}
+body.ixdrag{cursor:grabbing;user-select:none}
+.ban,.mapbox,.cbox .nt{position:relative}.hd{position:relative}.nt .hd::after{position:absolute;right:-1mm;top:0}
+svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
+svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:none}
+body.ixpen .ban,body.ixpen .mapbox,body.ixpen .terms,body.ixpen .nt{cursor:crosshair}
+</style></head><body><div id="sizer"><div id="root"><div class="wrap"><div class="ban"><span class="lo">LO 26.1</span><div class="t">Rapid review: fever, rash and infection<small>Read each row as: clue → diagnosis → next step · TRAP · fever + spreading purpura = ceftriaxone now · ≤ 4 weeks with fever = admit and full septic screen · Kawasaki needs fever ≥ 5 days</small></div><div class="r">Ch. 26 · Final Review: Rapid Review &amp; Numbers · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:127.4mm"><svg width="121.9mm"
+ viewBox="0.00 0.00 431.50 216.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 212)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M240.17,-188C240.17,-188 300.83,-188 300.83,-188 304.17,-188 307.5,-191.33 307.5,-194.67 307.5,-194.67 307.5,-201.33 307.5,-201.33 307.5,-204.67 304.17,-208 300.83,-208 300.83,-208 240.17,-208 240.17,-208 236.83,-208 233.5,-204.67 233.5,-201.33 233.5,-201.33 233.5,-194.67 233.5,-194.67 233.5,-191.33 236.83,-188 240.17,-188"/>
+<text text-anchor="start" x="237.5" y="-196.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Febrile child</text>
+<path fill="none" stroke="#1e2a44" d="M240.17,-188C240.17,-188 300.83,-188 300.83,-188 304.17,-188 307.5,-191.33 307.5,-194.67 307.5,-194.67 307.5,-201.33 307.5,-201.33 307.5,-204.67 304.17,-208 300.83,-208 300.83,-208 240.17,-208 240.17,-208 236.83,-208 233.5,-204.67 233.5,-201.33 233.5,-201.33 233.5,-194.67 233.5,-194.67 233.5,-191.33 236.83,-188 240.17,-188"/>
+</g>
+<!-- ra -->
+<g id="node2" class="node">
+<title>ra</title>
+<path fill="#ffffff" stroke="transparent" d="M158.5,-102C158.5,-102 224.5,-102 224.5,-102 230.5,-102 236.5,-108 236.5,-114 236.5,-114 236.5,-135 236.5,-135 236.5,-141 230.5,-147 224.5,-147 224.5,-147 158.5,-147 158.5,-147 152.5,-147 146.5,-141 146.5,-135 146.5,-135 146.5,-114 146.5,-114 146.5,-108 152.5,-102 158.5,-102"/>
+<text text-anchor="start" x="155.5" y="-134.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Fever WITH a</text>
+<text text-anchor="start" x="179" y="-123.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">rash</text>
+<text text-anchor="start" x="150.5" y="-108.1" font-family="Inter" font-size="8.00" fill="#5a527a">Rash pattern names it</text>
+<path fill="none" stroke="#6d4bd8" d="M158.5,-102C158.5,-102 224.5,-102 224.5,-102 230.5,-102 236.5,-108 236.5,-114 236.5,-114 236.5,-135 236.5,-135 236.5,-141 230.5,-147 224.5,-147 224.5,-147 158.5,-147 158.5,-147 152.5,-147 146.5,-141 146.5,-135 146.5,-135 146.5,-114 146.5,-114 146.5,-108 152.5,-102 158.5,-102"/>
+</g>
+<!-- s&#45;&gt;ra -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;ra</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M260.49,-187.94C250.35,-178.76 234.17,-164.12 220.03,-151.32"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="221.18,-149.53 215.32,-147.06 218.36,-152.64 221.18,-149.53"/>
+</g>
+<!-- nf -->
+<g id="node5" class="node">
+<title>nf</title>
+<path fill="#ffffff" stroke="transparent" d="M274.5,-86C274.5,-86 398.5,-86 398.5,-86 404.5,-86 410.5,-92 410.5,-98 410.5,-98 410.5,-151 410.5,-151 410.5,-157 404.5,-163 398.5,-163 398.5,-163 274.5,-163 274.5,-163 268.5,-163 262.5,-157 262.5,-151 262.5,-151 262.5,-98 262.5,-98 262.5,-92 268.5,-86 274.5,-86"/>
+<text text-anchor="start" x="288.5" y="-150.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Fever WITHOUT a</text>
+<text text-anchor="start" x="317.5" y="-139.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">focus /</text>
+<text text-anchor="start" x="309" y="-128.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">prolonged</text>
+<text text-anchor="start" x="299" y="-113.1" font-family="Inter" font-size="8.00" fill="#5a527a">Urine first in infants</text>
+<text text-anchor="start" x="266.5" y="-94.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="279.5" y="-94.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="283.5" y="-94.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Fever without a focus /…</text>
+<path fill="none" stroke="#6d4bd8" d="M274.5,-86C274.5,-86 398.5,-86 398.5,-86 404.5,-86 410.5,-92 410.5,-98 410.5,-98 410.5,-151 410.5,-151 410.5,-157 404.5,-163 398.5,-163 398.5,-163 274.5,-163 274.5,-163 268.5,-163 262.5,-157 262.5,-151 262.5,-151 262.5,-98 262.5,-98 262.5,-92 268.5,-86 274.5,-86"/>
+</g>
+<!-- s&#45;&gt;nf -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;nf</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M278.86,-187.94C283.74,-182.65 290.3,-175.55 297.24,-168.03"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="299.07,-169.15 301.6,-163.31 295.98,-166.3 299.07,-169.15"/>
+</g>
+<!-- vx -->
+<g id="node3" class="node">
+<title>vx</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-6C12,-6 91,-6 91,-6 97,-6 103,-12 103,-18 103,-18 103,-35 103,-35 103,-41 97,-47 91,-47 91,-47 12,-47 12,-47 6,-47 0,-41 0,-35 0,-35 0,-18 0,-18 0,-12 6,-6 12,-6"/>
+<text text-anchor="start" x="9.5" y="-33.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Viral exanthems</text>
+<text text-anchor="start" x="4.5" y="-14.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17.5" y="-14.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21.5" y="-14.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Rash illnesses</text>
+<path fill="none" stroke="#e3b84f" d="M12,-6C12,-6 91,-6 91,-6 97,-6 103,-12 103,-18 103,-18 103,-35 103,-35 103,-41 97,-47 91,-47 91,-47 12,-47 12,-47 6,-47 0,-41 0,-35 0,-35 0,-18 0,-18 0,-12 6,-6 12,-6"/>
+</g>
+<!-- ra&#45;&gt;vx -->
+<g id="edge2" class="edge">
+<title>ra&#45;&gt;vx</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M160.08,-101.96C137.75,-86.64 107.79,-66.1 85,-50.47"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="86.09,-48.68 79.96,-47.01 83.72,-52.14 86.09,-48.68"/>
+</g>
+<!-- dg -->
+<g id="node4" class="node">
+<title>dg</title>
+<path fill="#fbe3e1" stroke="transparent" d="M126.5,-6C126.5,-6 256.5,-6 256.5,-6 262.5,-6 268.5,-12 268.5,-18 268.5,-18 268.5,-35 268.5,-35 268.5,-41 262.5,-47 256.5,-47 256.5,-47 126.5,-47 126.5,-47 120.5,-47 114.5,-41 114.5,-35 114.5,-35 114.5,-18 114.5,-18 114.5,-12 120.5,-6 126.5,-6"/>
+<text text-anchor="start" x="143" y="-33.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Dangerous rashes</text>
+<text text-anchor="start" x="118.5" y="-14.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Rashes you must not miss</text>
+<text text-anchor="start" x="247.5" y="-14.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="251.5" y="-14.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M126.5,-6C126.5,-6 256.5,-6 256.5,-6 262.5,-6 268.5,-12 268.5,-18 268.5,-18 268.5,-35 268.5,-35 268.5,-41 262.5,-47 256.5,-47 256.5,-47 126.5,-47 126.5,-47 120.5,-47 114.5,-41 114.5,-35 114.5,-35 114.5,-18 114.5,-18 114.5,-12 120.5,-6 126.5,-6"/>
+</g>
+<!-- ra&#45;&gt;dg -->
+<g id="edge3" class="edge">
+<title>ra&#45;&gt;dg</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M191.5,-101.72C191.5,-87.39 191.5,-68.56 191.5,-53.46"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="193.6,-53.24 191.5,-47.24 189.4,-53.24 193.6,-53.24"/>
+</g>
+<!-- yi -->
+<g id="node6" class="node">
+<title>yi</title>
+<path fill="#fbe3e1" stroke="transparent" d="M291.5,0C291.5,0 411.5,0 411.5,0 417.5,0 423.5,-6 423.5,-12 423.5,-12 423.5,-41 423.5,-41 423.5,-47 417.5,-53 411.5,-53 411.5,-53 291.5,-53 291.5,-53 285.5,-53 279.5,-47 279.5,-41 279.5,-41 279.5,-12 279.5,-12 279.5,-6 285.5,0 291.5,0"/>
+<text text-anchor="start" x="307.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Young infant ≤ 4</text>
+<text text-anchor="start" x="334" y="-27.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">weeks</text>
+<text text-anchor="start" x="283.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ The febrile young infant</text>
+<text text-anchor="start" x="402.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="406.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M291.5,0C291.5,0 411.5,0 411.5,0 417.5,0 423.5,-6 423.5,-12 423.5,-12 423.5,-41 423.5,-41 423.5,-47 417.5,-53 411.5,-53 411.5,-53 291.5,-53 291.5,-53 285.5,-53 279.5,-47 279.5,-41 279.5,-41 279.5,-12 279.5,-12 279.5,-6 285.5,0 291.5,0"/>
+</g>
+<!-- nf&#45;&gt;yi -->
+<g id="edge5" class="edge">
+<title>nf&#45;&gt;yi</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M342.39,-85.83C343.75,-77.13 345.18,-67.94 346.5,-59.51"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="348.63,-59.47 347.48,-53.22 344.48,-58.82 348.63,-59.47"/>
+<text text-anchor="middle" x="359" y="-67.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">≤ 4 wk</text>
+</g>
+</g>
+</svg>
+</div><div data-node="nf" class="nt L" data-n="1"><div class="hd"><span class="nb">1</span>Fever without a focus / prolonged fever</div><div class="why">Why: in an infant without a focus the urine is the commonest hidden source, while weeks of fever need staged tests rather than blind antibiotics. If the stem changes: febrile infant, no focus → catheter urine.</div><table class="it"><tr class=""><td>Infant, fever without focus</td><td>febrile UTI → urine by catheter/suprapubic · TRAP: bag sample for culture (Ch 9)</td></tr><tr class=""><td>Playful febrile toddler, normal urine</td><td>viral fever → observe · TRAP: blood tests (Ch 8)</td></tr><tr class=""><td>Fever &gt; 8 days, normal initial evaluation</td><td>FUO → staged tests · TRAP: empirical antibiotics (Ch 8)</td></tr><tr class=""><td>Weeks of fever, sweats, arthritis, raw milk/camels</td><td>brucellosis → serology (SAT) + culture · TRAP: doxycycline under 8 years (Ch 10)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">No focus in a baby: check the urine</span>.</div></div><div data-node="vx" class="nt L" data-n="2"><div class="hd"><span class="nb nw">2</span>Rash illnesses</div><div class="q nw">A 9-month-old is due vaccines (course schedule). Which, and which waits? <b>→ <mark class="hy">Measles + MCV4 at 9 months; MMR waits until 12 months</mark> (Ch 5)</b></div><div class="q nw">Encephalopathy within 7 days of DTaP. Future vaccination? <b>→ <mark class="hy">No more pertussis vaccine; continue with DT</mark> (Ch 5)</b></div><div class="why">Why: each viral and toxin rash has a signature (prodrome, timing of rash vs fever, distribution), so the clue names it and the next step is mostly support or isolation. If the stem changes: rash appears as the high fever breaks in a 1-year-old → roseola.</div><table class="it"><tr class=""><td>Unvaccinated; cough, coryza, conjunctivitis; Koplik spots</td><td>measles → airborne isolation, vitamin A · TRAP: otitis is commonest, pneumonia kills (Ch 9)</td></tr><tr class=""><td>6 mo–2 y, 3–5 days high fever, rash as fever falls</td><td>roseola (HHV-6) → supportive · TRAP: labeled &#x27;drug allergy&#x27;</td></tr><tr class=""><td>Itchy vesicles in all stages</td><td>varicella → supportive; exclude from school until crusted · TRAP: aspirin (Reye syndrome)</td></tr><tr class=""><td>Sore throat, sandpaper rash, strawberry tongue</td><td>scarlet fever → penicillin/amoxicillin 10 days · TRAP: Kawasaki needs fever ≥ 5 days (Ch 11)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Measles = 3 Cs + Koplik; roseola = rash after the fever breaks</span>.</div></div><div data-node="dg" class="nt R" data-n="3"><div class="hd"><span class="nb nw">3</span>Rashes you must not miss</div><div class="q nw">7-year-old: fever 6 days, red eyes, cracked lips, rash, swollen hand. Treatment? <b>→ <mark class="hy">IVIG + aspirin, then echo — Kawasaki</mark> (Ch 19)</b></div><div class="q nw">Itchy web spaces, the whole family itching. Treatment? <b>→ <mark class="hy">Permethrin 5% for patient and contacts, repeat after 1 week</mark> (Ch 20)</b></div><div class="why">Why: a few rashes signal disease that kills or scars within hours to days (meningococcemia, Kawasaki, SJS), so they are acted on before tests return. If the stem changes: fever 5 days, red eyes, cracked lips → Kawasaki → IVIG.</div><table class="it"><tr class=""><td>&lt; 5 y, fever ≥ 5 days, red eyes, lips, rash, hands, node</td><td>Kawasaki → IVIG + aspirin, echo · TRAP: aspirin IS allowed here (Ch 19)</td></tr><tr class=""><td>Ill child, fever + spreading purpura</td><td>meningococcemia → ceftriaxone + fluids NOW · TRAP: waiting for LP or tests (Ch 6)</td></tr><tr class=""><td>Palpable purpura on legs/buttocks, normal platelets</td><td>HSP → urinalysis and BP for 6 months · TRAP: pain may come before the rash (Ch 19)</td></tr><tr class=""><td>Fever, mucosal ulcers, atypical targets after a drug</td><td>SJS/TEN → stop the drug, admit · TRAP: erythema multiforme has little mucosal disease (Ch 20)</td></tr><tr class=""><td>Eczema + fever + punched-out vesicles</td><td>eczema herpeticum → acyclovir · TRAP: calling it an eczema flare (Ch 20)</td></tr><tr class=""><td>Quotidian fever, salmon rash, serositis</td><td>systemic JIA → exclude infection and leukemia · TRAP: falling ESR + platelets = macrophage activation syndrome (Ch 19)</td></tr></table><div class="mem"><b>REMEMBER</b> Kawasaki = <span class="chip">fever ≥ 5 days + 4 of CRASH: Conjunctivitis, Rash, Adenopathy, Strawberry tongue/lips, Hands and feet</span>.</div></div><div data-node="yi" class="nt R" data-n="4"><div class="hd"><span class="nb nw">4</span>The febrile young infant</div><div class="q nw">3-week-old, 38.2 °C, feeding well and looks well. Next step? <b>→ <mark class="hy">Admit; blood, urine and CSF cultures; IV antibiotics</mark> (Ch 8)</b></div><div class="why">Why: under 3 months the immune system is immature and serious infection looks mild, so a neonate with fever is admitted for a full septic screen even if well. If the stem changes: 3-week-old with 38.2 °C, looks well → admit, blood, urine, CSF, IV antibiotics.</div><table class="it"><tr class=""><td>≤ 4 weeks, fever, looks well</td><td>possible sepsis → admit; blood, urine, CSF; IV antibiotics · TRAP: observing at home</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Under 4 weeks with fever: full screen, admit</span>.</div><div class="cf"><b>MUST KNOW</b> &lt; 3 months with ≥ 38 °C = high risk; looking well does not make a neonate safe.</div></div><div class="terms"><div class="th">TERMS</div><div><b>FUO</b> fever of unknown origin</div><div><b>IVIG</b> intravenous immunoglobulin</div><div><b>Koplik spots</b> white spots inside the cheek</div><div><b>Roseola</b> HHV-6 rash after fever</div><div><b>SJS</b> Stevens–Johnson syndrome</div><div><b>HSP</b> Henoch–Schönlein purpura</div><div><b>CSF</b> cerebrospinal fluid</div><div><b>UTI</b> urinary tract infection</div><div><b>US</b> ultrasound</div><div><b>coryza</b> runny nose</div><div><b>conjunctivitis</b> pink eye</div><div><b>HHV-6</b> human herpesvirus 6</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 26.1</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 26.2</span><div class="t">Rapid review: stridor, wheeze, cough and fever<small>Croup: dexamethasone, X-ray not needed · epiglottitis: airway in the operating room, don&#x27;t look in the throat · bronchiolitis: support, no routine salbutamol · unilateral wheeze in a toddler = foreign body</small></div><div class="r">Ch. 26 · Final Review: Rapid Review &amp; Numbers · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:105.1mm"><svg width="99.6mm"
+ viewBox="0.00 0.00 352.50 212.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 208)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M148,-174C148,-174 204,-174 204,-174 209,-174 214,-179 214,-184 214,-184 214,-194 214,-194 214,-199 209,-204 204,-204 204,-204 148,-204 148,-204 143,-204 138,-199 138,-194 138,-194 138,-184 138,-184 138,-179 143,-174 148,-174"/>
+<text text-anchor="start" x="142" y="-192.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Noisy or fast</text>
+<text text-anchor="start" x="150" y="-181.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">breathing</text>
+<path fill="none" stroke="#1e2a44" d="M148,-174C148,-174 204,-174 204,-174 209,-174 214,-179 214,-184 214,-184 214,-194 214,-194 214,-199 209,-204 204,-204 204,-204 148,-204 148,-204 143,-204 138,-199 138,-194 138,-194 138,-184 138,-184 138,-179 143,-174 148,-174"/>
+</g>
+<!-- st -->
+<g id="node2" class="node">
+<title>st</title>
+<path fill="#ffffff" stroke="transparent" d="M49,-76C49,-76 109,-76 109,-76 115,-76 121,-82 121,-88 121,-88 121,-139 121,-139 121,-145 115,-151 109,-151 109,-151 49,-151 49,-151 43,-151 37,-145 37,-139 37,-139 37,-88 37,-88 37,-82 43,-76 49,-76"/>
+<text text-anchor="start" x="41" y="-138.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Stridor (upper</text>
+<text text-anchor="start" x="58.5" y="-127.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">airway)</text>
+<text text-anchor="start" x="48" y="-112.1" font-family="Inter" font-size="8.00" fill="#5a527a">Age and toxicity</text>
+<text text-anchor="start" x="65.5" y="-103.1" font-family="Inter" font-size="8.00" fill="#5a527a">decide</text>
+<text text-anchor="start" x="47.5" y="-84.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="60.5" y="-84.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="64.5" y="-84.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Stridor</text>
+<path fill="none" stroke="#6d4bd8" d="M49,-76C49,-76 109,-76 109,-76 115,-76 121,-82 121,-88 121,-88 121,-139 121,-139 121,-145 115,-151 109,-151 109,-151 49,-151 49,-151 43,-151 37,-145 37,-139 37,-139 37,-88 37,-88 37,-82 43,-76 49,-76"/>
+</g>
+<!-- s&#45;&gt;st -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;st</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M157.37,-173.96C148.22,-167.05 137.03,-158.6 127,-151 126.76,-150.82 126.52,-150.64 126.28,-150.45"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="127.19,-148.51 121.14,-146.56 124.65,-151.85 127.19,-148.51"/>
+</g>
+<!-- wh -->
+<g id="node3" class="node">
+<title>wh</title>
+<path fill="#fff3d4" stroke="transparent" d="M144,-87C144,-87 208,-87 208,-87 214,-87 220,-93 220,-99 220,-99 220,-128 220,-128 220,-134 214,-140 208,-140 208,-140 144,-140 144,-140 138,-140 132,-134 132,-128 132,-128 132,-99 132,-99 132,-93 138,-87 144,-87"/>
+<text text-anchor="start" x="136" y="-126.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Wheeze (lower</text>
+<text text-anchor="start" x="156.5" y="-114.7" font-family="Inter" font-size="11.00" fill="#3d2b05">airway)</text>
+<text text-anchor="start" x="142" y="-95.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Wheeze</text>
+<text text-anchor="start" x="193" y="-95.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="197" y="-95.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M144,-87C144,-87 208,-87 208,-87 214,-87 220,-93 220,-99 220,-99 220,-128 220,-128 220,-134 214,-140 208,-140 208,-140 144,-140 144,-140 138,-140 132,-134 132,-128 132,-128 132,-99 132,-99 132,-93 138,-87 144,-87"/>
+</g>
+<!-- s&#45;&gt;wh -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;wh</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M176,-173.83C176,-166.03 176,-156.01 176,-146.43"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="178.1,-146.23 176,-140.23 173.9,-146.23 178.1,-146.23"/>
+</g>
+<!-- cf -->
+<g id="node4" class="node">
+<title>cf</title>
+<path fill="#ffffff" stroke="transparent" d="M243.5,-85.5C243.5,-85.5 332.5,-85.5 332.5,-85.5 338.5,-85.5 344.5,-91.5 344.5,-97.5 344.5,-97.5 344.5,-129.5 344.5,-129.5 344.5,-135.5 338.5,-141.5 332.5,-141.5 332.5,-141.5 243.5,-141.5 243.5,-141.5 237.5,-141.5 231.5,-135.5 231.5,-129.5 231.5,-129.5 231.5,-97.5 231.5,-97.5 231.5,-91.5 237.5,-85.5 243.5,-85.5"/>
+<text text-anchor="start" x="244" y="-129.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Cough and fever</text>
+<text text-anchor="start" x="246" y="-113.1" font-family="Inter" font-size="8.00" fill="#5a527a">Picture picks the germ</text>
+<text text-anchor="start" x="236" y="-94.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="249" y="-94.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="253" y="-94.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Cough and fever</text>
+<path fill="none" stroke="#6d4bd8" d="M243.5,-85.5C243.5,-85.5 332.5,-85.5 332.5,-85.5 338.5,-85.5 344.5,-91.5 344.5,-97.5 344.5,-97.5 344.5,-129.5 344.5,-129.5 344.5,-135.5 338.5,-141.5 332.5,-141.5 332.5,-141.5 243.5,-141.5 243.5,-141.5 237.5,-141.5 231.5,-135.5 231.5,-129.5 231.5,-129.5 231.5,-97.5 231.5,-97.5 231.5,-91.5 237.5,-85.5 243.5,-85.5"/>
+</g>
+<!-- s&#45;&gt;cf -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;cf</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M197.59,-173.83C210.04,-165.66 226.2,-155.06 241.4,-145.08"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="242.65,-146.77 246.51,-141.73 240.35,-143.26 242.65,-146.77"/>
+</g>
+<!-- an -->
+<g id="node5" class="node">
+<title>an</title>
+<path fill="#fbe3e1" stroke="transparent" d="M12,0C12,0 146,0 146,0 152,0 158,-6 158,-12 158,-12 158,-41 158,-41 158,-47 152,-53 146,-53 146,-53 12,-53 12,-53 6,-53 0,-47 0,-41 0,-41 0,-12 0,-12 0,-6 6,0 12,0"/>
+<text text-anchor="start" x="59" y="-39.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Allergic</text>
+<text text-anchor="start" x="56.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">swelling</text>
+<text text-anchor="start" x="4" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Allergic and angioedema…</text>
+<text text-anchor="start" x="137" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="141" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M12,0C12,0 146,0 146,0 152,0 158,-6 158,-12 158,-12 158,-41 158,-41 158,-47 152,-53 146,-53 146,-53 12,-53 12,-53 6,-53 0,-47 0,-41 0,-41 0,-12 0,-12 0,-6 6,0 12,0"/>
+</g>
+<!-- st&#45;&gt;an -->
+<g id="edge2" class="edge">
+<title>st&#45;&gt;an</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M79,-75.96C79,-70.46 79,-64.83 79,-59.44"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="81.1,-59.24 79,-53.24 76.9,-59.24 81.1,-59.24"/>
+</g>
+</g>
+</svg>
+</div><div data-node="st" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Stridor</div><div class="q nw">Unvaccinated 4-year-old: sudden high fever, drooling, leaning forward. First action? <b>→ <mark class="hy">Secure the airway in the operating room; don&#x27;t examine the throat</mark> (Ch 11)</b></div><div class="why">Why: stridor means a narrowed upper airway; age, onset, fever and toxicity separate croup, epiglottitis, tracheitis and congenital causes. If the stem changes: stridor since the first weeks, better prone → laryngomalacia.</div><table class="it"><tr class=""><td>6 mo–3 y, coryza, then bark and stridor, non-toxic</td><td>croup → oral dexamethasone (+ nebulized epinephrine if stridor at rest) · TRAP: X-ray or throat exam (Ch 11)</td></tr><tr class=""><td>Croup, then toxic, no response to epinephrine</td><td>bacterial tracheitis → intubate; IV vancomycin + ceftriaxone · TRAP: &#x27;severe croup&#x27;</td></tr><tr class=""><td>Unvaccinated, sudden fever, drooling, tripod, no cough</td><td>epiglottitis (Hib) → airway in the operating room, then ceftriaxone · TRAP: examining the throat</td></tr><tr class=""><td>Stridor from early weeks, better prone, thriving</td><td>laryngomalacia → reassure (gone by ~2 y) · TRAP: worsening stridor → vascular ring</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Bark = croup; drool = epiglottitis; from birth = laryngomalacia</span>.</div></div><div data-node="cf" class="nt L" data-n="2"><div class="hd"><span class="nb nw">2</span>Cough and fever</div><div class="q nw">School-age child, dry cough, looks well, bilateral patchy infiltrates. Antibiotic? <b>→ <mark class="hy">Macrolide — Mycoplasma</mark> (Ch 11)</b></div><div class="why">Why: the clinical picture separates pneumococcal from Mycoplasma pneumonia, and persisting fever with dullness signals empyema. If the stem changes: well school child, patchy bilateral infiltrates → macrolide.</div><table class="it"><tr class=""><td>High fever, focal dullness, bronchial breathing</td><td>pneumococcal pneumonia → amoxicillin (IV ampicillin if severe) · TRAP: missing tachypnea, the most sensitive sign</td></tr><tr class=""><td>School age, looks well, bilateral patchy infiltrates</td><td>Mycoplasma → macrolide · TRAP: β-lactams fail</td></tr><tr class=""><td>Pneumonia, still febrile after 48–72 h, stony dullness</td><td>empyema → ultrasound, chest tube · TRAP: antibiotics alone</td></tr><tr class=""><td>URTI ≥ 10 days without improvement</td><td>bacterial sinusitis → amoxicillin 10–14 days · TRAP: ordering imaging</td></tr><tr class=""><td>5–15 y, exudate, tender nodes, no cough</td><td>GAS pharyngitis → rapid test/culture → penicillin 10 days · TRAP: ASO titer is not diagnostic</td></tr><tr class=""><td>Fever, ear pulling, bulging drum</td><td>acute otitis media → high-dose amoxicillin · TRAP: a red drum alone is not AOM</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Lobar = amoxicillin; atypical school child = macrolide</span>.</div></div><div data-node="wh" class="nt R" data-n="3"><div class="hd"><span class="nb nw">3</span>Wheeze</div><div class="q nw">2-year-old choked on peanuts; CXR shows one hyperlucent lung. Definitive step? <b>→ <mark class="hy">Rigid bronchoscopy</mark> (Ch 11)</b></div><div class="why">Why: in infants a first wheeze with a cold is usually bronchiolitis; recurrent wheeze with atopy is asthma; a sudden one-sided wheeze is a foreign body. If the stem changes: silent chest, drowsy asthmatic → impending failure → PICU.</div><table class="it"><tr class=""><td>&lt; 2 y, coryza, then crackles + wheeze</td><td>bronchiolitis (RSV) → SpO2; oxygen if &lt; 90–92%; feeding support · TRAP: routine salbutamol, steroid, antibiotic</td></tr><tr class=""><td>Recurrent wheeze, night cough, eczema</td><td>asthma → spirometry ≥ 6 y; SABA ± ICS · TRAP: not checking inhaler technique</td></tr><tr class=""><td>Asthma attack, silent chest, drowsy</td><td>impending respiratory failure → IV magnesium, PICU · TRAP: a &#x27;normal&#x27; PaCO2 is ominous</td></tr><tr class=""><td>Toddler, sudden choking, unilateral wheeze</td><td>inhaled foreign body → expiratory film; rigid bronchoscopy · TRAP: a normal CXR doesn&#x27;t exclude it</td></tr><tr class=""><td>Infections + fatty stools + poor growth; clubbing</td><td>cystic fibrosis → sweat chloride ≥ 60 · TRAP: clubbing is never asthma</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Silent chest is the loudest alarm</span>.</div></div><div data-node="an" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Allergic and angioedema airway</div><div class="why">Why: anaphylaxis closes the airway within minutes and only epinephrine reverses it; hereditary angioedema has no itch or hives and ignores antihistamines. If the stem changes: nut exposure, hives, wheeze → IM epinephrine in the thigh.</div><table class="it"><tr class=""><td>Sting or nuts, urticaria, stridor or wheeze</td><td>anaphylaxis → IM epinephrine in the thigh · TRAP: antihistamine first (Ch 6)</td></tr><tr class=""><td>Recurrent non-itchy facial/laryngeal swelling</td><td>hereditary angioedema → C4, C1-inhibitor · TRAP: antihistamine (Ch 23)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Anaphylaxis: epinephrine first, everything else second</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Stridor</b> noisy breathing in</div><div><b>Laryngomalacia</b> floppy larynx</div><div><b>Epiglottitis</b> swollen epiglottis</div><div><b>Anaphylaxis</b> severe allergic reaction</div><div><b>Bronchiolitis</b> small-airway viral infection</div><div><b>SABA</b> short-acting bronchodilator</div><div><b>ICS</b> inhaled corticosteroid</div><div><b>Empyema</b> pus in the pleura</div><div><b>coryza</b> runny nose</div><div><b>ceftriaxone</b> strong IV antibiotic</div><div><b>croup</b> viral voice-box swelling</div><div><b>dexamethasone</b> steroid</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 26.2</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 26.3</span><div class="t">Rapid review: vomiting, diarrhea, jaundice and the kidney<small>Bilious vomiting = surgical until proven otherwise · pyloric stenosis = alkalosis; CAH = high K · moderate dehydration = ORS · jaundice &lt; 24 h or &gt; 2 weeks needs work-up · PSGN gets no steroids</small></div><div class="r">Ch. 26 · Final Review: Rapid Review &amp; Numbers · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:139.5mm"><svg width="134.0mm"
+ viewBox="0.00 0.00 570.00 136.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 132)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M256,-98C256,-98 315,-98 315,-98 320,-98 325,-103 325,-108 325,-108 325,-118 325,-118 325,-123 320,-128 315,-128 315,-128 256,-128 256,-128 251,-128 246,-123 246,-118 246,-118 246,-108 246,-108 246,-103 251,-98 256,-98"/>
+<text text-anchor="start" x="250.5" y="-116.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Gut or kidney</text>
+<text text-anchor="start" x="251.5" y="-105.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">presentation</text>
+<path fill="none" stroke="#1e2a44" d="M256,-98C256,-98 315,-98 315,-98 320,-98 325,-103 325,-108 325,-108 325,-118 325,-118 325,-123 320,-128 315,-128 315,-128 256,-128 256,-128 251,-128 246,-123 246,-118 246,-118 246,-108 246,-108 246,-103 251,-98 256,-98"/>
+</g>
+<!-- vo -->
+<g id="node2" class="node">
+<title>vo</title>
+<path fill="#fbe3e1" stroke="transparent" d="M12,-17C12,-17 107,-17 107,-17 113,-17 119,-23 119,-29 119,-29 119,-46 119,-46 119,-52 113,-58 107,-58 107,-58 12,-58 12,-58 6,-58 0,-52 0,-46 0,-46 0,-29 0,-29 0,-23 6,-17 12,-17"/>
+<text text-anchor="start" x="17.5" y="-44.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Vomiting by age</text>
+<text text-anchor="start" x="4.5" y="-25.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17.5" y="-25.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21.5" y="-25.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="30.5" y="-25.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Vomiting by age</text>
+<path fill="none" stroke="#e3a29b" d="M12,-17C12,-17 107,-17 107,-17 113,-17 119,-23 119,-29 119,-29 119,-46 119,-46 119,-52 113,-58 107,-58 107,-58 12,-58 12,-58 6,-58 0,-52 0,-46 0,-46 0,-29 0,-29 0,-23 6,-17 12,-17"/>
+</g>
+<!-- s&#45;&gt;vo -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;vo</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M245.86,-106.14C212.68,-100.48 164.49,-90.46 124.5,-75 114.71,-71.22 104.6,-66.17 95.36,-61.04"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="96.28,-59.14 90.02,-58.01 94.21,-62.8 96.28,-59.14"/>
+</g>
+<!-- di -->
+<g id="node3" class="node">
+<title>di</title>
+<path fill="#fff3d4" stroke="transparent" d="M142.5,-11C142.5,-11 270.5,-11 270.5,-11 276.5,-11 282.5,-17 282.5,-23 282.5,-23 282.5,-52 282.5,-52 282.5,-58 276.5,-64 270.5,-64 270.5,-64 142.5,-64 142.5,-64 136.5,-64 130.5,-58 130.5,-52 130.5,-52 130.5,-23 130.5,-23 130.5,-17 136.5,-11 142.5,-11"/>
+<text text-anchor="start" x="172" y="-50.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Diarrhea and</text>
+<text text-anchor="start" x="174.5" y="-38.7" font-family="Inter" font-size="11.00" fill="#3d2b05">dehydration</text>
+<text text-anchor="start" x="134.5" y="-19.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Diarrhea and dehydration</text>
+<text text-anchor="start" x="261.5" y="-19.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="265.5" y="-19.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M142.5,-11C142.5,-11 270.5,-11 270.5,-11 276.5,-11 282.5,-17 282.5,-23 282.5,-23 282.5,-52 282.5,-52 282.5,-58 276.5,-64 270.5,-64 270.5,-64 142.5,-64 142.5,-64 136.5,-64 130.5,-58 130.5,-52 130.5,-52 130.5,-23 130.5,-23 130.5,-17 136.5,-11 142.5,-11"/>
+</g>
+<!-- s&#45;&gt;di -->
+<g id="edge2" class="edge">
+<title>s&#45;&gt;di</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M270.27,-97.83C261.32,-89.51 249.67,-78.66 238.77,-68.52"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="239.98,-66.78 234.16,-64.23 237.12,-69.86 239.98,-66.78"/>
+</g>
+<!-- ja -->
+<g id="node4" class="node">
+<title>ja</title>
+<path fill="#ffffff" stroke="transparent" d="M305.5,-9.5C305.5,-9.5 423.5,-9.5 423.5,-9.5 429.5,-9.5 435.5,-15.5 435.5,-21.5 435.5,-21.5 435.5,-53.5 435.5,-53.5 435.5,-59.5 429.5,-65.5 423.5,-65.5 423.5,-65.5 305.5,-65.5 305.5,-65.5 299.5,-65.5 293.5,-59.5 293.5,-53.5 293.5,-53.5 293.5,-21.5 293.5,-21.5 293.5,-15.5 299.5,-9.5 305.5,-9.5"/>
+<text text-anchor="start" x="339" y="-53.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Jaundice</text>
+<text text-anchor="start" x="333" y="-37.1" font-family="Inter" font-size="8.00" fill="#5a527a">Timing and type</text>
+<text text-anchor="start" x="297.5" y="-18.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Jaundice: neonate vs…</text>
+<text text-anchor="start" x="414.5" y="-18.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="418.5" y="-18.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M305.5,-9.5C305.5,-9.5 423.5,-9.5 423.5,-9.5 429.5,-9.5 435.5,-15.5 435.5,-21.5 435.5,-21.5 435.5,-53.5 435.5,-53.5 435.5,-59.5 429.5,-65.5 423.5,-65.5 423.5,-65.5 305.5,-65.5 305.5,-65.5 299.5,-65.5 293.5,-59.5 293.5,-53.5 293.5,-53.5 293.5,-21.5 293.5,-21.5 293.5,-15.5 299.5,-9.5 305.5,-9.5"/>
+</g>
+<!-- s&#45;&gt;ja -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;ja</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M300.73,-97.83C309.28,-89.87 320.32,-79.61 330.79,-69.86"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="332.28,-71.35 335.24,-65.73 329.41,-68.27 332.28,-71.35"/>
+</g>
+<!-- ki -->
+<g id="node5" class="node">
+<title>ki</title>
+<path fill="#ffffff" stroke="transparent" d="M459,0C459,0 550,0 550,0 556,0 562,-6 562,-12 562,-12 562,-63 562,-63 562,-69 556,-75 550,-75 550,-75 459,-75 459,-75 453,-75 447,-69 447,-63 447,-63 447,-12 447,-12 447,-6 453,0 459,0"/>
+<text text-anchor="start" x="464" y="-62.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Puffy child, red</text>
+<text text-anchor="start" x="471.5" y="-51.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">or cola urine</text>
+<text text-anchor="start" x="475" y="-36.1" font-family="Inter" font-size="8.00" fill="#5a527a">Timing after the</text>
+<text text-anchor="start" x="494" y="-27.1" font-family="Inter" font-size="8.00" fill="#5a527a">throat</text>
+<text text-anchor="start" x="451.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="464.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="468.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Puffy child and…</text>
+<path fill="none" stroke="#6d4bd8" d="M459,0C459,0 550,0 550,0 556,0 562,-6 562,-12 562,-12 562,-63 562,-63 562,-69 556,-75 550,-75 550,-75 459,-75 459,-75 453,-75 447,-69 447,-63 447,-63 447,-12 447,-12 447,-6 453,0 459,0"/>
+</g>
+<!-- s&#45;&gt;ki -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;ki</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M325.26,-105.88C356,-100.4 399.43,-91.04 441.19,-74.98"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="441.99,-76.92 446.81,-72.77 440.45,-73.01 441.99,-76.92"/>
+</g>
+</g>
+</svg>
+</div><div data-node="vo" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>Vomiting by age</div><div class="q bk">Exclusively breastfed infant with post-feed vomiting, thriving, normal exam and blood work. Next? <b>→ <mark class="hy">Recommend smaller feeds</mark> (physiological reflux; reassure)</b><span class="cnt">×2</span></div><div class="q nw">5-week-old boy, projectile non-bilious vomiting: expected gas and first management? <b>→ <mark class="hy">Hypochloremic hypokalemic metabolic alkalosis; saline + KCl before pyloromyotomy</mark> (Ch 13)</b></div><div class="why">Why: bilious vomiting means obstruction below the ampulla and is surgical until proven otherwise; age and electrolytes separate pyloric stenosis from CAH. If the stem changes: 2-week-old boy in shock with low Na and high K → salt-wasting CAH.</div><table class="it"><tr class=""><td>Neonate, bilious vomiting, double bubble</td><td>duodenal atresia → NG decompression, surgery; check for Down · TRAP: malrotation needs urgent contrast</td></tr><tr class=""><td>Infant (mostly month 1), sudden green vomiting</td><td>malrotation with volvulus → upper GI contrast or surgery · TRAP: a normal X-ray reassures</td></tr><tr class=""><td>Boy 1–3 weeks, shock, low Na, high K</td><td>salt-wasting CAH → saline, IV hydrocortisone · TRAP: pyloric stenosis has alkalosis</td></tr><tr class=""><td>3–6-week boy, projectile non-bilious, hungry</td><td>pyloric stenosis → electrolytes, fluids + KCl, ultrasound · TRAP: operating first</td></tr><tr class=""><td>Thriving infant, effortless small vomits</td><td>physiological reflux → reassure · TRAP: PPI</td></tr><tr class=""><td>Screaming spells, pallor, sausage mass, red-currant stool</td><td>intussusception → ultrasound, air enema · TRAP: waiting for blood tests</td></tr><tr class=""><td>Vomiting, abdominal pain, Kussmaul breathing</td><td>DKA → glucose, then gas and ketones · TRAP: &#x27;gastroenteritis&#x27; (Ch 18)</td></tr><tr class=""><td>Vomiting, jaundice, cataract, E. coli sepsis on milk</td><td>galactosemia → stop lactose; GALT assay · TRAP: continuing breastfeeding</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Green vomit = go to surgery</span>.</div><div class="cf"><b>EXAM</b> &#x27;reduce the amount per feed&#x27; is the only sensible option offered (smaller, more frequent feeds); admission, antiemetics and surgery are wrong for a thriving baby.</div></div><div data-node="ki" class="nt L" data-n="2"><div class="hd"><span class="nb nw">2</span>Puffy child and hematuria</div><div class="q nw">3-year-old: periorbital puffiness, 4+ protein, normal BP. Treatment? <b>→ <mark class="hy">Oral prednisolone — minimal change disease</mark> (Ch 14)</b></div><div class="q nw">6-year-old with grade III VUR after a febrile UTI. Management? <b>→ <mark class="hy">Antibiotic prophylaxis</mark> (Ch 9)</b></div><div class="q nw">Cola urine 2 weeks after a sore throat; high BP, low C3. Diagnosis and steroid role? <b>→ <mark class="hy">PSGN; steroids have no role</mark> (Ch 14)</b></div><div class="q nw">5-year-old wet at night, never dry, normal exam. Most effective treatment? <b>→ <mark class="hy">Enuresis alarm</mark> (Ch 14)</b></div><div class="why">Why: heavy protein with normal BP in a preschooler is minimal change; cola urine with high BP weeks after strep is PSGN; hematuria during a cold is IgA. If the stem changes: hematuria the same day as a sore throat → IgA nephropathy.</div><table class="it"><tr class=""><td>Preschool, pitting edema, 4+ protein, normal BP</td><td>minimal change nephrotic syndrome → oral prednisolone · TRAP: biopsy or albumin first</td></tr><tr class=""><td>Cola urine, edema, high BP 1–3 weeks after sore throat</td><td>PSGN → C3, ASO; salt restriction, furosemide · TRAP: steroids</td></tr><tr class=""><td>Gross hematuria during a URTI, normal C3</td><td>IgA nephropathy → ACE inhibitor; biopsy if proteinuria or high BP · TRAP: PSGN has a latent gap</td></tr><tr class=""><td>Well child, 1+ protein on a random sample</td><td>orthostatic/transient → first-morning urine · TRAP: ultrasound or biopsy</td></tr><tr class=""><td>Dipstick blood +, no RBCs on microscopy</td><td>hemoglobinuria or myoglobinuria → look for hemolysis or rhabdomyolysis · TRAP: calling it hematuria</td></tr><tr class=""><td>Newborn boy, distended bladder, weak stream</td><td>posterior urethral valves → catheter, ultrasound, VCUG</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Same day as the sore throat = IgA; 2 weeks later = PSGN</span>.</div></div><div data-node="di" class="nt R" data-n="3"><div class="hd"><span class="nb">3</span>Diarrhea and dehydration</div><div class="why">Why: most diarrhea is viral and needs only ORS; the degree of dehydration decides oral vs IV and bolus volume. If the stem changes: lethargic, mottled, CRT &gt; 3 s → NS 20 mL/kg.</div><table class="it"><tr class=""><td>Well child, diarrhea + vomiting, sick contacts</td><td>viral gastroenteritis → no tests; ORS; keep breastfeeding · TRAP: stopping feeds (Ch 9)</td></tr><tr class=""><td>Irritable, sunken eyes, drinks eagerly</td><td>moderate dehydration → ORS 50–100 mL/kg over 4 h · TRAP: IV fluids (Ch 7)</td></tr><tr class=""><td>Lethargic, mottled, CRT &gt; 3 s</td><td>severe dehydration/shock → NS 20 mL/kg, reassess · TRAP: hypotonic bolus</td></tr><tr class=""><td>Doughy skin, high-pitched cry, Na &gt; 150</td><td>hypernatremic dehydration → correct over 48 h · TRAP: fast fall → brain swelling</td></tr><tr class=""><td>Bloody diarrhea, then pallor, petechiae, little urine</td><td>HUS → smear, platelets; supportive · TRAP: antibiotics (Ch 14)</td></tr><tr class=""><td>After gluten: distension, falling percentiles, anemia</td><td>celiac → anti-tTG IgA + total IgA · TRAP: toddler&#x27;s diarrhea grows normally</td></tr><tr class=""><td>Teen, growth failure, diarrhea, perianal disease</td><td>Crohn disease → endoscopy with biopsy (Ch 13)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">ORS for most; bolus for shock</span>.</div></div><div data-node="ja" class="nt R" data-n="4"><div class="hd"><span class="nb nw">4</span>Jaundice: neonate vs older child</div><div class="q nw">Preterm on feeds: distension, bloody stool, gas in the bowel wall. Management? <b>→ <mark class="hy">NPO, gastric decompression, IV antibiotics — NEC</mark> (Ch 21)</b></div><div class="q nw">Term baby after elective cesarean, fast breathing from 1–2 h, fluid in the fissures? <b>→ <mark class="hy">Transient tachypnea of the newborn — supportive</mark> (Ch 21)</b></div><div class="q nw">Well 6-week-old: jaundice, pale stools, dark urine. First test? <b>→ <mark class="hy">Conjugated</mark> (split) bilirubin, then ultrasound — biliary atresia (Ch 21)</b></div><div class="why">Why: timing and type decide everything: &lt; 24 h is hemolysis, day 3–5 in a well baby is physiological, &gt; 2 weeks with pale stools is biliary atresia. If the stem changes: 3-week-old with pale stools → biliary atresia work-up.</div><table class="it"><tr class=""><td>&lt; 24 h, mother O, baby A/B, DAT +</td><td>ABO hemolytic disease → phototherapy; IVIG/exchange if rising · TRAP: &#x27;physiological&#x27;</td></tr><tr class=""><td>Well 3–5-day-old, mild unconjugated</td><td>physiological → reassure, ensure feeding · TRAP: stopping breastfeeding</td></tr><tr class=""><td>Breastfed, &gt; 10% weight loss, jaundice day 3–5</td><td>breastfeeding jaundice → improve feeding · TRAP: giving water</td></tr><tr class=""><td>&gt; 2 weeks, pale stools, dark urine, firm liver</td><td>biliary atresia → split bilirubin → US/HIDA → Kasai &lt; 60 days · TRAP: breast-milk jaundice</td></tr><tr class=""><td>Jaundiced baby becomes lethargic, then arched</td><td>bilirubin encephalopathy → emergency exchange · TRAP: waiting for a repeat level</td></tr><tr class=""><td>Older child, jaundice, INR not corrected by vitamin K</td><td>acute liver failure → liver unit · TRAP: falling enzymes reassure</td></tr><tr class=""><td>Boy, cola urine after fava beans/co-trimoxazole</td><td>G6PD deficiency → stop trigger · TRAP: a normal assay during the crisis</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Before 24 h hemolysis; after 2 weeks check conjugated</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>CAH</b> congenital adrenal hyperplasia</div><div><b>ORS</b> oral rehydration solution</div><div><b>NS</b> normal saline</div><div><b>CRT</b> capillary refill time</div><div><b>DAT</b> direct antiglobulin test</div><div><b>PSGN</b> post-strep glomerulonephritis</div><div><b>ASO</b> antistreptolysin O</div><div><b>Minimal change</b> commonest childhood nephrotic syndrome</div><div><b>IVIG</b> antibodies given into a vein</div><div><b>petechiae</b> pinpoint bleeding spots</div><div><b>UTI</b> urinary tract infection</div><div><b>sepsis</b> blood infection with organ upset</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 26.3</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 26.4</span><div class="t">Rapid review: limp, seizures and the floppy or delayed child<small>Fever + refuses weight + hot joint = septic arthritis → aspirate · obese teen with knee pain = look at the hip (SCFE) · still seizing at 5 min = status → airway, glucose, lorazepam · floppy + alert + areflexic = SMA</small></div><div class="r">Ch. 26 · Final Review: Rapid Review &amp; Numbers · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:130.8mm"><svg width="125.3mm"
+ viewBox="0.00 0.00 444.00 127.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 123)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M171.5,-89C171.5,-89 244.5,-89 244.5,-89 249.5,-89 254.5,-94 254.5,-99 254.5,-99 254.5,-109 254.5,-109 254.5,-114 249.5,-119 244.5,-119 244.5,-119 171.5,-119 171.5,-119 166.5,-119 161.5,-114 161.5,-109 161.5,-109 161.5,-99 161.5,-99 161.5,-94 166.5,-89 171.5,-89"/>
+<text text-anchor="start" x="166" y="-107.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Limp, seizure or</text>
+<text text-anchor="start" x="193.5" y="-96.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">delay</text>
+<path fill="none" stroke="#1e2a44" d="M171.5,-89C171.5,-89 244.5,-89 244.5,-89 249.5,-89 254.5,-94 254.5,-99 254.5,-99 254.5,-109 254.5,-109 254.5,-114 249.5,-119 244.5,-119 244.5,-119 171.5,-119 171.5,-119 166.5,-119 161.5,-114 161.5,-109 161.5,-109 161.5,-99 161.5,-99 161.5,-94 166.5,-89 171.5,-89"/>
+</g>
+<!-- li -->
+<g id="node2" class="node">
+<title>li</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-6.5C12,-6.5 110,-6.5 110,-6.5 116,-6.5 122,-12.5 122,-18.5 122,-18.5 122,-47.5 122,-47.5 122,-53.5 116,-59.5 110,-59.5 110,-59.5 12,-59.5 12,-59.5 6,-59.5 0,-53.5 0,-47.5 0,-47.5 0,-18.5 0,-18.5 0,-12.5 6,-6.5 12,-6.5"/>
+<text text-anchor="start" x="23.5" y="-46.2" font-family="Inter" font-size="11.00" fill="#3d2b05">Limp and joint</text>
+<text text-anchor="start" x="49.5" y="-34.2" font-family="Inter" font-size="11.00" fill="#3d2b05">pain</text>
+<text text-anchor="start" x="4" y="-14.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-14.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-14.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Limp and joint pain</text>
+<path fill="none" stroke="#e3b84f" d="M12,-6.5C12,-6.5 110,-6.5 110,-6.5 116,-6.5 122,-12.5 122,-18.5 122,-18.5 122,-47.5 122,-47.5 122,-53.5 116,-59.5 110,-59.5 110,-59.5 12,-59.5 12,-59.5 6,-59.5 0,-53.5 0,-47.5 0,-47.5 0,-18.5 0,-18.5 0,-12.5 6,-6.5 12,-6.5"/>
+</g>
+<!-- s&#45;&gt;li -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;li</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M177.19,-88.86C162.31,-82 144.2,-73.62 128,-66 125.37,-64.76 122.68,-63.5 119.96,-62.21"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="120.69,-60.23 114.37,-59.56 118.89,-64.03 120.69,-60.23"/>
+</g>
+<!-- sz -->
+<g id="node3" class="node">
+<title>sz</title>
+<path fill="#fbe3e1" stroke="transparent" d="M145.5,-6.5C145.5,-6.5 270.5,-6.5 270.5,-6.5 276.5,-6.5 282.5,-12.5 282.5,-18.5 282.5,-18.5 282.5,-47.5 282.5,-47.5 282.5,-53.5 276.5,-59.5 270.5,-59.5 270.5,-59.5 145.5,-59.5 145.5,-59.5 139.5,-59.5 133.5,-53.5 133.5,-47.5 133.5,-47.5 133.5,-18.5 133.5,-18.5 133.5,-12.5 139.5,-6.5 145.5,-6.5"/>
+<text text-anchor="start" x="181" y="-46.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">Seizure or</text>
+<text text-anchor="start" x="178" y="-34.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">&#39;funny turn&#39;</text>
+<text text-anchor="start" x="138" y="-14.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Seizures and funny turns</text>
+<text text-anchor="start" x="262" y="-14.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="266" y="-14.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M145.5,-6.5C145.5,-6.5 270.5,-6.5 270.5,-6.5 276.5,-6.5 282.5,-12.5 282.5,-18.5 282.5,-18.5 282.5,-47.5 282.5,-47.5 282.5,-53.5 276.5,-59.5 270.5,-59.5 270.5,-59.5 145.5,-59.5 145.5,-59.5 139.5,-59.5 133.5,-53.5 133.5,-47.5 133.5,-47.5 133.5,-18.5 133.5,-18.5 133.5,-12.5 139.5,-6.5 145.5,-6.5"/>
+</g>
+<!-- s&#45;&gt;sz -->
+<g id="edge2" class="edge">
+<title>s&#45;&gt;sz</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M208,-88.7C208,-82.03 208,-73.81 208,-65.78"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="210.1,-65.71 208,-59.71 205.9,-65.71 210.1,-65.71"/>
+</g>
+<!-- fl -->
+<g id="node4" class="node">
+<title>fl</title>
+<path fill="#ffffff" stroke="transparent" d="M306,0C306,0 424,0 424,0 430,0 436,-6 436,-12 436,-12 436,-54 436,-54 436,-60 430,-66 424,-66 424,-66 306,-66 306,-66 300,-66 294,-60 294,-54 294,-54 294,-12 294,-12 294,-6 300,0 306,0"/>
+<text text-anchor="start" x="339.5" y="-54.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Floppy or</text>
+<text text-anchor="start" x="329" y="-43.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">delayed child</text>
+<text text-anchor="start" x="324.5" y="-27.6" font-family="Inter" font-size="8.00" fill="#5a527a">Reflexes and hearing</text>
+<text text-anchor="start" x="298" y="-8.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Floppy or delayed child</text>
+<text text-anchor="start" x="415" y="-8.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="419" y="-8.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M306,0C306,0 424,0 424,0 430,0 436,-6 436,-12 436,-12 436,-54 436,-54 436,-60 430,-66 424,-66 424,-66 306,-66 306,-66 300,-66 294,-60 294,-54 294,-54 294,-12 294,-12 294,-6 300,0 306,0"/>
+</g>
+<!-- s&#45;&gt;fl -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;fl</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M240.15,-88.87C254.09,-82.74 271.08,-75.28 287.97,-67.85"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="289.04,-69.68 293.69,-65.34 287.35,-65.83 289.04,-69.68"/>
+</g>
+</g>
+</svg>
+</div><div data-node="li" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Limp and joint pain</div><div class="q nw">Girl with oligoarticular JIA and positive ANA: essential screening? <b>→ <mark class="hy">Slit-lamp eye exams for painless uveitis</mark> (Ch 19)</b></div><div class="why">Why: a hot joint in an unwell febrile child is septic until proven otherwise; a well child after a cold has transient synovitis; age and pain point to Perthes or SCFE. If the stem changes: obese teen with knee pain → SCFE.</div><table class="it"><tr class=""><td>Fever &gt; 38.5 °C, unwell, refuses weight, hot joint</td><td>septic arthritis → aspirate, IV antibiotics, washout · TRAP: ultrasound can&#x27;t tell septic from sterile</td></tr><tr class=""><td>Well 3–8 y boy, limp after URTI, normal ESR</td><td>transient synovitis → rest, NSAIDs · TRAP: review if fever develops</td></tr><tr class=""><td>Limp, metaphyseal tenderness, normal X-ray</td><td>osteomyelitis → MRI; antibiotics 4–6 weeks · TRAP: early X-ray is normal (Ch 10)</td></tr><tr class=""><td>Boy 4–10 y, painless limp, limited abduction</td><td>Perthes → X-ray; MRI if early X-ray normal</td></tr><tr class=""><td>Obese adolescent, knee pain, externally rotated leg</td><td>SCFE → non-weight-bearing; AP + frog-leg X-ray · TRAP: examining only the knee</td></tr><tr class=""><td>Night bone pain, pallor, low platelets</td><td>leukemia → blood film, bone marrow · TRAP: steroids for &#x27;JIA&#x27; (Ch 16)</td></tr><tr class=""><td>Migratory arthritis + murmur after sore throat</td><td>rheumatic fever → ASO, echo; penicillin prophylaxis · TRAP: calling it Kawasaki</td></tr><tr class=""><td>Young girl, ≤ 4 joints, ANA +</td><td>oligoarticular JIA → slit-lamp screening · TRAP: uveitis is painless</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Kocher: Fever &gt; 38.5, Fails to bear weight, ESR &gt; 40, WBC &gt; 12,000</span>.</div></div><div data-node="sz" class="nt R" data-n="2"><div class="hd"><span class="nb nw">2</span>Seizures and funny turns</div><div class="q nw">15-kg child still seizing after 5 min; airway secured, glucose normal. Drug and dose? <b>→ <mark class="hy">IV lorazepam 0.1 mg/kg = 1.5 mg</mark> (Ch 17)</b></div><div class="why">Why: a brief generalized seizure with fever in a well child needs no tests; a seizure lasting 5 minutes needs drugs; staring spells with hyperventilation are absences. If the stem changes: still seizing at 5 minutes → lorazepam.</div><table class="it"><tr class=""><td>6 mo–5 y, fever, one generalized seizure &lt; 15 min, now well</td><td>simple febrile seizure → reassure · TRAP: EEG, CT, LP or prophylaxis</td></tr><tr class=""><td>Still seizing at 5 min</td><td>status epilepticus → airway, glucose, lorazepam · TRAP: drug before airway</td></tr><tr class=""><td>Brief staring spells (hyperventilation), school decline</td><td>absence epilepsy → EEG; ethosuximide · TRAP: carbamazepine worsens</td></tr><tr class=""><td>Infant, clusters of spasms on waking, regression</td><td>West syndrome → urgent EEG; steroids or vigabatrin · MUST: look for tuberous sclerosis</td></tr><tr class=""><td>Teen, morning jerks, seizure after a late night</td><td>juvenile myoclonic epilepsy → valproate (boys), levetiracetam (girls) · TRAP: carbamazepine worsens</td></tr><tr class=""><td>Toddler cries, turns blue, recovers quickly</td><td>breath-holding spell → reassure; check iron · TRAP: treating as epilepsy</td></tr><tr class=""><td>Infant on diluted formula, refractory seizure</td><td>hyponatremia → serum Na; 3% saline · TRAP: escalating anticonvulsants</td></tr><tr class=""><td>Behavior change, focal seizures, CSF red cells</td><td>HSV encephalitis → IV acyclovir now · TRAP: early PCR may be negative</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Five minutes = treat</span>.</div></div><div data-node="fl" class="nt R" data-n="3"><div class="hd"><span class="nb nw">3</span>Floppy or delayed child</div><div class="q nw">1-year-old cries with strangers, otherwise normal. Action? <b>→ <mark class="hy">Reassure — normal stranger anxiety</mark> (Ch 3)</b></div><div class="q nw">Hypotonic newborn: upslanting palpebral fissures, sandal gap. First test? <b>→ <mark class="hy">Karyotype — Down syndrome</mark> (Ch 22)</b></div><div class="q nw">18-month-old boy not walking, large calves. Single best test? <b>→ <mark class="hy">Creatine kinase — Duchenne</mark> (Ch 3)</b></div><div class="q nw">Crawls, pulls to stand, immature pincer, says &#x27;mama&#x27; to everyone. Developmental age? <b>→ <mark class="hy">9 months</mark> (Ch 3)</b></div><div class="q nw">2-year-old: 5 words, knows no body parts. Normal or red flag, first test? <b>→ <mark class="hy">Red flag; hearing test</mark> (Ch 3)</b></div><div class="why">Why: an alert floppy baby with no reflexes has a lower motor neuron disease (SMA); a boy with Gowers sign has Duchenne; isolated speech delay starts with hearing. If the stem changes: 2½-year-old not talking, normal otherwise → hearing test.</div><table class="it"><tr class=""><td>Alert floppy infant, areflexia, tongue fasciculations</td><td>SMA type 1 → SMN1 test · TRAP: floppy does not mean central</td></tr><tr class=""><td>Boy not walking at 18 months, Gowers sign, big calves</td><td>Duchenne → creatine kinase · TRAP: &#x27;late walker&#x27;</td></tr><tr class=""><td>2½ y, normal motor and social, no 2-word phrases</td><td>isolated language delay → hearing test, then speech therapy · TRAP: calling it autism</td></tr><tr class=""><td>No pointing, poor eye contact, lines up toys</td><td>autism → M-CHAT-R/F, hearing; refer and start therapy · TRAP: waiting; routine EEG</td></tr><tr class=""><td>Girl, regression, hand-wringing, slowing head growth</td><td>Rett syndrome → MECP2 testing · TRAP: &#x27;autism only&#x27;</td></tr><tr class=""><td>Ex-preterm, scissoring, toe walking</td><td>spastic diplegia (PVL) → multidisciplinary care · TRAP: asphyxia is not the main cause</td></tr><tr class=""><td>Ascending areflexic weakness after infection</td><td>Guillain–Barré → CSF, nerve conduction; IVIG · TRAP: botulism is descending</td></tr><tr class=""><td>Neonatal hypotonia, later huge appetite and obesity</td><td>Prader–Willi → methylation test · TRAP: &#x27;simple obesity&#x27;</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Speech delay: test hearing first</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>SCFE</b> slipped capital femoral epiphysis</div><div><b>Perthes</b> femoral head avascular necrosis</div><div><b>Kocher criteria</b> septic hip predictors</div><div><b>Status epilepticus</b> seizure ≥ 5 min</div><div><b>SMA</b> spinal muscular atrophy</div><div><b>Gowers sign</b> climbing up the legs to stand</div><div><b>EEG</b> brain wave test</div><div><b>Duchenne</b> X-linked muscular dystrophy</div><div><b>IVIG</b> antibodies given into a vein</div><div><b>echo</b> heart ultrasound</div><div><b>LP</b> lumbar puncture</div><div><b>acyclovir</b> antiviral</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 26.4</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 26.5</span><div class="t">Rapid review: bleeding, growth, the blue or murmuring baby, collapse<small>Well child + isolated low platelets after a virus = ITP · any short girl → karyotype · day-1 cyanosis without murmur = TGA → PGE1 · neonate in shock + arm BP &gt; leg = coarctation → PGE1 · tension pneumothorax: needle first</small></div><div class="r">Ch. 26 · Final Review: Rapid Review &amp; Numbers · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:133.9mm"><svg width="128.4mm"
+ viewBox="0.00 0.00 454.50 223.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 219)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M197,-174C197,-174 259,-174 259,-174 265,-174 271,-180 271,-186 271,-186 271,-203 271,-203 271,-209 265,-215 259,-215 259,-215 197,-215 197,-215 191,-215 185,-209 185,-203 185,-203 185,-186 185,-186 185,-180 191,-174 197,-174"/>
+<text text-anchor="start" x="189" y="-202.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Blood, growth,</text>
+<text text-anchor="start" x="206.5" y="-191.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">heart or</text>
+<text text-anchor="start" x="205" y="-180.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">collapse</text>
+<path fill="none" stroke="#1e2a44" d="M197,-174C197,-174 259,-174 259,-174 265,-174 271,-180 271,-186 271,-186 271,-203 271,-203 271,-209 265,-215 259,-215 259,-215 197,-215 197,-215 191,-215 185,-209 185,-203 185,-203 185,-186 185,-186 185,-180 191,-174 197,-174"/>
+</g>
+<!-- bl -->
+<g id="node2" class="node">
+<title>bl</title>
+<path fill="#fbe3e1" stroke="transparent" d="M12,-87C12,-87 136,-87 136,-87 142,-87 148,-93 148,-99 148,-99 148,-128 148,-128 148,-134 142,-140 136,-140 136,-140 12,-140 12,-140 6,-140 0,-134 0,-128 0,-128 0,-99 0,-99 0,-93 6,-87 12,-87"/>
+<text text-anchor="start" x="50" y="-126.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Bruising,</text>
+<text text-anchor="start" x="32.5" y="-114.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">bleeding, pallor</text>
+<text text-anchor="start" x="4" y="-95.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-95.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-95.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Bruising, bleeding and…</text>
+<path fill="none" stroke="#e3a29b" d="M12,-87C12,-87 136,-87 136,-87 142,-87 148,-93 148,-99 148,-99 148,-128 148,-128 148,-134 142,-140 136,-140 136,-140 12,-140 12,-140 6,-140 0,-134 0,-128 0,-128 0,-99 0,-99 0,-93 6,-87 12,-87"/>
+</g>
+<!-- s&#45;&gt;bl -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;bl</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M189.93,-173.97C171.62,-164.58 149.31,-153.14 129.18,-142.81"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="130.14,-140.94 123.84,-140.07 128.22,-144.67 130.14,-140.94"/>
+</g>
+<!-- gr -->
+<g id="node3" class="node">
+<title>gr</title>
+<path fill="#fff3d4" stroke="transparent" d="M171.5,-87C171.5,-87 284.5,-87 284.5,-87 290.5,-87 296.5,-93 296.5,-99 296.5,-99 296.5,-128 296.5,-128 296.5,-134 290.5,-140 284.5,-140 284.5,-140 171.5,-140 171.5,-140 165.5,-140 159.5,-134 159.5,-128 159.5,-128 159.5,-99 159.5,-99 159.5,-93 165.5,-87 171.5,-87"/>
+<text text-anchor="start" x="189" y="-126.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Short or obese</text>
+<text text-anchor="start" x="215.5" y="-114.7" font-family="Inter" font-size="11.00" fill="#3d2b05">child</text>
+<text text-anchor="start" x="164" y="-95.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="173" y="-95.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Short or obese child</text>
+<text text-anchor="start" x="276" y="-95.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="280" y="-95.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M171.5,-87C171.5,-87 284.5,-87 284.5,-87 290.5,-87 296.5,-93 296.5,-99 296.5,-99 296.5,-128 296.5,-128 296.5,-134 290.5,-140 284.5,-140 284.5,-140 171.5,-140 171.5,-140 165.5,-140 159.5,-134 159.5,-128 159.5,-128 159.5,-99 159.5,-99 159.5,-93 165.5,-87 171.5,-87"/>
+</g>
+<!-- s&#45;&gt;gr -->
+<g id="edge2" class="edge">
+<title>s&#45;&gt;gr</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M228,-173.97C228,-165.58 228,-155.55 228,-146.14"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="230.1,-146.07 228,-140.07 225.9,-146.07 230.1,-146.07"/>
+</g>
+<!-- ht -->
+<g id="node4" class="node">
+<title>ht</title>
+<path fill="#ffffff" stroke="transparent" d="M319.5,-76C319.5,-76 434.5,-76 434.5,-76 440.5,-76 446.5,-82 446.5,-88 446.5,-88 446.5,-139 446.5,-139 446.5,-145 440.5,-151 434.5,-151 434.5,-151 319.5,-151 319.5,-151 313.5,-151 307.5,-145 307.5,-139 307.5,-139 307.5,-88 307.5,-88 307.5,-82 313.5,-76 319.5,-76"/>
+<text text-anchor="start" x="328" y="-138.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Cyanotic newborn</text>
+<text text-anchor="start" x="349.5" y="-127.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">or murmur</text>
+<text text-anchor="start" x="343" y="-112.1" font-family="Inter" font-size="8.00" fill="#5a527a">Oxygen test splits</text>
+<text text-anchor="start" x="353" y="-103.1" font-family="Inter" font-size="8.00" fill="#5a527a">heart vs lung</text>
+<text text-anchor="start" x="312" y="-84.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Cyanotic newborn or…</text>
+<text text-anchor="start" x="426" y="-84.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="430" y="-84.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M319.5,-76C319.5,-76 434.5,-76 434.5,-76 440.5,-76 446.5,-82 446.5,-88 446.5,-88 446.5,-139 446.5,-139 446.5,-145 440.5,-151 434.5,-151 434.5,-151 319.5,-151 319.5,-151 313.5,-151 307.5,-145 307.5,-139 307.5,-139 307.5,-88 307.5,-88 307.5,-82 313.5,-76 319.5,-76"/>
+</g>
+<!-- s&#45;&gt;ht -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;ht</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M264.83,-173.97C276.29,-167.89 289.37,-160.96 302.45,-154.03"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="303.73,-155.72 308.05,-151.06 301.76,-152.01 303.73,-155.72"/>
+</g>
+<!-- co -->
+<g id="node5" class="node">
+<title>co</title>
+<path fill="#fbe3e1" stroke="transparent" d="M326,0C326,0 428,0 428,0 434,0 440,-6 440,-12 440,-12 440,-41 440,-41 440,-47 434,-53 428,-53 428,-53 326,-53 326,-53 320,-53 314,-47 314,-41 314,-41 314,-12 314,-12 314,-6 320,0 326,0"/>
+<text text-anchor="start" x="342" y="-39.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Collapse and</text>
+<text text-anchor="start" x="361" y="-27.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">shock</text>
+<text text-anchor="start" x="318" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="331" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="335" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Collapse and shock</text>
+<path fill="none" stroke="#e3a29b" d="M326,0C326,0 428,0 428,0 434,0 440,-6 440,-12 440,-12 440,-41 440,-41 440,-47 434,-53 428,-53 428,-53 326,-53 326,-53 320,-53 314,-47 314,-41 314,-41 314,-12 314,-12 314,-6 320,0 326,0"/>
+</g>
+<!-- ht&#45;&gt;co -->
+<g id="edge4" class="edge">
+<title>ht&#45;&gt;co</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M377,-75.96C377,-70.46 377,-64.83 377,-59.44"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="379.1,-59.24 377,-53.24 374.9,-59.24 379.1,-59.24"/>
+</g>
+</g>
+</svg>
+</div><div data-node="bl" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Bruising, bleeding and pallor</div><div class="q nw">4-year-old with a cold: wet petechiae, platelets 10,000/mm³, mild nosebleed. Management? <b>→ <mark class="hy">Observation</mark> if bleeding stays mild (old key: IVIG; Ch 15)</b></div><div class="q nw">Toddler drinks lots of cow&#x27;s milk; low MCV, high RDW. Diagnosis and iron duration? <b>→ <mark class="hy">Iron deficiency; iron until 3 months after Hb normalizes</mark> (Ch 15)</b></div><div class="q nw">Breastfed home birth, no vitamin K, melena day 4, long PT. Treatment? <b>→ <mark class="hy">IV vitamin K — classic VKDB</mark> (Ch 21)</b></div><div class="why">Why: a well child with isolated low platelets after a virus has ITP and usually recovers; fever, bone pain and organ enlargement point to leukemia. If the stem changes: joint bleed in a boy with long aPTT → hemophilia.</div><table class="it"><tr class=""><td>Well child, petechiae after a virus, no nodes/organs</td><td>ITP → observe · TRAP: platelet transfusion, marrow</td></tr><tr class=""><td>2–5 y, fever, bone pain, bruising, big liver/spleen, cytopenias</td><td>ALL → bone marrow · TRAP: steroids first (Ch 16)</td></tr><tr class=""><td>Boy, joint bleed, long aPTT</td><td>hemophilia → factor VIII/IX · TRAP: IM injections</td></tr><tr class=""><td>Girl, heavy periods, normal screening tests</td><td>von Willebrand → vWF studies; DDAVP · TRAP: hemophilia work-up</td></tr><tr class=""><td>Breastfed, no vitamin K, melena day 2–7, long PT</td><td>classic VKDB → IV vitamin K · TRAP: ordering platelets</td></tr><tr class=""><td>Non-mobile infant with bruises or a posterior rib fracture, story doesn&#x27;t fit</td><td>physical abuse → admit, skeletal survey, report · TRAP: discharging; confronting (Ch 24)</td></tr><tr class=""><td>Toddler on &gt; 700 mL milk/day, low MCV, high RDW</td><td>iron deficiency → iron until 3 months after Hb normal · TRAP: stopping early</td></tr><tr class=""><td>6–12 mo, microcytic, big liver and spleen</td><td>β-thalassemia major → Hb electrophoresis · TRAP: &#x27;decreased HbF&#x27;</td></tr><tr class=""><td>Sickle cell, fever, Hb falls, reticulocytes ~0</td><td>aplastic crisis (parvovirus B19) → transfuse · TRAP: sequestration has a big spleen</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Well child + isolated low platelets = ITP</span>.</div><div class="cf"><b>SOURCE CONFLICT</b> an old key says IVIG for platelets 10,000 with mild nosebleed; your notes (Ch 15) say skin or mild mucosal bleeding → observe; significant mucosal bleeding → IVIG (or a short course of steroids). Exam: follow Ch 15.</div></div><div data-node="co" class="nt L" data-n="2"><div class="hd"><span class="nb nw">2</span>Collapse and shock</div><div class="q nw">Neonate collapses day 3, weak femoral pulses, arm BP &gt; leg. Drug? <b>→ <mark class="hy">PGE1 — critical coarctation</mark> (Ch 12)</b></div><div class="q nw">Adolescent in DKA: glucose 15 mmol/L but still acidotic. What do you change? <b>→ <mark class="hy">Add dextrose and keep the insulin running</mark> (Ch 18)</b></div><div class="q nw">4 hours into DKA treatment: headache, bradycardia, falling GCS. Treatment? <b>→ <mark class="hy">Mannitol or 3% saline, head up, reduce fluids</mark> (Ch 18)</b></div><div class="why">Why: children keep their blood pressure until late, so a long CRT and fast pulse are the warning signs; neonatal collapse may be a closing duct. If the stem changes: infant with HR 280, no P waves → SVT → adenosine.</div><table class="it"><tr class=""><td>Looks well, pale, CRT 4 s, normal BP</td><td>compensated shock → IV/IO, bolus 10–20 mL/kg · TRAP: waiting for hypotension</td></tr><tr class=""><td>Neonate in shock, arm BP &gt; leg BP</td><td>critical coarctation → PGE1 now · TRAP: gradient hidden by shock</td></tr><tr class=""><td>Gray day-3 neonate, weak pulses everywhere</td><td>HLHS → PGE1 + antibiotics · TRAP: &#x27;sepsis&#x27; alone (Ch 12)</td></tr><tr class=""><td>Infant, HR 250–300, no P waves</td><td>SVT → adenosine; unstable → cardioversion · TRAP: verapamil in infants</td></tr><tr class=""><td>Trachea pushed away, absent breath sounds</td><td>tension pneumothorax → needle decompression · TRAP: waiting for X-ray (Ch 6)</td></tr><tr class=""><td>Bradycardia, hypertension, irregular breathing</td><td>impending herniation → head up, 3% saline/mannitol, CT · TRAP: lumbar puncture</td></tr><tr class=""><td>Unconscious child with diabetes at home</td><td>severe hypoglycemia → glucagon · TRAP: oral sugar (Ch 18)</td></tr><tr class=""><td>Pulseless: asystole vs VF</td><td>non-shockable / shockable → epinephrine / shock 2 J/kg · TRAP: defibrillating asystole</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Normal BP doesn&#x27;t mean no shock</span>.</div></div><div data-node="gr" class="nt R" data-n="3"><div class="hd"><span class="nb bk">3</span>Short or obese child</div><div class="q nw">Newborn girl: puffy hands and feet, webbed neck. Test, and which heart lesions? <b>→ <mark class="hy">Karyotype for Turner; bicuspid aortic valve and coarctation</mark> (Ch 22)</b></div><div class="q nw">Tall 15-year-old boy: small testes and gynecomastia. Test? <b>→ <mark class="hy">Karyotype — Klinefelter</mark> (Ch 22)</b></div><div class="q bk">Short schoolgirl: low-set ears, webbed neck, triangular face. Investigations? <b>→ <mark class="hy">Thyroid test, karyotype, renal ultrasound and echocardiogram</mark></b><span class="cnt">×2</span></div><div class="why">Why: a child growing parallel to a low line with short parents is familial; falling height with weight kept points to an endocrine cause. If the stem changes: short and obese → endocrine; tall and obese → calories.</div><table class="it"><tr class=""><td>Short, parallel to the low line, short parents, bone age = chronological age</td><td>familial short stature → reassure · TRAP: over-investigating</td></tr><tr class=""><td>Short boy, family late puberty, delayed bone age</td><td>constitutional delay → reassure · TRAP: delayed bone age ≠ disease</td></tr><tr class=""><td>Height falling, weight kept, delayed bone age</td><td>GH deficiency (or hypothyroidism) → IGF-1, two stimulation tests, MRI · TRAP: a random GH level (Ch 2)</td></tr><tr class=""><td>Obese and short, moon face, purple striae</td><td>Cushing → cortisol tests; taper steroids · TRAP: exogenous obesity is TALL</td></tr><tr class=""><td>Any short girl</td><td>Turner → karyotype · TRAP: missing bicuspid valve/coarctation</td></tr><tr class=""><td>Obese, tall, normal exam</td><td>exogenous obesity → comorbidity screen; lifestyle · TRAP: endocrine tests</td></tr><tr class=""><td>Obese teen, acanthosis nigricans</td><td>type 2 diabetes → glucose and HbA1c · TRAP: &#x27;just obesity&#x27; (Ch 18)</td></tr><tr class=""><td>Tall boy, small testes, gynecomastia</td><td>Klinefelter → karyotype · TRAP: &#x27;pubertal gynecomastia&#x27;</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Short + obese = endocrine; tall + obese = calories</span>.</div><div class="cf"><b>EXAM</b> Turner/Noonan look — karyotype + the screening that follows (echo for heart, renal ultrasound for horseshoe kidney, thyroid). Ammonia, LFTs and clotting are distractors.</div></div><div data-node="ht" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Cyanotic newborn or murmur</div><div class="why">Why: profound cyanosis that doesn&#x27;t improve with oxygen means a heart lesion, and duct-dependent lesions need prostaglandin at once. If the stem changes: gray day-3 baby with weak pulses everywhere → HLHS → PGE1.</div><table class="it"><tr class=""><td>Day-1 profound cyanosis, no murmur</td><td>TGA → PGE1 → septostomy · TRAP: normal chest ≠ no heart disease</td></tr><tr class=""><td>Hyperoxia test PaO2 &lt; 100 mmHg</td><td>cyanotic CHD → echo; PGE1 · TRAP: lung disease rises &gt; 150 (Ch 12)</td></tr><tr class=""><td>Squatting, spells, murmur vanishes</td><td>tet spell → knee–chest, oxygen, morphine · TRAP: a vanishing murmur = worse</td></tr><tr class=""><td>Preterm, grunting, ground glass, air bronchograms</td><td>RDS → CPAP + surfactant · TRAP: TTN clears in 1–2 days (Ch 21)</td></tr><tr class=""><td>6–8 weeks, sweaty feeds, poor growth, pansystolic murmur</td><td>large VSD → echo; diuretics; surgery · TRAP: a large VSD may be quieter</td></tr><tr class=""><td>Well child, wide fixed split S2</td><td>ASD → echo; device closure at 3–5 y</td></tr><tr class=""><td>Down syndrome, no murmur, superior axis</td><td>AVSD → echo; repair at 3–6 months · TRAP: no murmur doesn&#x27;t exclude</td></tr><tr class=""><td>Soft 2/6 murmur that changes with position</td><td>innocent murmur → reassure · TRAP: harsh ≥ 3/6 → echo</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Duct-dependent baby: PGE1 first, questions later</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>ITP</b> immune thrombocytopenia</div><div><b>ALL</b> acute lymphoblastic leukemia</div><div><b>aPTT</b> clotting time (intrinsic)</div><div><b>TGA</b> transposition of the great arteries</div><div><b>PGE1</b> prostaglandin E1</div><div><b>HLHS</b> hypoplastic left heart syndrome</div><div><b>SVT</b> supraventricular tachycardia</div><div><b>IGF-1</b> growth hormone marker</div><div><b>IVIG</b> antibodies given into a vein</div><div><b>echo</b> heart ultrasound</div><div><b>petechiae</b> pinpoint bleeding spots</div><div><b>sepsis</b> blood infection with organ upset</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 26.5</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 26.6</span><div class="t">Numbers to know cold<small>Course values; where references differ the course value is shown · &#x27;60 is always bad&#x27; (RR &gt; 60, BP &lt; 60, pulse &lt; 60) · 4-2-1 fluids · ORS 50–100 mL/kg over 4 h · vitamin D 400 IU/day</small></div><div class="r">Ch. 26 · Final Review: Rapid Review &amp; Numbers · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:139.5mm"><svg width="134.0mm"
+ viewBox="0.00 0.00 510.00 117.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 113)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M230.17,-89C230.17,-89 303.83,-89 303.83,-89 307.17,-89 310.5,-92.33 310.5,-95.67 310.5,-95.67 310.5,-102.33 310.5,-102.33 310.5,-105.67 307.17,-109 303.83,-109 303.83,-109 230.17,-109 230.17,-109 226.83,-109 223.5,-105.67 223.5,-102.33 223.5,-102.33 223.5,-95.67 223.5,-95.67 223.5,-92.33 226.83,-89 230.17,-89"/>
+<text text-anchor="start" x="228" y="-97.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Exam numbers</text>
+<path fill="none" stroke="#1e2a44" d="M230.17,-89C230.17,-89 303.83,-89 303.83,-89 307.17,-89 310.5,-92.33 310.5,-95.67 310.5,-95.67 310.5,-102.33 310.5,-102.33 310.5,-105.67 307.17,-109 303.83,-109 303.83,-109 230.17,-109 230.17,-109 226.83,-109 223.5,-105.67 223.5,-102.33 223.5,-102.33 223.5,-95.67 223.5,-95.67 223.5,-92.33 226.83,-89 230.17,-89"/>
+</g>
+<!-- vs -->
+<g id="node2" class="node">
+<title>vs</title>
+<path fill="#fbe3e1" stroke="transparent" d="M12,-6.5C12,-6.5 102,-6.5 102,-6.5 108,-6.5 114,-12.5 114,-18.5 114,-18.5 114,-47.5 114,-47.5 114,-53.5 108,-59.5 102,-59.5 102,-59.5 12,-59.5 12,-59.5 6,-59.5 0,-53.5 0,-47.5 0,-47.5 0,-18.5 0,-18.5 0,-12.5 6,-6.5 12,-6.5"/>
+<text text-anchor="start" x="18" y="-46.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">Vital signs and</text>
+<text text-anchor="start" x="9.5" y="-34.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">emergency doses</text>
+<text text-anchor="start" x="4" y="-14.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-14.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-14.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Vital signs and…</text>
+<path fill="none" stroke="#e3a29b" d="M12,-6.5C12,-6.5 102,-6.5 102,-6.5 108,-6.5 114,-12.5 114,-18.5 114,-18.5 114,-47.5 114,-47.5 114,-53.5 108,-59.5 102,-59.5 102,-59.5 12,-59.5 12,-59.5 6,-59.5 0,-53.5 0,-47.5 0,-47.5 0,-18.5 0,-18.5 0,-12.5 6,-6.5 12,-6.5"/>
+</g>
+<!-- s&#45;&gt;vs -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;vs</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M223.41,-91.52C193.73,-86.39 153.83,-78.05 120,-66 116.75,-64.84 113.45,-63.55 110.16,-62.17"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="110.59,-60.07 104.25,-59.61 108.91,-63.92 110.59,-60.07"/>
+</g>
+<!-- dv -->
+<g id="node3" class="node">
+<title>dv</title>
+<path fill="#fff3d4" stroke="transparent" d="M137.5,-6.5C137.5,-6.5 272.5,-6.5 272.5,-6.5 278.5,-6.5 284.5,-12.5 284.5,-18.5 284.5,-18.5 284.5,-47.5 284.5,-47.5 284.5,-53.5 278.5,-59.5 272.5,-59.5 272.5,-59.5 137.5,-59.5 137.5,-59.5 131.5,-59.5 125.5,-53.5 125.5,-47.5 125.5,-47.5 125.5,-18.5 125.5,-18.5 125.5,-12.5 131.5,-6.5 137.5,-6.5"/>
+<text text-anchor="start" x="175" y="-46.2" font-family="Inter" font-size="11.00" fill="#3d2b05">Growth and</text>
+<text text-anchor="start" x="170.5" y="-34.2" font-family="Inter" font-size="11.00" fill="#3d2b05">development</text>
+<text text-anchor="start" x="130" y="-14.8" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="139" y="-14.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Growth and development</text>
+<text text-anchor="start" x="264" y="-14.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="268" y="-14.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M137.5,-6.5C137.5,-6.5 272.5,-6.5 272.5,-6.5 278.5,-6.5 284.5,-12.5 284.5,-18.5 284.5,-18.5 284.5,-47.5 284.5,-47.5 284.5,-53.5 278.5,-59.5 272.5,-59.5 272.5,-59.5 137.5,-59.5 137.5,-59.5 131.5,-59.5 125.5,-53.5 125.5,-47.5 125.5,-47.5 125.5,-18.5 125.5,-18.5 125.5,-12.5 131.5,-6.5 137.5,-6.5"/>
+</g>
+<!-- s&#45;&gt;dv -->
+<g id="edge2" class="edge">
+<title>s&#45;&gt;dv</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M258.12,-88.83C251.79,-82.3 242.89,-73.11 234.18,-64.12"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="235.62,-62.59 229.94,-59.74 232.6,-65.51 235.62,-62.59"/>
+</g>
+<!-- fl -->
+<g id="node4" class="node">
+<title>fl</title>
+<path fill="#ece7fb" stroke="transparent" d="M307.5,-12.5C307.5,-12.5 350.5,-12.5 350.5,-12.5 356.5,-12.5 362.5,-18.5 362.5,-24.5 362.5,-24.5 362.5,-41.5 362.5,-41.5 362.5,-47.5 356.5,-53.5 350.5,-53.5 350.5,-53.5 307.5,-53.5 307.5,-53.5 301.5,-53.5 295.5,-47.5 295.5,-41.5 295.5,-41.5 295.5,-24.5 295.5,-24.5 295.5,-18.5 301.5,-12.5 307.5,-12.5"/>
+<text text-anchor="start" x="313" y="-40.2" font-family="Inter" font-size="11.00" fill="#221a44">Fluids</text>
+<text text-anchor="start" x="300" y="-20.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="313" y="-20.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="317" y="-20.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Fluids</text>
+<path fill="none" stroke="#c9bcf3" d="M307.5,-12.5C307.5,-12.5 350.5,-12.5 350.5,-12.5 356.5,-12.5 362.5,-18.5 362.5,-24.5 362.5,-24.5 362.5,-41.5 362.5,-41.5 362.5,-47.5 356.5,-53.5 350.5,-53.5 350.5,-53.5 307.5,-53.5 307.5,-53.5 301.5,-53.5 295.5,-47.5 295.5,-41.5 295.5,-41.5 295.5,-24.5 295.5,-24.5 295.5,-18.5 301.5,-12.5 307.5,-12.5"/>
+</g>
+<!-- s&#45;&gt;fl -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;fl</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M275.88,-88.83C283.62,-80.85 295.19,-68.91 305.55,-58.2"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="307.24,-59.48 309.91,-53.71 304.22,-56.56 307.24,-59.48"/>
+</g>
+<!-- lb -->
+<g id="node5" class="node">
+<title>lb</title>
+<path fill="#ffffff" stroke="transparent" d="M386,0C386,0 490,0 490,0 496,0 502,-6 502,-12 502,-12 502,-54 502,-54 502,-60 496,-66 490,-66 490,-66 386,-66 386,-66 380,-66 374,-60 374,-54 374,-54 374,-12 374,-12 374,-6 380,0 386,0"/>
+<text text-anchor="start" x="401.5" y="-54.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Labs and cut&#45;</text>
+<text text-anchor="start" x="427" y="-43.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">offs</text>
+<text text-anchor="start" x="406.5" y="-27.6" font-family="Inter" font-size="8.00" fill="#5a527a">Course numbers</text>
+<text text-anchor="start" x="378" y="-8.8" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="387" y="-8.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Labs and cut&#45;offs</text>
+<text text-anchor="start" x="481" y="-8.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="485" y="-8.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M386,0C386,0 490,0 490,0 496,0 502,-6 502,-12 502,-12 502,-54 502,-54 502,-60 496,-66 490,-66 490,-66 386,-66 386,-66 380,-66 374,-60 374,-54 374,-54 374,-12 374,-12 374,-6 380,0 386,0"/>
+</g>
+<!-- s&#45;&gt;lb -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;lb</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M299.19,-88.89C319.2,-82.97 345.34,-74.73 368,-66 368.12,-65.95 368.23,-65.91 368.35,-65.86"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="368.86,-67.92 373.67,-63.77 367.31,-64.02 368.86,-67.92"/>
+</g>
+</g>
+</svg>
+</div><div data-node="vs" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Vital signs and emergency doses</div><div class="q nw">10-year-old with systolic BP 85 mmHg. Normal? <b>→ <mark class="hy">No — hypotension</mark> (limit 90 over 10 years); start ABCDE (Ch 1)</b></div><div class="why">Why: normal values change with age, and a few numbers flag danger in any child. If the stem changes: 10-year-old with systolic 85 → hypotension (limit 90 over 10 years).</div><table class="it"><tr class=""><td>RR / HR / min systolic BP</td><td>infant 30–60 / 100–160 / &gt; 60 · toddler 24–40 / 90–150 / &gt; 70 · preschool 22–34 / 80–140 / &gt; 75 · school 18–30 / 70–120 / &gt; 80 · teen 12–16 / 60–100 / &gt; 90</td></tr><tr class=""><td>Hypotension</td><td>systolic &lt; 60 (term neonate), &lt; 70 (infant), &lt; 70 + 2 × age (1–10 y), &lt; 90 (&gt; 10 y)</td></tr><tr class=""><td>Weight estimate</td><td>&lt; 8 y: (2 × age) + 8 kg; &gt; 8 y: 3 × age</td></tr><tr class=""><td>Fast breathing (pneumonia)</td><td>&lt; 2 mo ≥ 60; 2–12 mo ≥ 50; 1–5 y ≥ 40; older &gt; 30</td></tr><tr class=""><td>CRT and cuff</td><td>CRT &lt; 2 s; cuff bladder ≥ 40% of mid-arm circumference (too small = falsely high)</td></tr><tr class=""><td>Epinephrine</td><td>anaphylaxis IM 0.01 mg/kg of 1:1000 (max 0.5 mg), thigh, repeat 5–15 min · arrest IV/IO 0.01 mg/kg of 1:10,000 (0.1 mL/kg), max 1 mg, every 3–5 min · croup nebulized 1:1000 0.5 mL/kg (max 5 mL)</td></tr><tr class=""><td>Other doses</td><td>dexamethasone (croup) 0.6 mg/kg once · lorazepam 0.1 mg/kg IV (max 4 mg) at 5 min, repeat once; after 2 doses → fosphenytoin 20 mg/kg · shocks 2 → 4 → ≥ 4 J/kg · calcium gluconate 10% 1 mL/kg (high K) · PGE1 for duct-dependent lesions · glucagon 0.5 mg (&lt; 20 kg) / 1 mg</td></tr><tr class=""><td>Neonatal resuscitation</td><td>ventilate 40–60/min in air; compressions 3:1 if HR &lt; 60 after 30 s of effective ventilation</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">60 is always bad: RR &gt; 60, BP &lt; 60, pulse &lt; 60</span>.</div></div><div data-node="fl" class="nt L" data-n="2"><div class="hd"><span class="nb nw">2</span>Fluids</div><div class="q nw">10-kg infant needs maintenance IV fluid. Rate and fluid? <b>→ <mark class="hy">40 mL/h of D5NS with 20 mEq/L KCl once urine is passed</mark> (Ch 7)</b></div><div class="why">Why: maintenance follows the 4-2-1 rule, shock gets isotonic boluses, and dehydration is replaced over hours by its percentage. If the stem changes: 10-kg infant maintenance → 40 mL/h.</div><table class="it"><tr class=""><td>Maintenance (Holliday–Segar)</td><td>100 / 50 / 20 mL/kg/day (4-2-1 mL/kg/h); 10 kg = 40, 20 kg = 60 mL/h; &gt; 20 kg = weight + 40 mL/h; isotonic D5NS + 20 mEq/L KCl after urine</td></tr><tr class=""><td>Boluses</td><td>shock: isotonic crystalloid 10–20 mL/kg over 5–10 min, reassess, up to 40–60 mL/kg; never dextrose/hypotonic · DKA: 0.9% saline 10 mL/kg (20 if shocked)</td></tr><tr class=""><td>Dehydration</td><td>mild 3–5%, moderate 6–9%, severe ≥ 10%; ORS 50 (mild) – 100 (moderate) mL/kg over 4 h</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">4-2-1 per hour</span>.</div></div><div data-node="dv" class="nt R" data-n="3"><div class="hd"><span class="nb bk">3</span>Growth and development</div><div class="q bk">Average yearly height gain for a 7-year-old girl? <b>→ <mark class="hy">About 6 cm/year</mark> (course range 5–6 cm/year from 4 years to puberty)</b></div><div class="why">Why: growth speed falls after infancy and rises again at puberty, and milestones follow a fixed order, so numbers spot the child who is off track. If the stem changes: 7-year-old gaining 3 cm a year → investigate.</div><table class="it"><tr class=""><td>Height velocity</td><td>25 cm in year 1; 12.5 cm in year 2; 6–7 cm/y at 3–4 y; 5–6 cm/y from 4 y to puberty; 9–10 cm/y in the spurt; &lt; ~5 cm/y before puberty needs evaluation</td></tr><tr class=""><td>Short stature</td><td>&lt; 3rd percentile or &gt; 2 SD below mean; microcephaly = head circumference &lt; −2 SD; measure length lying down until 2 y</td></tr><tr class=""><td>Gross motor</td><td>head steady 3 mo; rolls 4 mo; sits 6 mo; crawls, pulls to stand, cruises 9 mo; walks 12 mo; runs 18 mo; stairs 2 feet/step 2 y; tricycle 3 y; hops 4 y; skips 5 y</td></tr><tr class=""><td>Fine motor and social</td><td>social smile 2 mo; transfers, raking grasp, stranger awareness 6 mo; immature pincer 9 mo, mature 12 mo; towers 2/3/7 at 15 mo/18 mo/2 y; circle 3 y, square 4 y, triangle 5 y</td></tr><tr class=""><td>Language</td><td>coos 3 mo; laughs 4 mo; babbles 6 mo; mama/dada non-specific 9 mo; 2 words + mama/dada 12 mo; 4–6 words 15 mo; 7–10 words + 5 body parts 18 mo; 50 words + 2-word phrases 2 y; 250 words + 3-word sentences 3 y</td></tr><tr class=""><td>Red flags</td><td>any regression; not sitting by 12 mo; not walking by 18 mo (boys: check CK) or 2 y (girls); no speech by 18 mo; not pointing by 16–18 mo; hand preference before ~18 mo</td></tr><tr class=""><td>Puberty</td><td>precocious: before 8 y (girls) / 9 y (boys); delayed: no breasts by 13 y (girls), testes &lt; 4 mL at 14 y (boys)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Height per year: 25 → 12.5 → 6–7 → 5–6 → spurt</span>.</div><div class="cf"><b>SOURCE CONFLICT</b> course: 5–6 cm/year from 4 y to puberty (4–6 in the puberty chapter); ≤ 5 cm/year is a GH-deficiency criterion; Nelson ~6 cm/year in middle childhood (not in your notes). Exam: 6 cm/year (3 cm/year is clearly abnormal).</div></div><div data-node="lb" class="nt R" data-n="4"><div class="hd"><span class="nb bk">4</span>Labs and cut-offs</div><div class="q nw">3-year-old: smooth flank mass + aniridia. Diagnosis and first imaging? <b>→ <mark class="hy">Wilms tumor; ultrasound, then CT</mark> (Ch 16)</b></div><div class="q nw">2-year-old: nodular mass crossing the midline + raccoon eyes. Diagnosis and urine test? <b>→ <mark class="hy">Neuroblastoma; urine VMA/HVA</mark> (Ch 16)</b></div><div class="q nw">Adolescent: rubbery neck node, night sweats. Diagnostic procedure? <b>→ <mark class="hy">Excisional biopsy — Hodgkin lymphoma</mark> (Ch 16)</b></div><div class="q nw">Consent for a 7-year-old&#x27;s sutures: whose consent, whose agreement? <b>→ <mark class="hy">Consent from the parent, assent from the child</mark> (Ch 24)</b></div><div class="q nw">8-month-old boy: recurrent pneumonia, no tonsils, very low immunoglobulins? <b>→ <mark class="hy">X-linked agammaglobulinemia → IVIG</mark> (Ch 23)</b></div><div class="q nw">Recurrent S. aureus and Aspergillus abscesses: diagnostic test? <b>→ <mark class="hy">DHR test — chronic granulomatous disease</mark> (Ch 23)</b></div><div class="q bk">Daily vitamin D requirement for infants? <b>→ <mark class="hy">400 IU</mark></b></div><div class="why">Why: a handful of course cut-offs (fever, hematuria, jaundice, glucose, vitamin D) appear again and again in exam stems. If the stem changes: infant vitamin D need → 400 IU daily.</div><table class="it"><tr class=""><td>Fever</td><td>≥ 38.0 °C (rectal); &lt; 3 months with ≥ 38 °C = high risk; FUO = ≥ 38.3 °C for &gt; 8 days, no cause after first tests</td></tr><tr class=""><td>Urine</td><td>microscopic hematuria ≥ 5 RBC/hpf; protein/creatinine normal &lt; 0.2 (&gt; 2 y), &gt; 2 nephrotic; nephrotic range ≥ 40 mg/m²/h; nephrotic syndrome = albumin &lt; 30 g/L + edema + high lipids</td></tr><tr class=""><td>Neonatal jaundice</td><td>pathological: &lt; 24 h, &gt; 12.9 mg/dL term (&gt; 15 preterm), rise &gt; 5 mg/dL/day, &gt; 1 week term (2 weeks preterm), conjugated &gt; 2 mg/dL or &gt; 20%</td></tr><tr class=""><td>Neonatal glucose</td><td>low &lt; 40 mg/dL (2.2 mmol/L)</td></tr><tr class=""><td>Diabetes and DKA</td><td>diabetes: random ≥ 11.1 mmol/L with symptoms or fasting ≥ 7.0 · DKA: glucose &gt; 11 + pH &lt; 7.3 or HCO3 &lt; 15 + ketones; insulin 0.05–0.1 U/kg/h, 1 h after fluids, no bolus; add dextrose at 14–17 mmol/L</td></tr><tr class=""><td>Vitamin D</td><td>400 IU/day from birth for breastfed infants</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Fever 38, glucose 40, vitamin D 400</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Holliday–Segar</b> maintenance fluid rule</div><div><b>D5NS</b> 5% dextrose in normal saline</div><div><b>KCl</b> potassium chloride</div><div><b>CRT</b> capillary refill time</div><div><b>FUO</b> fever of unknown origin</div><div><b>RBC/hpf</b> red cells per microscope field</div><div><b>SD</b> standard deviation</div><div><b>IU</b> international units</div><div><b>IVIG</b> antibodies given into a vein</div><div><b>croup</b> viral voice-box swelling</div><div><b>dexamethasone</b> steroid</div><div><b>epinephrine</b> adrenaline</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 26.6</span></div></div></div></div><script>const ANCH=[{"h":1314.56,"a":[[26.45,26.45,1069.61,72.42],[320.5,113.98,481.5,251.5],[26.45,199.84,268.34,337.28],[26.45,543.84,268.34,494.48],[827.72,304.47,268.34,597.92],[827.72,909.47,268.34,308.5],[320.5,372.48,481.5,111.17]]},{"h":1277.44,"a":[[26.45,26.45,1069.61,72.42],[362.64,113.98,397.22,247.27],[26.45,207.33,268.34,444.53],[26.45,659.33,268.34,520.5],[827.72,207.33,268.34,447.95],[827.72,662.33,268.34,252],[362.64,368.25,397.22,124.17]]},{"h":1753.28,"a":[[26.45,26.45,1069.61,72.42],[297.64,113.98,527.23,141.7],[26.45,190.38,268.34,788.38],[26.45,985.38,268.34,668.94],[827.72,190.38,268.34,486.59],[827.72,684.38,268.34,664.47],[297.64,262.69,527.23,124.17]]},{"h":1749.44,"a":[[26.45,26.45,1069.61,72.42],[314.08,113.98,494.36,156.33],[26.45,202.41,268.34,609.84],[827.72,202.41,268.34,595.14],[827.72,804.41,268.34,846.02],[314.08,277.31,494.36,111.17]]},{"h":1889.28,"a":[[26.45,26.45,1069.61,72.42],[308.22,113.98,506.08,258.97],[26.45,219.06,268.34,870.95],[26.45,1097.06,268.34,695.97],[827.72,219.06,268.34,799.73],[827.72,1026.06,268.34,533.2],[308.22,379.95,506.08,111.17]]},{"h":2025.28,"a":[[26.45,26.45,1069.61,72.42],[297.64,113.98,527.23,137.05],[26.45,185.84,268.34,727.98],[26.45,920.84,268.34,384.55],[827.72,185.84,268.34,866.52],[827.72,1059.84,268.34,869.86],[297.64,258.03,527.23,111.17]]}];</script><script>(function(){
+const S={z:1};let ready=false;
+const wraps=[...document.querySelectorAll(".wrap")];
+const root=document.getElementById("root"),sizer=document.getElementById("sizer");
+function fit(){return Math.min(1,(window.innerWidth-8)/root.offsetWidth)}
+function scale(){return fit()*S.z}
+function apply(){const s=scale();root.style.transform="scale("+s+")";sizer.style.width=root.offsetWidth*s+"px";sizer.style.height=root.offsetHeight*s+"px";if(parent!==window)parent.postMessage({ix:"zoomed",z:S.z},"*")}
+function edgeEnds(g){const t=g.querySelector("title").textContent;const i=t.indexOf("->");return[t.slice(0,i),t.slice(i+2)]}
+wraps.forEach(w=>{
+  const nodes={},kids={},inc={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const id=g.querySelector("title").textContent;nodes[id]=g;kids[id]=[];g.classList.add("ixn")});
+  const edges=[...w.querySelectorAll(".mapbox g.edge")].map(g=>{const [a,b]=edgeEnds(g);if(kids[a])kids[a].push(b);inc[b]=1;return{g,a,b}});
+  const start=Object.keys(nodes).find(id=>!inc[id])||Object.keys(nodes)[0];
+  const roots=Object.keys(nodes).filter(id=>!inc[id]);if(!roots.length)roots.push(start);
+  const st={rev:new Set(roots),open:new Set()};w._st=st;
+  const notes=[...w.querySelectorAll(".nt")];
+  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo"))go(n)})});
+  const terms=w.querySelector(".terms");if(terms){terms.querySelector(".th").addEventListener("click",()=>{if(moved)return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)})}
+  function paint(){
+    for(const id in nodes){nodes[id].classList.toggle("ixh",!st.rev.has(id));nodes[id].classList.toggle("ixc",st.rev.has(id)&&!st.open.has(id))}
+    edges.forEach(e=>e.g.classList.toggle("ixh",!st.open.has(e.a)));
+    notes.forEach(n=>n.classList.toggle("ixh",!st.open.has(n.dataset.node)));
+    if(terms)terms.classList.toggle("ixh",st.open.size===0);
+    layout(w);
+  }
+  w._paint=paint;
+  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved)return;
+    let target=null;
+    if(!st.open.has(id)){st.open.add(id);kids[id].forEach(k=>st.rev.add(k));const k0=kids[id].find(k=>nodes[k]);if(k0)target=nodes[k0]}
+    else{const ns=notes.filter(n=>n.dataset.node===id);const anyClosed=ns.some(n=>!n.classList.contains("ixo"));ns.forEach(n=>n.classList.toggle("ixo",anyClosed));if(anyClosed&&ns[0])target=ns[0]}
+    paint();if(target)go(target,target.tagName==="g")});
+  const bar=document.createElement("div");bar.className="ixbar";
+  bar.innerHTML='<span>Tap the dark box to start · tap a box again to open its notes</span><button data-a="all">Show all</button><button data-a="notes">Open all notes</button><button data-a="reset">Collapse all</button>';
+  w.insertBefore(bar,w.querySelector(".body"));
+  bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==="all"||a==="notes"){for(const id in nodes){st.rev.add(id);st.open.add(id)}if(a==="notes")notes.forEach(n=>n.classList.add("ixo"));if(terms&&a==="notes")terms.classList.add("ixo")}
+    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo")}
+    paint()});
+  paint();
+});
+function go(el,near){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=12;
+  if(near){if(r.top>=m&&r.bottom<=innerHeight-m&&r.left>=0&&r.right<=innerWidth)return;
+    scrollTo({top:scrollY+r.top-innerHeight/2+r.height/2,left:scrollX+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
+  scrollTo({top:scrollY+r.top-m,left:scrollX+r.left-Math.max(m,(innerWidth-r.width)/2),behavior:"smooth"})})}
+function layout(w){
+  const s=scale(),body=w.querySelector(".body"),mb=w.querySelector(".mapbox"),B=body.getBoundingClientRect(),pos={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const r=g.getBoundingClientRect();pos[g.querySelector("title").textContent]=((r.top+r.bottom)/2-B.top)/s});
+  const gap=7;let hL=0,hR=0;
+  ["L","R"].forEach(sd=>{let y=0;
+    [...w.querySelectorAll(".nt."+sd)].filter(n=>!n.classList.contains("ixh")).sort((a,b)=>pos[a.dataset.node]-pos[b.dataset.node]).forEach(n=>{
+      const top=Math.max(Math.max(0,pos[n.dataset.node]-18),y);n.style.top=top+"px";y=top+n.offsetHeight+gap});
+    if(sd==="L")hL=y;else hR=y});
+  const mr=mb.getBoundingClientRect();let mapBottom=(mr.bottom-B.top)/s;const left=(mr.left-B.left)/s,width=mr.width/s;
+  const t=w.querySelector(".terms");
+  if(t&&!t.classList.contains("ixh")){t.style.left=left+"px";t.style.width=width+"px";t.style.top=(mapBottom+gap)+"px";mapBottom+=gap+t.offsetHeight}
+  const cb=w.querySelector(".cbox");
+  if(cb){cb.style.left=left+"px";cb.style.width=width+"px";cb.style.top=(mapBottom+gap)+"px";const vis=[...cb.children].some(n=>!n.classList.contains("ixh"));cb.style.display=vis?"":"none";if(vis)mapBottom+=gap+cb.offsetHeight}
+  body.style.height=(Math.max(mapBottom,hL,hR)+4)+"px";
+  if(ready)ink(w);
+  apply();
+}
+let moved=false,drag=null;
+// ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
+const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg";
+let pen=false,color="yellow",list=[],live=null;
+const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
+  const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
+  const o={el,x,y,w:wd,h,svg,p:i+1,H:ANCH[i].h};el._an=o;return o}));
+function home(k){let best=null,n=0;for(const o of anch[k.p-1]||[]){const c=k.pts.filter(([x,y])=>{x=x*PW-o.x;y=y*o.H-o.y;return x>=-1&&y>=-1&&x<=o.w+1&&y<=o.h+1}).length;if(c>n){n=c;best=o}}return best}
+function nodeAt(o,k){const R=o.el.getBoundingClientRect(),s=scale(),m=k.pts[k.pts.length>>1],x=R.left+(m[0]*PW-o.x)*s,y=R.top+(m[1]*o.H-o.y)*s;
+  return [...o.el.querySelectorAll("g.node")].find(g=>{const r=g.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})}
+function ink(w){const i=wraps.indexOf(w);if(i<0)return;
+  for(const o of anch[i]){const q=o.svg.style;q.left=-o.el.clientLeft+"px";q.top=-o.el.clientTop+"px";q.width=o.el.offsetWidth+"px";q.setProperty("height",o.el.offsetHeight+"px","important");o.svg.replaceChildren()}
+  for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
+    if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
+    const e=document.createElementNS(NS,"path");
+    e.setAttribute("d",k.pts.map(([x,y],n)=>(n?"L":"M")+(x*PW-o.x).toFixed(1)+" "+(y*o.H-o.y).toFixed(1)).join("")+(k.pts.length===1?"h.5":""));
+    e.setAttribute("stroke",COL[k.c]||COL.yellow);e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
+function put(o,e){const R=o.el.getBoundingClientRect(),s=scale(),x=Math.max(0,Math.min(o.el.offsetWidth,(e.clientX-R.left)/s)),y=Math.max(0,Math.min(o.el.offsetHeight,(e.clientY-R.top)/s));
+  return[+((o.x+x)/PW).toFixed(5),+((o.y+y)/o.H).toFixed(5)]}
+document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===false)return;moved=false;
+  const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
+  if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:put(el._an,e),k:null};return}
+  drag={x:e.clientX,y:e.clientY,l:scrollX,t:scrollY,id:e.pointerId}});
+document.addEventListener("pointermove",e=>{
+  if(live){if(e.pointerId!==live.id)return;
+    if(!live.k){if(Math.hypot(e.clientX-live.x,e.clientY-live.y)<6)return;moved=true;live.k={p:live.o.p,c:color,w:+(16/(PW*scale())).toFixed(5),pts:[live.first]}}
+    const a=put(live.o,e),l=live.k.pts[live.k.pts.length-1];if(Math.hypot((a[0]-l[0])*PW,(a[1]-l[1])*live.o.H)*scale()>2){live.k.pts.push(a);ink(wraps[live.o.p-1])}return}
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
+  if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");scrollTo(drag.l-dx,drag.t-dy)});
+function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
+  drag=null;document.body.classList.remove("ixdrag")}
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(k==="escape")c="close";else if(e.ctrlKey||e.metaKey){if(k==="z")c=e.shiftKey?"redo":"undo";else if(k==="y")c="redo"}
+  if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
+addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
+  if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="setzoom"){const cx=(scrollX+innerWidth/2)/sizer.offsetWidth,cy=(scrollY+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
+ready=true;wraps.forEach(ink);
+addEventListener("resize",()=>{apply();wraps.forEach(layout)});
+document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+})();
+</script></body></html>

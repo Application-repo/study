@@ -1,0 +1,372 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>OSCE · Cardiovascular examination</title><style>
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #1F2937; width: 297mm; }
+.wrap { position: relative; padding: 7mm 7mm 4mm; }
+.ban { background: linear-gradient(90deg, #4A2A9E, #6D4BD8); color: #fff; border-radius: 3mm; padding: 3mm 4.5mm; display: flex; align-items: center; gap: 4mm; }
+.ban .lo { background: rgba(255,255,255,.18); border-radius: 2mm; padding: 1.5mm 2.5mm; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+.ban .t { font-weight: 700; font-size: 14pt; line-height: 1.15; flex: 1; } .ban .t small { display: block; font-weight: 400; font-size: 8.5pt; opacity: .9; margin-top: .6mm; }
+.ban .r { font-size: 7.4pt; opacity: .9; width: 78mm; text-align: right; }
+.body { position: relative; margin-top: 4mm; }
+.mapbox { margin: 0 auto; border: 1.2px solid #6D4BD8; border-radius: 3mm; padding: 2.5mm; background: #fff; }
+.mapbox svg { display: block; margin: 0 auto; height: auto; }
+.nt { position: absolute; width: 71mm; background: #F4F5F8; border: 1px solid #DCDFE6; border-radius: 2.4mm; padding: 1.8mm 2.2mm; }
+.cbox { position: absolute; column-count: 2; column-gap: 3mm; } .cbox .nt { position: static; width: auto; break-inside: avoid; margin-bottom: 3mm; border-top: 3px solid #3B5BB5; }
+.cbox .nt.xw { column-span: all; background: #FFFBEA; border-color: #EBD9A0; border-top-color: #C98A00; }
+.nt.L { left: 0; border-right: 3px solid #6D4BD8; } .nt.R { right: 0; border-left: 3px solid #6D4BD8; }
+.hd { font-weight: 700; color: #4A2A9E; font-size: 8.8pt; margin-bottom: 1mm; display: flex; align-items: center; gap: 1.4mm; }
+.nb { display: inline-flex; width: 5mm; height: 5mm; border-radius: 50%; align-items: center; justify-content: center; font-size: 7.6pt; border: 1.3px solid #6D4BD8; color: #6D4BD8; flex: none; position: relative; }
+.nb.bk { background: #2E9B57; border-color: #2E9B57; color: #fff; }
+.nb.sm { background: #2F6FC0; border-color: #2F6FC0; color: #fff; }
+.q.sm { background: #E4EEFB; border-left: 2.6px solid #2F6FC0; } .q.sm b { color: #1F4E8C; } .sx { display: block; color: #3B4A63; font-size: 6.9pt; margin-top: 0.4mm; }
+.nb.nw { background: #FFF3D4; }
+.q { border-radius: 1.4mm; padding: .9mm 1.6mm; margin: .7mm 0; line-height: 1.32; }
+.q.bk { background: #E3F2E6; border-left: 2.6px solid #2E9B57; } .q.nw { background: #FFF2CC; border-left: 2.6px solid #E3B12A; }
+.q b { color: #5B3CC4; } .cnt { display: none !important; } .cnt { display: inline-block; margin-left: 1mm; background: #2E9B57; color: #fff; font-size: 6.4pt; font-weight: 700; border-radius: 1.2mm; padding: 0 1mm; }
+.why { color: #374151; margin: .9mm 0; line-height: 1.34; }
+table.it { width: 100%; border-collapse: collapse; margin-top: .6mm; } table.it td { padding: .55mm .9mm; vertical-align: top; border-top: 1px solid #E2E4EA; line-height: 1.3; }
+table.it td:first-child { font-weight: 700; width: 25mm; color: #2A2A2A; } table.it tr.bk td { background: #E6F5EB; } table.it tr.bk td:first-child { box-shadow: inset 2.6px 0 0 #2E9B57; }
+.mem { margin-top: 1mm; background: #E9F7EE; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .mem b { color: #1F7A44; font-size: 6.8pt; letter-spacing: .4px; }
+.cf { margin-top: 1mm; background: #FDECEC; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .cf b { color: #B23B3B; font-size: 6.8pt; letter-spacing: .4px; }
+.terms { position: absolute; background: #FFF9EC; border: 1px dashed #E2C27A; border-radius: 2.4mm; padding: 2mm 2.6mm; columns: 2; column-gap: 4mm; font-size: 7.4pt; line-height: 1.32; }
+.terms .th { column-span: all; font-weight: 700; color: #9A6A00; font-size: 7pt; letter-spacing: .5px; margin-bottom: 1mm; } .terms b { color: #7A4F00; } .terms div { break-inside: avoid; }
+mark.hy { -webkit-box-decoration-break: clone; background: #FFE874; padding: 0 .4mm; border-radius: .6mm; color: inherit; } mark.hr { background: #E5484D; color: #fff; padding: 0 .5mm; border-radius: .6mm; }
+.chip { background: #2E9B57; color: #fff; font-weight: 700; padding: 0 1mm; border-radius: 1mm; white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.45; }
+.foot { margin-top: 3mm; font-size: 7pt; color: #4F4870; display: flex; flex-wrap: wrap; gap: 3.5mm; align-items: center; border-top: 1px solid #E3E7F0; padding-top: 1.8mm; }
+.foot .k { display: inline-flex; align-items: center; gap: 1mm; }
+@font-face{font-family:Inter;font-weight:400;font-display:block;src:url(../lib/inter-400.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:block;src:url(../lib/inter-600.woff2)}@font-face{font-family:Inter;font-weight:700;font-display:block;src:url(../lib/inter-700.woff2)}
+html,body{margin:0;background:#E9E6EF}body{width:auto;overflow-x:auto}
+#sizer{position:relative;margin:4px auto}#root{position:absolute;left:0;top:0;width:297mm;transform-origin:0 0}
+.wrap{background:#fff;margin-bottom:6mm}
+.ixh{display:none!important}g.node.ixh,g.edge.ixh{display:inline!important;visibility:hidden}
+g.ixn{cursor:pointer}g.ixc>path,g.ixc>polygon,g.ixc>ellipse{stroke:#D9B84A!important;stroke-width:1.6px!important;filter:drop-shadow(0 0 1.2px rgba(245,197,66,.55))}
+.nt .hd{cursor:pointer}.nt .hd::after{content:"▸";margin-left:auto;color:#8b7fa3;transition:transform .2s}.nt.ixo .hd::after{transform:rotate(90deg)}
+.nt:not(.ixo)>*:not(.hd){display:none}.nt:not(.ixo) .hd{margin-bottom:0}
+.terms .th{cursor:pointer}.terms:not(.ixo)>div:not(.th){display:none}.terms:not(.ixo){columns:1}
+.ixbar{display:flex;gap:3mm;align-items:center;flex-wrap:wrap;margin-top:3mm;font-size:8pt;color:#5b4a7a}
+.ixbar span{flex:1}.ixbar button{font:600 8pt Inter,sans-serif;border:1px solid #b9a8dc;background:#f4effc;color:#3d2466;border-radius:3mm;padding:1.6mm 3mm;cursor:pointer}
+body.ixdrag{cursor:grabbing;user-select:none}
+.ban,.mapbox,.cbox .nt{position:relative}.hd{position:relative}.nt .hd::after{position:absolute;right:-1mm;top:0}
+svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
+svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:none}
+body.ixpen .ban,body.ixpen .mapbox,body.ixpen .terms,body.ixpen .nt{cursor:crosshair}
+</style></head><body><div id="sizer"><div id="root"><div class="wrap"><div class="ban"><span class="lo">OSCE 02.1</span><div class="t">CVS examination ① — intro, general look, hands, face and neck<small>Wash → introduce → name/age → privacy + pain → expose clavicles to umbilicus · general look (A B C D E) · hands + pulses (radio-femoral!) · face · neck (JVP) · say every NORMAL out loud</small></div><div class="r">OSCE · Cardiovascular examination · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:52.9mm"><svg width="47.4mm"
+ viewBox="0.00 0.00 168.00 442.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 438)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M43.17,-414C43.17,-414 116.83,-414 116.83,-414 120.17,-414 123.5,-417.33 123.5,-420.67 123.5,-420.67 123.5,-427.33 123.5,-427.33 123.5,-430.67 120.17,-434 116.83,-434 116.83,-434 43.17,-434 43.17,-434 39.83,-434 36.5,-430.67 36.5,-427.33 36.5,-427.33 36.5,-420.67 36.5,-420.67 36.5,-417.33 39.83,-414 43.17,-414"/>
+<text text-anchor="start" x="41" y="-422.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Enter the room</text>
+<path fill="none" stroke="#1e2a44" d="M43.17,-414C43.17,-414 116.83,-414 116.83,-414 120.17,-414 123.5,-417.33 123.5,-420.67 123.5,-420.67 123.5,-427.33 123.5,-427.33 123.5,-430.67 120.17,-434 116.83,-434 116.83,-434 43.17,-434 43.17,-434 39.83,-434 36.5,-430.67 36.5,-427.33 36.5,-427.33 36.5,-420.67 36.5,-420.67 36.5,-417.33 39.83,-414 43.17,-414"/>
+</g>
+<!-- in -->
+<g id="node2" class="node">
+<title>in</title>
+<path fill="#ffffff" stroke="transparent" d="M19,-316C19,-316 141,-316 141,-316 147,-316 153,-322 153,-328 153,-328 153,-379 153,-379 153,-385 147,-391 141,-391 141,-391 19,-391 19,-391 13,-391 7,-385 7,-379 7,-379 7,-328 7,-328 7,-322 13,-316 19,-316"/>
+<text text-anchor="start" x="37.5" y="-378.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Intro: WIPPPE +</text>
+<text text-anchor="start" x="60" y="-367.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">expose</text>
+<text text-anchor="start" x="36.5" y="-352.1" font-family="Inter" font-size="8.00" fill="#5a527a">Marks start before you</text>
+<text text-anchor="start" x="69.5" y="-343.1" font-family="Inter" font-size="8.00" fill="#5a527a">touch</text>
+<text text-anchor="start" x="11" y="-324.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="24" y="-324.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="28" y="-324.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Introduction (WIPPPE)…</text>
+<path fill="none" stroke="#6d4bd8" d="M19,-316C19,-316 141,-316 141,-316 147,-316 153,-322 153,-328 153,-328 153,-379 153,-379 153,-385 147,-391 141,-391 141,-391 19,-391 19,-391 13,-391 7,-385 7,-379 7,-379 7,-328 7,-328 7,-322 13,-316 19,-316"/>
+</g>
+<!-- s&#45;&gt;in -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;in</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M80,-413.76C80,-409.27 80,-403.52 80,-397.37"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="82.1,-397.12 80,-391.12 77.9,-397.12 82.1,-397.12"/>
+</g>
+<!-- ga -->
+<g id="node3" class="node">
+<title>ga</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-216C12,-216 148,-216 148,-216 154,-216 160,-222 160,-228 160,-228 160,-281 160,-281 160,-287 154,-293 148,-293 148,-293 12,-293 12,-293 6,-293 0,-287 0,-281 0,-281 0,-228 0,-228 0,-222 6,-216 12,-216"/>
+<text text-anchor="start" x="58.5" y="-279.7" font-family="Inter" font-size="11.00" fill="#3d2b05">General</text>
+<text text-anchor="start" x="35" y="-267.7" font-family="Inter" font-size="11.00" fill="#3d2b05">appearance from</text>
+<text text-anchor="start" x="42.5" y="-255.7" font-family="Inter" font-size="11.00" fill="#3d2b05">the end of the</text>
+<text text-anchor="start" x="69.5" y="-243.7" font-family="Inter" font-size="11.00" fill="#3d2b05">bed</text>
+<text text-anchor="start" x="4" y="-224.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② General appearance (end…</text>
+<text text-anchor="start" x="139" y="-224.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="143" y="-224.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M12,-216C12,-216 148,-216 148,-216 154,-216 160,-222 160,-228 160,-228 160,-281 160,-281 160,-287 154,-293 148,-293 148,-293 12,-293 12,-293 6,-293 0,-287 0,-281 0,-281 0,-228 0,-228 0,-222 6,-216 12,-216"/>
+</g>
+<!-- in&#45;&gt;ga -->
+<g id="edge2" class="edge">
+<title>in&#45;&gt;ga</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M80,-315.83C80,-310.51 80,-304.98 80,-299.54"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="82.1,-299.19 80,-293.19 77.9,-299.19 82.1,-299.19"/>
+</g>
+<!-- ha -->
+<g id="node4" class="node">
+<title>ha</title>
+<path fill="#fff3d4" stroke="transparent" d="M32.5,-152C32.5,-152 127.5,-152 127.5,-152 133.5,-152 139.5,-158 139.5,-164 139.5,-164 139.5,-181 139.5,-181 139.5,-187 133.5,-193 127.5,-193 127.5,-193 32.5,-193 32.5,-193 26.5,-193 20.5,-187 20.5,-181 20.5,-181 20.5,-164 20.5,-164 20.5,-158 26.5,-152 32.5,-152"/>
+<text text-anchor="start" x="39" y="-179.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Hands + pulses</text>
+<text text-anchor="start" x="25" y="-160.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="38" y="-160.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="42" y="-160.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Hands and pulses</text>
+<path fill="none" stroke="#e3b84f" d="M32.5,-152C32.5,-152 127.5,-152 127.5,-152 133.5,-152 139.5,-158 139.5,-164 139.5,-164 139.5,-181 139.5,-181 139.5,-187 133.5,-193 127.5,-193 127.5,-193 32.5,-193 32.5,-193 26.5,-193 20.5,-187 20.5,-181 20.5,-181 20.5,-164 20.5,-164 20.5,-158 26.5,-152 32.5,-152"/>
+</g>
+<!-- ga&#45;&gt;ha -->
+<g id="edge3" class="edge">
+<title>ga&#45;&gt;ha</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M80,-215.84C80,-210.37 80,-204.84 80,-199.66"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="82.1,-199.33 80,-193.33 77.9,-199.33 82.1,-199.33"/>
+</g>
+<!-- fa -->
+<g id="node5" class="node">
+<title>fa</title>
+<path fill="#fff3d4" stroke="transparent" d="M24,-76C24,-76 136,-76 136,-76 142,-76 148,-82 148,-88 148,-88 148,-117 148,-117 148,-123 142,-129 136,-129 136,-129 24,-129 24,-129 18,-129 12,-123 12,-117 12,-117 12,-88 12,-88 12,-82 18,-76 24,-76"/>
+<text text-anchor="start" x="46.5" y="-115.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Face: eyes +</text>
+<text text-anchor="start" x="63" y="-103.7" font-family="Inter" font-size="11.00" fill="#3d2b05">mouth</text>
+<text text-anchor="start" x="16" y="-84.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Face: eyes and mouth</text>
+<text text-anchor="start" x="127" y="-84.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="131" y="-84.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M24,-76C24,-76 136,-76 136,-76 142,-76 148,-82 148,-88 148,-88 148,-117 148,-117 148,-123 142,-129 136,-129 136,-129 24,-129 24,-129 18,-129 12,-123 12,-117 12,-117 12,-88 12,-88 12,-82 18,-76 24,-76"/>
+</g>
+<!-- ha&#45;&gt;fa -->
+<g id="edge4" class="edge">
+<title>ha&#45;&gt;fa</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M80,-151.83C80,-146.65 80,-140.92 80,-135.27"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="82.1,-135.2 80,-129.2 77.9,-135.2 82.1,-135.2"/>
+</g>
+<!-- ne -->
+<g id="node6" class="node">
+<title>ne</title>
+<path fill="#fff3d4" stroke="transparent" d="M20.5,0C20.5,0 139.5,0 139.5,0 145.5,0 151.5,-6 151.5,-12 151.5,-12 151.5,-41 151.5,-41 151.5,-47 145.5,-53 139.5,-53 139.5,-53 20.5,-53 20.5,-53 14.5,-53 8.5,-47 8.5,-41 8.5,-41 8.5,-12 8.5,-12 8.5,-6 14.5,0 20.5,0"/>
+<text text-anchor="start" x="46.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Neck: JVP (+</text>
+<text text-anchor="start" x="60" y="-27.7" font-family="Inter" font-size="11.00" fill="#3d2b05">carotid)</text>
+<text text-anchor="start" x="13" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Neck: JVP and carotids</text>
+<text text-anchor="start" x="131" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="135" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M20.5,0C20.5,0 139.5,0 139.5,0 145.5,0 151.5,-6 151.5,-12 151.5,-12 151.5,-41 151.5,-41 151.5,-47 145.5,-53 139.5,-53 139.5,-53 20.5,-53 20.5,-53 14.5,-53 8.5,-47 8.5,-41 8.5,-41 8.5,-12 8.5,-12 8.5,-6 14.5,0 20.5,0"/>
+</g>
+<!-- fa&#45;&gt;ne -->
+<g id="edge5" class="edge">
+<title>fa&#45;&gt;ne</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M80,-75.62C80,-70.41 80,-64.87 80,-59.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="82.1,-59.24 80,-53.24 77.9,-59.24 82.1,-59.24"/>
+</g>
+</g>
+</svg>
+</div><div data-node="in" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Introduction (WIPPPE) and exposure</div><div class="q nw">Examiner: &#x27;Why expose to the umbilicus?&#x27; <b>→ <mark class="hy">To see the whole precordium, scars and the liver edge</mark>; in a girl/adolescent keep the chest covered until you need it</b></div><div class="why">Why: the opening is pure marks: hand hygiene, identity, consent, privacy and pain are each scored before any clinical sign. If the stem changes: an infant → examine on the parent&#x27;s lap, observe and listen FIRST while the baby is quiet, then do the upsetting parts.</div><table class="it"><tr class=""><td>W — Wash</td><td>wash hands (say it if there is no sink)</td></tr><tr class=""><td>I — Introduce</td><td>“Hi, my name is …, I&#x27;m a 5th-year medical student. I&#x27;ve been asked to examine your child&#x27;s heart and chest. Is that OK with you?”</td></tr><tr class=""><td>P — Patient ID</td><td>“Could you tell me his name and age, please?”</td></tr><tr class=""><td>P — Privacy</td><td>“I will ensure privacy by closing the door/curtain.”</td></tr><tr class=""><td>P — Pain</td><td>“Is he in pain right now?”</td></tr><tr class=""><td>E — Expose + position</td><td>expose from <mark class="hy">clavicles to umbilicus</mark>; supine at 45° (older child) or on the parent&#x27;s lap (infant)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">WIPPPE: Wash, Introduce, Patient ID, Privacy, Pain, Expose</span>.</div><div class="cf"><b>MARKS</b> each of wash, introduce, consent, ID, privacy, pain and exposure carries a mark — say them even when the examiner looks bored.</div></div><div data-node="ha" class="nt L" data-n="3"><div class="hd"><span class="nb nw">3</span>Hands and pulses</div><div class="q nw">Examiner: &#x27;What do weak femoral pulses mean?&#x27; <b>→ <mark class="hy">Coarctation of the aorta</mark> (check radio-femoral delay and BP in all 4 limbs)</b></div><div class="q nw">Examiner: &#x27;Bounding pulses — think of?&#x27; <b>→ <mark class="hy">PDA</mark> (wide pulse pressure); also fever, anemia</b></div><div class="why">Why: the hands show chronic cyanosis (clubbing), endocarditis (splinters, Osler nodes) and perfusion (temperature, capillary refill), and the pulses find coarctation, which is missed if you never feel the femorals. If the stem changes: a shocked infant with weak pulses everywhere → low output (HLHS, critical AS).</div><table class="it"><tr class=""><td>Say (normal)</td><td>“No <mark class="hy">clubbing</mark>, cyanosis, splinter hemorrhages, Osler nodes, Janeway lesions, leukonychia, koilonychia, palmar erythema, contracture or wasting; normal creases; warm; <mark class="hy">capillary refill &lt; 2 s</mark>.”</td></tr><tr class=""><td>Radial pulse</td><td>rate, rhythm, volume, character — “normal rate, regular rhythm, normal volume and character”</td></tr><tr class=""><td>Radio-femoral</td><td>feel <mark class="hy">radial + femoral together</mark> — “no radio-femoral delay”; then the carotid</td></tr><tr class=""><td>Abnormal → means</td><td>clubbing = cyanotic CHD or endocarditis · splinters/Osler = endocarditis · weak/delayed femorals = <mark class="hr">coarctation</mark> · bounding = PDA</td></tr><tr class=""><td>Optional</td><td>the full-marks sheet also tests flapping tremor (really a liver/CO2 sign) — mention it if time allows</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Always feel the femorals</span> — coarctation hides there.</div><div class="cf"><b>MARKS LOST</b> forgetting the femoral pulses / radio-femoral delay — the single most-missed cardiac step.</div></div><div data-node="ga" class="nt R" data-n="2"><div class="hd"><span class="nb nw">2</span>General appearance (end of the bed)</div><div class="q nw">Examiner: &#x27;Which general signs suggest heart failure in an infant?&#x27; <b>→ <mark class="hy">Tachypnea, sweating, poor weight gain, hepatomegaly</mark> (feeding is the infant&#x27;s exercise test)</b></div><div class="why">Why: many heart diseases show from the end of the bed: a syndrome predicts the lesion, poor growth means a big shunt or failure, and blue lips mean cyanotic disease. If the stem changes: a dysmorphic child (Down syndrome) → say &quot;I would look for AVSD/VSD&quot;.</div><table class="it"><tr class=""><td>Say (normal)</td><td>“The child appears <mark class="hy">alert and comfortable</mark>, normal build and color, <mark class="hy">no syndromic features</mark>, no deformity, not connected to IV lines or devices.”</td></tr><tr class=""><td>Then say</td><td>“I would like to <mark class="hy">check the vital signs (HR, RR, BP right arm, SpO2 right hand + foot) and plot the growth parameters</mark>.”</td></tr><tr class=""><td>Abnormal → means</td><td>distress/tachypnea = failure or shunt · central cyanosis = cyanotic CHD · thin = failure to thrive (big shunt)</td></tr><tr class=""><td>Syndrome → lesion</td><td>Down = AVSD/VSD · Turner = coarctation/bicuspid valve · Williams = supravalvular AS · Noonan = pulmonary stenosis</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Look before you touch: syndrome, color, breathing, growth</span>.</div><div class="cf"><b>MUST KNOW</b> say &quot;vitals and growth&quot; every time — BP in the right arm (4 limbs if high), saturation in the right hand AND a foot.</div></div><div data-node="fa" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Face: eyes and mouth</div><div class="why">Why: the tongue is where central cyanosis is real (hands can be blue just from cold), and the eyes show anemia, jaundice and syndromes. If the stem changes: a child with a prosthetic valve or known CHD → look at the teeth (dental caries → endocarditis risk).</div><table class="it"><tr class=""><td>Eyes (normal)</td><td>“No dysmorphic features, no <mark class="hy">pallor</mark>, jaundice, periorbital edema, xanthelasma or malar flush.”</td></tr><tr class=""><td>Mouth (normal)</td><td>“No <mark class="hy">central cyanosis</mark> (tongue), normal teeth and gums, no angular stomatitis or glossitis.”</td></tr><tr class=""><td>Abnormal → means</td><td>central cyanosis = right-to-left shunt (tetralogy, TGA) · pallor = anemia (flow murmur) · poor teeth = endocarditis risk</td></tr><tr class=""><td>Acrocyanosis</td><td>blue hands/feet only when cold in a newborn = normal (not cyanosis)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Cyanosis is real only on the tongue</span>.</div></div><div data-node="ne" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>Neck: JVP and carotids</div><div class="why">Why: the JVP shows right-sided pressure, but in a short-necked infant it is hard to see, so in infants the liver edge is the better sign of congestion. If the stem changes: an infant → say &quot;JVP is unreliable at this age; I will rely on the liver span&quot;.</div><table class="it"><tr class=""><td>Say</td><td>“I will assess the <mark class="hy">JVP</mark> at 45°: it is not raised.”</td></tr><tr class=""><td>Carotid</td><td>feel one side at a time; listen for a radiating murmur (aortic stenosis)</td></tr><tr class=""><td>Abnormal → means</td><td>raised JVP = right heart failure/fluid overload · carotid thrill = aortic stenosis</td></tr><tr class=""><td>Infant tip</td><td>JVP is unreliable → <mark class="hy">hepatomegaly</mark> is the key sign of infant heart failure</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Big child: JVP; baby: liver</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>JVP</b> jugular venous pressure</div><div><b>CHD</b> congenital heart disease</div><div><b>AVSD</b> atrioventricular septal defect</div><div><b>VSD</b> ventricular septal defect</div><div><b>PDA</b> patent ductus arteriosus</div><div><b>AS</b> aortic stenosis</div><div><b>HLHS</b> hypoplastic left heart syndrome</div><div><b>Osler nodes</b> painful finger-pad lumps (endocarditis)</div></div></div><div class="foot"><span class="k"><span class="nb">1</span> number = step order in the station</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = examiner question + model answer</span><span class="k"><b style="color:#B23B3B">red box</b> = MARKS / traps / source conflict</span><span class="k">“quotes” = say it out loud, word for word</span><span class="k">solid arrow = order to perform</span><span style="margin-left:auto">OSCE 02.1</span></div></div><div class="wrap"><div class="ban"><span class="lo">OSCE 02.2</span><div class="t">CVS examination ② — precordium (inspect, palpate, auscultate), abdomen, legs, close<small>Inspect (scars, heave, work of breathing) → palpate apex, thrills, heaves → auscultate 4 areas timing with the carotid + back + lung bases → liver/spleen → legs (edema, femorals) → cover, thank, present</small></div><div class="r">OSCE · Cardiovascular examination · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:47.8mm"><svg width="42.3mm"
+ viewBox="0.00 0.00 150.00 485.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 481)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M41.67,-457C41.67,-457 100.33,-457 100.33,-457 103.67,-457 107,-460.33 107,-463.67 107,-463.67 107,-470.33 107,-470.33 107,-473.67 103.67,-477 100.33,-477 100.33,-477 41.67,-477 41.67,-477 38.33,-477 35,-473.67 35,-470.33 35,-470.33 35,-463.67 35,-463.67 35,-460.33 38.33,-457 41.67,-457"/>
+<text text-anchor="start" x="39" y="-465.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Precordium</text>
+<path fill="none" stroke="#1e2a44" d="M41.67,-457C41.67,-457 100.33,-457 100.33,-457 103.67,-457 107,-460.33 107,-463.67 107,-463.67 107,-470.33 107,-470.33 107,-473.67 103.67,-477 100.33,-477 100.33,-477 41.67,-477 41.67,-477 38.33,-477 35,-473.67 35,-470.33 35,-470.33 35,-463.67 35,-463.67 35,-460.33 38.33,-457 41.67,-457"/>
+</g>
+<!-- ip -->
+<g id="node2" class="node">
+<title>ip</title>
+<path fill="#fff3d4" stroke="transparent" d="M25.5,-381C25.5,-381 116.5,-381 116.5,-381 122.5,-381 128.5,-387 128.5,-393 128.5,-393 128.5,-422 128.5,-422 128.5,-428 122.5,-434 116.5,-434 116.5,-434 25.5,-434 25.5,-434 19.5,-434 13.5,-428 13.5,-422 13.5,-422 13.5,-393 13.5,-393 13.5,-387 19.5,-381 25.5,-381"/>
+<text text-anchor="start" x="41.5" y="-420.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Inspect the</text>
+<text text-anchor="start" x="56.5" y="-408.7" font-family="Inter" font-size="11.00" fill="#3d2b05">chest</text>
+<text text-anchor="start" x="18" y="-389.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="31" y="-389.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="35" y="-389.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Inspect the chest</text>
+<path fill="none" stroke="#e3b84f" d="M25.5,-381C25.5,-381 116.5,-381 116.5,-381 122.5,-381 128.5,-387 128.5,-393 128.5,-393 128.5,-422 128.5,-422 128.5,-428 122.5,-434 116.5,-434 116.5,-434 25.5,-434 25.5,-434 19.5,-434 13.5,-428 13.5,-422 13.5,-422 13.5,-393 13.5,-393 13.5,-387 19.5,-381 25.5,-381"/>
+</g>
+<!-- s&#45;&gt;ip -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;ip</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M71,-456.76C71,-452.19 71,-446.37 71,-440.37"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="73.1,-440.35 71,-434.35 68.9,-440.35 73.1,-440.35"/>
+</g>
+<!-- pa -->
+<g id="node3" class="node">
+<title>pa</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-305C12,-305 130,-305 130,-305 136,-305 142,-311 142,-317 142,-317 142,-346 142,-346 142,-352 136,-358 130,-358 130,-358 12,-358 12,-358 6,-358 0,-352 0,-346 0,-346 0,-317 0,-317 0,-311 6,-305 12,-305"/>
+<text text-anchor="start" x="34.5" y="-344.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Palpate: apex,</text>
+<text text-anchor="start" x="36.5" y="-332.7" font-family="Inter" font-size="11.00" fill="#3d2b05">thrills, heave</text>
+<text text-anchor="start" x="4" y="-313.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-313.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-313.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Palpate: apex, thrills,…</text>
+<path fill="none" stroke="#e3b84f" d="M12,-305C12,-305 130,-305 130,-305 136,-305 142,-311 142,-317 142,-317 142,-346 142,-346 142,-352 136,-358 130,-358 130,-358 12,-358 12,-358 6,-358 0,-352 0,-346 0,-346 0,-317 0,-317 0,-311 6,-305 12,-305"/>
+</g>
+<!-- ip&#45;&gt;pa -->
+<g id="edge2" class="edge">
+<title>ip&#45;&gt;pa</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M71,-380.62C71,-375.41 71,-369.87 71,-364.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="73.1,-364.24 71,-358.24 68.9,-364.24 73.1,-364.24"/>
+</g>
+<!-- au -->
+<g id="node4" class="node">
+<title>au</title>
+<path fill="#ffffff" stroke="transparent" d="M14.5,-216C14.5,-216 127.5,-216 127.5,-216 133.5,-216 139.5,-222 139.5,-228 139.5,-228 139.5,-270 139.5,-270 139.5,-276 133.5,-282 127.5,-282 127.5,-282 14.5,-282 14.5,-282 8.5,-282 2.5,-276 2.5,-270 2.5,-270 2.5,-228 2.5,-228 2.5,-222 8.5,-216 14.5,-216"/>
+<text text-anchor="start" x="37" y="-270.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Auscultate 4</text>
+<text text-anchor="start" x="36.5" y="-259.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">areas + back</text>
+<text text-anchor="start" x="32" y="-243.6" font-family="Inter" font-size="8.00" fill="#5a527a">Time with the carotid</text>
+<text text-anchor="start" x="7" y="-224.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Auscultate: 4 areas,…</text>
+<text text-anchor="start" x="119" y="-224.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="123" y="-224.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M14.5,-216C14.5,-216 127.5,-216 127.5,-216 133.5,-216 139.5,-222 139.5,-228 139.5,-228 139.5,-270 139.5,-270 139.5,-276 133.5,-282 127.5,-282 127.5,-282 14.5,-282 14.5,-282 8.5,-282 2.5,-276 2.5,-270 2.5,-270 2.5,-228 2.5,-228 2.5,-222 8.5,-216 14.5,-216"/>
+</g>
+<!-- pa&#45;&gt;au -->
+<g id="edge3" class="edge">
+<title>pa&#45;&gt;au</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M71,-304.59C71,-299.32 71,-293.68 71,-288.09"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="73.1,-288.07 71,-282.07 68.9,-288.07 73.1,-288.07"/>
+</g>
+<!-- ab -->
+<g id="node5" class="node">
+<title>ab</title>
+<path fill="#fff3d4" stroke="transparent" d="M25,-140C25,-140 117,-140 117,-140 123,-140 129,-146 129,-152 129,-152 129,-181 129,-181 129,-187 123,-193 117,-193 117,-193 25,-193 25,-193 19,-193 13,-187 13,-181 13,-181 13,-152 13,-152 13,-146 19,-140 25,-140"/>
+<text text-anchor="start" x="25.5" y="-179.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Abdomen: liver +</text>
+<text text-anchor="start" x="52.5" y="-167.7" font-family="Inter" font-size="11.00" fill="#3d2b05">spleen</text>
+<text text-anchor="start" x="17" y="-148.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="30" y="-148.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="34" y="-148.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Abdomen (quick)</text>
+<path fill="none" stroke="#e3b84f" d="M25,-140C25,-140 117,-140 117,-140 123,-140 129,-146 129,-152 129,-152 129,-181 129,-181 129,-187 123,-193 117,-193 117,-193 25,-193 25,-193 19,-193 13,-187 13,-181 13,-181 13,-152 13,-152 13,-146 19,-140 25,-140"/>
+</g>
+<!-- au&#45;&gt;ab -->
+<g id="edge4" class="edge">
+<title>au&#45;&gt;ab</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M71,-215.72C71,-210.31 71,-204.71 71,-199.31"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="73.1,-199.1 71,-193.1 68.9,-199.1 73.1,-199.1"/>
+</g>
+<!-- ll -->
+<g id="node6" class="node">
+<title>ll</title>
+<path fill="#fff3d4" stroke="transparent" d="M36,-64C36,-64 106,-64 106,-64 112,-64 118,-70 118,-76 118,-76 118,-105 118,-105 118,-111 112,-117 106,-117 106,-117 36,-117 36,-117 30,-117 24,-111 24,-105 24,-105 24,-76 24,-76 24,-70 30,-64 36,-64"/>
+<text text-anchor="start" x="35.5" y="-103.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Legs: edema,</text>
+<text text-anchor="start" x="47.5" y="-91.7" font-family="Inter" font-size="11.00" fill="#3d2b05">femorals</text>
+<text text-anchor="start" x="28" y="-72.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Lower limbs</text>
+<text text-anchor="start" x="97" y="-72.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="101" y="-72.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M36,-64C36,-64 106,-64 106,-64 112,-64 118,-70 118,-76 118,-76 118,-105 118,-105 118,-111 112,-117 106,-117 106,-117 36,-117 36,-117 30,-117 24,-111 24,-105 24,-105 24,-76 24,-76 24,-70 30,-64 36,-64"/>
+</g>
+<!-- ab&#45;&gt;ll -->
+<g id="edge5" class="edge">
+<title>ab&#45;&gt;ll</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M71,-139.62C71,-134.41 71,-128.87 71,-123.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="73.1,-123.24 71,-117.24 68.9,-123.24 73.1,-123.24"/>
+</g>
+<!-- cl -->
+<g id="node7" class="node">
+<title>cl</title>
+<path fill="#e4f3e7" stroke="transparent" d="M23,0C23,0 119,0 119,0 125,0 131,-6 131,-12 131,-12 131,-29 131,-29 131,-35 125,-41 119,-41 119,-41 23,-41 23,-41 17,-41 11,-35 11,-29 11,-29 11,-12 11,-12 11,-6 17,0 23,0"/>
+<text text-anchor="start" x="28.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#16351f">Close + present</text>
+<text text-anchor="start" x="15" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑥ Close and present</text>
+<text text-anchor="start" x="110" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="114" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M23,0C23,0 119,0 119,0 125,0 131,-6 131,-12 131,-12 131,-29 131,-29 131,-35 125,-41 119,-41 119,-41 23,-41 23,-41 17,-41 11,-35 11,-29 11,-29 11,-12 11,-12 11,-6 17,0 23,0"/>
+</g>
+<!-- ll&#45;&gt;cl -->
+<g id="edge6" class="edge">
+<title>ll&#45;&gt;cl</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M71,-63.79C71,-58.39 71,-52.68 71,-47.27"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="73.1,-47.09 71,-41.09 68.9,-47.09 73.1,-47.09"/>
+</g>
+</g>
+</svg>
+</div><div data-node="ip" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Inspect the chest</div><div class="q nw">Examiner: &#x27;A midline sternotomy scar means?&#x27; <b>→ <mark class="hy">Previous open-heart surgery</mark> (left thoracotomy = PDA ligation, coarctation repair or shunt)</b></div><div class="why">Why: scars tell the surgical history, a bulge tells long-standing cardiomegaly, and recession tells pulmonary overcirculation or failure. If the stem changes: a lateral thoracotomy scar → think PDA ligation, coarctation repair or Blalock–Taussig shunt.</div><table class="it"><tr class=""><td>Say (normal)</td><td>“Normal respiratory rate, <mark class="hy">symmetrical chest movement</mark>, no subcostal recession, grunting or abdominal breathing; no pectus excavatum/carinatum; <mark class="hy">no scars</mark>; no visible pulsations.”</td></tr><tr class=""><td>Scars → means</td><td>midline sternotomy = open-heart surgery · lateral thoracotomy: left = PDA, coarctation; either side = BT shunt</td></tr><tr class=""><td>Other</td><td>precordial bulge = long-standing cardiomegaly · visible apex displaced = big heart</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Scar map: middle = open heart, side = PDA/coarct/shunt</span>.</div></div><div data-node="pa" class="nt L" data-n="2"><div class="hd"><span class="nb nw">2</span>Palpate: apex, thrills, heaves</div><div class="q nw">Examiner: &#x27;Where is the normal apex beat?&#x27; <b>→ <mark class="hy">4th intercostal space, just lateral to the midclavicular line in infants; 5th space, midclavicular line in older children</mark></b></div><div class="q nw">Examiner: &#x27;A palpable thrill means what grade?&#x27; <b>→ <mark class="hy">Grade 4/6 or more</mark> (4–6 have a thrill)</b></div><div class="why">Why: the apex shows heart size, a heave shows a pressure-loaded ventricle (left parasternal = right ventricle), and a thrill is a murmur loud enough to feel. If the stem changes: apex displaced down and out → left ventricular dilatation (big VSD/PDA shunt).</div><table class="it"><tr class=""><td>Apex</td><td>outermost, lowermost pulsation — “apex in the 5th left intercostal space, midclavicular line, normal character” (4th space in infants)</td></tr><tr class=""><td>Thrills</td><td>palm over mitral → tricuspid → pulmonary → aortic areas — “no thrills”</td></tr><tr class=""><td>Heave</td><td>heel of hand on the left sternal edge — “no parasternal heave”</td></tr><tr class=""><td>Abnormal → means</td><td>displaced apex = cardiomegaly · <mark class="hy">left parasternal heave = RV hypertrophy</mark> · thrill = murmur ≥ 4/6</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Heave = pressure, thrill = loud (4/6+)</span>.</div><div class="cf"><b>MUST KNOW</b> grades — 1–2 soft, 3 loud without thrill, 4–6 with a thrill.</div></div><div data-node="ab" class="nt L" data-n="4"><div class="hd"><span class="nb">4</span>Abdomen (quick)</div><div class="why">Why: the liver swells with right heart failure, and in infants it is the most reliable sign of heart failure; a big spleen points to endocarditis. If the stem changes: infant with sweating on feeds and tachypnea → measure the liver below the costal margin.</div><table class="it"><tr class=""><td>Do</td><td>palpate liver and spleen; ideally check for ascites (shifting dullness, fluid thrill)</td></tr><tr class=""><td>Say (normal)</td><td>“No hepatomegaly or splenomegaly.”</td></tr><tr class=""><td>Abnormal → means</td><td><mark class="hy">hepatomegaly = heart failure (key infant sign)</mark> · splenomegaly = infective endocarditis</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Liver is the baby&#x27;s JVP</span>.</div></div><div data-node="au" class="nt R" data-n="3"><div class="hd"><span class="nb nw">3</span>Auscultate: 4 areas, timing, back, lung bases</div><div class="q nw">Examiner: &#x27;Features of an innocent murmur?&#x27; <b>→ <mark class="hy">7 S: Soft (≤ 2/6), Systolic, Short, Small area, Single (normal S2), Sweet, Sensitive to position</mark> in a well child</b></div><div class="q nw">Examiner: &#x27;Pansystolic murmur at the left lower sternal edge?&#x27; <b>→ <mark class="hy">VSD</mark></b></div><div class="q nw">Examiner: &#x27;Wide fixed split S2?&#x27; <b>→ <mark class="hy">ASD</mark></b></div><div class="why">Why: you time every murmur against the carotid pulse (systolic = with the pulse), listen where each valve is heard best, then listen at the back because coarctation and PDA murmurs radiate there. If the stem changes: a murmur that varies with posture in a well 4-year-old → Still&#x27;s innocent murmur, reassure.</div><table class="it"><tr class=""><td>How</td><td>diaphragm then bell; <mark class="hy">other hand on the carotid</mark> to tell S1 from S2</td></tr><tr class=""><td>Mitral</td><td>5th ICS, midclavicular line → move to the <mark class="hy">axilla</mark> (radiation)</td></tr><tr class=""><td>Tricuspid</td><td>4th–5th ICS, left lower sternal edge</td></tr><tr class=""><td>Pulmonary / aortic</td><td>2nd ICS left / 2nd ICS right sternal edge (+ carotids for AS radiation)</td></tr><tr class=""><td>Back</td><td>between the scapulae (<mark class="hy">coarctation</mark>) and below the left scapula/infraclavicular (<mark class="hy">PDA</mark>)</td></tr><tr class=""><td>Say (normal)</td><td>“<mark class="hy">Normal S1 and S2</mark>, no added sounds, no murmurs; normal air entry at both lung bases.”</td></tr><tr class=""><td>Abnormal → means</td><td>pansystolic LLSE = VSD · continuous machinery infraclavicular = PDA · wide fixed split S2 = ASD · gallop = failure · loud P2 = pulmonary hypertension</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Innocent = 7 S: Soft, Systolic, Short, Small, Single, Sweet, Sensitive</span>.</div><div class="cf"><b>MARKS</b> when you report a murmur you must ALSO say &quot;normal S1 and S2 in the other areas&quot; — the full-marks sheet needs this line to give the mark.</div></div><div data-node="ll" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>Lower limbs</div><div class="why">Why: legs show edema (late failure in children), and comparing femoral with radial pulses completes the coarctation check. If the stem changes: a hypertensive child → BP in all four limbs; leg BP lower than arm = coarctation.</div><table class="it"><tr class=""><td>Say (normal)</td><td>“No swelling or cyanosis; <mark class="hy">femoral pulses present and equal</mark>; no pitting edema over the tibia; both legs warm.”</td></tr><tr class=""><td>Abnormal → means</td><td>pitting edema = fluid overload (late in children) · absent femorals = coarctation · cold mottled legs = low output</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Press the shin, feel the groin</span>.</div></div><div data-node="cl" class="nt R" data-n="6"><div class="hd"><span class="nb nw">6</span>Close and present</div><div class="q nw">Examiner: &#x27;Summarize your findings.&#x27; <b>→ <mark class="hy">“This is a well, alert child with normal growth and vital signs; normal pulses with no radio-femoral delay; normal apex, no thrills or heaves; normal S1 and S2 with no murmurs; no hepatomegaly. Normal cardiovascular examination.”</mark></b></div><div class="q nw">Examiner: &#x27;To complete your exam?&#x27; <b>→ <mark class="hy">Vitals with 4-limb BP and pre/post-ductal saturation, plot growth, ECG, chest X-ray, echocardiogram if a murmur is pathological</mark></b></div><div class="why">Why: closing is scored (cover, thank, wash) and a structured one-minute summary shows you understood what you found. If the stem changes: a murmur was found → describe it (timing, grade, site, radiation, character) and say &quot;I would request an echocardiogram&quot;.</div><table class="it"><tr class=""><td>Do</td><td><mark class="hy">cover the patient, thank</mark> the child and parent, <mark class="hy">wash hands</mark></td></tr><tr class=""><td>Present</td><td>age → general → pulses → precordium → heart sounds/murmur → liver → conclusion</td></tr><tr class=""><td>Describe a murmur</td><td>timing · grade /6 · site · radiation · character · posture change</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Cover, thank, wash, then present</span>.</div><div class="cf"><b>MARKS LOST</b> leaving the child uncovered or forgetting to wash hands at the end.</div></div><div class="terms"><div class="th">TERMS</div><div><b>ICS</b> intercostal space</div><div><b>LLSE</b> left lower sternal edge</div><div><b>ASD</b> atrial septal defect</div><div><b>RV</b> right ventricle</div><div><b>BT shunt</b> Blalock–Taussig shunt</div><div><b>S1, S2</b> first and second heart sounds</div><div><b>Gallop</b> extra 3rd/4th heart sound</div><div><b>P2</b> pulmonary part of the second sound</div></div></div><div class="foot"><span class="k"><span class="nb">1</span> number = step order in the station</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = examiner question + model answer</span><span class="k"><b style="color:#B23B3B">red box</b> = MARKS / traps / source conflict</span><span class="k">“quotes” = say it out loud, word for word</span><span class="k">solid arrow = order to perform</span><span style="margin-left:auto">OSCE 02.2</span></div></div></div></div><script>const ANCH=[{"h":1606.72,"a":[[26.45,26.45,1069.61,72.42],[461.3,113.98,199.92,492.17],[26.45,196.52,268.34,519.09],[26.45,722.52,268.34,641.19],[827.72,302.08,268.34,535.13],[827.72,844.08,268.34,381.27],[827.72,1232.08,268.34,300.3],[461.3,613.16,199.92,176.17]]},{"h":1908.16,"a":[[26.45,26.45,1069.61,93.89],[470.92,135.45,180.66,537.75],[26.45,206.22,268.34,466.13],[26.45,679.22,268.34,544.75],[26.45,1231.22,268.34,282.38],[827.72,375.13,268.34,711.48],[827.72,1093.13,268.34,250.47],[827.72,1350.13,268.34,486.39],[470.92,680.2,180.66,176.17]]}];</script><script>(function(){
+const S={z:1};let ready=false;
+const wraps=[...document.querySelectorAll(".wrap")];
+const root=document.getElementById("root"),sizer=document.getElementById("sizer");
+function fit(){return Math.min(1,(window.innerWidth-8)/root.offsetWidth)}
+function scale(){return fit()*S.z}
+function apply(){const s=scale();root.style.transform="scale("+s+")";sizer.style.width=root.offsetWidth*s+"px";sizer.style.height=root.offsetHeight*s+"px";if(parent!==window)parent.postMessage({ix:"zoomed",z:S.z},"*")}
+function edgeEnds(g){const t=g.querySelector("title").textContent;const i=t.indexOf("->");return[t.slice(0,i),t.slice(i+2)]}
+wraps.forEach(w=>{
+  const nodes={},kids={},inc={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const id=g.querySelector("title").textContent;nodes[id]=g;kids[id]=[];g.classList.add("ixn")});
+  const edges=[...w.querySelectorAll(".mapbox g.edge")].map(g=>{const [a,b]=edgeEnds(g);if(kids[a])kids[a].push(b);inc[b]=1;return{g,a,b}});
+  const start=Object.keys(nodes).find(id=>!inc[id])||Object.keys(nodes)[0];
+  const roots=Object.keys(nodes).filter(id=>!inc[id]);if(!roots.length)roots.push(start);
+  const st={rev:new Set(roots),open:new Set()};w._st=st;
+  const notes=[...w.querySelectorAll(".nt")];
+  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo"))go(n)})});
+  const terms=w.querySelector(".terms");if(terms){terms.querySelector(".th").addEventListener("click",()=>{if(moved)return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)})}
+  function paint(){
+    for(const id in nodes){nodes[id].classList.toggle("ixh",!st.rev.has(id));nodes[id].classList.toggle("ixc",st.rev.has(id)&&!st.open.has(id))}
+    edges.forEach(e=>e.g.classList.toggle("ixh",!st.open.has(e.a)));
+    notes.forEach(n=>n.classList.toggle("ixh",!st.open.has(n.dataset.node)));
+    if(terms)terms.classList.toggle("ixh",st.open.size===0);
+    layout(w);
+  }
+  w._paint=paint;
+  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved)return;
+    let target=null;
+    if(!st.open.has(id)){st.open.add(id);kids[id].forEach(k=>st.rev.add(k));const k0=kids[id].find(k=>nodes[k]);if(k0)target=nodes[k0]}
+    else{const ns=notes.filter(n=>n.dataset.node===id);const anyClosed=ns.some(n=>!n.classList.contains("ixo"));ns.forEach(n=>n.classList.toggle("ixo",anyClosed));if(anyClosed&&ns[0])target=ns[0]}
+    paint();if(target)go(target,target.tagName==="g")});
+  const bar=document.createElement("div");bar.className="ixbar";
+  bar.innerHTML='<span>Tap the dark box to start · tap a box again to open its notes</span><button data-a="all">Show all</button><button data-a="notes">Open all notes</button><button data-a="reset">Collapse all</button>';
+  w.insertBefore(bar,w.querySelector(".body"));
+  bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==="all"||a==="notes"){for(const id in nodes){st.rev.add(id);st.open.add(id)}if(a==="notes")notes.forEach(n=>n.classList.add("ixo"));if(terms&&a==="notes")terms.classList.add("ixo")}
+    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo")}
+    paint()});
+  paint();
+});
+function go(el,near){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=12;
+  if(near){if(r.top>=m&&r.bottom<=innerHeight-m&&r.left>=0&&r.right<=innerWidth)return;
+    scrollTo({top:scrollY+r.top-innerHeight/2+r.height/2,left:scrollX+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
+  scrollTo({top:scrollY+r.top-m,left:scrollX+r.left-Math.max(m,(innerWidth-r.width)/2),behavior:"smooth"})})}
+function layout(w){
+  const s=scale(),body=w.querySelector(".body"),mb=w.querySelector(".mapbox"),B=body.getBoundingClientRect(),pos={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const r=g.getBoundingClientRect();pos[g.querySelector("title").textContent]=((r.top+r.bottom)/2-B.top)/s});
+  const gap=7;let hL=0,hR=0;
+  ["L","R"].forEach(sd=>{let y=0;
+    [...w.querySelectorAll(".nt."+sd)].filter(n=>!n.classList.contains("ixh")).sort((a,b)=>pos[a.dataset.node]-pos[b.dataset.node]).forEach(n=>{
+      const top=Math.max(Math.max(0,pos[n.dataset.node]-18),y);n.style.top=top+"px";y=top+n.offsetHeight+gap});
+    if(sd==="L")hL=y;else hR=y});
+  const mr=mb.getBoundingClientRect();let mapBottom=(mr.bottom-B.top)/s;const left=(mr.left-B.left)/s,width=mr.width/s;
+  const t=w.querySelector(".terms");
+  if(t&&!t.classList.contains("ixh")){t.style.left=left+"px";t.style.width=width+"px";t.style.top=(mapBottom+gap)+"px";mapBottom+=gap+t.offsetHeight}
+  const cb=w.querySelector(".cbox");
+  if(cb){cb.style.left=left+"px";cb.style.width=width+"px";cb.style.top=(mapBottom+gap)+"px";const vis=[...cb.children].some(n=>!n.classList.contains("ixh"));cb.style.display=vis?"":"none";if(vis)mapBottom+=gap+cb.offsetHeight}
+  body.style.height=(Math.max(mapBottom,hL,hR)+4)+"px";
+  if(ready)ink(w);
+  apply();
+}
+let moved=false,drag=null;
+// ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
+const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg";
+let pen=false,color="yellow",list=[],live=null;
+const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
+  const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
+  const o={el,x,y,w:wd,h,svg,p:i+1,H:ANCH[i].h};el._an=o;return o}));
+function home(k){let best=null,n=0;for(const o of anch[k.p-1]||[]){const c=k.pts.filter(([x,y])=>{x=x*PW-o.x;y=y*o.H-o.y;return x>=-1&&y>=-1&&x<=o.w+1&&y<=o.h+1}).length;if(c>n){n=c;best=o}}return best}
+function nodeAt(o,k){const R=o.el.getBoundingClientRect(),s=scale(),m=k.pts[k.pts.length>>1],x=R.left+(m[0]*PW-o.x)*s,y=R.top+(m[1]*o.H-o.y)*s;
+  return [...o.el.querySelectorAll("g.node")].find(g=>{const r=g.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})}
+function ink(w){const i=wraps.indexOf(w);if(i<0)return;
+  for(const o of anch[i]){const q=o.svg.style;q.left=-o.el.clientLeft+"px";q.top=-o.el.clientTop+"px";q.width=o.el.offsetWidth+"px";q.setProperty("height",o.el.offsetHeight+"px","important");o.svg.replaceChildren()}
+  for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
+    if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
+    const e=document.createElementNS(NS,"path");
+    e.setAttribute("d",k.pts.map(([x,y],n)=>(n?"L":"M")+(x*PW-o.x).toFixed(1)+" "+(y*o.H-o.y).toFixed(1)).join("")+(k.pts.length===1?"h.5":""));
+    e.setAttribute("stroke",COL[k.c]||COL.yellow);e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
+function put(o,e){const R=o.el.getBoundingClientRect(),s=scale(),x=Math.max(0,Math.min(o.el.offsetWidth,(e.clientX-R.left)/s)),y=Math.max(0,Math.min(o.el.offsetHeight,(e.clientY-R.top)/s));
+  return[+((o.x+x)/PW).toFixed(5),+((o.y+y)/o.H).toFixed(5)]}
+document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===false)return;moved=false;
+  const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
+  if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:put(el._an,e),k:null};return}
+  drag={x:e.clientX,y:e.clientY,l:scrollX,t:scrollY,id:e.pointerId}});
+document.addEventListener("pointermove",e=>{
+  if(live){if(e.pointerId!==live.id)return;
+    if(!live.k){if(Math.hypot(e.clientX-live.x,e.clientY-live.y)<6)return;moved=true;live.k={p:live.o.p,c:color,w:+(16/(PW*scale())).toFixed(5),pts:[live.first]}}
+    const a=put(live.o,e),l=live.k.pts[live.k.pts.length-1];if(Math.hypot((a[0]-l[0])*PW,(a[1]-l[1])*live.o.H)*scale()>2){live.k.pts.push(a);ink(wraps[live.o.p-1])}return}
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
+  if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");scrollTo(drag.l-dx,drag.t-dy)});
+function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
+  drag=null;document.body.classList.remove("ixdrag")}
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(k==="escape")c="close";else if(e.ctrlKey||e.metaKey){if(k==="z")c=e.shiftKey?"redo":"undo";else if(k==="y")c="redo"}
+  if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
+addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
+  if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="setzoom"){const cx=(scrollX+innerWidth/2)/sizer.offsetWidth,cy=(scrollY+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
+ready=true;wraps.forEach(ink);
+addEventListener("resize",()=>{apply();wraps.forEach(layout)});
+document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+})();
+</script></body></html>

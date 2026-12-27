@@ -1,0 +1,971 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ch. 7 · Fluids, Electrolytes &amp; Acid–Base</title><style>
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #1F2937; width: 297mm; }
+.wrap { position: relative; padding: 7mm 7mm 4mm; }
+.ban { background: linear-gradient(90deg, #4A2A9E, #6D4BD8); color: #fff; border-radius: 3mm; padding: 3mm 4.5mm; display: flex; align-items: center; gap: 4mm; }
+.ban .lo { background: rgba(255,255,255,.18); border-radius: 2mm; padding: 1.5mm 2.5mm; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+.ban .t { font-weight: 700; font-size: 14pt; line-height: 1.15; flex: 1; } .ban .t small { display: block; font-weight: 400; font-size: 8.5pt; opacity: .9; margin-top: .6mm; }
+.ban .r { font-size: 7.4pt; opacity: .9; width: 78mm; text-align: right; }
+.body { position: relative; margin-top: 4mm; }
+.mapbox { margin: 0 auto; border: 1.2px solid #6D4BD8; border-radius: 3mm; padding: 2.5mm; background: #fff; }
+.mapbox svg { display: block; margin: 0 auto; height: auto; }
+.nt { position: absolute; width: 71mm; background: #F4F5F8; border: 1px solid #DCDFE6; border-radius: 2.4mm; padding: 1.8mm 2.2mm; }
+.cbox { position: absolute; column-count: 2; column-gap: 3mm; } .cbox .nt { position: static; width: auto; break-inside: avoid; margin-bottom: 3mm; border-top: 3px solid #3B5BB5; }
+.cbox .nt.xw { column-span: all; background: #FFFBEA; border-color: #EBD9A0; border-top-color: #C98A00; }
+.nt.L { left: 0; border-right: 3px solid #6D4BD8; } .nt.R { right: 0; border-left: 3px solid #6D4BD8; }
+.hd { font-weight: 700; color: #4A2A9E; font-size: 8.8pt; margin-bottom: 1mm; display: flex; align-items: center; gap: 1.4mm; }
+.nb { display: inline-flex; width: 5mm; height: 5mm; border-radius: 50%; align-items: center; justify-content: center; font-size: 7.6pt; border: 1.3px solid #6D4BD8; color: #6D4BD8; flex: none; position: relative; }
+.nb.bk { background: #2E9B57; border-color: #2E9B57; color: #fff; }
+.nb.sm { background: #2F6FC0; border-color: #2F6FC0; color: #fff; }
+.q.sm { background: #E4EEFB; border-left: 2.6px solid #2F6FC0; } .q.sm b { color: #1F4E8C; } .sx { display: block; color: #3B4A63; font-size: 6.9pt; margin-top: 0.4mm; }
+.nb.nw { background: #FFF3D4; }
+.q { border-radius: 1.4mm; padding: .9mm 1.6mm; margin: .7mm 0; line-height: 1.32; }
+.q.bk { background: #E3F2E6; border-left: 2.6px solid #2E9B57; } .q.nw { background: #FFF2CC; border-left: 2.6px solid #E3B12A; }
+.q b { color: #5B3CC4; } .cnt { display: none !important; } .cnt { display: inline-block; margin-left: 1mm; background: #2E9B57; color: #fff; font-size: 6.4pt; font-weight: 700; border-radius: 1.2mm; padding: 0 1mm; }
+.why { color: #374151; margin: .9mm 0; line-height: 1.34; }
+table.it { width: 100%; border-collapse: collapse; margin-top: .6mm; } table.it td { padding: .55mm .9mm; vertical-align: top; border-top: 1px solid #E2E4EA; line-height: 1.3; }
+table.it td:first-child { font-weight: 700; width: 25mm; color: #2A2A2A; } table.it tr.bk td { background: #E6F5EB; } table.it tr.bk td:first-child { box-shadow: inset 2.6px 0 0 #2E9B57; }
+.mem { margin-top: 1mm; background: #E9F7EE; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .mem b { color: #1F7A44; font-size: 6.8pt; letter-spacing: .4px; }
+.cf { margin-top: 1mm; background: #FDECEC; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .cf b { color: #B23B3B; font-size: 6.8pt; letter-spacing: .4px; }
+.terms { position: absolute; background: #FFF9EC; border: 1px dashed #E2C27A; border-radius: 2.4mm; padding: 2mm 2.6mm; columns: 2; column-gap: 4mm; font-size: 7.4pt; line-height: 1.32; }
+.terms .th { column-span: all; font-weight: 700; color: #9A6A00; font-size: 7pt; letter-spacing: .5px; margin-bottom: 1mm; } .terms b { color: #7A4F00; } .terms div { break-inside: avoid; }
+mark.hy { -webkit-box-decoration-break: clone; background: #FFE874; padding: 0 .4mm; border-radius: .6mm; color: inherit; } mark.hr { background: #E5484D; color: #fff; padding: 0 .5mm; border-radius: .6mm; }
+.chip { background: #2E9B57; color: #fff; font-weight: 700; padding: 0 1mm; border-radius: 1mm; white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.45; }
+.foot { margin-top: 3mm; font-size: 7pt; color: #4F4870; display: flex; flex-wrap: wrap; gap: 3.5mm; align-items: center; border-top: 1px solid #E3E7F0; padding-top: 1.8mm; }
+.foot .k { display: inline-flex; align-items: center; gap: 1mm; }
+@font-face{font-family:Inter;font-weight:400;font-display:block;src:url(../lib/inter-400.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:block;src:url(../lib/inter-600.woff2)}@font-face{font-family:Inter;font-weight:700;font-display:block;src:url(../lib/inter-700.woff2)}
+html,body{margin:0;background:#E9E6EF}body{width:auto;overflow-x:auto}
+#sizer{position:relative;margin:4px auto}#root{position:absolute;left:0;top:0;width:297mm;transform-origin:0 0}
+.wrap{background:#fff;margin-bottom:6mm}
+.ixh{display:none!important}g.node.ixh,g.edge.ixh{display:inline!important;visibility:hidden}
+g.ixn{cursor:pointer}g.ixc>path,g.ixc>polygon,g.ixc>ellipse{stroke:#D9B84A!important;stroke-width:1.6px!important;filter:drop-shadow(0 0 1.2px rgba(245,197,66,.55))}
+.nt .hd{cursor:pointer}.nt .hd::after{content:"▸";margin-left:auto;color:#8b7fa3;transition:transform .2s}.nt.ixo .hd::after{transform:rotate(90deg)}
+.nt:not(.ixo)>*:not(.hd){display:none}.nt:not(.ixo) .hd{margin-bottom:0}
+.terms .th{cursor:pointer}.terms:not(.ixo)>div:not(.th){display:none}.terms:not(.ixo){columns:1}
+.ixbar{display:flex;gap:3mm;align-items:center;flex-wrap:wrap;margin-top:3mm;font-size:8pt;color:#5b4a7a}
+.ixbar span{flex:1}.ixbar button{font:600 8pt Inter,sans-serif;border:1px solid #b9a8dc;background:#f4effc;color:#3d2466;border-radius:3mm;padding:1.6mm 3mm;cursor:pointer}
+body.ixdrag{cursor:grabbing;user-select:none}
+.ban,.mapbox,.cbox .nt{position:relative}.hd{position:relative}.nt .hd::after{position:absolute;right:-1mm;top:0}
+svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
+svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:none}
+body.ixpen .ban,body.ixpen .mapbox,body.ixpen .terms,body.ixpen .nt{cursor:crosshair}
+</style></head><body><div id="sizer"><div id="root"><div class="wrap"><div class="ban"><span class="lo">LO 7.1</span><div class="t">Body water, maintenance fluids and which IV fluid<small>4-2-1 rule (100-50-20 per day) · maintenance = isotonic D5NS + 20 mEq/L KCl once voiding · bolus = 0.9% saline, never dextrose</small></div><div class="r">Ch. 7 · Fluids, Electrolytes &amp; Acid–Base · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:75.5mm"><svg width="70.0mm"
+ viewBox="0.00 0.00 248.00 606.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 602)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M100.5,-568C100.5,-568 165.5,-568 165.5,-568 170.5,-568 175.5,-573 175.5,-578 175.5,-578 175.5,-588 175.5,-588 175.5,-593 170.5,-598 165.5,-598 165.5,-598 100.5,-598 100.5,-598 95.5,-598 90.5,-593 90.5,-588 90.5,-588 90.5,-578 90.5,-578 90.5,-573 95.5,-568 100.5,-568"/>
+<text text-anchor="start" x="95" y="-586.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Child needs IV</text>
+<text text-anchor="start" x="118" y="-575.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">fluids</text>
+<path fill="none" stroke="#1e2a44" d="M100.5,-568C100.5,-568 165.5,-568 165.5,-568 170.5,-568 175.5,-573 175.5,-578 175.5,-578 175.5,-588 175.5,-588 175.5,-593 170.5,-598 165.5,-598 165.5,-598 100.5,-598 100.5,-598 95.5,-598 90.5,-593 90.5,-588 90.5,-588 90.5,-578 90.5,-578 90.5,-573 95.5,-568 100.5,-568"/>
+</g>
+<!-- tb -->
+<g id="node2" class="node">
+<title>tb</title>
+<path fill="#ece7fb" stroke="transparent" d="M84,-466C84,-466 182,-466 182,-466 188,-466 194,-472 194,-478 194,-478 194,-531 194,-531 194,-537 188,-543 182,-543 182,-543 84,-543 84,-543 78,-543 72,-537 72,-531 72,-531 72,-478 72,-478 72,-472 78,-466 84,-466"/>
+<text text-anchor="start" x="101" y="-529.7" font-family="Inter" font-size="11.00" fill="#221a44">Body water:</text>
+<text text-anchor="start" x="104" y="-517.7" font-family="Inter" font-size="11.00" fill="#221a44">infant 80%</text>
+<text text-anchor="start" x="99" y="-505.7" font-family="Inter" font-size="11.00" fill="#221a44">(exam), adult</text>
+<text text-anchor="start" x="120.5" y="-493.7" font-family="Inter" font-size="11.00" fill="#221a44">60%</text>
+<text text-anchor="start" x="76" y="-474.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="89" y="-474.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="93" y="-474.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="102" y="-474.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Total body water</text>
+<path fill="none" stroke="#c9bcf3" d="M84,-466C84,-466 182,-466 182,-466 188,-466 194,-472 194,-478 194,-478 194,-531 194,-531 194,-537 188,-543 182,-543 182,-543 84,-543 84,-543 78,-543 72,-537 72,-531 72,-531 72,-478 72,-478 72,-472 78,-466 84,-466"/>
+</g>
+<!-- s&#45;&gt;tb -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;tb</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M133,-567.97C133,-562.55 133,-556.04 133,-549.28"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="135.1,-549.04 133,-543.04 130.9,-549.04 135.1,-549.04"/>
+</g>
+<!-- rg -->
+<g id="node3" class="node">
+<title>rg</title>
+<path fill="#ece7fb" stroke="transparent" d="M75,-376C75,-376 191,-376 191,-376 197,-376 203,-382 203,-388 203,-388 203,-429 203,-429 203,-435 197,-441 191,-441 191,-441 75,-441 75,-441 69,-441 63,-435 63,-429 63,-429 63,-388 63,-388 63,-382 69,-376 75,-376"/>
+<text text-anchor="start" x="89" y="-427.7" font-family="Inter" font-size="11.00" fill="#221a44">Water → sodium</text>
+<text text-anchor="start" x="101" y="-415.7" font-family="Inter" font-size="11.00" fill="#221a44">level; salt →</text>
+<text text-anchor="start" x="113" y="-403.7" font-family="Inter" font-size="11.00" fill="#221a44">volume</text>
+<text text-anchor="start" x="67" y="-384.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="80" y="-384.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="84" y="-384.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="93" y="-384.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Regulation and shifts</text>
+<path fill="none" stroke="#c9bcf3" d="M75,-376C75,-376 191,-376 191,-376 197,-376 203,-382 203,-388 203,-388 203,-429 203,-429 203,-435 197,-441 191,-441 191,-441 75,-441 75,-441 69,-441 63,-435 63,-429 63,-429 63,-388 63,-388 63,-382 69,-376 75,-376"/>
+</g>
+<!-- tb&#45;&gt;rg -->
+<g id="edge2" class="edge">
+<title>tb&#45;&gt;rg</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M133,-465.81C133,-459.68 133,-453.33 133,-447.2"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="135.1,-447.16 133,-441.16 130.9,-447.16 135.1,-447.16"/>
+</g>
+<!-- q1 -->
+<g id="node4" class="node">
+<title>q1</title>
+<path fill="#ffffff" stroke="transparent" d="M98.5,-286C98.5,-286 167.5,-286 167.5,-286 173.5,-286 179.5,-292 179.5,-298 179.5,-298 179.5,-339 179.5,-339 179.5,-345 173.5,-351 167.5,-351 167.5,-351 98.5,-351 98.5,-351 92.5,-351 86.5,-345 86.5,-339 86.5,-339 86.5,-298 86.5,-298 86.5,-292 92.5,-286 98.5,-286"/>
+<text text-anchor="start" x="95.5" y="-338.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Maintenance,</text>
+<text text-anchor="start" x="109" y="-327.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">deficit or</text>
+<text text-anchor="start" x="113.5" y="-316.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">shock?</text>
+<text text-anchor="start" x="91" y="-301.1" font-family="Inter" font-size="8.00" fill="#5a527a">Each needs a different</text>
+<text text-anchor="start" x="108" y="-292.1" font-family="Inter" font-size="8.00" fill="#5a527a">fluid and rate</text>
+<path fill="none" stroke="#6d4bd8" d="M98.5,-286C98.5,-286 167.5,-286 167.5,-286 173.5,-286 179.5,-292 179.5,-298 179.5,-298 179.5,-339 179.5,-339 179.5,-345 173.5,-351 167.5,-351 167.5,-351 98.5,-351 98.5,-351 92.5,-351 86.5,-345 86.5,-339 86.5,-339 86.5,-298 86.5,-298 86.5,-292 92.5,-286 98.5,-286"/>
+</g>
+<!-- rg&#45;&gt;q1 -->
+<g id="edge3" class="edge">
+<title>rg&#45;&gt;q1</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M133,-375.73C133,-369.75 133,-363.44 133,-357.29"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="135.1,-357.22 133,-351.22 130.9,-357.22 135.1,-357.22"/>
+</g>
+<!-- hs -->
+<g id="node5" class="node">
+<title>hs</title>
+<path fill="#e4f3e7" stroke="transparent" d="M38.5,-188C38.5,-188 139.5,-188 139.5,-188 145.5,-188 151.5,-194 151.5,-200 151.5,-200 151.5,-241 151.5,-241 151.5,-247 145.5,-253 139.5,-253 139.5,-253 38.5,-253 38.5,-253 32.5,-253 26.5,-247 26.5,-241 26.5,-241 26.5,-200 26.5,-200 26.5,-194 32.5,-188 38.5,-188"/>
+<text text-anchor="start" x="53.5" y="-239.7" font-family="Inter" font-size="11.00" fill="#16351f">Maintenance:</text>
+<text text-anchor="start" x="50" y="-227.7" font-family="Inter" font-size="11.00" fill="#16351f">Holliday–Segar</text>
+<text text-anchor="start" x="75.5" y="-215.7" font-family="Inter" font-size="11.00" fill="#16351f">4&#45;2&#45;1</text>
+<text text-anchor="start" x="31" y="-196.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="40" y="-196.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="49" y="-196.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Holliday–Segar</text>
+<text text-anchor="start" x="131" y="-196.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="135" y="-196.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M38.5,-188C38.5,-188 139.5,-188 139.5,-188 145.5,-188 151.5,-194 151.5,-200 151.5,-200 151.5,-241 151.5,-241 151.5,-247 145.5,-253 139.5,-253 139.5,-253 38.5,-253 38.5,-253 32.5,-253 26.5,-247 26.5,-241 26.5,-241 26.5,-200 26.5,-200 26.5,-194 32.5,-188 38.5,-188"/>
+</g>
+<!-- q1&#45;&gt;hs -->
+<g id="edge4" class="edge">
+<title>q1&#45;&gt;hs</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M117.5,-285.73C115.62,-281.79 113.75,-277.81 112,-274 109.74,-269.09 107.4,-263.9 105.12,-258.76"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="107.02,-257.87 102.68,-253.23 103.18,-259.57 107.02,-257.87"/>
+<text text-anchor="middle" x="138.5" y="-267.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">maintenance</text>
+</g>
+<!-- iv -->
+<g id="node7" class="node">
+<title>iv</title>
+<path fill="#ece7fb" stroke="transparent" d="M86,0C86,0 164,0 164,0 170,0 176,-6 176,-12 176,-12 176,-53 176,-53 176,-59 170,-65 164,-65 164,-65 86,-65 86,-65 80,-65 74,-59 74,-53 74,-53 74,-12 74,-12 74,-6 80,0 86,0"/>
+<text text-anchor="start" x="84" y="-51.7" font-family="Inter" font-size="11.00" fill="#221a44">Know the bags:</text>
+<text text-anchor="start" x="91" y="-39.7" font-family="Inter" font-size="11.00" fill="#221a44">NS, RL, D5W,</text>
+<text text-anchor="start" x="86" y="-27.7" font-family="Inter" font-size="11.00" fill="#221a44">½NS, ¼NS, 3%</text>
+<text text-anchor="start" x="78" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="91" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="95" y="-8.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="104" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ The IV bags</text>
+<path fill="none" stroke="#c9bcf3" d="M86,0C86,0 164,0 164,0 170,0 176,-6 176,-12 176,-12 176,-53 176,-53 176,-59 170,-65 164,-65 164,-65 86,-65 86,-65 80,-65 74,-59 74,-53 74,-53 74,-12 74,-12 74,-6 80,0 86,0"/>
+</g>
+<!-- q1&#45;&gt;iv -->
+<g id="edge7" class="edge">
+<title>q1&#45;&gt;iv</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M157.91,-285.84C159.97,-282.01 161.75,-278.03 163,-274 187.31,-195.92 185.6,-168.3 162,-90 159.96,-83.25 156.84,-76.55 153.26,-70.25"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="155.03,-69.13 150.15,-65.06 151.43,-71.29 155.03,-69.13"/>
+<text text-anchor="middle" x="210" y="-169.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">shock → bolus</text>
+</g>
+<!-- wf -->
+<g id="node6" class="node">
+<title>wf</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-90C12,-90 144,-90 144,-90 150,-90 156,-96 156,-102 156,-102 156,-143 156,-143 156,-149 150,-155 144,-155 144,-155 12,-155 12,-155 6,-155 0,-149 0,-143 0,-143 0,-102 0,-102 0,-96 6,-90 12,-90"/>
+<text text-anchor="start" x="46.5" y="-141.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Which fluid:</text>
+<text text-anchor="start" x="35" y="-129.7" font-family="Inter" font-size="11.00" fill="#3d2b05">isotonic D5NS +</text>
+<text text-anchor="start" x="68.5" y="-117.7" font-family="Inter" font-size="11.00" fill="#3d2b05">KCl</text>
+<text text-anchor="start" x="4" y="-98.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="13" y="-98.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Which maintenance fluid</text>
+<text text-anchor="start" x="135" y="-98.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="139" y="-98.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M12,-90C12,-90 144,-90 144,-90 150,-90 156,-96 156,-102 156,-102 156,-143 156,-143 156,-149 150,-155 144,-155 144,-155 12,-155 12,-155 6,-155 0,-149 0,-143 0,-143 0,-102 0,-102 0,-96 6,-90 12,-90"/>
+</g>
+<!-- hs&#45;&gt;wf -->
+<g id="edge5" class="edge">
+<title>hs&#45;&gt;wf</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M85.37,-187.8C84.39,-179.28 83.33,-169.98 82.32,-161.17"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="84.4,-160.89 81.63,-155.17 80.23,-161.37 84.4,-160.89"/>
+</g>
+<!-- wf&#45;&gt;iv -->
+<g id="edge6" class="edge">
+<title>wf&#45;&gt;iv</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M94.97,-89.73C98.3,-83.5 101.81,-76.91 105.22,-70.53"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="107.08,-71.51 108.06,-65.22 103.38,-69.53 107.08,-71.51"/>
+</g>
+</g>
+</svg>
+</div><div data-node="tb" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>Total body water</div><div class="q bk">Water content of infant vs adult? <b>→ <mark class="hy">80% vs 60%</mark></b></div><div class="q bk">Main extracellular cation? <b>→ <mark class="hy">Sodium (Na+)</mark></b><span class="cnt">×3</span></div><div class="why">Why: young infants have more water per kg, a bigger extracellular space (lost first in diarrhea), a high metabolic rate and surface area, weak urine concentration, and cannot ask for a drink, so they dry out fastest. Acute weight change is water. If the stem changes: main INTRAcellular cation → potassium.</div><table class="it"><tr class=""><td>By age</td><td>fetus ~90% · preterm ~80% · term 70–75% · ~60% by 1 y · teen/adult ~60%</td></tr><tr class=""><td>Split</td><td>2/3 inside cells (ICF), 1/3 outside (ECF: interstitial ~15% of weight, plasma ~5%); newborn ECF &gt; ICF</td></tr><tr class=""><td>Ions</td><td>ECF: sodium 135–145, chloride 98–106 · ICF: potassium ~150, phosphate + proteins</td></tr></table><div class="mem"><b>REMEMBER</b> Infants are <span class="chip">small, wet and leaky</span>: they dry out fastest.</div></div><div data-node="rg" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>Regulation and shifts</div><div class="q bk">Fluid shift into the third space is controlled by? <b>→ <mark class="hy">Osmotic and hydrostatic pressures</mark></b></div><div class="q bk">What moves fluid between compartments (into the lumen)? <b>→ <mark class="hy">Osmolality</mark></b></div><div class="q bk">What regulates sodium balance? <b>→ <mark class="hy">Renal sodium reabsorption</mark></b></div><div class="q bk">How is serum osmolality estimated? <b>→ <mark class="hy">2 × Na + glucose/18 + BUN/2.8</mark></b></div><div class="q bk">Na 125, BUN 140, glucose 108: osmolality? <b>→ <mark class="hy">306</mark> (250 + 6 + 50)</b></div><div class="why">Why: water crosses cell membranes toward the saltier side, so the sodium level reflects water balance, while the total amount of salt sets the volume. Low circulating volume releases ADH even if plasma is dilute, and pain, surgery, nausea and lung or brain disease raise ADH too, so most ill children keep free water. If the stem changes: &#x27;what regulates sodium balance&#x27; → the kidney&#x27;s sodium reabsorption.</div><table class="it"><tr class=""><td>Osmolality</td><td>normal 275–295</td></tr><tr class=""><td>Water</td><td>osmolality up → thirst + ADH → kidneys keep water</td></tr><tr class=""><td>Sodium</td><td>low volume → renin–angiotensin–aldosterone → kidneys keep Na (swap for K and H+); excess volume → natriuretic peptide</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Thirst and ADH follow osmolality, but volume wins</span>.</div><div class="cf"><b>MUST KNOW</b> volume beats osmolality: low circulating volume releases ADH even when plasma is dilute.</div></div><div data-node="iv" class="nt L" data-n="3"><div class="hd"><span class="nb bk">3</span>The IV bags</div><div class="q bk">Sodium in ¼ normal saline (0.225%)? <b>→ <mark class="hy">38 mEq/L</mark></b><span class="cnt">×3</span></div><div class="q bk">IV fluid to use with caution in end-stage renal failure? <b>→ <mark class="hy">Lactated Ringer&#x27;s</mark> (contains potassium)</b></div><div class="why">Why: a fluid&#x27;s tonicity decides where it goes: dextrose is burned, leaving free water that spreads everywhere (2/3 into cells), while isotonic saline stays outside cells (1/4 in vessels), so only isotonic fluids resuscitate. If the stem changes: hetastarch is also harmful in kidney failure (not in your notes), but the key for 354 = Ringer&#x27;s lactate.</div><table class="it"><tr class=""><td>0.9% saline (NS)</td><td>Na 154, Cl 154: shock bolus, deficit · large volumes → high-chloride acidosis</td></tr><tr class=""><td>Ringer&#x27;s lactate</td><td>Na 130 + K 4, Ca 3, lactate 28; balanced · caution in renal failure (Contains K)</td></tr><tr class=""><td>D5W</td><td>no Na = free water: <mark class="hr">never a bolus</mark> (Brain swelling)</td></tr><tr class=""><td>D5 ½NS / D5 ¼NS</td><td>77 / 38: hypotonic; slow correction of high Na</td></tr><tr class=""><td>D5NS + 20 KCl</td><td>154: standard maintenance and rehydration</td></tr><tr class=""><td>3% saline</td><td>513: seizing hyponatremia · too fast → osmotic demyelination</td></tr></table><div class="mem"><b>REMEMBER</b> Saline sodium: <span class="chip">154 full, 77 half, 38 quarter</span>.</div></div><div data-node="hs" class="nt R" data-n="4"><div class="hd"><span class="nb bk">4</span>Holliday–Segar</div><div class="q bk">Daily maintenance for a 30-kg child? <b>→ <mark class="hy">1700 mL</mark></b><span class="cnt">×4</span></div><div class="q sm">12-kg child (ward or after hernia repair): daily maintenance? <b>→ 1100 mL (1000 + 2 × 50)</b></div><div class="q sm">18-kg 6-year-old after resuscitation: hourly maintenance? <b>→ 56 mL/h (40 + 16)</b></div><div class="q sm">Calculate the fluids for a 10-kg child (recalled as &#x27;14-year-old&#x27;) with 5% dehydration. <b>→ Maintenance 1000 mL/day (100 mL/kg for first 10 kg) + deficit 500 mL (5% x 10 kg) = 1500 mL over 24 hours (about 62 mL/hour)</b><span class="sx">EXAM: no options or key recalled; the age/weight mismatch is a recall error - use the weight.</span></div><div class="why">Why: each kcal burned needs ~1 mL of water, and small children burn more per kg, so the rate per kg falls as weight rises. If the stem changes: 24 kg → 1,580 mL/day; 10 kg with 10% dehydration → 2,000 mL/24 h (deficit + maintenance).</div><table class="it"><tr class=""><td>Per day</td><td>100 mL/kg for the first 10 kg + 50 for 11–20 kg + 20 for each kg above 20 (adult max ~2,400)</td></tr><tr class=""><td>Per hour</td><td>4 / 2 / 1 mL/kg (&gt; 20 kg: weight + 40 mL/h)</td></tr><tr class=""><td>Quick values (mL/h, per day)</td><td>8 kg 32 (800) · 10 kg 40 (1,000) · 12 kg 44 (1,100) · 15 kg 50 (1,250) · 18 kg 56 (1,400) · 20 kg 60 (1,500) · 24 kg 64 (1,580) · 30 kg 70 (1,700)</td></tr><tr class=""><td>Electrolytes</td><td>Na 2–4, K 1–2, Cl 2–3 mEq/kg/day</td></tr><tr class=""><td>Adjust</td><td>more with fever, burns, losses · less with high ADH, heart or kidney failure · not for newborns &lt; 2 weeks</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">4-2-1 per hour, 100-50-20 per day</span>.</div><div class="cf"><b>MCQ TRAP</b> an old key gives 1,000 mL/day for 24 kg: wrong (1,580).</div></div><div data-node="wf" class="nt R" data-n="5"><div class="hd"><span class="nb bk">5</span>Which maintenance fluid</div><div class="q bk">5-year-old NPO after tonsillectomy: maintenance fluid? <b>→ <mark class="hy">D5 normal saline</mark></b></div><div class="q bk">18-kg child after tonsillectomy: maintenance fluid and rate? <b>→ <mark class="hy">D5 0.9% saline at 58 mL/h</mark></b><span class="cnt">×2</span></div><div class="why">Why: ill children keep free water (high ADH), so hypotonic fluid drops the sodium and can cause seizures; isotonic fluid avoids this. Dextrose stops starvation ketosis, and potassium is added only once the kidneys are working. If the stem changes: 338: 1,400 ÷ 24 = 58, the 4-2-1 rule gives 56: pick the one offered.</div><table class="it"><tr class=""><td>Contains</td><td>water, NaCl, K, 5% dextrose (stops ketosis; only ~20% of calories)</td></tr><tr class=""><td>Potassium</td><td>20 mEq/L KCl only after the child passes urine; never &gt; 1 mEq/kg/h</td></tr></table><div class="mem"><b>REMEMBER</b> Potassium: <span class="chip">No pee, no K</span>.</div><div class="cf"><b>SOURCE CONFLICT</b> course slides use D5 ¼NS; some keys D5 ½NS before surgery. Current guidance (AAP 2018, Nelson): isotonic D5NS + KCl from 28 days to 18 y. Exam: D5NS at the right rate if offered, else D5 ½NS; <mark class="hr">never D5W or ¼NS for an ill child</mark>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>TBW</b> total body water</div><div><b>ICF / ECF</b> fluid inside / outside cells</div><div><b>Osmolality</b> concentration of particles</div><div><b>ADH</b> hormone that makes the kidney keep water</div><div><b>Isotonic</b> same concentration as plasma</div><div><b>Hypotonic</b> more dilute than plasma</div><div><b>D5NS</b> 5% dextrose in 0.9% saline</div><div><b>Ringer&#x27;s lactate</b> balanced isotonic fluid</div><div><b>ICF</b> fluid inside cells</div><div><b>ECF</b> fluid outside cells</div><div><b>interstitial</b> between cells</div><div><b>plasma</b> liquid part of blood</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 7.1</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 7.2</span><div class="t">Dehydration: how severe, what type, which tests<small>Weight loss is the most accurate measure · tachycardia earliest, hypotension late · check sodium when IV fluids are needed</small></div><div class="r">Ch. 7 · Fluids, Electrolytes &amp; Acid–Base · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:112.5mm"><svg width="107.0mm"
+ viewBox="0.00 0.00 378.50 511.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 507)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M137,-462C137,-462 202,-462 202,-462 208,-462 214,-468 214,-474 214,-474 214,-491 214,-491 214,-497 208,-503 202,-503 202,-503 137,-503 137,-503 131,-503 125,-497 125,-491 125,-491 125,-474 125,-474 125,-468 131,-462 137,-462"/>
+<text text-anchor="start" x="144" y="-490.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Vomiting,</text>
+<text text-anchor="start" x="129.5" y="-479.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">diarrhea, looks</text>
+<text text-anchor="start" x="160.5" y="-468.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">dry</text>
+<path fill="none" stroke="#1e2a44" d="M137,-462C137,-462 202,-462 202,-462 208,-462 214,-468 214,-474 214,-474 214,-491 214,-491 214,-497 208,-503 202,-503 202,-503 137,-503 137,-503 131,-503 125,-497 125,-491 125,-491 125,-474 125,-474 125,-468 131,-462 137,-462"/>
+</g>
+<!-- cz -->
+<g id="node2" class="node">
+<title>cz</title>
+<path fill="#ece7fb" stroke="transparent" d="M126,-374C126,-374 213,-374 213,-374 219,-374 225,-380 225,-386 225,-386 225,-427 225,-427 225,-433 219,-439 213,-439 213,-439 126,-439 126,-439 120,-439 114,-433 114,-427 114,-427 114,-386 114,-386 114,-380 120,-374 126,-374"/>
+<text text-anchor="start" x="130.5" y="-425.7" font-family="Inter" font-size="11.00" fill="#221a44">Cause and risk</text>
+<text text-anchor="start" x="129" y="-413.7" font-family="Inter" font-size="11.00" fill="#221a44">(gastroenteritis</text>
+<text text-anchor="start" x="136.5" y="-401.7" font-family="Inter" font-size="11.00" fill="#221a44">commonest)</text>
+<text text-anchor="start" x="118.5" y="-382.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="131.5" y="-382.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="135.5" y="-382.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Causes and risk</text>
+<path fill="none" stroke="#c9bcf3" d="M126,-374C126,-374 213,-374 213,-374 219,-374 225,-380 225,-386 225,-386 225,-427 225,-427 225,-433 219,-439 213,-439 213,-439 126,-439 126,-439 120,-439 114,-433 114,-427 114,-427 114,-386 114,-386 114,-380 120,-374 126,-374"/>
+</g>
+<!-- s&#45;&gt;cz -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;cz</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M169.5,-461.67C169.5,-456.58 169.5,-450.93 169.5,-445.25"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="171.6,-445.11 169.5,-439.11 167.4,-445.11 171.6,-445.11"/>
+</g>
+<!-- sv -->
+<g id="node3" class="node">
+<title>sv</title>
+<path fill="#ffffff" stroke="transparent" d="M114.5,-286C114.5,-286 224.5,-286 224.5,-286 230.5,-286 236.5,-292 236.5,-298 236.5,-298 236.5,-339 236.5,-339 236.5,-345 230.5,-351 224.5,-351 224.5,-351 114.5,-351 114.5,-351 108.5,-351 102.5,-345 102.5,-339 102.5,-339 102.5,-298 102.5,-298 102.5,-292 108.5,-286 114.5,-286"/>
+<text text-anchor="start" x="134.5" y="-338.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">How severe?</text>
+<text text-anchor="start" x="136" y="-322.1" font-family="Inter" font-size="8.00" fill="#5a527a">Weight loss is the</text>
+<text text-anchor="start" x="142" y="-313.1" font-family="Inter" font-size="8.00" fill="#5a527a">gold standard</text>
+<text text-anchor="start" x="106.5" y="-294.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="119.5" y="-294.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="123.5" y="-294.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="132.5" y="-294.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Measuring severity</text>
+<path fill="none" stroke="#6d4bd8" d="M114.5,-286C114.5,-286 224.5,-286 224.5,-286 230.5,-286 236.5,-292 236.5,-298 236.5,-298 236.5,-339 236.5,-339 236.5,-345 230.5,-351 224.5,-351 224.5,-351 114.5,-351 114.5,-351 108.5,-351 102.5,-345 102.5,-339 102.5,-339 102.5,-298 102.5,-298 102.5,-292 108.5,-286 114.5,-286"/>
+</g>
+<!-- cz&#45;&gt;sv -->
+<g id="edge2" class="edge">
+<title>cz&#45;&gt;sv</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M169.5,-373.97C169.5,-368.47 169.5,-362.71 169.5,-357.08"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="171.6,-357.03 169.5,-351.03 167.4,-357.03 171.6,-357.03"/>
+</g>
+<!-- ml -->
+<g id="node4" class="node">
+<title>ml</title>
+<path fill="#e4f3e7" stroke="transparent" d="M12,-198C12,-198 83,-198 83,-198 89,-198 95,-204 95,-210 95,-210 95,-239 95,-239 95,-245 89,-251 83,-251 83,-251 12,-251 12,-251 6,-251 0,-245 0,-239 0,-239 0,-210 0,-210 0,-204 6,-198 12,-198"/>
+<text text-anchor="start" x="19" y="-237.7" font-family="Inter" font-size="11.00" fill="#16351f">Mild 3–5%:</text>
+<text text-anchor="start" x="16" y="-225.7" font-family="Inter" font-size="11.00" fill="#16351f">alert, thirsty</text>
+<text text-anchor="start" x="4.5" y="-206.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17.5" y="-206.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21.5" y="-206.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Mild (3–5%)</text>
+<path fill="none" stroke="#9ccfa9" d="M12,-198C12,-198 83,-198 83,-198 89,-198 95,-204 95,-210 95,-210 95,-239 95,-239 95,-245 89,-251 83,-251 83,-251 12,-251 12,-251 6,-251 0,-245 0,-239 0,-239 0,-210 0,-210 0,-204 6,-198 12,-198"/>
+</g>
+<!-- sv&#45;&gt;ml -->
+<g id="edge3" class="edge">
+<title>sv&#45;&gt;ml</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M127.51,-285.84C114.25,-275.84 99.65,-264.83 86.6,-254.98"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="87.54,-253.06 81.49,-251.13 85.01,-256.42 87.54,-253.06"/>
+</g>
+<!-- md -->
+<g id="node5" class="node">
+<title>md</title>
+<path fill="#fff3d4" stroke="transparent" d="M118,-186C118,-186 221,-186 221,-186 227,-186 233,-192 233,-198 233,-198 233,-251 233,-251 233,-257 227,-263 221,-263 221,-263 118,-263 118,-263 112,-263 106,-257 106,-251 106,-251 106,-198 106,-198 106,-192 112,-186 118,-186"/>
+<text text-anchor="start" x="126.5" y="-249.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Moderate 6–9%:</text>
+<text text-anchor="start" x="147.5" y="-237.7" font-family="Inter" font-size="11.00" fill="#3d2b05">irritable,</text>
+<text text-anchor="start" x="137.5" y="-225.7" font-family="Inter" font-size="11.00" fill="#3d2b05">sunken, fast</text>
+<text text-anchor="start" x="155" y="-213.7" font-family="Inter" font-size="11.00" fill="#3d2b05">pulse</text>
+<text text-anchor="start" x="110.5" y="-194.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="119.5" y="-194.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Moderate (6–9%)</text>
+<text text-anchor="start" x="212.5" y="-194.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="216.5" y="-194.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M118,-186C118,-186 221,-186 221,-186 227,-186 233,-192 233,-198 233,-198 233,-251 233,-251 233,-257 227,-263 221,-263 221,-263 118,-263 118,-263 112,-263 106,-257 106,-251 106,-251 106,-198 106,-198 106,-192 112,-186 118,-186"/>
+</g>
+<!-- sv&#45;&gt;md -->
+<g id="edge4" class="edge">
+<title>sv&#45;&gt;md</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M169.5,-285.84C169.5,-280.49 169.5,-274.86 169.5,-269.28"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="171.6,-269.25 169.5,-263.25 167.4,-269.25 171.6,-269.25"/>
+</g>
+<!-- sd -->
+<g id="node6" class="node">
+<title>sd</title>
+<path fill="#fbe3e1" stroke="transparent" d="M256.5,-192C256.5,-192 358.5,-192 358.5,-192 364.5,-192 370.5,-198 370.5,-204 370.5,-204 370.5,-245 370.5,-245 370.5,-251 364.5,-257 358.5,-257 358.5,-257 256.5,-257 256.5,-257 250.5,-257 244.5,-251 244.5,-245 244.5,-245 244.5,-204 244.5,-204 244.5,-198 250.5,-192 256.5,-192"/>
+<text text-anchor="start" x="270" y="-243.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Severe ≥ 10%:</text>
+<text text-anchor="start" x="283" y="-231.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">lethargic,</text>
+<text text-anchor="start" x="266.5" y="-219.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">mottled, low BP</text>
+<text text-anchor="start" x="248.5" y="-200.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="257.5" y="-200.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="266.5" y="-200.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑥ Severe (≥ 10%)</text>
+<text text-anchor="start" x="349.5" y="-200.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="353.5" y="-200.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M256.5,-192C256.5,-192 358.5,-192 358.5,-192 364.5,-192 370.5,-198 370.5,-204 370.5,-204 370.5,-245 370.5,-245 370.5,-251 364.5,-257 358.5,-257 358.5,-257 256.5,-257 256.5,-257 250.5,-257 244.5,-251 244.5,-245 244.5,-245 244.5,-204 244.5,-204 244.5,-198 250.5,-192 256.5,-192"/>
+</g>
+<!-- sv&#45;&gt;sd -->
+<g id="edge5" class="edge">
+<title>sv&#45;&gt;sd</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M216.99,-285.84C229.13,-277.74 242.27,-268.99 254.66,-260.73"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="256.09,-262.3 259.92,-257.22 253.76,-258.8 256.09,-262.3"/>
+</g>
+<!-- ty -->
+<g id="node7" class="node">
+<title>ty</title>
+<path fill="#ffffff" stroke="transparent" d="M186.5,-88C186.5,-88 290.5,-88 290.5,-88 296.5,-88 302.5,-94 302.5,-100 302.5,-100 302.5,-151 302.5,-151 302.5,-157 296.5,-163 290.5,-163 290.5,-163 186.5,-163 186.5,-163 180.5,-163 174.5,-157 174.5,-151 174.5,-151 174.5,-100 174.5,-100 174.5,-94 180.5,-88 186.5,-88"/>
+<text text-anchor="start" x="208.5" y="-150.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">What is the</text>
+<text text-anchor="start" x="215.5" y="-139.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">sodium?</text>
+<text text-anchor="start" x="190" y="-124.1" font-family="Inter" font-size="8.00" fill="#5a527a">Sodium changes how dry</text>
+<text text-anchor="start" x="222.5" y="-115.1" font-family="Inter" font-size="8.00" fill="#5a527a">he looks</text>
+<text text-anchor="start" x="178.5" y="-96.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="187.5" y="-96.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="196.5" y="-96.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑦ Type by sodium</text>
+<text text-anchor="start" x="281.5" y="-96.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="285.5" y="-96.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M186.5,-88C186.5,-88 290.5,-88 290.5,-88 296.5,-88 302.5,-94 302.5,-100 302.5,-100 302.5,-151 302.5,-151 302.5,-157 296.5,-163 290.5,-163 290.5,-163 186.5,-163 186.5,-163 180.5,-163 174.5,-157 174.5,-151 174.5,-151 174.5,-100 174.5,-100 174.5,-94 180.5,-88 186.5,-88"/>
+</g>
+<!-- md&#45;&gt;ty -->
+<g id="edge6" class="edge">
+<title>md&#45;&gt;ty</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M196.18,-186C200.33,-180.17 204.63,-174.11 208.84,-168.19"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="210.58,-169.37 212.35,-163.26 207.16,-166.94 210.58,-169.37"/>
+</g>
+<!-- sd&#45;&gt;ty -->
+<g id="edge7" class="edge">
+<title>sd&#45;&gt;ty</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M284.91,-191.74C279.5,-184.14 273.66,-175.92 267.99,-167.96"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="269.69,-166.72 264.5,-163.05 266.26,-169.15 269.69,-166.72"/>
+</g>
+<!-- tx -->
+<g id="node8" class="node">
+<title>tx</title>
+<path fill="#ece7fb" stroke="transparent" d="M200,0C200,0 277,0 277,0 283,0 289,-6 289,-12 289,-12 289,-53 289,-53 289,-59 283,-65 277,-65 277,-65 200,-65 200,-65 194,-65 188,-59 188,-53 188,-53 188,-12 188,-12 188,-6 194,0 200,0"/>
+<text text-anchor="start" x="207" y="-51.7" font-family="Inter" font-size="11.00" fill="#221a44">Tests only if</text>
+<text text-anchor="start" x="205" y="-39.7" font-family="Inter" font-size="11.00" fill="#221a44">IV, odd Na or</text>
+<text text-anchor="start" x="200.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#221a44">another cause</text>
+<text text-anchor="start" x="192.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="205.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="209.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Investigations</text>
+<path fill="none" stroke="#c9bcf3" d="M200,0C200,0 277,0 277,0 283,0 289,-6 289,-12 289,-12 289,-53 289,-53 289,-59 283,-65 277,-65 277,-65 200,-65 200,-65 194,-65 188,-59 188,-53 188,-53 188,-12 188,-12 188,-6 194,0 200,0"/>
+</g>
+<!-- ty&#45;&gt;tx -->
+<g id="edge8" class="edge">
+<title>ty&#45;&gt;tx</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M238.5,-87.75C238.5,-82.36 238.5,-76.8 238.5,-71.39"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="240.6,-71.12 238.5,-65.12 236.4,-71.12 240.6,-71.12"/>
+</g>
+</g>
+</svg>
+</div><div data-node="cz" class="nt L" data-n="1"><div class="hd"><span class="nb">1</span>Causes and risk</div><div class="why">Why: most dehydration is gastroenteritis, but the same picture comes from poor intake, the kidney (DKA, diabetes insipidus), the skin or lungs, or fluid lost into tissues, so the history looks for these. If the stem changes: a vomiting child with polyuria → DKA or DI, not gastroenteritis.</div><table class="it"><tr class=""><td>Causes</td><td>gut (gastroenteritis, pyloric stenosis, stomas) · poor intake (sick child, poor breastfeeding, neglect) · kidney (DKA, DI, diuretics, salt-wasting) · skin or lung (fever, burns, phototherapy, CF) · third space (sepsis, peritonitis)</td></tr><tr class=""><td>High risk</td><td>infants &lt; 6 m, short gut, Hirschsprung, CF, kidney impairment, diuretics, metabolic disease</td></tr><tr class=""><td>History</td><td>stools, vomits (bile? blood?), wet diapers, last void; which fluids (water or diluted formula → low Na; concentrated formula → high Na); pre-illness weight</td></tr></table><div class="mem"><b>REMEMBER</b> Causes: <span class="chip">Gut, Gulp, Kidney, Skin, Space</span>.</div></div><div data-node="sv" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>Measuring severity</div><div class="q bk">Pre-illness 8 kg, now 7.3 kg: % dehydration? <b>→ <mark class="hy">≈ 10%</mark> (0.7 ÷ 8 = 8.75%; nearest option)</b></div><div class="q bk">10-kg child now weighs 9 kg? <b>→ <mark class="hy">Severe dehydration (10%)</mark></b></div><div class="why">Why: acute weight loss is almost all water (1 kg ≈ 1 L), so a recent weight gives the most accurate estimate; signs only approximate it. If the stem changes: malnourished child → skin turgor and sunken eyes are unreliable; use urine output.</div><table class="it"><tr class=""><td>Weight</td><td>% = (pre-illness − current) ÷ pre-illness × 100 · deficit (mL) = % × 10 × weight</td></tr><tr class=""><td>IMCI (≥ 2 signs)</td><td>severe: lethargic, sunken eyes, can&#x27;t drink, very slow pinch (Plan C) · some: restless, sunken eyes, drinks eagerly, slow pinch (Plan B) · else none (Plan A)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">1 kg lost = 1 liter lost</span>.</div><div class="cf"><b>SOURCE CONFLICT</b> course: mild 3–5, moderate 6–9, severe ≥ 10%. Nelson: infants 5/10/15%, older 3/6/9%. Exam: the course scale (&#x27;infant, 15%&#x27; = severe).</div></div><div data-node="ml" class="nt L" data-n="3"><div class="hd"><span class="nb">3</span>Mild (3–5%)</div><div class="why">Why: the losses are still small, so the body compensates by thirst alone and the vital signs stay normal. If the stem changes: alert and thirsty with normal signs → Plan A oral fluids at home.</div><table class="it"><tr class=""><td>Signs</td><td>alert, thirsty; pulse, BP, fontanelle, eyes, tears, turgor normal; refill &lt; 2 s; mucosa slightly dry (Thirst is the first defense)</td></tr></table><div class="mem"><b>REMEMBER</b> Mild = <span class="chip">thirsty but otherwise fine</span>.</div></div><div data-node="tx" class="nt L" data-n="4"><div class="hd"><span class="nb">4</span>Investigations</div><div class="why">Why: a child who drinks his way back needs no tests; blood tests change management only when IV fluids are needed, the sodium may be abnormal, or another cause is suspected. If the stem changes: high creatinine after bloody diarrhea → HUS.</div><table class="it"><tr class=""><td>When</td><td>mild/moderate on oral fluids: none (Tests don&#x27;t change the plan)</td></tr><tr class=""><td>Sodium, potassium</td><td>type → fluid and speed; K low after diarrhea or vomiting, high in kidney failure, acidosis, adrenal crisis</td></tr><tr class=""><td>Gas, chloride</td><td>diarrhea: normal-gap acidosis · pyloric stenosis: low Cl, low K alkalosis</td></tr><tr class=""><td>Glucose</td><td>low in infants; high = DKA presenting as vomiting</td></tr><tr class=""><td>Urine</td><td>UTI often presents as vomiting in infants · dilute urine despite dehydration = DI · ketones + glucose = DKA</td></tr><tr class=""><td>Stool culture</td><td>only bloody, toxic, &gt; 7 days, immunocompromised, outbreaks</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Drinking child, no needles</span>.</div></div><div data-node="md" class="nt R" data-n="5"><div class="hd"><span class="nb sm">5</span>Moderate (6–9%)</div><div class="q nw">Earliest, most sensitive sign of volume loss in infants? <b>→ <mark class="hy">Tachycardia</mark> (fever and crying also raise it)</b></div><div class="q sm">6-month-old, alert, eager to drink, depressed fontanelle, sunken eyes, normal vitals: % dehydration (&lt; 5, 5, 10, 15)? <b>→ 10% (keyed)</b><span class="sx">SOURCE CONFLICT: course scale calls this moderate (6–9%), which isn&#x27;t offered; Nelson&#x27;s infant scale puts moderate at 10%. Exam: 10%.</span></div><div class="why">Why: the circulation now needs help, so the heart speeds up while BP is still held; tissues lose water, so the fontanelle and eyes sink and turgor falls. If the stem changes: deep breathing in a dry child = acidosis from diarrhea (Kussmaul).</div><table class="it"><tr class=""><td>Signs</td><td>restless, irritable; fast pulse, normal BP; dry mucosa; sunken fontanelle and eyes, fewer tears; reduced turgor; refill 2–3 s; deep breathing; little urine</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Pulse rises before pressure falls</span>.</div></div><div data-node="sd" class="nt R" data-n="6"><div class="hd"><span class="nb bk">6</span>Severe (≥ 10%)</div><div class="q bk">8-month-old, lethargic, depressed fontanelle, sunken eyes, low urine, HR 140, BP 65/30: degree? <b>→ <mark class="hy">10%</mark> (severe)</b></div><div class="q bk">Best sign supporting SEVERE dehydration? <b>→ <mark class="hy">Hypotension</mark></b></div><div class="q bk">Cause of a shrunken (sunken) fontanelle? <b>→ <mark class="hy">Dehydration</mark></b></div><div class="q sm">Vomiting/diarrhea: very dry, sunken eyes, refill 4 s, lethargic, BP 75/43 (or 55/35 with HR 180)? <b>→ Hypovolemic shock</b></div><div class="q sm">Fever, diarrhea, sunken eyes, poor feeding, low BP: single finding that most demands admission? <b>→ Capillary refill 4 seconds</b></div><div class="why">Why: compensation is failing, so BP falls, the brain is poorly perfused (lethargy) and the skin mottles; this is hypovolemic shock. If the stem changes: Nelson&#x27;s infant scale would call 373 &#x27;15%&#x27;: the exam uses the course scale (10%).</div><table class="it"><tr class=""><td>Signs</td><td>lethargic, floppy, coma; rapid weak pulse, LOW BP; parched mucosa; very sunken fontanelle and eyes, no tears; tenting skin; refill &gt; 3 s, mottled; no urine</td></tr><tr class=""><td>Trap</td><td><mark class="hr">a normal BP does not exclude severe dehydration</mark></td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Low BP = Late and severe</span>.</div></div><div data-node="ty" class="nt R" data-n="7"><div class="hd"><span class="nb bk">7</span>Type by sodium</div><div class="q bk">Most common type of dehydration? <b>→ <mark class="hy">Isonatremic</mark></b></div><div class="q bk">Most common cause of hypernatremia? <b>→ <mark class="hy">Loss of water</mark></b></div><div class="q sm">3 days of vomiting/diarrhea, lethargic, sunken eyes, weak pulses, refill 4 s: expected sodium? <b>→ Low sodium (hyponatremic)</b><span class="sx">SOURCE CONFLICT: the stored key is B (high sodium, a commenter citing Davidson). Your notes: shock-level signs (weak pulses, CRT 4 s) appear early in HYPOnatremic dehydration because water leaves the vessels, while high sodium HIDES dehydration. Exam: low sodium; be aware the recall key says high.</span></div><div class="why">Why: in high-sodium dehydration water leaves the cells to dilute the blood, so the circulation is preserved and the child LOOKS better than the loss; in low-sodium dehydration water moves into cells, so he looks worse and shocks early. Brain cells adapt to high sodium, so a fast fall floods them (cerebral edema). If the stem changes: doughy skin and a high-pitched cry → hypernatremia.</div><table class="it"><tr class=""><td>Isonatremic 130–150 (commonest)</td><td>ordinary gastroenteritis</td></tr><tr class=""><td>Hyponatremic &lt; 130</td><td>losses replaced with water, tea, juice, diluted formula; early shock, seizures; raise Na ≤ 10/24 h</td></tr><tr class=""><td>Hypernatremic &gt; 150</td><td>poor breastfeeding, profuse diarrhea + little intake, fever, concentrated formula, DI; doughy skin, high-pitched cry, irritable; correct over ≥ 48 h</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">High sodium Hides it, low sodium shows it</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Turgor</b> how fast pinched skin springs back</div><div><b>Fontanelle</b> soft spot of the skull</div><div><b>Isonatremic</b> normal sodium</div><div><b>Hypernatremic</b> high sodium</div><div><b>Hyponatremic</b> low sodium</div><div><b>Kussmaul breathing</b> deep breathing of acidosis</div><div><b>IMCI</b> WHO sick-child assessment scheme</div><div><b>DI</b> diabetes insipidus</div><div><b>third space</b> fluid trapped outside vessels and cells</div><div><b>deficit</b> fluid already lost</div><div><b>hypernatremia</b> high blood sodium</div><div><b>cerebral edema</b> brain swelling</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 7.2</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 7.3</span><div class="t">Treating dehydration: ORS, WHO plans and IV rehydration<small>Shock → 0.9% saline 20 mL/kg · mild–moderate → ORS (NG if won&#x27;t drink) · IV = deficit + maintenance + losses</small></div><div class="r">Ch. 7 · Fluids, Electrolytes &amp; Acid–Base · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:85.9mm"><svg width="80.4mm"
+ viewBox="0.00 0.00 285.00 382.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 378)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M102.17,-354C102.17,-354 189.83,-354 189.83,-354 193.17,-354 196.5,-357.33 196.5,-360.67 196.5,-360.67 196.5,-367.33 196.5,-367.33 196.5,-370.67 193.17,-374 189.83,-374 189.83,-374 102.17,-374 102.17,-374 98.83,-374 95.5,-370.67 95.5,-367.33 95.5,-367.33 95.5,-360.67 95.5,-360.67 95.5,-357.33 98.83,-354 102.17,-354"/>
+<text text-anchor="start" x="100" y="-362.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Dehydrated child</text>
+<path fill="none" stroke="#1e2a44" d="M102.17,-354C102.17,-354 189.83,-354 189.83,-354 193.17,-354 196.5,-357.33 196.5,-360.67 196.5,-360.67 196.5,-367.33 196.5,-367.33 196.5,-370.67 193.17,-374 189.83,-374 189.83,-374 102.17,-374 102.17,-374 98.83,-374 95.5,-370.67 95.5,-367.33 95.5,-367.33 95.5,-360.67 95.5,-360.67 95.5,-357.33 98.83,-354 102.17,-354"/>
+</g>
+<!-- q1 -->
+<g id="node2" class="node">
+<title>q1</title>
+<path fill="#ffffff" stroke="transparent" d="M126.67,-294C126.67,-294 165.33,-294 165.33,-294 171.17,-294 177,-299.83 177,-305.67 177,-305.67 177,-317.33 177,-317.33 177,-323.17 171.17,-329 165.33,-329 165.33,-329 126.67,-329 126.67,-329 120.83,-329 115,-323.17 115,-317.33 115,-317.33 115,-305.67 115,-305.67 115,-299.83 120.83,-294 126.67,-294"/>
+<text text-anchor="start" x="119" y="-316.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Shocked?</text>
+<text text-anchor="start" x="119" y="-300.1" font-family="Inter" font-size="8.00" fill="#5a527a">Perfusion first</text>
+<path fill="none" stroke="#6d4bd8" d="M126.67,-294C126.67,-294 165.33,-294 165.33,-294 171.17,-294 177,-299.83 177,-305.67 177,-305.67 177,-317.33 177,-317.33 177,-323.17 171.17,-329 165.33,-329 165.33,-329 126.67,-329 126.67,-329 120.83,-329 115,-323.17 115,-317.33 115,-317.33 115,-305.67 115,-305.67 115,-299.83 120.83,-294 126.67,-294"/>
+</g>
+<!-- s&#45;&gt;q1 -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;q1</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M146,-353.74C146,-348.61 146,-341.99 146,-335.57"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="148.1,-335.26 146,-329.26 143.9,-335.26 148.1,-335.26"/>
+</g>
+<!-- bo -->
+<g id="node3" class="node">
+<title>bo</title>
+<path fill="#fbe3e1" stroke="transparent" d="M35,-196C35,-196 137,-196 137,-196 143,-196 149,-202 149,-208 149,-208 149,-249 149,-249 149,-255 143,-261 137,-261 137,-261 35,-261 35,-261 29,-261 23,-255 23,-249 23,-249 23,-208 23,-208 23,-202 29,-196 35,-196"/>
+<text text-anchor="start" x="55.5" y="-247.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Bolus 0.9%</text>
+<text text-anchor="start" x="46.5" y="-235.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">saline or RL 20</text>
+<text text-anchor="start" x="43" y="-223.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">mL/kg, reassess</text>
+<text text-anchor="start" x="27" y="-204.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="40" y="-204.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="44" y="-204.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="53" y="-204.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="62" y="-204.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Bolus for shock</text>
+<path fill="none" stroke="#e3a29b" d="M35,-196C35,-196 137,-196 137,-196 143,-196 149,-202 149,-208 149,-208 149,-249 149,-249 149,-255 143,-261 137,-261 137,-261 35,-261 35,-261 29,-261 23,-255 23,-249 23,-249 23,-208 23,-208 23,-202 29,-196 35,-196"/>
+</g>
+<!-- q1&#45;&gt;bo -->
+<g id="edge2" class="edge">
+<title>q1&#45;&gt;bo</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M133.57,-293.72C127.66,-285.75 120.36,-275.88 113.26,-266.3"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="114.83,-264.89 109.57,-261.32 111.46,-267.39 114.83,-264.89"/>
+<text text-anchor="middle" x="132.5" y="-275.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">yes</text>
+</g>
+<!-- q2 -->
+<g id="node4" class="node">
+<title>q2</title>
+<path fill="#ffffff" stroke="transparent" d="M172,-201.5C172,-201.5 244,-201.5 244,-201.5 250,-201.5 256,-207.5 256,-213.5 256,-213.5 256,-243.5 256,-243.5 256,-249.5 250,-255.5 244,-255.5 244,-255.5 172,-255.5 172,-255.5 166,-255.5 160,-249.5 160,-243.5 160,-243.5 160,-213.5 160,-213.5 160,-207.5 166,-201.5 172,-201.5"/>
+<text text-anchor="start" x="167" y="-243.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Can he drink or</text>
+<text text-anchor="start" x="164" y="-232.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">keep sips down?</text>
+<text text-anchor="start" x="168.5" y="-217.1" font-family="Inter" font-size="8.00" fill="#5a527a">The gut still absorbs</text>
+<text text-anchor="start" x="199.5" y="-208.1" font-family="Inter" font-size="8.00" fill="#5a527a">ORS</text>
+<path fill="none" stroke="#6d4bd8" d="M172,-201.5C172,-201.5 244,-201.5 244,-201.5 250,-201.5 256,-207.5 256,-213.5 256,-213.5 256,-243.5 256,-243.5 256,-249.5 250,-255.5 244,-255.5 244,-255.5 172,-255.5 172,-255.5 166,-255.5 160,-249.5 160,-243.5 160,-243.5 160,-213.5 160,-213.5 160,-207.5 166,-201.5 172,-201.5"/>
+</g>
+<!-- q1&#45;&gt;q2 -->
+<g id="edge3" class="edge">
+<title>q1&#45;&gt;q2</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M158.85,-293.72C166.23,-284.07 175.74,-271.64 184.43,-260.3"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="186.11,-261.55 188.09,-255.51 182.77,-259 186.11,-261.55"/>
+<text text-anchor="middle" x="178.5" y="-275.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">no</text>
+</g>
+<!-- iv -->
+<g id="node6" class="node">
+<title>iv</title>
+<path fill="#fff3d4" stroke="transparent" d="M38,-98C38,-98 134,-98 134,-98 140,-98 146,-104 146,-110 146,-110 146,-151 146,-151 146,-157 140,-163 134,-163 134,-163 38,-163 38,-163 32,-163 26,-157 26,-151 26,-151 26,-110 26,-110 26,-104 32,-98 38,-98"/>
+<text text-anchor="start" x="56" y="-149.7" font-family="Inter" font-size="11.00" fill="#3d2b05">IV: deficit +</text>
+<text text-anchor="start" x="46.5" y="-137.7" font-family="Inter" font-size="11.00" fill="#3d2b05">maintenance +</text>
+<text text-anchor="start" x="68.5" y="-125.7" font-family="Inter" font-size="11.00" fill="#3d2b05">losses</text>
+<text text-anchor="start" x="30" y="-106.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="43" y="-106.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="47" y="-106.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="56" y="-106.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="65" y="-106.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② IV rehydration</text>
+<path fill="none" stroke="#e3b84f" d="M38,-98C38,-98 134,-98 134,-98 140,-98 146,-104 146,-110 146,-110 146,-151 146,-151 146,-157 140,-163 134,-163 134,-163 38,-163 38,-163 32,-163 26,-157 26,-151 26,-151 26,-110 26,-110 26,-104 32,-98 38,-98"/>
+</g>
+<!-- bo&#45;&gt;iv -->
+<g id="edge4" class="edge">
+<title>bo&#45;&gt;iv</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M86,-195.8C86,-187.28 86,-177.98 86,-169.17"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="88.1,-169.17 86,-163.17 83.9,-169.17 88.1,-169.17"/>
+</g>
+<!-- or -->
+<g id="node5" class="node">
+<title>or</title>
+<path fill="#e4f3e7" stroke="transparent" d="M169,-110C169,-110 265,-110 265,-110 271,-110 277,-116 277,-122 277,-122 277,-139 277,-139 277,-145 271,-151 265,-151 265,-151 169,-151 169,-151 163,-151 157,-145 157,-139 157,-139 157,-122 157,-122 157,-116 163,-110 169,-110"/>
+<text text-anchor="start" x="174" y="-137.7" font-family="Inter" font-size="11.00" fill="#16351f">ORS: Plan A or B</text>
+<text text-anchor="start" x="161" y="-118.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="170" y="-118.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Oral rehydration</text>
+<text text-anchor="start" x="256" y="-118.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="260" y="-118.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M169,-110C169,-110 265,-110 265,-110 271,-110 277,-116 277,-122 277,-122 277,-139 277,-139 277,-145 271,-151 265,-151 265,-151 169,-151 169,-151 163,-151 157,-145 157,-139 157,-139 157,-122 157,-122 157,-116 163,-110 169,-110"/>
+</g>
+<!-- q2&#45;&gt;or -->
+<g id="edge5" class="edge">
+<title>q2&#45;&gt;or</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M210.46,-201.27C211.74,-187.6 213.3,-170.93 214.58,-157.32"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="216.67,-157.47 215.14,-151.3 212.49,-157.08 216.67,-157.47"/>
+<text text-anchor="middle" x="219.5" y="-177.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">yes</text>
+</g>
+<!-- q2&#45;&gt;iv -->
+<g id="edge6" class="edge">
+<title>q2&#45;&gt;iv</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M174.66,-201.27C161.23,-190.69 145.52,-178.33 131.08,-166.98"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="132.26,-165.23 126.24,-163.17 129.66,-168.53 132.26,-165.23"/>
+<text text-anchor="middle" x="156.5" y="-177.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">no</text>
+</g>
+<!-- mo -->
+<g id="node8" class="node">
+<title>mo</title>
+<path fill="#ece7fb" stroke="transparent" d="M185.5,0C185.5,0 248.5,0 248.5,0 254.5,0 260.5,-6 260.5,-12 260.5,-12 260.5,-53 260.5,-53 260.5,-59 254.5,-65 248.5,-65 248.5,-65 185.5,-65 185.5,-65 179.5,-65 173.5,-59 173.5,-53 173.5,-53 173.5,-12 173.5,-12 173.5,-6 179.5,0 185.5,0"/>
+<text text-anchor="start" x="183.5" y="-51.7" font-family="Inter" font-size="11.00" fill="#221a44">Monitor until</text>
+<text text-anchor="start" x="179" y="-39.7" font-family="Inter" font-size="11.00" fill="#221a44">alert, drinking,</text>
+<text text-anchor="start" x="181" y="-27.7" font-family="Inter" font-size="11.00" fill="#221a44">passing urine</text>
+<text text-anchor="start" x="178" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Monitoring</text>
+<text text-anchor="start" x="240" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="244" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#c9bcf3" d="M185.5,0C185.5,0 248.5,0 248.5,0 254.5,0 260.5,-6 260.5,-12 260.5,-12 260.5,-53 260.5,-53 260.5,-59 254.5,-65 248.5,-65 248.5,-65 185.5,-65 185.5,-65 179.5,-65 173.5,-59 173.5,-53 173.5,-53 173.5,-12 173.5,-12 173.5,-6 179.5,0 185.5,0"/>
+</g>
+<!-- or&#45;&gt;mo -->
+<g id="edge8" class="edge">
+<title>or&#45;&gt;mo</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M217,-109.61C217,-98.56 217,-84.46 217,-71.39"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="219.1,-71.08 217,-65.08 214.9,-71.08 219.1,-71.08"/>
+</g>
+<!-- na -->
+<g id="node7" class="node">
+<title>na</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-6C12,-6 150,-6 150,-6 156,-6 162,-12 162,-18 162,-18 162,-47 162,-47 162,-53 156,-59 150,-59 150,-59 12,-59 12,-59 6,-59 0,-53 0,-47 0,-47 0,-18 0,-18 0,-12 6,-6 12,-6"/>
+<text text-anchor="start" x="40" y="-45.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Abnormal Na →</text>
+<text text-anchor="start" x="40" y="-33.7" font-family="Inter" font-size="11.00" fill="#3d2b05">slow correction</text>
+<text text-anchor="start" x="4" y="-14.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="13" y="-14.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ When sodium is abnormal</text>
+<text text-anchor="start" x="141" y="-14.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="145" y="-14.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M12,-6C12,-6 150,-6 150,-6 156,-6 162,-12 162,-18 162,-18 162,-47 162,-47 162,-53 156,-59 150,-59 150,-59 12,-59 12,-59 6,-59 0,-53 0,-47 0,-47 0,-18 0,-18 0,-12 6,-6 12,-6"/>
+</g>
+<!-- iv&#45;&gt;na -->
+<g id="edge7" class="edge">
+<title>iv&#45;&gt;na</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M84.35,-97.8C83.8,-87.3 83.19,-75.62 82.65,-65.12"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="84.74,-64.98 82.33,-59.1 80.55,-65.2 84.74,-64.98"/>
+<text text-anchor="middle" x="96.5" y="-79.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">Na off</text>
+</g>
+<!-- iv&#45;&gt;mo -->
+<g id="edge9" class="edge">
+<title>iv&#45;&gt;mo</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M129.26,-97.8C141.89,-88.54 155.77,-78.37 168.7,-68.9"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="170.19,-70.41 173.79,-65.17 167.71,-67.02 170.19,-70.41"/>
+</g>
+</g>
+</svg>
+</div><div data-node="bo" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>Bolus for shock</div><div class="q bk">3-year-old, 15 kg, diarrhea + vomiting, no tears, sunken eyes, HR 140, BP 85/45: immediate step? <b>→ <mark class="hy">Bolus 300 mL normal saline</mark> (20 mL/kg)</b><span class="cnt">×3</span></div><div class="q bk">25-kg child, moderate–severe dehydration: immediate action? <b>→ <mark class="hy">Bolus 500 mL normal saline</mark></b></div><div class="q bk">Moderate–severe dehydration (lethargic, dry, tachycardic): next step? <b>→ <mark class="hy">Bolus 20 mL/kg</mark></b></div><div class="q bk">7-month-old, HR 190, RR 70, diarrhea 7×/day, can hardly open his eyes: first step? <b>→ <mark class="hy">IV normal saline</mark></b></div><div class="q sm">5-month-old, 2 days severe vomiting/diarrhea, lethargic, refill 3 s, Na 149 (glucose low or normal): which fluid? <b>→ IV isotonic fluid 20 mL/kg</b><span class="sx">SOURCE CONFLICT: with glucose 2.9 one bank keys D10 ½NS. Your notes: bolus = isotonic, never dextrose; fix low glucose separately. The exam version had normal glucose (3.7) → A.</span></div><div class="why">Why: in shock the circulation must be refilled at once with isotonic fluid that stays in the vessels; one bolus replaces only about 2% of body weight, so rehydration must follow. If the stem changes: 344 has a normal BP at 3 y, so IMCI would give Plan B ORS (not in your notes), but the course key gives the bolus (vomiting + HR 140).</div><table class="it"><tr class=""><td>Fluid</td><td>isotonic only: 0.9% saline or Ringer&#x27;s lactate 20 mL/kg (10 mL/kg in heart disease) over 20–60 min, faster in decompensated shock</td></tr><tr class=""><td>Then</td><td>reassess after each, repeat as needed; check glucose (<mark class="hr">never glucose in the bolus</mark>)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Twenty, then look again</span>.</div></div><div data-node="iv" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>IV rehydration</div><div class="q bk">20 kg, 6% dehydrated: deficit? <b>→ <mark class="hy">1200 mL</mark></b><span class="cnt">×2</span></div><div class="q bk">5 kg, 10% dehydrated: total fluid requirement (24 h)? <b>→ <mark class="hy">1000 mL</mark> (deficit 500 + maintenance 500)</b></div><div class="q bk">10 kg, 9% dehydrated: fluid and rate for the first 8 h? <b>→ <mark class="hy">D5 ½NS at 85 mL/h</mark> (past key)</b><span class="cnt">×2</span></div><div class="q bk">8 kg, 9% dehydrated, 160 mL bolus given: rate for the next 8 h? <b>→ <mark class="hy">68 mL/h of ½NS</mark></b></div><div class="q sm">10 kg, 5% deficit, Na 128: IV fluid per day? <b>→ 1500 mL (deficit 500 + maintenance 1000)</b></div><div class="why">Why: the total is the deficit plus maintenance plus ongoing losses; half the deficit goes in the first 8 h because the child is driest then. In high sodium it goes evenly over ≥ 48 h to protect the brain. If the stem changes: pick by fluid type (½NS over ¼NS), not the exact decimal.</div><table class="it"><tr class=""><td>Indications</td><td>shock, high ongoing losses, can&#x27;t drink, persistent vomiting, ileus, failed ORS</td></tr><tr class=""><td>Step 1</td><td>deficit = % × 10 × weight − boluses given</td></tr><tr class=""><td>Step 2</td><td>+ 24-h maintenance (pre-illness weight)</td></tr><tr class=""><td>Step 3</td><td>iso/low Na: half the deficit in 8 h + half in 16 h, plus maintenance · high Na: evenly over ≥ 48 h</td></tr><tr class=""><td>Step 4</td><td>isotonic D5NS; KCl once voiding; add ongoing losses</td></tr></table><div class="mem"><b>REMEMBER</b> Deficit = <span class="chip">% × 10 × kg</span>; half in 8, half in 16.</div><div class="cf"><b>EXAM</b> slide: 14 kg, moderate (8%) → deficit 1,120 mL. Worked example: 18-month-old 11 → 10 kg, 10%, deficit 1,000; bolus 200; left 800; first 8 h 400/8 + 44 ≈ 94 mL/h, next 16 h ≈ 69 mL/h. Past keys use D5 ½NS; choose isotonic D5NS when offered.</div></div><div data-node="or" class="nt R" data-n="3"><div class="hd"><span class="nb bk">3</span>Oral rehydration</div><div class="q bk">Vomiting, dehydrated, but taking sips of ORS? <b>→ <mark class="hy">Continue oral rehydration</mark></b></div><div class="q bk">Characteristic of WHO ORS? <b>→ <mark class="hy">It contains glucose</mark></b></div><div class="why">Why: the gut&#x27;s sodium–glucose co-transporter still works in diarrhea: glucose pulls sodium in and water follows, so ORS needs both in roughly equal amounts. Small frequent sips beat vomiting. If the stem changes: won&#x27;t drink → ORS by NG tube is better than IV.</div><table class="it"><tr class=""><td>Current WHO ORS</td><td>Na 75, K 20, Cl 65, citrate 10, glucose 75, osmolarity 245 (less stool and vomiting)</td></tr><tr class=""><td>Original</td><td>Na 90, glucose 111, osmolarity 311 (cholera)</td></tr><tr class=""><td>Plan A (home)</td><td>ORS after each loose stool; keep feeding; zinc 10–14 days; danger signs</td></tr><tr class=""><td>Plan B (clinic)</td><td>course: mild 50, moderate 100 mL/kg over 4 h (WHO ~75); 5–10 mL every 5–10 min; if vomiting wait 10 min</td></tr><tr class=""><td>Plan C (urgent)</td><td>IV RL or NS 100 mL/kg: infant 30 mL/kg in 1 h then 70 in 5 h; older 30 in 30 min then 70 in 2½ h</td></tr><tr class=""><td>Ongoing losses</td><td>10 mL/kg per watery stool, 2 mL/kg per vomit</td></tr></table><div class="mem"><b>REMEMBER</b> New ORS: <span class="chip">75–75–245</span> (Na, glucose, osmolarity).</div><div class="cf"><b>EXAM</b> 339: &#x27;Na 75&#x27; is true only for the new ORS (the original has 90); the key = contains glucose. Juice and cola are not ORS. One dose of ondansetron (&gt; 6 m) reduces vomiting; no antidiarrheals.</div></div><div data-node="na" class="nt R" data-n="4"><div class="hd"><span class="nb sm">4</span>When sodium is abnormal</div><div class="q sm">Severe dehydration on IV fluids; seizure after 8 h; Na now 162? <b>→ Cerebral edema (sodium fell too fast)</b></div><div class="why">Why: brain cells adapt to an abnormal sodium over days, so correcting it fast is dangerous: a fast fall in high sodium swells the brain, a fast rise in chronic low sodium damages it (osmotic demyelination). If the stem changes: seizure during correction of high Na (classically D5W) = cerebral edema → slow down.</div><table class="it"><tr class=""><td>Hyponatremic</td><td>boluses, then D5NS + KCl; Na rises as ADH switches off → keep rise ≤ 10/24 h; 3% saline only for seizures or coma</td></tr><tr class=""><td>Hypernatremic</td><td>shock first (NS 20 mL/kg) → replace over ≥ 48 h (Na 158–170: 48 h; 171–183: 72 h), fall ≤ 10–12/24 h, check every 2–4 h</td></tr></table><div class="mem"><b>REMEMBER</b> Sodium: <span class="chip">10 a day, no faster</span>.</div><div class="cf"><b>MUST KNOW</b> Na falling too fast (170 → 162 in 4 h) → slow the drip and recheck.</div></div><div data-node="mo" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>Monitoring</div><div class="why">Why: fluids help until they harm, so weight, urine, perfusion, mental state and electrolytes are watched until the child drinks and pees normally. If the stem changes: new crackles, a growing liver or weight above baseline = overload.</div><table class="it"><tr class=""><td>Vitals, refill, weight</td><td>after each bolus, hourly while unstable; daily weight</td></tr><tr class=""><td>Mental state</td><td>headache, vomiting, falling consciousness, seizures = low Na or cerebral edema</td></tr><tr class=""><td>Fluid balance</td><td>urine ≥ 1 mL/kg/h (weigh diapers)</td></tr><tr class=""><td>Electrolytes + glucose</td><td>every 4–6 h (2–4 h while correcting Na)</td></tr><tr class=""><td>Gas</td><td>high-chloride acidosis from NS → switch to RL</td></tr><tr class=""><td>Done when</td><td>alert and drinking, normal HR and refill, urine back, weight near baseline</td></tr></table><div class="mem"><b>REMEMBER</b> Monitor: <span class="chip">Weigh, Wet diapers, Watch the brain</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>ORS</b> oral rehydration solution</div><div><b>Bolus</b> fast measured fluid dose</div><div><b>Deficit</b> fluid already lost</div><div><b>Maintenance</b> daily fluid need</div><div><b>Ondansetron</b> anti-vomiting drug</div><div><b>Cerebral edema</b> brain swelling</div><div><b>Osmotic demyelination</b> brain damage from too-fast sodium rise</div><div><b>RL / NS</b> Ringer&#x27;s lactate / normal saline</div><div><b>osmolarity</b> particle concentration per liter</div><div><b>isotonic</b> same strength as blood</div><div><b>ADH</b> antidiuretic hormone (keeps water)</div><div><b>D5</b> 5% dextrose</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 7.3</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 7.4</span><div class="t">Sodium and potassium disorders<small>Na problems are water problems: fast change → symptoms, fast correction → damage · K problems → arrhythmia</small></div><div class="r">Ch. 7 · Fluids, Electrolytes &amp; Acid–Base · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:121.2mm"><svg width="115.7mm"
+ viewBox="0.00 0.00 410.00 370.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 366)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M213.67,-342C213.67,-342 302.33,-342 302.33,-342 305.67,-342 309,-345.33 309,-348.67 309,-348.67 309,-355.33 309,-355.33 309,-358.67 305.67,-362 302.33,-362 302.33,-362 213.67,-362 213.67,-362 210.33,-362 207,-358.67 207,-355.33 207,-355.33 207,-348.67 207,-348.67 207,-345.33 210.33,-342 213.67,-342"/>
+<text text-anchor="start" x="211" y="-350.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Abnormal Na or K</text>
+<path fill="none" stroke="#1e2a44" d="M213.67,-342C213.67,-342 302.33,-342 302.33,-342 305.67,-342 309,-345.33 309,-348.67 309,-348.67 309,-355.33 309,-355.33 309,-358.67 305.67,-362 302.33,-362 302.33,-362 213.67,-362 213.67,-362 210.33,-362 207,-358.67 207,-355.33 207,-355.33 207,-348.67 207,-348.67 207,-345.33 210.33,-342 213.67,-342"/>
+</g>
+<!-- lo -->
+<g id="node2" class="node">
+<title>lo</title>
+<path fill="#fbe3e1" stroke="transparent" d="M12,-250C12,-250 108,-250 108,-250 114,-250 120,-256 120,-262 120,-262 120,-291 120,-291 120,-297 114,-303 108,-303 108,-303 12,-303 12,-303 6,-303 0,-297 0,-291 0,-291 0,-262 0,-262 0,-256 6,-250 12,-250"/>
+<text text-anchor="start" x="18" y="-289.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Na &lt; 135: check</text>
+<text text-anchor="start" x="22.5" y="-277.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">volume status</text>
+<text text-anchor="start" x="4" y="-258.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-258.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-258.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="30" y="-258.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="39" y="-258.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Hyponatremia</text>
+<path fill="none" stroke="#e3a29b" d="M12,-250C12,-250 108,-250 108,-250 114,-250 120,-256 120,-262 120,-262 120,-291 120,-291 120,-297 114,-303 108,-303 108,-303 12,-303 12,-303 6,-303 0,-297 0,-291 0,-291 0,-262 0,-262 0,-256 6,-250 12,-250"/>
+</g>
+<!-- s&#45;&gt;lo -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;lo</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M224.74,-341.95C197.55,-334.21 158.3,-322.25 125,-309 122.3,-307.93 119.56,-306.79 116.8,-305.61"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="117.48,-303.61 111.14,-303.13 115.8,-307.46 117.48,-303.61"/>
+<text text-anchor="middle" x="197" y="-323.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">Na low</text>
+</g>
+<!-- hi -->
+<g id="node4" class="node">
+<title>hi</title>
+<path fill="#fff3d4" stroke="transparent" d="M143,-250C143,-250 243,-250 243,-250 249,-250 255,-256 255,-262 255,-262 255,-291 255,-291 255,-297 249,-303 243,-303 243,-303 143,-303 143,-303 137,-303 131,-297 131,-291 131,-291 131,-262 131,-262 131,-256 137,-250 143,-250"/>
+<text text-anchor="start" x="153.5" y="-289.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Na &gt; 145: free&#45;</text>
+<text text-anchor="start" x="156.5" y="-277.7" font-family="Inter" font-size="11.00" fill="#3d2b05">water loss, DI</text>
+<text text-anchor="start" x="135" y="-258.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="144" y="-258.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="153" y="-258.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Hypernatremia</text>
+<text text-anchor="start" x="234" y="-258.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="238" y="-258.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M143,-250C143,-250 243,-250 243,-250 249,-250 255,-256 255,-262 255,-262 255,-291 255,-291 255,-297 249,-303 243,-303 243,-303 143,-303 143,-303 137,-303 131,-297 131,-291 131,-291 131,-262 131,-262 131,-256 137,-250 143,-250"/>
+</g>
+<!-- s&#45;&gt;hi -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;hi</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M250.03,-341.99C242.42,-333.38 230.52,-319.93 219.56,-307.53"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="221.12,-306.13 215.57,-303.03 217.98,-308.91 221.12,-306.13"/>
+<text text-anchor="middle" x="254" y="-323.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">Na high</text>
+</g>
+<!-- lk -->
+<g id="node5" class="node">
+<title>lk</title>
+<path fill="#fff3d4" stroke="transparent" d="M278,-244C278,-244 370,-244 370,-244 376,-244 382,-250 382,-256 382,-256 382,-297 382,-297 382,-303 376,-309 370,-309 370,-309 278,-309 278,-309 272,-309 266,-303 266,-297 266,-297 266,-256 266,-256 266,-250 272,-244 278,-244"/>
+<text text-anchor="start" x="303.5" y="-295.7" font-family="Inter" font-size="11.00" fill="#3d2b05">K &lt; 3.5:</text>
+<text text-anchor="start" x="280" y="-283.7" font-family="Inter" font-size="11.00" fill="#3d2b05">weakness, ileus,</text>
+<text text-anchor="start" x="301" y="-271.7" font-family="Inter" font-size="11.00" fill="#3d2b05">U waves</text>
+<text text-anchor="start" x="270" y="-252.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="279" y="-252.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="288" y="-252.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Hypokalemia</text>
+<text text-anchor="start" x="361" y="-252.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="365" y="-252.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M278,-244C278,-244 370,-244 370,-244 376,-244 382,-250 382,-256 382,-256 382,-297 382,-297 382,-303 376,-309 370,-309 370,-309 278,-309 278,-309 272,-309 266,-303 266,-297 266,-297 266,-256 266,-256 266,-250 272,-244 278,-244"/>
+</g>
+<!-- s&#45;&gt;lk -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;lk</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M266.09,-341.99C272.54,-334.81 282.01,-324.26 291.44,-313.76"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="293.02,-315.14 295.47,-309.27 289.9,-312.33 293.02,-315.14"/>
+<text text-anchor="middle" x="294.5" y="-323.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">K low</text>
+</g>
+<!-- hk -->
+<g id="node6" class="node">
+<title>hk</title>
+<path fill="#fbe3e1" stroke="transparent" d="M299,-167C299,-167 385,-167 385,-167 391,-167 397,-173 397,-179 397,-179 397,-220 397,-220 397,-226 391,-232 385,-232 385,-232 299,-232 299,-232 293,-232 287,-226 287,-220 287,-220 287,-179 287,-179 287,-173 293,-167 299,-167"/>
+<text text-anchor="start" x="300.5" y="-218.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">K &gt; 5.5: peaked</text>
+<text text-anchor="start" x="309.5" y="-206.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">T → calcium</text>
+<text text-anchor="start" x="331" y="-194.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">first</text>
+<text text-anchor="start" x="291" y="-175.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="300" y="-175.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑥ Hyperkalemia</text>
+<text text-anchor="start" x="376" y="-175.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="380" y="-175.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M299,-167C299,-167 385,-167 385,-167 391,-167 397,-173 397,-179 397,-179 397,-220 397,-220 397,-226 391,-232 385,-232 385,-232 299,-232 299,-232 293,-232 287,-226 287,-220 287,-220 287,-179 287,-179 287,-173 293,-167 299,-167"/>
+</g>
+<!-- s&#45;&gt;hk -->
+<g id="edge5" class="edge">
+<title>s&#45;&gt;hk</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M309.27,-348.46C337.38,-344.13 370.07,-333.64 388,-309 405,-285.64 399.43,-270.53 388,-244 387,-241.67 385.8,-239.41 384.46,-237.22"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="386.18,-236.02 381.07,-232.25 382.71,-238.39 386.18,-236.02"/>
+<text text-anchor="middle" x="388.5" y="-323.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">K high</text>
+</g>
+<!-- sz -->
+<g id="node3" class="node">
+<title>sz</title>
+<path fill="#fbe3e1" stroke="transparent" d="M119,-90C119,-90 243,-90 243,-90 249,-90 255,-96 255,-102 255,-102 255,-143 255,-143 255,-149 249,-155 243,-155 243,-155 119,-155 119,-155 113,-155 107,-149 107,-143 107,-143 107,-102 107,-102 107,-96 113,-90 119,-90"/>
+<text text-anchor="start" x="138" y="-141.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Seizure or coma</text>
+<text text-anchor="start" x="137" y="-129.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">→ 3% saline 4–6</text>
+<text text-anchor="start" x="164.5" y="-117.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">mL/kg</text>
+<text text-anchor="start" x="111" y="-98.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="124" y="-98.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="128" y="-98.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="137" y="-98.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Treating hyponatremia</text>
+<path fill="none" stroke="#e3a29b" d="M119,-90C119,-90 243,-90 243,-90 249,-90 255,-96 255,-102 255,-102 255,-143 255,-143 255,-149 249,-155 243,-155 243,-155 119,-155 119,-155 113,-155 107,-149 107,-143 107,-143 107,-102 107,-102 107,-96 113,-90 119,-90"/>
+</g>
+<!-- lo&#45;&gt;sz -->
+<g id="edge2" class="edge">
+<title>lo&#45;&gt;sz</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M80.53,-249.72C100.16,-225.05 129.95,-187.63 152,-159.93"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="153.66,-161.22 155.75,-155.22 150.37,-158.61 153.66,-161.22"/>
+<text text-anchor="middle" x="172" y="-197.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">symptomatic</text>
+</g>
+<!-- al -->
+<g id="node7" class="node">
+<title>al</title>
+<path fill="#ece7fb" stroke="transparent" d="M174,0C174,0 292,0 292,0 298,0 304,-6 304,-12 304,-12 304,-53 304,-53 304,-59 298,-65 292,-65 292,-65 174,-65 174,-65 168,-65 162,-59 162,-53 162,-53 162,-12 162,-12 162,-6 168,0 174,0"/>
+<text text-anchor="start" x="200.5" y="-51.7" font-family="Inter" font-size="11.00" fill="#221a44">Aldosterone</text>
+<text text-anchor="start" x="196.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#221a44">patterns: CAH</text>
+<text text-anchor="start" x="218.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#221a44">crisis</text>
+<text text-anchor="start" x="166" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="179" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="183" y="-8.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="192" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Aldosterone patterns</text>
+<path fill="none" stroke="#c9bcf3" d="M174,0C174,0 292,0 292,0 298,0 304,-6 304,-12 304,-12 304,-53 304,-53 304,-59 298,-65 292,-65 292,-65 174,-65 174,-65 168,-65 162,-59 162,-53 162,-53 162,-12 162,-12 162,-6 168,0 174,0"/>
+</g>
+<!-- sz&#45;&gt;al -->
+<g id="edge6" class="edge">
+<title>sz&#45;&gt;al</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M199.77,-89.73C203.46,-83.5 207.35,-76.91 211.12,-70.53"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="213.01,-71.46 214.25,-65.22 209.39,-69.32 213.01,-71.46"/>
+</g>
+<!-- hk&#45;&gt;al -->
+<g id="edge7" class="edge">
+<title>hk&#45;&gt;al</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M320.98,-166.69C302.81,-139.18 276.54,-99.4 257.43,-70.48"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="259.01,-69.06 253.95,-65.22 255.51,-71.38 259.01,-69.06"/>
+<text text-anchor="middle" x="334" y="-120.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">low Na too</text>
+</g>
+</g>
+</svg>
+</div><div data-node="lo" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>Hyponatremia</div><div class="q bk">Hyponatremia treated with fluid restriction? <b>→ <mark class="hy">Nephrotic syndrome</mark> (edematous)</b></div><div class="q sm">11-year-old, 2 days vomiting/diarrhea, lethargic, RBS 8.9 mmol/L, Na 124? <b>→ Hyponatremia</b><span class="sx">CLINICAL REASONING: glucose 8.9 is too low for DKA or HHS.</span></div><div class="why">Why: low sodium usually means too much water for the salt, so the cause is sorted by volume status and urine sodium: dry with low urine Na = gut loss; dry with high urine Na = kidney or adrenal loss; normal volume = SIADH or water intoxication; swollen = water excess. If the stem changes: high glucose (DKA) lowers the measured Na falsely (−1.6 per 100 mg/dL).</div><table class="it"><tr class=""><td>Dry, urine Na &lt; 20</td><td>diarrhea or vomiting replaced with water → isotonic saline</td></tr><tr class=""><td>Dry, urine Na &gt; 20</td><td>diuretics, salt-wasting adrenal disease, cerebral salt wasting</td></tr><tr class=""><td>Normal volume</td><td>water intoxication · SIADH (meningitis, pneumonia, bronchiolitis, after surgery) or hypothyroidism → fluid restriction</td></tr><tr class=""><td>Swollen</td><td>nephrotic, heart failure, cirrhosis, kidney failure → water restriction</td></tr><tr class=""><td>Features</td><td>nausea, headache, lethargy; severe or fast → seizures, coma, apnea</td></tr></table><div class="mem"><b>REMEMBER</b> Low sodium: ask <span class="chip">Dry, Normal or Swollen?</span></div><div class="cf"><b>EXAM</b> 346: hypothyroidism is treated with thyroxine; psychogenic polydipsia also needs water restriction, but the key = nephrotic. Urine Na HIGH in SIADH; urine VERY dilute in DI.</div></div><div data-node="sz" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>Treating hyponatremia</div><div class="q bk">Seizure with Na 112: immediate treatment? <b>→ <mark class="hy">6 mL/kg of 3% saline</mark></b></div><div class="q bk">20 kg, Na 117 (target 135): sodium deficit? <b>→ <mark class="hy">216 mEq</mark> (18 × 0.6 × 20)</b></div><div class="why">Why: a seizure from low sodium is brain swelling, so only raising the sodium stops it (it often resists diazepam); 1 mL/kg of 3% saline raises Na about 1. A fast rise in chronic hyponatremia damages the brain days later. If the stem changes: infant on water or diluted formula with a seizure resistant to diazepam → check Na → 3% saline.</div><table class="it"><tr class=""><td>Seizure or coma</td><td>3% saline 4–6 mL/kg</td></tr><tr class=""><td>No symptoms</td><td>treat by volume status; no 3% saline</td></tr><tr class=""><td>Limit</td><td>rise ≤ ~10/24 h (Osmotic demyelination: dysarthria, dysphagia, quadriparesis)</td></tr><tr class=""><td>Na deficit</td><td>(target − actual) × 0.6 × weight</td></tr></table><div class="mem"><b>REMEMBER</b> Seizing low Na: <span class="chip">3% at 4–6 per kg</span>.</div></div><div data-node="al" class="nt L" data-n="3"><div class="hd"><span class="nb sm">3</span>Aldosterone patterns</div><div class="q sm">24-hour-old, ambiguous genitalia, high 17-OHP, Na 128, K 6.8, low HCO3 and glucose? <b>→ 21-hydroxylase deficiency</b></div><div class="q sm">Baby with CAH (21-hydroxylase): low glucose, low Na, high K (± acidosis). Next step? <b>→ IV hydrocortisone + isotonic normal saline</b></div><div class="why">Why: aldosterone keeps sodium and excretes potassium and acid, so without it sodium falls and potassium and acid rise; with too much, the reverse. If the stem changes: 2-week-old boy, vomiting, shock, Na 122, K 7.2, acidosis → salt-wasting CAH (adrenal crisis).</div><table class="it"><tr class=""><td>Low aldosterone</td><td>salt-wasting CAH, Addison, type 4 RTA → low Na, HIGH K, acidosis, dry</td></tr><tr class=""><td>High aldosterone</td><td>high-normal Na, low K, alkalosis, high BP</td></tr><tr class=""><td>Adrenal crisis</td><td>0.9% saline boluses, glucose, treat K, IV hydrocortisone after blood for 17-OHP</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">No aldosterone: salt goes, potassium and acid stay</span>.</div></div><div data-node="hi" class="nt R" data-n="4"><div class="hd"><span class="nb bk">4</span>Hypernatremia</div><div class="q bk">Na 170 → 162 after 4 h of IV fluids: next? <b>→ <mark class="hy">Decrease the infusion rate and recheck in 4 h</mark></b></div><div class="q sm">9-year-old after brain surgery: polyuria, thirst, shock, Na 177, urine SG 1.003, no ketones? <b>→ Diabetes insipidus (central)</b></div><div class="q sm">Polyuria, polydipsia, dilute urine; no change with water deprivation but urine concentrates after vasopressin: long-term drug? <b>→ Desmopressin (central DI)</b></div><div class="why">Why: high sodium means water lost or salt gained; diabetes insipidus is the one cause where the urine stays dilute despite thirst. Correction is slow because the adapted brain swells if water rushes in. If the stem changes: 10-day-old boy, polyuria, Na 160, urine osmolality 200 → nephrogenic DI.</div><table class="it"><tr class=""><td>Causes</td><td>gastroenteritis with poor intake; ineffective breastfeeding (&gt; 10% weight loss); concentrated formula, salt poisoning; DI</td></tr><tr class=""><td>DI</td><td>central (responds to desmopressin) vs nephrogenic (often X-linked boys; no response)</td></tr><tr class=""><td>Features</td><td>high-pitched cry, doughy skin, irritable, stiff, seizures</td></tr><tr class=""><td>Treat</td><td>shock first, then slow free water (Idiogenic osmoles: the brain has adapted)</td></tr><tr class=""><td>Free-water deficit</td><td>≈ 4 mL/kg × weight × (Na − target)</td></tr><tr class=""><td>Trap</td><td><mark class="hr">D5W at a fast rate</mark></td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Dilute urine + high sodium = DI</span>.</div></div><div data-node="lk" class="nt R" data-n="5"><div class="hd"><span class="nb bk">5</span>Hypokalemia</div><div class="q bk">5 days diarrhea + vomiting, now distension, dilated bowel with air–fluid levels: electrolyte? <b>→ <mark class="hy">Hypokalemia</mark></b></div><div class="q bk">Most serious consequence of potassium imbalance? <b>→ <mark class="hy">Cardiac arrhythmias</mark></b></div><div class="q sm">Repeated diarrhea causes? <b>→ Metabolic acidosis with hypokalemia</b></div><div class="why">Why: 98% of potassium is inside cells, and insulin, beta-agonists and alkalosis push it in, so it falls with losses and with these shifts; low K weakens muscle (including gut muscle, causing ileus) and disturbs the heart. If the stem changes: DKA → expect K to fall when insulin starts.</div><table class="it"><tr class=""><td>Causes</td><td>diarrhea (with acidosis), vomiting or pyloric stenosis (with alkalosis), RTA, DKA, diuretics, Bartter/Gitelman, insulin, albuterol</td></tr><tr class=""><td>Features</td><td>weakness, paralysis, ileus, arrhythmia · ECG: flat T, ST depression, U waves</td></tr><tr class=""><td>Treat</td><td>oral if possible; IV 0.5–1 mEq/kg over 1 h on a monitor (<mark class="hr">never a push</mark>); fix low magnesium</td></tr></table><div class="mem"><b>REMEMBER</b> Low K: <span class="chip">Weak, Bloated, U waves</span>.</div></div><div data-node="hk" class="nt R" data-n="6"><div class="hd"><span class="nb bk">6</span>Hyperkalemia</div><div class="q bk">Renal failure, missed dialysis 2 days, K 7: ECG? <b>→ <mark class="hy">Peaked T waves</mark></b><span class="cnt">×3</span></div><div class="why">Why: high potassium makes the heart unstable, so calcium goes first to protect it (it doesn&#x27;t lower K), then K is shifted into cells, then removed from the body. A hemolyzed heel-prick sample is the commonest false high. If the stem changes: dialysis patient with K 7.5 → calcium gluconate and dialysis.</div><table class="it"><tr class=""><td>False</td><td>hemolyzed sample (commonest): repeat if well and ECG normal</td></tr><tr class=""><td>True causes</td><td>kidney failure, low aldosterone (CAH, Addison), K-sparing drugs, shift out (acidosis, tumor lysis, rhabdomyolysis)</td></tr><tr class=""><td>ECG</td><td>5.5–6.5 peaked T · 6.5–8 long PR, lost P, wide QRS · &gt; 8 sine wave → VF</td></tr><tr class=""><td>Treat</td><td>calcium gluconate 10% 1 mL/kg over 3–5 min · insulin 0.1 U/kg + glucose 0.5 g/kg, albuterol, bicarbonate if acidotic · resin, furosemide, dialysis</td></tr></table><div class="mem"><b>REMEMBER</b> High K = <span class="chip">C BIG K Die</span>: Calcium, Beta-agonist/Bicarbonate, Insulin + Glucose, Kayexalate, Dialysis.</div><div class="cf"><b>MUST KNOW</b> calcium does NOT lower potassium: it protects the heart while the other steps work.</div></div><div class="terms"><div class="th">TERMS</div><div><b>SIADH</b> too much ADH: water kept</div><div><b>Hyperkalemia</b> high potassium</div><div><b>Hypokalemia</b> low potassium</div><div><b>U wave</b> small wave after T in low K</div><div><b>Peaked T wave</b> tall tented T in high K</div><div><b>Desmopressin</b> synthetic ADH</div><div><b>Kayexalate</b> potassium-binding resin</div><div><b>DI</b> diabetes insipidus: can&#x27;t concentrate urine</div><div><b>osmolality</b> concentration of dissolved particles</div><div><b>isotonic</b> same strength as blood</div><div><b>aldosterone</b> salt-keeping hormone</div><div><b>deficit</b> fluid already lost</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 7.4</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 7.5a</span><div class="t">Acid–base 1: reading the gas and metabolic acidosis<small>ROME: Respiratory Opposite, Metabolic Equal · anion gap = Na − (Cl + HCO3), normal 8–12</small></div><div class="r">Ch. 7 · Fluids, Electrolytes &amp; Acid–Base · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:71.8mm"><svg width="66.3mm"
+ viewBox="0.00 0.00 235.00 502.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 498)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M101.5,-464C101.5,-464 154.5,-464 154.5,-464 159.5,-464 164.5,-469 164.5,-474 164.5,-474 164.5,-484 164.5,-484 164.5,-489 159.5,-494 154.5,-494 154.5,-494 101.5,-494 101.5,-494 96.5,-494 91.5,-489 91.5,-484 91.5,-484 91.5,-474 91.5,-474 91.5,-469 96.5,-464 101.5,-464"/>
+<text text-anchor="start" x="96" y="-482.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Blood gas in</text>
+<text text-anchor="start" x="114.5" y="-471.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">hand</text>
+<path fill="none" stroke="#1e2a44" d="M101.5,-464C101.5,-464 154.5,-464 154.5,-464 159.5,-464 164.5,-469 164.5,-474 164.5,-474 164.5,-484 164.5,-484 164.5,-489 159.5,-494 154.5,-494 154.5,-494 101.5,-494 101.5,-494 96.5,-494 91.5,-489 91.5,-484 91.5,-484 91.5,-474 91.5,-474 91.5,-469 96.5,-464 101.5,-464"/>
+</g>
+<!-- ph -->
+<g id="node2" class="node">
+<title>ph</title>
+<path fill="#ece7fb" stroke="transparent" d="M42,-374C42,-374 116,-374 116,-374 122,-374 128,-380 128,-386 128,-386 128,-427 128,-427 128,-433 122,-439 116,-439 116,-439 42,-439 42,-439 36,-439 30,-433 30,-427 30,-427 30,-386 30,-386 30,-380 36,-374 42,-374"/>
+<text text-anchor="start" x="48.5" y="-425.7" font-family="Inter" font-size="11.00" fill="#221a44">Physiology:</text>
+<text text-anchor="start" x="40.5" y="-413.7" font-family="Inter" font-size="11.00" fill="#221a44">buffers, lungs,</text>
+<text text-anchor="start" x="58.5" y="-401.7" font-family="Inter" font-size="11.00" fill="#221a44">kidneys</text>
+<text text-anchor="start" x="34" y="-382.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="47" y="-382.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="51" y="-382.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="60" y="-382.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Physiology</text>
+<path fill="none" stroke="#c9bcf3" d="M42,-374C42,-374 116,-374 116,-374 122,-374 128,-380 128,-386 128,-386 128,-427 128,-427 128,-433 122,-439 116,-439 116,-439 42,-439 42,-439 36,-439 30,-433 30,-427 30,-427 30,-386 30,-386 30,-380 36,-374 42,-374"/>
+</g>
+<!-- s&#45;&gt;ph -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;ph</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M118.08,-463.73C114.16,-458.09 109.46,-451.32 104.69,-444.46"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="106.19,-442.95 101.05,-439.22 102.75,-445.34 106.19,-442.95"/>
+</g>
+<!-- q1 -->
+<g id="node3" class="node">
+<title>q1</title>
+<path fill="#ffffff" stroke="transparent" d="M80.5,-263C80.5,-263 143.5,-263 143.5,-263 149.5,-263 155.5,-269 155.5,-275 155.5,-275 155.5,-337 155.5,-337 155.5,-343 149.5,-349 143.5,-349 143.5,-349 80.5,-349 80.5,-349 74.5,-349 68.5,-343 68.5,-337 68.5,-337 68.5,-275 68.5,-275 68.5,-269 74.5,-263 80.5,-263"/>
+<text text-anchor="start" x="73" y="-337.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">pH, then which</text>
+<text text-anchor="start" x="77.5" y="-326.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">value moved</text>
+<text text-anchor="start" x="98.5" y="-315.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">first?</text>
+<text text-anchor="start" x="73.5" y="-299.6" font-family="Inter" font-size="8.00" fill="#5a527a">Compensation never</text>
+<text text-anchor="start" x="91.5" y="-290.6" font-family="Inter" font-size="8.00" fill="#5a527a">overshoots</text>
+<text text-anchor="start" x="76" y="-271.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="89" y="-271.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="93" y="-271.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Six steps</text>
+<path fill="none" stroke="#6d4bd8" d="M80.5,-263C80.5,-263 143.5,-263 143.5,-263 149.5,-263 155.5,-269 155.5,-275 155.5,-275 155.5,-337 155.5,-337 155.5,-343 149.5,-349 143.5,-349 143.5,-349 80.5,-349 80.5,-349 74.5,-349 68.5,-343 68.5,-337 68.5,-337 68.5,-275 68.5,-275 68.5,-269 74.5,-263 80.5,-263"/>
+</g>
+<!-- s&#45;&gt;q1 -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;q1</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M130.24,-463.96C131.31,-456.56 132.47,-447.31 133,-439 134.84,-410.17 137.37,-402.56 133,-374 132.04,-367.73 130.6,-361.23 128.92,-354.87"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="130.94,-354.29 127.31,-349.07 126.89,-355.42 130.94,-354.29"/>
+</g>
+<!-- ph&#45;&gt;q1 -->
+<g id="edge2" class="edge">
+<title>ph&#45;&gt;q1</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M89.62,-373.79C91.64,-367.76 93.8,-361.33 95.94,-354.93"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="97.99,-355.43 97.9,-349.07 94.01,-354.09 97.99,-355.43"/>
+</g>
+<!-- ma -->
+<g id="node4" class="node">
+<title>ma</title>
+<path fill="#fbe3e1" stroke="transparent" d="M58.5,-165C58.5,-165 165.5,-165 165.5,-165 171.5,-165 177.5,-171 177.5,-177 177.5,-177 177.5,-218 177.5,-218 177.5,-224 171.5,-230 165.5,-230 165.5,-230 58.5,-230 58.5,-230 52.5,-230 46.5,-224 46.5,-218 46.5,-218 46.5,-177 46.5,-177 46.5,-171 52.5,-165 58.5,-165"/>
+<text text-anchor="start" x="82.5" y="-216.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Low HCO3:</text>
+<text text-anchor="start" x="86.5" y="-204.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">metabolic</text>
+<text text-anchor="start" x="90.5" y="-192.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">acidosis</text>
+<text text-anchor="start" x="51" y="-173.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="60" y="-173.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Metabolic acidosis</text>
+<text text-anchor="start" x="157" y="-173.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="161" y="-173.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M58.5,-165C58.5,-165 165.5,-165 165.5,-165 171.5,-165 177.5,-171 177.5,-177 177.5,-177 177.5,-218 177.5,-218 177.5,-224 171.5,-230 165.5,-230 165.5,-230 58.5,-230 58.5,-230 52.5,-230 46.5,-224 46.5,-218 46.5,-218 46.5,-177 46.5,-177 46.5,-171 52.5,-165 58.5,-165"/>
+</g>
+<!-- q1&#45;&gt;ma -->
+<g id="edge4" class="edge">
+<title>q1&#45;&gt;ma</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M112,-262.91C112,-254.11 112,-244.89 112,-236.26"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="114.1,-236.1 112,-230.1 109.9,-236.1 114.1,-236.1"/>
+<text text-anchor="middle" x="148.5" y="-244.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">low pH, low HCO3</text>
+</g>
+<!-- ag -->
+<g id="node5" class="node">
+<title>ag</title>
+<path fill="#ffffff" stroke="transparent" d="M76,-86C76,-86 148,-86 148,-86 154,-86 160,-92 160,-98 160,-98 160,-128 160,-128 160,-134 154,-140 148,-140 148,-140 76,-140 76,-140 70,-140 64,-134 64,-128 64,-128 64,-98 64,-98 64,-92 70,-86 76,-86"/>
+<text text-anchor="start" x="72" y="-128.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Anion gap high</text>
+<text text-anchor="start" x="83" y="-117.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">or normal?</text>
+<text text-anchor="start" x="68" y="-101.6" font-family="Inter" font-size="8.00" fill="#5a527a">Splits added acid from</text>
+<text text-anchor="start" x="81.5" y="-92.6" font-family="Inter" font-size="8.00" fill="#5a527a">lost bicarbonate</text>
+<path fill="none" stroke="#6d4bd8" d="M76,-86C76,-86 148,-86 148,-86 154,-86 160,-92 160,-98 160,-98 160,-128 160,-128 160,-134 154,-140 148,-140 148,-140 76,-140 76,-140 70,-140 64,-134 64,-128 64,-128 64,-98 64,-98 64,-92 70,-86 76,-86"/>
+</g>
+<!-- ma&#45;&gt;ag -->
+<g id="edge5" class="edge">
+<title>ma&#45;&gt;ag</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M112,-164.84C112,-158.7 112,-152.27 112,-146.12"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="114.1,-146.09 112,-140.09 109.9,-146.09 114.1,-146.09"/>
+</g>
+<!-- hg -->
+<g id="node6" class="node">
+<title>hg</title>
+<path fill="#fbe3e1" stroke="transparent" d="M12,0C12,0 94,0 94,0 100,0 106,-6 106,-12 106,-12 106,-41 106,-41 106,-47 100,-53 94,-53 94,-53 12,-53 12,-53 6,-53 0,-47 0,-41 0,-41 0,-12 0,-12 0,-6 6,0 12,0"/>
+<text text-anchor="start" x="27.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">High gap:</text>
+<text text-anchor="start" x="25" y="-27.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">MUDPILES</text>
+<text text-anchor="start" x="4" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ High anion gap</text>
+<text text-anchor="start" x="85" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="89" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M12,0C12,0 94,0 94,0 100,0 106,-6 106,-12 106,-12 106,-41 106,-41 106,-47 100,-53 94,-53 94,-53 12,-53 12,-53 6,-53 0,-47 0,-41 0,-41 0,-12 0,-12 0,-6 6,0 12,0"/>
+</g>
+<!-- ag&#45;&gt;hg -->
+<g id="edge6" class="edge">
+<title>ag&#45;&gt;hg</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M93.66,-85.73C87.55,-76.98 80.69,-67.16 74.37,-58.11"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="76.09,-56.89 70.93,-53.18 72.64,-59.3 76.09,-56.89"/>
+<text text-anchor="middle" x="94.5" y="-67.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">high</text>
+</g>
+<!-- ng -->
+<g id="node7" class="node">
+<title>ng</title>
+<path fill="#fff3d4" stroke="transparent" d="M129,0C129,0 215,0 215,0 221,0 227,-6 227,-12 227,-12 227,-41 227,-41 227,-47 221,-53 215,-53 215,-53 129,-53 129,-53 123,-53 117,-47 117,-41 117,-41 117,-12 117,-12 117,-6 123,0 129,0"/>
+<text text-anchor="start" x="140" y="-39.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Normal gap:</text>
+<text text-anchor="start" x="136.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#3d2b05">diarrhea, RTA</text>
+<text text-anchor="start" x="121" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="134" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="138" y="-8.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="147" y="-8.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="156" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Normal gap</text>
+<path fill="none" stroke="#e3b84f" d="M129,0C129,0 215,0 215,0 221,0 227,-6 227,-12 227,-12 227,-41 227,-41 227,-47 221,-53 215,-53 215,-53 129,-53 129,-53 123,-53 117,-47 117,-41 117,-41 117,-12 117,-12 117,-6 123,0 129,0"/>
+</g>
+<!-- ag&#45;&gt;ng -->
+<g id="edge7" class="edge">
+<title>ag&#45;&gt;ng</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M130.66,-85.73C136.87,-76.98 143.84,-67.16 150.26,-58.11"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="152.01,-59.29 153.77,-53.18 148.58,-56.85 152.01,-59.29"/>
+<text text-anchor="middle" x="157" y="-67.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">normal</text>
+</g>
+</g>
+</svg>
+</div><div data-node="ph" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>Physiology</div><div class="q bk">Most important buffer at physiological pH? <b>→ <mark class="hy">Bicarbonate</mark></b><span class="cnt">×3</span></div><div class="q bk">Protein rich in which amino acid buffers best at physiological pH? <b>→ <mark class="hy">Histidine</mark></b></div><div class="why">Why: bicarbonate wins because the lungs control CO2 and the kidneys control HCO3 separately, so both ends of the buffer can be adjusted. Buffers act in seconds, lungs in minutes (compensating metabolic problems), kidneys over hours to days (compensating respiratory problems). If the stem changes: buffer inside red cells → hemoglobin (histidine).</div><table class="it"><tr class=""><td>pH</td><td>7.35–7.45 = 6.1 + log [HCO3 ÷ (0.03 × PaCO2)] (Henderson–Hasselbalch: ratio 20 : 1)</td></tr><tr class=""><td>Acids</td><td>volatile (CO2, lungs) and fixed (kidneys only; 2–3 mEq/kg/day in children)</td></tr><tr class=""><td>Other buffers</td><td>hemoglobin (histidine), phosphate (inside cells and urine)</td></tr><tr class=""><td>Normal</td><td>PaCO2 35–45 · HCO3 22–26 · base excess −2 to +2 · anion gap 8–12 · lactate &lt; 2</td></tr><tr class=""><td>Venous gas</td><td>fine for pH, CO2, HCO3 (pH ~0.03–0.05 lower, PCO2 ~5 higher), not oxygen</td></tr></table><div class="mem"><b>REMEMBER</b> Buffer speed: <span class="chip">Seconds, Minutes, Days</span>: buffers, lungs, kidneys.</div></div><div data-node="q1" class="nt L" data-n="2"><div class="hd"><span class="nb">2</span>Six steps</div><div class="why">Why: compensation never fully corrects, so the side of 7.40 the pH sits on shows the primary process; a value outside the expected compensation means a second disorder. If the stem changes: pH 7.40 with PaCO2 20 and HCO3 12 is NOT normal: two disorders cancel out.</div><table class="it"><tr class=""><td>1</td><td>pH: acidemia, alkalemia or normal</td></tr><tr class=""><td>2</td><td>primary: low HCO3 = metabolic acidosis · high PaCO2 = respiratory acidosis · high HCO3 = metabolic alkalosis · low PaCO2 = respiratory alkalosis</td></tr><tr class=""><td>3</td><td>compensation outside expected → second disorder</td></tr><tr class=""><td>4–5</td><td>metabolic acidosis → anion gap → if high, delta ratio</td></tr><tr class=""><td>6</td><td>clinical fit (urine Cl, urine pH)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">ROME</span>: Respiratory Opposite, Metabolic Equal (pH and the culprit value move together in metabolic).</div></div><div data-node="ng" class="nt L" data-n="3"><div class="hd"><span class="nb bk">3</span>Normal gap</div><div class="q bk">Cause of normal-anion-gap metabolic acidosis? <b>→ <mark class="hy">Diarrhea</mark></b></div><div class="q bk">8-month-old, vomiting and watery diarrhea, alert: pH 7.22, PCO2 25, HCO3 10, Na 141, Cl 120. Cause? <b>→ <mark class="hy">Gastrointestinal bicarbonate loss</mark> (gap 11)</b><span class="cnt">×2</span></div><div class="q sm">Newborn with low pH, hypokalemia, urine pH 6.5? <b>→ Distal (type 1) RTA</b></div><div class="why">Why: bicarbonate lost from the gut or kidney is replaced by chloride, so the gap stays normal (hyperchloremic acidosis). The urine anion gap tells gut from kidney: a working kidney excretes acid as ammonium chloride, making it negative. If the stem changes: &#x27;DKA-like&#x27; child with LOW K and NORMAL gap and urine pH &gt; 5.5 → distal RTA (oral alkali).</div><table class="it"><tr class=""><td>Causes</td><td>diarrhea (commonest), fistulas, RTA, acetazolamide, low aldosterone, lots of 0.9% saline</td></tr><tr class=""><td>Urine anion gap</td><td>Na + K − Cl: negative in diarrhea · positive in distal RTA</td></tr><tr class=""><td>RTA 1 (distal)</td><td>can&#x27;t secrete H+; low K; urine pH &gt; 5.5; stones, nephrocalcinosis, FTT</td></tr><tr class=""><td>RTA 2 (proximal)</td><td>can&#x27;t reclaim HCO3; low K; urine pH &lt; 5.5; Fanconi, cystinosis</td></tr><tr class=""><td>RTA 4</td><td>low aldosterone effect; HIGH K; urine pH &lt; 5.5; CAH, obstruction</td></tr></table><div class="mem"><b>REMEMBER</b> Urine anion gap: <span class="chip">neGUTive</span> = gut loss.</div><div class="cf"><b>CLINICAL REASONING</b> RTA 4 is the only one with HIGH potassium.</div></div><div data-node="ma" class="nt R" data-n="4"><div class="hd"><span class="nb bk">4</span>Metabolic acidosis</div><div class="q bk">pH 7.1, PCO2 16, HCO3 5 (comatose / diabetic girl)? <b>→ <mark class="hy">Metabolic acidosis</mark></b><span class="cnt">×4</span></div><div class="q bk">3-month-old, feeding poorly, BP 51/32: pH 7.12, CO2 30.8, HCO3 5.8, BE −29.3? <b>→ <mark class="hy">Metabolic acidosis</mark> (CO2 above Winter&#x27;s 16.7 → also respiratory acidosis: tiring)</b></div><div class="q bk">3-day-old, pH 6.90, PCO2 15, HCO3 5? <b>→ <mark class="hy">Severe metabolic acidosis</mark></b></div><div class="q bk">3-day-old breastfed, lethargic, fast breathing, pH 6.9, HCO3 5, normal glucose? <b>→ <mark class="hy">Organic acidemia</mark> (e.g., propionic acidemia)</b><span class="cnt">×2</span></div><div class="q bk">ESRD, missed dialysis: gas showing metabolic acidosis? <b>→ <mark class="hy">pH 7.3, CO2 35, HCO3 17</mark></b></div><div class="q bk">Unwell diabetic: pH 7.38, pCO2 20, HCO3 17? <b>→ <mark class="hy">Compensated metabolic acidosis</mark> (best option)</b></div><div class="why">Why: acid gained or bicarbonate lost lowers HCO3; the lungs blow off CO2 (deep Kussmaul breathing) to compensate. Hydrogen moves into cells in exchange for potassium, so K rises, then falls as acidosis corrects. If the stem changes: sick newborn after starting feeds with severe acidosis and normal glucose → inborn error (organic acidemia).</div><table class="it"><tr class=""><td>Commonest</td><td>commonest acid–base disorder in sick children; diarrhea commonest cause</td></tr><tr class=""><td>Effects</td><td>Kussmaul breathing, weak heart below pH ~7.20, arrhythmia, lethargy, poor growth if chronic, HIGH K</td></tr><tr class=""><td>Treat the cause</td><td>boluses + oxygen (lactic), rehydration (diarrhea), fluids + insulin (DKA; <mark class="hr">no routine bicarbonate</mark>) · bicarbonate only for RTA or CKD (oral), salicylate, high K with acidosis</td></tr></table><div class="mem"><b>REMEMBER</b> Acid in, <span class="chip">potassium out</span>.</div><div class="cf"><b>MCQ TRAP</b> 425: Winter&#x27;s predicts PaCO2 ~33; 20 is lower, so strictly metabolic acidosis + respiratory alkalosis. Among the options, &#x27;compensated metabolic acidosis&#x27; fits best.</div></div><div data-node="hg" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>High anion gap</div><div class="why">Why: an added acid brings an unmeasured anion (lactate, ketones, toxins), which widens the gap; lost bicarbonate is replaced by chloride, which keeps the gap normal. If the stem changes: salicylate → high-gap acidosis plus respiratory alkalosis (tinnitus, fast breathing).</div><table class="it"><tr class=""><td>MUDPILES</td><td>Methanol, Uremia, DKA, Propylene glycol, Iron/Inborn errors, Lactate, Ethylene glycol, Salicylates</td></tr><tr class=""><td>Clues</td><td>DKA (high glucose) · starvation (normal or low glucose) · lactate (shock, hypoxia, severe anemia) · organic acidemias (common in Saudi Arabia: sick newborn after feeds, high ammonia)</td></tr><tr class=""><td>Gap</td><td>Na − (Cl + HCO3); add 2.5 × (4.5 − albumin) if albumin low (Low albumin hides a gap)</td></tr><tr class=""><td>Gap without K first</td><td>normal 8–12 (slides 8–16; 12–16 with K): calculate without K; if that value is not offered, add K (e.g., 22 → 25)</td></tr><tr class=""><td>Delta ratio</td><td>(AG − 12) ÷ (24 − HCO3): &lt; 0.4 normal gap · 0.4–1 mixed · 1–2 pure high gap · &gt; 2 + metabolic alkalosis</td></tr></table><div class="mem"><b>REMEMBER</b> High gap = <span class="chip">MUDPILES</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Anion gap</b> unmeasured anions: Na − (Cl + HCO3)</div><div><b>Buffer</b> chemical that soaks up acid</div><div><b>Base excess</b> negative = metabolic acidosis</div><div><b>RTA</b> renal tubular acidosis</div><div><b>Organic acidemia</b> inborn error causing acid build-up</div><div><b>Hyperchloremic</b> high chloride</div><div><b>Winter&#x27;s formula</b> expected CO2 in metabolic acidosis</div><div><b>Kussmaul breathing</b> deep breathing of acidosis</div><div><b>anion</b> negative ion</div><div><b>aldosterone</b> salt-keeping hormone</div><div><b>hypokalemia</b> low potassium</div><div><b>Kussmaul</b> deep sighing breathing</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 7.5a</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 7.5b</span><div class="t">Acid–base 2: alkalosis, respiratory disorders and mixed gases<small>Winter&#x27;s PaCO2 = 1.5 × HCO3 + 8 ± 2 · outside the expected range → a second disorder</small></div><div class="r">Ch. 7 · Fluids, Electrolytes &amp; Acid–Base · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:59.1mm"><svg width="53.6mm"
+ viewBox="0.00 0.00 189.50 426.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 422)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M77.5,-366C77.5,-366 139.5,-366 139.5,-366 145.5,-366 151.5,-372 151.5,-378 151.5,-378 151.5,-406 151.5,-406 151.5,-412 145.5,-418 139.5,-418 139.5,-418 77.5,-418 77.5,-418 71.5,-418 65.5,-412 65.5,-406 65.5,-406 65.5,-378 65.5,-378 65.5,-372 71.5,-366 77.5,-366"/>
+<text text-anchor="start" x="71" y="-406.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Not metabolic</text>
+<text text-anchor="start" x="77.5" y="-395.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">acidosis, or</text>
+<text text-anchor="start" x="69.5" y="-384.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">numbers don&#39;t</text>
+<text text-anchor="start" x="102.5" y="-373.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">fit</text>
+<path fill="none" stroke="#1e2a44" d="M77.5,-366C77.5,-366 139.5,-366 139.5,-366 145.5,-366 151.5,-372 151.5,-378 151.5,-378 151.5,-406 151.5,-406 151.5,-412 145.5,-418 139.5,-418 139.5,-418 77.5,-418 77.5,-418 71.5,-418 65.5,-412 65.5,-406 65.5,-406 65.5,-378 65.5,-378 65.5,-372 71.5,-366 77.5,-366"/>
+</g>
+<!-- mk -->
+<g id="node2" class="node">
+<title>mk</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-276C12,-276 121,-276 121,-276 127,-276 133,-282 133,-288 133,-288 133,-329 133,-329 133,-335 127,-341 121,-341 121,-341 12,-341 12,-341 6,-341 0,-335 0,-329 0,-329 0,-288 0,-288 0,-282 6,-276 12,-276"/>
+<text text-anchor="start" x="35.5" y="-327.7" font-family="Inter" font-size="11.00" fill="#3d2b05">High HCO3:</text>
+<text text-anchor="start" x="41" y="-315.7" font-family="Inter" font-size="11.00" fill="#3d2b05">metabolic</text>
+<text text-anchor="start" x="44" y="-303.7" font-family="Inter" font-size="11.00" fill="#3d2b05">alkalosis</text>
+<text text-anchor="start" x="4.5" y="-284.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17.5" y="-284.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21.5" y="-284.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="30.5" y="-284.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Metabolic alkalosis</text>
+<path fill="none" stroke="#e3b84f" d="M12,-276C12,-276 121,-276 121,-276 127,-276 133,-282 133,-288 133,-288 133,-329 133,-329 133,-335 127,-341 121,-341 121,-341 12,-341 12,-341 6,-341 0,-335 0,-329 0,-329 0,-288 0,-288 0,-282 6,-276 12,-276"/>
+</g>
+<!-- s&#45;&gt;mk -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;mk</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M95.44,-365.66C92.32,-359.6 88.92,-353.01 85.59,-346.54"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="87.43,-345.52 82.81,-341.15 83.69,-347.45 87.43,-345.52"/>
+</g>
+<!-- rs -->
+<g id="node3" class="node">
+<title>rs</title>
+<path fill="#fbe3e1" stroke="transparent" d="M47.5,-198C47.5,-198 169.5,-198 169.5,-198 175.5,-198 181.5,-204 181.5,-210 181.5,-210 181.5,-239 181.5,-239 181.5,-245 175.5,-251 169.5,-251 169.5,-251 47.5,-251 47.5,-251 41.5,-251 35.5,-245 35.5,-239 35.5,-239 35.5,-210 35.5,-210 35.5,-204 41.5,-198 47.5,-198"/>
+<text text-anchor="start" x="67" y="-237.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">PaCO2 primary:</text>
+<text text-anchor="start" x="79.5" y="-225.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">respiratory</text>
+<text text-anchor="start" x="39.5" y="-206.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="48.5" y="-206.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Respiratory disorders</text>
+<text text-anchor="start" x="160.5" y="-206.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="164.5" y="-206.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M47.5,-198C47.5,-198 169.5,-198 169.5,-198 175.5,-198 181.5,-204 181.5,-210 181.5,-210 181.5,-239 181.5,-239 181.5,-245 175.5,-251 169.5,-251 169.5,-251 47.5,-251 47.5,-251 41.5,-251 35.5,-245 35.5,-239 35.5,-239 35.5,-210 35.5,-210 35.5,-204 41.5,-198 47.5,-198"/>
+</g>
+<!-- s&#45;&gt;rs -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;rs</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M127.23,-365.75C131.83,-358.18 136.12,-349.59 138.5,-341 146.21,-313.16 146.15,-303.86 138.5,-276 136.68,-269.37 133.74,-262.74 130.4,-256.56"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="132.03,-255.19 127.23,-251.02 128.39,-257.27 132.03,-255.19"/>
+</g>
+<!-- mk&#45;&gt;rs -->
+<g id="edge2" class="edge">
+<title>mk&#45;&gt;rs</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M82.86,-275.56C86.03,-269.36 89.36,-262.88 92.52,-256.7"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="94.5,-257.44 95.37,-251.14 90.76,-255.52 94.5,-257.44"/>
+</g>
+<!-- q1 -->
+<g id="node4" class="node">
+<title>q1</title>
+<path fill="#ffffff" stroke="transparent" d="M47.5,-98C47.5,-98 169.5,-98 169.5,-98 175.5,-98 181.5,-104 181.5,-110 181.5,-110 181.5,-161 181.5,-161 181.5,-167 175.5,-173 169.5,-173 169.5,-173 47.5,-173 47.5,-173 41.5,-173 35.5,-167 35.5,-161 35.5,-161 35.5,-110 35.5,-110 35.5,-104 41.5,-98 47.5,-98"/>
+<text text-anchor="start" x="61.5" y="-160.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Compensation as</text>
+<text text-anchor="start" x="80" y="-149.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">expected?</text>
+<text text-anchor="start" x="72" y="-134.1" font-family="Inter" font-size="8.00" fill="#5a527a">If not, there are two</text>
+<text text-anchor="start" x="90" y="-125.1" font-family="Inter" font-size="8.00" fill="#5a527a">disorders</text>
+<text text-anchor="start" x="39.5" y="-106.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Expected compensation</text>
+<text text-anchor="start" x="160.5" y="-106.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="164.5" y="-106.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M47.5,-98C47.5,-98 169.5,-98 169.5,-98 175.5,-98 181.5,-104 181.5,-110 181.5,-110 181.5,-161 181.5,-161 181.5,-167 175.5,-173 169.5,-173 169.5,-173 47.5,-173 47.5,-173 41.5,-173 35.5,-167 35.5,-161 35.5,-161 35.5,-110 35.5,-110 35.5,-104 41.5,-98 47.5,-98"/>
+</g>
+<!-- rs&#45;&gt;q1 -->
+<g id="edge4" class="edge">
+<title>rs&#45;&gt;q1</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M108.5,-197.87C108.5,-192.08 108.5,-185.78 108.5,-179.49"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="110.6,-179.23 108.5,-173.23 106.4,-179.23 110.6,-179.23"/>
+</g>
+<!-- cp -->
+<g id="node5" class="node">
+<title>cp</title>
+<path fill="#ece7fb" stroke="transparent" d="M55,0C55,0 162,0 162,0 168,0 174,-6 174,-12 174,-12 174,-53 174,-53 174,-59 168,-65 162,-65 162,-65 55,-65 55,-65 49,-65 43,-59 43,-53 43,-53 43,-12 43,-12 43,-6 49,0 55,0"/>
+<text text-anchor="start" x="70" y="-51.7" font-family="Inter" font-size="11.00" fill="#221a44">Compensation</text>
+<text text-anchor="start" x="66.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#221a44">rules and mixed</text>
+<text text-anchor="start" x="83.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#221a44">disorders</text>
+<text text-anchor="start" x="47.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="60.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="64.5" y="-8.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="73.5" y="-8.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="82.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Mixed disorders</text>
+<path fill="none" stroke="#c9bcf3" d="M55,0C55,0 162,0 162,0 168,0 174,-6 174,-12 174,-12 174,-53 174,-53 174,-59 168,-65 162,-65 162,-65 55,-65 55,-65 49,-65 43,-59 43,-53 43,-53 43,-12 43,-12 43,-6 49,0 55,0"/>
+</g>
+<!-- q1&#45;&gt;cp -->
+<g id="edge5" class="edge">
+<title>q1&#45;&gt;cp</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M108.5,-97.75C108.5,-89.13 108.5,-79.92 108.5,-71.26"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="110.6,-71.06 108.5,-65.06 106.4,-71.06 110.6,-71.06"/>
+<text text-anchor="middle" x="114" y="-79.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">no</text>
+</g>
+</g>
+</svg>
+</div><div data-node="mk" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>Metabolic alkalosis</div><div class="q bk">After surgery, NG tube draining a lot for 3 days; child looks sick? <b>→ <mark class="hy">Metabolic alkalosis</mark></b><span class="cnt">×3</span></div><div class="q bk">Excess citrate (transfused blood) causes? <b>→ <mark class="hy">Metabolic alkalosis</mark></b><span class="cnt">×2</span></div><div class="q bk">pH high, PCO2 high, HCO3 high? <b>→ <mark class="hy">Metabolic alkalosis</mark> (with compensation)</b></div><div class="why">Why: alkalosis needs a generator (acid lost from the stomach, bicarbonate gained, citrate in blood turned into bicarbonate) and a maintainer (low chloride, volume or K) that stops the kidney dumping the extra bicarbonate; saline and KCl remove the maintainer. If the stem changes: urine Cl &gt; 20 with high BP → high aldosterone, Cushing, Liddle.</div><table class="it"><tr class=""><td>Cl-responsive (urine Cl &lt; 20)</td><td>vomiting, pyloric stenosis, NG suction, past diuretics, CF → 0.9% saline + KCl</td></tr><tr class=""><td>Cl-resistant (urine Cl &gt; 20)</td><td>high aldosterone, Cushing, Liddle (high BP); Bartter, Gitelman, current diuretics</td></tr><tr class=""><td>Pyloric stenosis</td><td>2–8 weeks, projectile non-bilious vomiting → low Cl, low K, high HCO3; paradoxical acid urine; correct before surgery (Post-op apnea risk)</td></tr></table><div class="mem"><b>REMEMBER</b> Alkalosis needs <span class="chip">a Generator and a Maintainer</span>.</div><div class="cf"><b>MUST KNOW</b> fix the alkalosis with saline + dextrose + KCl BEFORE pyloromyotomy.</div></div><div data-node="cp" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>Mixed disorders</div><div class="q bk">Comatose after sleeping pills: pH 6.90, HCO3 13, PaCO2 68? <b>→ <mark class="hy">Simultaneous respiratory and metabolic acidosis</mark></b><span class="cnt">×2</span></div><div class="q bk">Cardiac arrest: pH 7.45, CO2 85? <b>→ <mark class="hy">Mixed respiratory acidosis and metabolic alkalosis</mark></b><span class="cnt">×2</span></div><div class="q sm">Toddler swallowed a lot of baby aspirin: acid–base course? <b>→ Respiratory alkalosis followed by metabolic acidosis</b></div><div class="why">Why: when both values push the pH the same way, the pH is far worse than either alone; when they push opposite ways, the pH can look normal. Respiratory acidosis and alkalosis can&#x27;t coexist (one breathing rate), but two metabolic ones can. If the stem changes: salicylate → metabolic acidosis + respiratory alkalosis.</div><table class="it"><tr class=""><td>Examples</td><td>diarrhea pH 7.23, HCO3 10, PaCO2 23 → normal gap, compensated · salicylate pH 7.53, PaCO2 15, HCO3 13 → acidosis + respiratory alkalosis · polydipsic girl pH 7.10, PaCO2 25, HCO3 5, gap 35 → expected 15.5 → + respiratory acidosis</td></tr><tr class=""><td>Chronic</td><td>pH 7.35, PaCO2 60, HCO3 31 = compensated chronic respiratory acidosis · cyanotic TOF 7.32/52/29 = renal compensation</td></tr><tr class=""><td>Trap</td><td><mark class="hr">pH 7.40 does not mean normal</mark></td></tr></table><div class="mem"><b>REMEMBER</b> Two disorders: <span class="chip">same way = pH crashes, opposite = pH lies</span>.</div></div><div data-node="rs" class="nt R" data-n="3"><div class="hd"><span class="nb bk">3</span>Respiratory disorders</div><div class="q bk">2-year-old unconscious beside sleeping pills: pH 6.9, PCO2 68, HCO3 24? <b>→ <mark class="hy">Uncompensated (acute) respiratory acidosis</mark></b><span class="cnt">×2</span></div><div class="q bk">2-year-old in respiratory distress: pH 7.15, CO2 65, HCO3 20? <b>→ <mark class="hy">Respiratory acidosis</mark></b><span class="cnt">×2</span></div><div class="q bk">Hyperventilating (fear attacks): pH 7.5, CO2 18, HCO3 26? <b>→ <mark class="hy">Respiratory alkalosis</mark></b><span class="cnt">×2</span></div><div class="q bk">Severe respiratory distress with fever: initial investigation? <b>→ <mark class="hy">ABG</mark> (shows whether he is failing)</b><span class="cnt">×2</span></div><div class="why">Why: CO2 depends only on breathing, so hypoventilation raises it (acidosis) and hyperventilation lowers it (alkalosis); the kidneys take days to respond, so a normal HCO3 means acute. If the stem changes: a breathless asthmatic with a normal or RISING PaCO2 is tiring: ominous.</div><table class="it"><tr class=""><td>Acidosis (PaCO2 &gt; 45)</td><td>sedatives, head injury, neuromuscular disease, croup, foreign body, tiring asthma, bronchiolitis → improve ventilation (<mark class="hr">not bicarbonate</mark>)</td></tr><tr class=""><td>Alkalosis (PaCO2 &lt; 35)</td><td>anxiety, pain, fever, hypoxemia, early salicylate or sepsis → tingling, carpopedal spasm (Low ionized calcium); exclude hypoxemia before reassuring; commonest disorder in critically ill patients</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">CO2 = breathing only</span>: slow breathing keeps it, fast breathing blows it.</div><div class="cf"><b>MCQ TRAP</b> sleeping-pill gas: an old key says &#x27;renal compensation&#x27;: wrong. HCO3 24 is normal → acute, uncompensated.</div></div><div data-node="q1" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Expected compensation</div><div class="why">Why: each primary change has a predictable compensation; if the measured value falls outside it, a second disorder is present. If the stem changes: DKA with PaCO2 25 instead of 17 → he is tiring or has cerebral edema.</div><table class="it"><tr class=""><td>Metabolic acidosis</td><td>Winter&#x27;s: PaCO2 = 1.5 × HCO3 + 8 (± 2); quick: ≈ last two digits of pH</td></tr><tr class=""><td>Metabolic alkalosis</td><td>PaCO2 +0.6–0.7 per 1 HCO3 (rarely &gt; 55–60)</td></tr><tr class=""><td>Respiratory acidosis</td><td>per 10 mm Hg CO2: HCO3 +1 acute, +3.5 chronic</td></tr><tr class=""><td>Respiratory alkalosis</td><td>per 10 mm Hg CO2: HCO3 −2 acute, −5 chronic</td></tr></table><div class="mem"><b>REMEMBER</b> Winter&#x27;s: <span class="chip">1.5 times plus 8</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Metabolic alkalosis</b> high HCO3, high pH</div><div><b>Respiratory acidosis</b> high CO2 from poor breathing</div><div><b>TOF</b> tetralogy of Fallot</div><div><b>Mixed disorder</b> two acid–base problems at once</div><div><b>Carpopedal spasm</b> hand and foot cramps</div><div><b>Pyloromyotomy</b> surgery for pyloric stenosis</div><div><b>Liddle syndrome</b> inherited salt-keeping, high BP</div><div><b>Citrate</b> anticoagulant in stored blood</div><div><b>aldosterone</b> salt-keeping hormone</div><div><b>KCl</b> potassium chloride</div><div><b>cerebral edema</b> brain swelling</div><div><b>CF</b> cystic fibrosis</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 7.5b</span></div></div></div></div><script>const ANCH=[{"h":1753.28,"a":[[26.45,26.45,1069.61,72.42],[418.58,113.98,285.34,667.34],[26.45,210.42,268.34,382.22],[26.45,599.42,268.34,556.92],[26.45,1163.42,268.34,491.63],[827.72,513.39,268.34,661],[827.72,1181.39,268.34,415.17],[418.58,788.33,285.34,176.17]]},{"h":1908.16,"a":[[26.45,26.45,1069.61,72.42],[348.66,113.98,425.19,566.84],[26.45,213.8,268.34,428.8],[26.45,649.8,268.34,400.78],[26.45,1057.8,268.34,192.22],[26.45,1256.8,268.34,415.98],[827.72,408.25,268.34,356.73],[827.72,772.25,268.34,472.2],[827.72,1251.25,268.34,561.14],[348.66,687.83,425.19,137.17]]},{"h":1780.16,"a":[[26.45,26.45,1069.61,59.41],[398.92,100.97,324.66,428.14],[26.45,252.78,268.34,589.55],[26.45,849.78,268.34,631.16],[827.72,357.27,268.34,580.28],[827.72,944.27,268.34,365.22],[827.72,1316.27,268.34,364.83],[398.92,536.11,324.66,176.17]]},{"h":1792.0,"a":[[26.45,26.45,1069.61,59.41],[332.22,100.97,458.08,415.48],[26.45,188.84,268.34,576.5],[26.45,772.84,268.34,361.03],[26.45,1140.84,268.34,383.75],[827.72,188.84,268.34,552.61],[827.72,748.84,268.34,444.53],[827.72,1200.84,268.34,494.08],[332.22,523.45,458.08,124.17]]},{"h":1746.56,"a":[[26.45,26.45,1069.61,59.41],[425.58,100.97,271.36,556.14],[26.45,190.97,268.34,486.67],[26.45,684.97,268.34,372.13],[26.45,1063.97,268.34,585.16],[827.72,413.81,268.34,684.17],[827.72,1104.81,268.34,463.92],[425.58,664.11,271.36,215.17]]},{"h":1357.44,"a":[[26.45,26.45,1069.61,59.41],[449.58,100.97,223.36,476.27],[26.45,214.73,268.34,497.14],[26.45,718.73,268.34,538.88],[827.72,304.53,268.34,566.14],[827.72,877.53,268.34,273.95],[449.58,584.23,223.36,241.17]]}];</script><script>(function(){
+const S={z:1};let ready=false;
+const wraps=[...document.querySelectorAll(".wrap")];
+const root=document.getElementById("root"),sizer=document.getElementById("sizer");
+function fit(){return Math.min(1,(window.innerWidth-8)/root.offsetWidth)}
+function scale(){return fit()*S.z}
+function apply(){const s=scale();root.style.transform="scale("+s+")";sizer.style.width=root.offsetWidth*s+"px";sizer.style.height=root.offsetHeight*s+"px";if(parent!==window)parent.postMessage({ix:"zoomed",z:S.z},"*")}
+function edgeEnds(g){const t=g.querySelector("title").textContent;const i=t.indexOf("->");return[t.slice(0,i),t.slice(i+2)]}
+wraps.forEach(w=>{
+  const nodes={},kids={},inc={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const id=g.querySelector("title").textContent;nodes[id]=g;kids[id]=[];g.classList.add("ixn")});
+  const edges=[...w.querySelectorAll(".mapbox g.edge")].map(g=>{const [a,b]=edgeEnds(g);if(kids[a])kids[a].push(b);inc[b]=1;return{g,a,b}});
+  const start=Object.keys(nodes).find(id=>!inc[id])||Object.keys(nodes)[0];
+  const roots=Object.keys(nodes).filter(id=>!inc[id]);if(!roots.length)roots.push(start);
+  const st={rev:new Set(roots),open:new Set()};w._st=st;
+  const notes=[...w.querySelectorAll(".nt")];
+  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo"))go(n)})});
+  const terms=w.querySelector(".terms");if(terms){terms.querySelector(".th").addEventListener("click",()=>{if(moved)return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)})}
+  function paint(){
+    for(const id in nodes){nodes[id].classList.toggle("ixh",!st.rev.has(id));nodes[id].classList.toggle("ixc",st.rev.has(id)&&!st.open.has(id))}
+    edges.forEach(e=>e.g.classList.toggle("ixh",!st.open.has(e.a)));
+    notes.forEach(n=>n.classList.toggle("ixh",!st.open.has(n.dataset.node)));
+    if(terms)terms.classList.toggle("ixh",st.open.size===0);
+    layout(w);
+  }
+  w._paint=paint;
+  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved)return;
+    let target=null;
+    if(!st.open.has(id)){st.open.add(id);kids[id].forEach(k=>st.rev.add(k));const k0=kids[id].find(k=>nodes[k]);if(k0)target=nodes[k0]}
+    else{const ns=notes.filter(n=>n.dataset.node===id);const anyClosed=ns.some(n=>!n.classList.contains("ixo"));ns.forEach(n=>n.classList.toggle("ixo",anyClosed));if(anyClosed&&ns[0])target=ns[0]}
+    paint();if(target)go(target,target.tagName==="g")});
+  const bar=document.createElement("div");bar.className="ixbar";
+  bar.innerHTML='<span>Tap the dark box to start · tap a box again to open its notes</span><button data-a="all">Show all</button><button data-a="notes">Open all notes</button><button data-a="reset">Collapse all</button>';
+  w.insertBefore(bar,w.querySelector(".body"));
+  bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==="all"||a==="notes"){for(const id in nodes){st.rev.add(id);st.open.add(id)}if(a==="notes")notes.forEach(n=>n.classList.add("ixo"));if(terms&&a==="notes")terms.classList.add("ixo")}
+    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo")}
+    paint()});
+  paint();
+});
+function go(el,near){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=12;
+  if(near){if(r.top>=m&&r.bottom<=innerHeight-m&&r.left>=0&&r.right<=innerWidth)return;
+    scrollTo({top:scrollY+r.top-innerHeight/2+r.height/2,left:scrollX+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
+  scrollTo({top:scrollY+r.top-m,left:scrollX+r.left-Math.max(m,(innerWidth-r.width)/2),behavior:"smooth"})})}
+function layout(w){
+  const s=scale(),body=w.querySelector(".body"),mb=w.querySelector(".mapbox"),B=body.getBoundingClientRect(),pos={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const r=g.getBoundingClientRect();pos[g.querySelector("title").textContent]=((r.top+r.bottom)/2-B.top)/s});
+  const gap=7;let hL=0,hR=0;
+  ["L","R"].forEach(sd=>{let y=0;
+    [...w.querySelectorAll(".nt."+sd)].filter(n=>!n.classList.contains("ixh")).sort((a,b)=>pos[a.dataset.node]-pos[b.dataset.node]).forEach(n=>{
+      const top=Math.max(Math.max(0,pos[n.dataset.node]-18),y);n.style.top=top+"px";y=top+n.offsetHeight+gap});
+    if(sd==="L")hL=y;else hR=y});
+  const mr=mb.getBoundingClientRect();let mapBottom=(mr.bottom-B.top)/s;const left=(mr.left-B.left)/s,width=mr.width/s;
+  const t=w.querySelector(".terms");
+  if(t&&!t.classList.contains("ixh")){t.style.left=left+"px";t.style.width=width+"px";t.style.top=(mapBottom+gap)+"px";mapBottom+=gap+t.offsetHeight}
+  const cb=w.querySelector(".cbox");
+  if(cb){cb.style.left=left+"px";cb.style.width=width+"px";cb.style.top=(mapBottom+gap)+"px";const vis=[...cb.children].some(n=>!n.classList.contains("ixh"));cb.style.display=vis?"":"none";if(vis)mapBottom+=gap+cb.offsetHeight}
+  body.style.height=(Math.max(mapBottom,hL,hR)+4)+"px";
+  if(ready)ink(w);
+  apply();
+}
+let moved=false,drag=null;
+// ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
+const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg";
+let pen=false,color="yellow",list=[],live=null;
+const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
+  const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
+  const o={el,x,y,w:wd,h,svg,p:i+1,H:ANCH[i].h};el._an=o;return o}));
+function home(k){let best=null,n=0;for(const o of anch[k.p-1]||[]){const c=k.pts.filter(([x,y])=>{x=x*PW-o.x;y=y*o.H-o.y;return x>=-1&&y>=-1&&x<=o.w+1&&y<=o.h+1}).length;if(c>n){n=c;best=o}}return best}
+function nodeAt(o,k){const R=o.el.getBoundingClientRect(),s=scale(),m=k.pts[k.pts.length>>1],x=R.left+(m[0]*PW-o.x)*s,y=R.top+(m[1]*o.H-o.y)*s;
+  return [...o.el.querySelectorAll("g.node")].find(g=>{const r=g.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})}
+function ink(w){const i=wraps.indexOf(w);if(i<0)return;
+  for(const o of anch[i]){const q=o.svg.style;q.left=-o.el.clientLeft+"px";q.top=-o.el.clientTop+"px";q.width=o.el.offsetWidth+"px";q.setProperty("height",o.el.offsetHeight+"px","important");o.svg.replaceChildren()}
+  for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
+    if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
+    const e=document.createElementNS(NS,"path");
+    e.setAttribute("d",k.pts.map(([x,y],n)=>(n?"L":"M")+(x*PW-o.x).toFixed(1)+" "+(y*o.H-o.y).toFixed(1)).join("")+(k.pts.length===1?"h.5":""));
+    e.setAttribute("stroke",COL[k.c]||COL.yellow);e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
+function put(o,e){const R=o.el.getBoundingClientRect(),s=scale(),x=Math.max(0,Math.min(o.el.offsetWidth,(e.clientX-R.left)/s)),y=Math.max(0,Math.min(o.el.offsetHeight,(e.clientY-R.top)/s));
+  return[+((o.x+x)/PW).toFixed(5),+((o.y+y)/o.H).toFixed(5)]}
+document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===false)return;moved=false;
+  const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
+  if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:put(el._an,e),k:null};return}
+  drag={x:e.clientX,y:e.clientY,l:scrollX,t:scrollY,id:e.pointerId}});
+document.addEventListener("pointermove",e=>{
+  if(live){if(e.pointerId!==live.id)return;
+    if(!live.k){if(Math.hypot(e.clientX-live.x,e.clientY-live.y)<6)return;moved=true;live.k={p:live.o.p,c:color,w:+(16/(PW*scale())).toFixed(5),pts:[live.first]}}
+    const a=put(live.o,e),l=live.k.pts[live.k.pts.length-1];if(Math.hypot((a[0]-l[0])*PW,(a[1]-l[1])*live.o.H)*scale()>2){live.k.pts.push(a);ink(wraps[live.o.p-1])}return}
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
+  if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");scrollTo(drag.l-dx,drag.t-dy)});
+function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
+  drag=null;document.body.classList.remove("ixdrag")}
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(k==="escape")c="close";else if(e.ctrlKey||e.metaKey){if(k==="z")c=e.shiftKey?"redo":"undo";else if(k==="y")c="redo"}
+  if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
+addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
+  if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="setzoom"){const cx=(scrollX+innerWidth/2)/sizer.offsetWidth,cy=(scrollY+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
+ready=true;wraps.forEach(ink);
+addEventListener("resize",()=>{apply();wraps.forEach(layout)});
+document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+})();
+</script></body></html>

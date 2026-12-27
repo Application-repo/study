@@ -1,0 +1,734 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ch. 18 · Diabetes &amp; DKA</title><style>
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #1F2937; width: 297mm; }
+.wrap { position: relative; padding: 7mm 7mm 4mm; }
+.ban { background: linear-gradient(90deg, #4A2A9E, #6D4BD8); color: #fff; border-radius: 3mm; padding: 3mm 4.5mm; display: flex; align-items: center; gap: 4mm; }
+.ban .lo { background: rgba(255,255,255,.18); border-radius: 2mm; padding: 1.5mm 2.5mm; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+.ban .t { font-weight: 700; font-size: 14pt; line-height: 1.15; flex: 1; } .ban .t small { display: block; font-weight: 400; font-size: 8.5pt; opacity: .9; margin-top: .6mm; }
+.ban .r { font-size: 7.4pt; opacity: .9; width: 78mm; text-align: right; }
+.body { position: relative; margin-top: 4mm; }
+.mapbox { margin: 0 auto; border: 1.2px solid #6D4BD8; border-radius: 3mm; padding: 2.5mm; background: #fff; }
+.mapbox svg { display: block; margin: 0 auto; height: auto; }
+.nt { position: absolute; width: 71mm; background: #F4F5F8; border: 1px solid #DCDFE6; border-radius: 2.4mm; padding: 1.8mm 2.2mm; }
+.cbox { position: absolute; column-count: 2; column-gap: 3mm; } .cbox .nt { position: static; width: auto; break-inside: avoid; margin-bottom: 3mm; border-top: 3px solid #3B5BB5; }
+.cbox .nt.xw { column-span: all; background: #FFFBEA; border-color: #EBD9A0; border-top-color: #C98A00; }
+.nt.L { left: 0; border-right: 3px solid #6D4BD8; } .nt.R { right: 0; border-left: 3px solid #6D4BD8; }
+.hd { font-weight: 700; color: #4A2A9E; font-size: 8.8pt; margin-bottom: 1mm; display: flex; align-items: center; gap: 1.4mm; }
+.nb { display: inline-flex; width: 5mm; height: 5mm; border-radius: 50%; align-items: center; justify-content: center; font-size: 7.6pt; border: 1.3px solid #6D4BD8; color: #6D4BD8; flex: none; position: relative; }
+.nb.bk { background: #2E9B57; border-color: #2E9B57; color: #fff; }
+.nb.sm { background: #2F6FC0; border-color: #2F6FC0; color: #fff; }
+.q.sm { background: #E4EEFB; border-left: 2.6px solid #2F6FC0; } .q.sm b { color: #1F4E8C; } .sx { display: block; color: #3B4A63; font-size: 6.9pt; margin-top: 0.4mm; }
+.nb.nw { background: #FFF3D4; }
+.q { border-radius: 1.4mm; padding: .9mm 1.6mm; margin: .7mm 0; line-height: 1.32; }
+.q.bk { background: #E3F2E6; border-left: 2.6px solid #2E9B57; } .q.nw { background: #FFF2CC; border-left: 2.6px solid #E3B12A; }
+.q b { color: #5B3CC4; } .cnt { display: none !important; } .cnt { display: inline-block; margin-left: 1mm; background: #2E9B57; color: #fff; font-size: 6.4pt; font-weight: 700; border-radius: 1.2mm; padding: 0 1mm; }
+.why { color: #374151; margin: .9mm 0; line-height: 1.34; }
+table.it { width: 100%; border-collapse: collapse; margin-top: .6mm; } table.it td { padding: .55mm .9mm; vertical-align: top; border-top: 1px solid #E2E4EA; line-height: 1.3; }
+table.it td:first-child { font-weight: 700; width: 25mm; color: #2A2A2A; } table.it tr.bk td { background: #E6F5EB; } table.it tr.bk td:first-child { box-shadow: inset 2.6px 0 0 #2E9B57; }
+.mem { margin-top: 1mm; background: #E9F7EE; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .mem b { color: #1F7A44; font-size: 6.8pt; letter-spacing: .4px; }
+.cf { margin-top: 1mm; background: #FDECEC; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .cf b { color: #B23B3B; font-size: 6.8pt; letter-spacing: .4px; }
+.terms { position: absolute; background: #FFF9EC; border: 1px dashed #E2C27A; border-radius: 2.4mm; padding: 2mm 2.6mm; columns: 2; column-gap: 4mm; font-size: 7.4pt; line-height: 1.32; }
+.terms .th { column-span: all; font-weight: 700; color: #9A6A00; font-size: 7pt; letter-spacing: .5px; margin-bottom: 1mm; } .terms b { color: #7A4F00; } .terms div { break-inside: avoid; }
+mark.hy { -webkit-box-decoration-break: clone; background: #FFE874; padding: 0 .4mm; border-radius: .6mm; color: inherit; } mark.hr { background: #E5484D; color: #fff; padding: 0 .5mm; border-radius: .6mm; }
+.chip { background: #2E9B57; color: #fff; font-weight: 700; padding: 0 1mm; border-radius: 1mm; white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.45; }
+.foot { margin-top: 3mm; font-size: 7pt; color: #4F4870; display: flex; flex-wrap: wrap; gap: 3.5mm; align-items: center; border-top: 1px solid #E3E7F0; padding-top: 1.8mm; }
+.foot .k { display: inline-flex; align-items: center; gap: 1mm; }
+@font-face{font-family:Inter;font-weight:400;font-display:block;src:url(../lib/inter-400.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:block;src:url(../lib/inter-600.woff2)}@font-face{font-family:Inter;font-weight:700;font-display:block;src:url(../lib/inter-700.woff2)}
+html,body{margin:0;background:#E9E6EF}body{width:auto;overflow-x:auto}
+#sizer{position:relative;margin:4px auto}#root{position:absolute;left:0;top:0;width:297mm;transform-origin:0 0}
+.wrap{background:#fff;margin-bottom:6mm}
+.ixh{display:none!important}g.node.ixh,g.edge.ixh{display:inline!important;visibility:hidden}
+g.ixn{cursor:pointer}g.ixc>path,g.ixc>polygon,g.ixc>ellipse{stroke:#D9B84A!important;stroke-width:1.6px!important;filter:drop-shadow(0 0 1.2px rgba(245,197,66,.55))}
+.nt .hd{cursor:pointer}.nt .hd::after{content:"▸";margin-left:auto;color:#8b7fa3;transition:transform .2s}.nt.ixo .hd::after{transform:rotate(90deg)}
+.nt:not(.ixo)>*:not(.hd){display:none}.nt:not(.ixo) .hd{margin-bottom:0}
+.terms .th{cursor:pointer}.terms:not(.ixo)>div:not(.th){display:none}.terms:not(.ixo){columns:1}
+.ixbar{display:flex;gap:3mm;align-items:center;flex-wrap:wrap;margin-top:3mm;font-size:8pt;color:#5b4a7a}
+.ixbar span{flex:1}.ixbar button{font:600 8pt Inter,sans-serif;border:1px solid #b9a8dc;background:#f4effc;color:#3d2466;border-radius:3mm;padding:1.6mm 3mm;cursor:pointer}
+body.ixdrag{cursor:grabbing;user-select:none}
+.ban,.mapbox,.cbox .nt{position:relative}.hd{position:relative}.nt .hd::after{position:absolute;right:-1mm;top:0}
+svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
+svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:none}
+body.ixpen .ban,body.ixpen .mapbox,body.ixpen .terms,body.ixpen .nt{cursor:crosshair}
+</style></head><body><div id="sizer"><div id="root"><div class="wrap"><div class="ban"><span class="lo">LO 18.1</span><div class="t">Diagnosing diabetes in a child: type 1 or type 2?<small>Thirst, polyuria, weight loss, new bed-wetting → bedside glucose · random ≥ 11.1 + symptoms = diabetes · thin + ketones = type 1 · obese teen + acanthosis = type 2</small></div><div class="r">Ch. 18 · Diabetes &amp; DKA · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:68.7mm"><svg width="63.2mm"
+ viewBox="0.00 0.00 224.00 446.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 442)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M65,-365C65,-365 166,-365 166,-365 172,-365 178,-371 178,-377 178,-377 178,-426 178,-426 178,-432 172,-438 166,-438 166,-438 65,-438 65,-438 59,-438 53,-432 53,-426 53,-426 53,-377 53,-377 53,-371 59,-365 65,-365"/>
+<text text-anchor="start" x="77.5" y="-425.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Thirsty, lots of</text>
+<text text-anchor="start" x="81" y="-414.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">urine, weight</text>
+<text text-anchor="start" x="77" y="-403.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">loss, new bed&#45;</text>
+<text text-anchor="start" x="96" y="-392.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">wetting</text>
+<text text-anchor="start" x="57.5" y="-373.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="70.5" y="-373.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="74.5" y="-373.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Why the symptoms</text>
+<path fill="none" stroke="#1e2a44" d="M65,-365C65,-365 166,-365 166,-365 172,-365 178,-371 178,-377 178,-377 178,-426 178,-426 178,-432 172,-438 166,-438 166,-438 65,-438 65,-438 59,-438 53,-432 53,-426 53,-426 53,-377 53,-377 53,-371 59,-365 65,-365"/>
+</g>
+<!-- gl -->
+<g id="node2" class="node">
+<title>gl</title>
+<path fill="#ffffff" stroke="transparent" d="M76.5,-276C76.5,-276 154.5,-276 154.5,-276 160.5,-276 166.5,-282 166.5,-288 166.5,-288 166.5,-330 166.5,-330 166.5,-336 160.5,-342 154.5,-342 154.5,-342 76.5,-342 76.5,-342 70.5,-342 64.5,-336 64.5,-330 64.5,-330 64.5,-288 64.5,-288 64.5,-282 70.5,-276 76.5,-276"/>
+<text text-anchor="start" x="68.5" y="-330.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Bedside / random</text>
+<text text-anchor="start" x="81.5" y="-319.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">glucose now</text>
+<text text-anchor="start" x="82" y="-303.6" font-family="Inter" font-size="8.00" fill="#5a527a">Minutes, not days</text>
+<text text-anchor="start" x="75.5" y="-284.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="88.5" y="-284.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="92.5" y="-284.8" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="101.5" y="-284.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② First test</text>
+<path fill="none" stroke="#6d4bd8" d="M76.5,-276C76.5,-276 154.5,-276 154.5,-276 160.5,-276 166.5,-282 166.5,-288 166.5,-288 166.5,-330 166.5,-330 166.5,-336 160.5,-342 154.5,-342 154.5,-342 76.5,-342 76.5,-342 70.5,-342 64.5,-336 64.5,-330 64.5,-330 64.5,-288 64.5,-288 64.5,-282 70.5,-276 76.5,-276"/>
+</g>
+<!-- s&#45;&gt;gl -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;gl</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M115.5,-364.99C115.5,-359.58 115.5,-353.98 115.5,-348.51"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="117.6,-348.17 115.5,-342.17 113.4,-348.17 117.6,-348.17"/>
+</g>
+<!-- dx -->
+<g id="node3" class="node">
+<title>dx</title>
+<path fill="#ece7fb" stroke="transparent" d="M63,-188C63,-188 168,-188 168,-188 174,-188 180,-194 180,-200 180,-200 180,-241 180,-241 180,-247 174,-253 168,-253 168,-253 63,-253 63,-253 57,-253 51,-247 51,-241 51,-241 51,-200 51,-200 51,-194 57,-188 63,-188"/>
+<text text-anchor="start" x="94.5" y="-239.7" font-family="Inter" font-size="11.00" fill="#221a44">Meets a</text>
+<text text-anchor="start" x="88.5" y="-227.7" font-family="Inter" font-size="11.00" fill="#221a44">diagnostic</text>
+<text text-anchor="start" x="90.5" y="-215.7" font-family="Inter" font-size="11.00" fill="#221a44">criterion?</text>
+<text text-anchor="start" x="55.5" y="-196.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="68.5" y="-196.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="72.5" y="-196.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="81.5" y="-196.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Diagnostic criteria</text>
+<path fill="none" stroke="#c9bcf3" d="M63,-188C63,-188 168,-188 168,-188 174,-188 180,-194 180,-200 180,-200 180,-241 180,-241 180,-247 174,-253 168,-253 168,-253 63,-253 63,-253 57,-253 51,-247 51,-241 51,-241 51,-200 51,-200 51,-194 57,-188 63,-188"/>
+</g>
+<!-- gl&#45;&gt;dx -->
+<g id="edge2" class="edge">
+<title>gl&#45;&gt;dx</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M115.5,-275.79C115.5,-270.47 115.5,-264.92 115.5,-259.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="117.6,-259.16 115.5,-253.16 113.4,-259.16 117.6,-259.16"/>
+</g>
+<!-- t1 -->
+<g id="node4" class="node">
+<title>t1</title>
+<path fill="#fbe3e1" stroke="transparent" d="M25,-94C25,-94 100,-94 100,-94 106,-94 112,-100 112,-106 112,-106 112,-147 112,-147 112,-153 106,-159 100,-159 100,-159 25,-159 25,-159 19,-159 13,-153 13,-147 13,-147 13,-106 13,-106 13,-100 19,-94 25,-94"/>
+<text text-anchor="start" x="49.5" y="-145.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Thin,</text>
+<text text-anchor="start" x="29" y="-133.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">days–weeks,</text>
+<text text-anchor="start" x="17.5" y="-121.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">ketones → type 1</text>
+<text text-anchor="start" x="28.5" y="-102.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="41.5" y="-102.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="45.5" y="-102.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="54.5" y="-102.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Type 1</text>
+<path fill="none" stroke="#e3a29b" d="M25,-94C25,-94 100,-94 100,-94 106,-94 112,-100 112,-106 112,-106 112,-147 112,-147 112,-153 106,-159 100,-159 100,-159 25,-159 25,-159 19,-159 13,-153 13,-147 13,-147 13,-106 13,-106 13,-100 19,-94 25,-94"/>
+</g>
+<!-- dx&#45;&gt;t1 -->
+<g id="edge3" class="edge">
+<title>dx&#45;&gt;t1</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M97.26,-187.84C92.93,-180.32 88.27,-172.24 83.82,-164.5"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="85.59,-163.37 80.77,-159.22 81.95,-165.47 85.59,-163.37"/>
+</g>
+<!-- t2 -->
+<g id="node5" class="node">
+<title>t2</title>
+<path fill="#fff3d4" stroke="transparent" d="M135,-88C135,-88 204,-88 204,-88 210,-88 216,-94 216,-100 216,-100 216,-153 216,-153 216,-159 210,-165 204,-165 204,-165 135,-165 135,-165 129,-165 123,-159 123,-153 123,-153 123,-100 123,-100 123,-94 129,-88 135,-88"/>
+<text text-anchor="start" x="137.5" y="-151.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Obese teen,</text>
+<text text-anchor="start" x="139.5" y="-139.7" font-family="Inter" font-size="11.00" fill="#3d2b05">acanthosis,</text>
+<text text-anchor="start" x="127.5" y="-127.7" font-family="Inter" font-size="11.00" fill="#3d2b05">family history →</text>
+<text text-anchor="start" x="153" y="-115.7" font-family="Inter" font-size="11.00" fill="#3d2b05">type 2</text>
+<text text-anchor="start" x="134" y="-96.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="143" y="-96.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Type 2</text>
+<text text-anchor="start" x="189" y="-96.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="193" y="-96.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M135,-88C135,-88 204,-88 204,-88 210,-88 216,-94 216,-100 216,-100 216,-153 216,-153 216,-159 210,-165 204,-165 204,-165 135,-165 135,-165 129,-165 123,-159 123,-153 123,-153 123,-100 123,-100 123,-94 129,-88 135,-88"/>
+</g>
+<!-- dx&#45;&gt;t2 -->
+<g id="edge4" class="edge">
+<title>dx&#45;&gt;t2</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M134.08,-187.84C137.35,-182.27 140.81,-176.38 144.22,-170.56"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="146.12,-171.49 147.34,-165.25 142.5,-169.36 146.12,-171.49"/>
+</g>
+<!-- sc -->
+<g id="node6" class="node">
+<title>sc</title>
+<path fill="#ece7fb" stroke="transparent" d="M12,0C12,0 113,0 113,0 119,0 125,-6 125,-12 125,-12 125,-53 125,-53 125,-59 119,-65 113,-65 113,-65 12,-65 12,-65 6,-65 0,-59 0,-53 0,-53 0,-12 0,-12 0,-6 6,0 12,0"/>
+<text text-anchor="start" x="19.5" y="-51.7" font-family="Inter" font-size="11.00" fill="#221a44">Screen thyroid +</text>
+<text text-anchor="start" x="28" y="-39.7" font-family="Inter" font-size="11.00" fill="#221a44">celiac; HbA1c</text>
+<text text-anchor="start" x="22" y="-27.7" font-family="Inter" font-size="11.00" fill="#221a44">every 3 months</text>
+<text text-anchor="start" x="4.5" y="-8.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="13.5" y="-8.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="22.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑥ After diagnosis</text>
+<text text-anchor="start" x="104.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="108.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#c9bcf3" d="M12,0C12,0 113,0 113,0 119,0 125,-6 125,-12 125,-12 125,-53 125,-53 125,-59 119,-65 113,-65 113,-65 12,-65 12,-65 6,-65 0,-59 0,-53 0,-53 0,-12 0,-12 0,-6 6,0 12,0"/>
+</g>
+<!-- t1&#45;&gt;sc -->
+<g id="edge5" class="edge">
+<title>t1&#45;&gt;sc</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M62.5,-93.84C62.5,-86.61 62.5,-78.86 62.5,-71.4"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="64.6,-71.22 62.5,-65.22 60.4,-71.22 64.6,-71.22"/>
+</g>
+</g>
+</svg>
+</div><div data-node="s" class="nt L" data-n="1"><div class="hd"><span class="nb">1</span>Why the symptoms</div><div class="why">Why: without insulin, glucose can&#x27;t enter muscle and fat, so it spills into urine and drags water with it (polyuria, thirst, new bed-wetting), and the body burns fat and muscle (weight loss, ketones). If the stem changes: polyuria + new bed-wetting → check glucose before calling it a UTI.</div><table class="it"><tr class=""><td>Type 1 diabetes</td><td>autoimmune destruction of pancreatic beta cells → permanent insulin lack; &gt; 90% of childhood diabetes; peaks 4–6 and 10–14 y; HLA-DR3/DR4</td></tr><tr class=""><td>Antibodies</td><td>GAD65, IA-2, insulin, ZnT8 appear years before symptoms; symptoms start when 80–90% of beta cells are gone</td></tr><tr class=""><td>Symptoms</td><td>glucose above the kidney threshold (~10 mmol/L, 180 mg/dL) spills into urine and drags water → polyuria, nocturia, NEW bed-wetting, thirst, hunger, weight loss, tiredness, thrush</td></tr><tr class=""><td>Missed</td><td>about one-third present in DKA, more often under 5</td></tr></table><div class="mem"><b>REMEMBER</b> Type 1 = <span class="chip">the 4 Ts: Toilet, Thirsty, Tired, Thinner</span>.</div><div class="cf"><b>SBA TRAP</b> polyuria + new bed-wetting treated as a urinary infection; check the glucose.</div></div><div data-node="gl" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>First test</div><div class="q bk">10-year-old: 2 days vomiting, central belly pain, new wetting accidents, rapid breathing, fruity smell: test that gives the clue? <b>→ <mark class="hy">Serum glucose</mark></b></div><div class="why">Why: a bedside glucose takes a minute and finds diabetes (and DKA) before it becomes dangerous, so it is the first test in any thirsty, wetting or vomiting child. If the stem changes: vomiting child with deep breathing → bedside glucose now.</div><table class="it"><tr class=""><td>Do</td><td>bedside glucose + urine ketones (Minutes, not days)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Thirsty child = finger-prick glucose</span>.</div></div><div data-node="dx" class="nt L" data-n="3"><div class="hd"><span class="nb bk">3</span>Diagnostic criteria</div><div class="q bk">8-year-old: few days of polyuria, polydipsia, weight loss, enuresis; random glucose 255 mg/dL. How to establish the diagnosis? <b>→ <mark class="hy">The information is already enough</mark> (symptoms + random ≥ 200 mg/dL)</b></div><div class="why">Why: one random glucose ≥ 11.1 mmol/L with classic symptoms is enough; without symptoms an abnormal result is repeated because a single value can mislead. If the stem changes: asymptomatic child with fasting 7.2 → repeat before diagnosing.</div><table class="it"><tr class=""><td>Fasting glucose</td><td>≥ 7.0 mmol/L (126 mg/dL)</td></tr><tr class=""><td>Random glucose + classic symptoms</td><td>≥ 11.1 mmol/L (200 mg/dL): enough on its own</td></tr><tr class=""><td>2-h OGTT</td><td>≥ 11.1 mmol/L (200 mg/dL)</td></tr><tr class=""><td>HbA1c</td><td>≥ 6.5%</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Symptoms + 200 = done</span> (11.1 mmol/L).</div></div><div data-node="t1" class="nt L" data-n="4"><div class="hd"><span class="nb sm">4</span>Type 1</div><div class="q sm">10-year-old: polyuria/polydipsia, HbA1c 6.8%, C-peptide very low? <b>→ Type 1 diabetes (low C-peptide = no insulin made)</b></div><div class="q sm">A 17-year-old has polyuria and polydipsia, a brother with type 1 diabetes, high HbA1c, high PTH while on calcium for vitamin D deficiency, and normal urine osmolality; which condition? (A) type 1 DM, (B) type 2 DM, (C) diabetes insipidus, (D) hyperparathyroidism <b>→ A. Type 1 diabetes mellitus</b><span class="sx">EXAM: no stored key; high HbA1c explains the symptoms, a sibling with T1DM raises risk, and high PTH is secondary to vitamin D deficiency.</span></div><div class="why">Why: autoimmune destruction leaves no insulin, so the child is thin, the history short and ketones appear; insulin is lifelong, and a temporary honeymoon when needs drop doesn&#x27;t mean cure. If the stem changes: insulin needs fall weeks after diagnosis → honeymoon phase.</div><table class="it"><tr class=""><td>Who</td><td>usually prepubertal, normal or thin, weight loss, short history (days–weeks), ketones or DKA</td></tr><tr class=""><td>Treat</td><td>insulin for life (basal–bolus or pump)</td></tr><tr class=""><td>Honeymoon</td><td>after starting insulin, needs may drop for weeks–months</td></tr></table><div class="mem"><b>REMEMBER</b> Type 1 = <span class="chip">thin, quick, ketotic, insulin for life</span>.</div></div><div data-node="t2" class="nt R" data-n="5"><div class="hd"><span class="nb sm">5</span>Type 2</div><div class="q sm">13–15-year-old, strong family history of type 2, thirst/polyuria, fasting glucose ~9, HbA1c 7.8%: first-line drug? <b>→ Metformin (with lifestyle)</b><span class="sx">EXAM: already diagnostic (HbA1c ≥ 6.5, fasting ≥ 7); no ketosis and HbA1c &lt; 8.5 → metformin, not insulin.</span></div><div class="q sm">Overweight 12-year-old, inactive, family history of type 2 diabetes: next step? <b>→ Measure HbA1c and start lifestyle changes</b></div><div class="q sm">Diabetic girl with BMI 35: advice (150 min exercise/week, heavy daily exercise, diet, bariatric surgery)? <b>→ Lifestyle first: daily exercise (option B) plus diet</b><span class="sx">SOURCE CONFLICT: the saved key is bariatric surgery. Exam: daily exercise (B). Children need ≥ 60 min of moderate–vigorous activity every day; 150 min/week (A) is the adult target. Surgery only after lifestyle fails (AAP 2023, BMI ≥ 35 with type 2).</span></div><div class="q sm">Child with diabetes: best way to prevent high blood pressure (smoking cessation, exercise, DASH diet)? <b>→ DASH diet (low salt)</b><span class="sx">EXAM: not in your notes; exercise is also protective.</span></div><div class="why">Why: obesity causes insulin resistance, so an overweight teen with acanthosis and a family history makes some insulin but not enough; lifestyle and metformin come first. If the stem changes: obese teen with acanthosis and candida in skin folds → type 2, not &#x27;just obesity&#x27;.</div><table class="it"><tr class=""><td>Who</td><td>obese adolescent, strong family history of type 2</td></tr><tr class=""><td>Mechanism</td><td>insulin resistance with relative deficiency</td></tr><tr class=""><td>Clues</td><td>acanthosis nigricans (velvety dark neck/armpits), polycystic ovaries, candida in skin folds</td></tr><tr class=""><td>Treat</td><td>lifestyle + metformin; insulin if HbA1c ≥ 8.5% or ketosis</td></tr><tr class=""><td>HHS</td><td>obese type 2 teen: glucose &gt; 33.3 mmol/L (600 mg/dL), osmolality &gt; 320, pH &gt; 7.3, few ketones</td></tr></table><div class="mem"><b>REMEMBER</b> Type 2 = <span class="chip">heavy teen, dark velvety neck, family history</span>.</div><div class="cf"><b>SBA TRAP</b> &#x27;just obesity&#x27; — an obese teen with acanthosis or candidal intertrigo needs glucose and HbA1c.</div></div><div data-node="sc" class="nt R" data-n="6"><div class="hd"><span class="nb bk">6</span>After diagnosis</div><div class="q bk">When is HbA1c measured? <b>→ <mark class="hy">Every 3 months</mark> (reflects the last ~3 months)</b></div><div class="q sm">10-year-old with cystic fibrosis: diabetes screening advice? <b>→ Yearly oral glucose tolerance test (from age 10)</b></div><div class="why">Why: autoimmune diseases cluster, so children with type 1 are screened for Hashimoto thyroiditis and celiac disease; HbA1c every 3 months shows average control. If the stem changes: diabetic child with poor growth and bloating → celiac screen.</div><table class="it"><tr class=""><td>HbA1c target</td><td>&lt; 7–7.5% (newer ISPAD 2022 target &lt; 7% is not in your notes; exam: pick the lowest offered of these)</td></tr><tr class=""><td>Screen</td><td>Hashimoto hypothyroidism (TSH) and celiac disease (tissue transglutaminase IgA + total IgA)</td></tr><tr class=""><td>HbA1c</td><td>every 3 months (Reflects ~3 months of glucose)</td></tr></table><div class="mem"><b>REMEMBER</b> Screen with type 1 = <span class="chip">thyroid and celiac</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Type 1 diabetes</b> autoimmune loss of insulin</div><div><b>Type 2 diabetes</b> insulin resistance with relative deficiency</div><div><b>HbA1c</b> average glucose over ~3 months</div><div><b>OGTT</b> oral glucose tolerance test</div><div><b>Acanthosis nigricans</b> dark velvety skin: insulin resistance</div><div><b>Honeymoon phase</b> temporary fall in insulin needs</div><div><b>Metformin</b> oral drug for type 2</div><div><b>HHS</b> hyperosmolar hyperglycemic state</div><div><b>beta cells</b> insulin-making cells of the pancreas</div><div><b>autoimmune</b> the body attacking itself</div><div><b>HLA-DR3/DR4</b> immune genes linked to type 1 diabetes</div><div><b>GAD65</b> type 1 diabetes antibody</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 18.1</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 18.2</span><div class="t">Living with type 1 diabetes: insulin, low sugar, sick days, teens<small>Basal–bolus or pump · low &lt; 3.9 → fast sugar; unconscious → glucagon IM or IV dextrose · sick day: never stop insulin · recurrent DKA in a teen = missed insulin</small></div><div class="r">Ch. 18 · Diabetes &amp; DKA · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:119.5mm"><svg width="114.0mm"
+ viewBox="0.00 0.00 404.00 214.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 210)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M201,-176C201,-176 269,-176 269,-176 274,-176 279,-181 279,-186 279,-186 279,-196 279,-196 279,-201 274,-206 269,-206 269,-206 201,-206 201,-206 196,-206 191,-201 191,-196 191,-196 191,-186 191,-186 191,-181 196,-176 201,-176"/>
+<text text-anchor="start" x="195" y="-194.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Child with type</text>
+<text text-anchor="start" x="208" y="-183.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">1 diabetes</text>
+<path fill="none" stroke="#1e2a44" d="M201,-176C201,-176 269,-176 269,-176 274,-176 279,-181 279,-186 279,-186 279,-196 279,-196 279,-201 274,-206 269,-206 269,-206 201,-206 201,-206 196,-206 191,-201 191,-196 191,-196 191,-186 191,-186 191,-181 196,-176 201,-176"/>
+</g>
+<!-- in -->
+<g id="node2" class="node">
+<title>in</title>
+<path fill="#ece7fb" stroke="transparent" d="M92.5,-86C92.5,-86 153.5,-86 153.5,-86 159.5,-86 165.5,-92 165.5,-98 165.5,-98 165.5,-139 165.5,-139 165.5,-145 159.5,-151 153.5,-151 153.5,-151 92.5,-151 92.5,-151 86.5,-151 80.5,-145 80.5,-139 80.5,-139 80.5,-98 80.5,-98 80.5,-92 86.5,-86 92.5,-86"/>
+<text text-anchor="start" x="104" y="-137.7" font-family="Inter" font-size="11.00" fill="#221a44">Insulin:</text>
+<text text-anchor="start" x="85" y="-125.7" font-family="Inter" font-size="11.00" fill="#221a44">basal–bolus or</text>
+<text text-anchor="start" x="108" y="-113.7" font-family="Inter" font-size="11.00" fill="#221a44">pump</text>
+<text text-anchor="start" x="93.5" y="-94.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="106.5" y="-94.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="110.5" y="-94.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Insulin</text>
+<path fill="none" stroke="#c9bcf3" d="M92.5,-86C92.5,-86 153.5,-86 153.5,-86 159.5,-86 165.5,-92 165.5,-98 165.5,-98 165.5,-139 165.5,-139 165.5,-145 159.5,-151 153.5,-151 153.5,-151 92.5,-151 92.5,-151 86.5,-151 80.5,-145 80.5,-139 80.5,-139 80.5,-98 80.5,-98 80.5,-92 86.5,-86 92.5,-86"/>
+</g>
+<!-- s&#45;&gt;in -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;in</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M211.48,-175.92C199.33,-168.59 184.31,-159.42 171,-151 170.89,-150.93 170.78,-150.86 170.67,-150.79"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="171.8,-149.02 165.61,-147.57 169.54,-152.56 171.8,-149.02"/>
+</g>
+<!-- ad -->
+<g id="node5" class="node">
+<title>ad</title>
+<path fill="#fff3d4" stroke="transparent" d="M189,-86C189,-86 281,-86 281,-86 287,-86 293,-92 293,-98 293,-98 293,-139 293,-139 293,-145 287,-151 281,-151 281,-151 189,-151 189,-151 183,-151 177,-145 177,-139 177,-139 177,-98 177,-98 177,-92 183,-86 189,-86"/>
+<text text-anchor="start" x="195" y="-137.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Teen with poor</text>
+<text text-anchor="start" x="209" y="-125.7" font-family="Inter" font-size="11.00" fill="#3d2b05">control or</text>
+<text text-anchor="start" x="197" y="-113.7" font-family="Inter" font-size="11.00" fill="#3d2b05">recurrent DKA</text>
+<text text-anchor="start" x="181" y="-94.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="194" y="-94.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="198" y="-94.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Teen poor control</text>
+<path fill="none" stroke="#e3b84f" d="M189,-86C189,-86 281,-86 281,-86 287,-86 293,-92 293,-98 293,-98 293,-139 293,-139 293,-145 287,-151 281,-151 281,-151 189,-151 189,-151 183,-151 177,-145 177,-139 177,-139 177,-98 177,-98 177,-92 183,-86 189,-86"/>
+</g>
+<!-- s&#45;&gt;ad -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;ad</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M235,-175.73C235,-170.31 235,-163.85 235,-157.27"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="237.1,-157.22 235,-151.22 232.9,-157.22 237.1,-157.22"/>
+</g>
+<!-- ed -->
+<g id="node6" class="node">
+<title>ed</title>
+<path fill="#e4f3e7" stroke="transparent" d="M316,-86C316,-86 384,-86 384,-86 390,-86 396,-92 396,-98 396,-98 396,-139 396,-139 396,-145 390,-151 384,-151 384,-151 316,-151 316,-151 310,-151 304,-145 304,-139 304,-139 304,-98 304,-98 304,-92 310,-86 316,-86"/>
+<text text-anchor="start" x="309" y="-137.7" font-family="Inter" font-size="11.00" fill="#16351f">Educate family,</text>
+<text text-anchor="start" x="330.5" y="-125.7" font-family="Inter" font-size="11.00" fill="#16351f">school,</text>
+<text text-anchor="start" x="320.5" y="-113.7" font-family="Inter" font-size="11.00" fill="#16351f">community</text>
+<text text-anchor="start" x="308" y="-94.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="321" y="-94.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="325" y="-94.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="334" y="-94.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Education</text>
+<path fill="none" stroke="#9ccfa9" d="M316,-86C316,-86 384,-86 384,-86 390,-86 396,-92 396,-98 396,-98 396,-139 396,-139 396,-145 390,-151 384,-151 384,-151 316,-151 316,-151 310,-151 304,-145 304,-139 304,-139 304,-98 304,-98 304,-92 310,-86 316,-86"/>
+</g>
+<!-- s&#45;&gt;ed -->
+<g id="edge5" class="edge">
+<title>s&#45;&gt;ed</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M258,-175.9C269.67,-168.75 284.36,-159.74 298.55,-151.04"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="299.73,-152.78 303.75,-147.85 297.54,-149.2 299.73,-152.78"/>
+</g>
+<!-- hy -->
+<g id="node3" class="node">
+<title>hy</title>
+<path fill="#fbe3e1" stroke="transparent" d="M12,0C12,0 110,0 110,0 116,0 122,-6 122,-12 122,-12 122,-41 122,-41 122,-47 116,-53 110,-53 110,-53 12,-53 12,-53 6,-53 0,-47 0,-41 0,-41 0,-12 0,-12 0,-6 6,0 12,0"/>
+<text text-anchor="start" x="20" y="-39.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Low glucose (&lt;</text>
+<text text-anchor="start" x="29.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">3.9 mmol/L)</text>
+<text text-anchor="start" x="4" y="-8.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="13" y="-8.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="22" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Hypoglycemia</text>
+<text text-anchor="start" x="101" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="105" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M12,0C12,0 110,0 110,0 116,0 122,-6 122,-12 122,-12 122,-41 122,-41 122,-47 116,-53 110,-53 110,-53 12,-53 12,-53 6,-53 0,-47 0,-41 0,-41 0,-12 0,-12 0,-6 6,0 12,0"/>
+</g>
+<!-- in&#45;&gt;hy -->
+<g id="edge2" class="edge">
+<title>in&#45;&gt;hy</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M101.14,-85.77C95.02,-76.88 88.38,-67.24 82.29,-58.41"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="83.71,-56.77 78.58,-53.02 80.26,-59.15 83.71,-56.77"/>
+<text text-anchor="middle" x="111.5" y="-67.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">too much</text>
+</g>
+<!-- sd -->
+<g id="node4" class="node">
+<title>sd</title>
+<path fill="#fff3d4" stroke="transparent" d="M145,0C145,0 225,0 225,0 231,0 237,-6 237,-12 237,-12 237,-41 237,-41 237,-47 231,-53 225,-53 225,-53 145,-53 145,-53 139,-53 133,-47 133,-41 133,-41 133,-12 133,-12 133,-6 139,0 145,0"/>
+<text text-anchor="start" x="145" y="-39.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Sick day: never</text>
+<text text-anchor="start" x="154" y="-27.7" font-family="Inter" font-size="11.00" fill="#3d2b05">stop insulin</text>
+<text text-anchor="start" x="137" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Sick&#45;day rules</text>
+<text text-anchor="start" x="216" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="220" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M145,0C145,0 225,0 225,0 231,0 237,-6 237,-12 237,-12 237,-41 237,-41 237,-47 231,-53 225,-53 225,-53 145,-53 145,-53 139,-53 133,-47 133,-41 133,-41 133,-12 133,-12 133,-6 139,0 145,0"/>
+</g>
+<!-- in&#45;&gt;sd -->
+<g id="edge3" class="edge">
+<title>in&#45;&gt;sd</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M144.86,-85.77C150.98,-76.88 157.62,-67.24 163.71,-58.41"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="165.74,-59.15 167.42,-53.02 162.29,-56.77 165.74,-59.15"/>
+<text text-anchor="middle" x="171.5" y="-67.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">illness</text>
+</g>
+</g>
+</svg>
+</div><div data-node="in" class="nt L" data-n="1"><div class="hd"><span class="nb">1</span>Insulin</div><div class="why">Why: basal–bolus copies the healthy pancreas: a long-acting background dose plus rapid insulin with meals; a pump has no long-acting depot, so a blocked pump causes DKA within hours. If the stem changes: pump user vomiting with ketones → check the pump, give SC insulin.</div><table class="it"><tr class=""><td>Dose</td><td>~0.5–0.7 U/kg/day before puberty, 0.7–1 U/kg/day in adolescence</td></tr><tr class=""><td>Basal–bolus</td><td>30–50% long-acting (glargine) once daily; rest rapid-acting (aspart, lispro) with meals</td></tr><tr class=""><td>Pump</td><td>no long-acting depot → pump failure gives DKA within hours</td></tr></table><div class="mem"><b>REMEMBER</b> Basal–bolus = <span class="chip">a background plus a dose per meal</span>.</div></div><div data-node="ad" class="nt L" data-n="2"><div class="hd"><span class="nb">2</span>Teen poor control</div><div class="why">Why: puberty hormones cause insulin resistance while teens skip doses, meals and sleep, so missed insulin is the commonest cause of recurrent DKA; depression and eating disorders hide behind it. If the stem changes: teen with recurrent DKA → ask about missed doses and mood.</div><table class="it"><tr class=""><td>Biology</td><td>puberty hormones cause insulin resistance; irregular meals and sleep; alcohol</td></tr><tr class=""><td>Behavior</td><td>missed/omitted insulin (commonest cause of recurrent DKA), independence, peer pressure, &#x27;it won&#x27;t happen to me&#x27;, parents stepping back too early, family conflict, depression, insulin omission to lose weight (eating disorder, girls)</td></tr><tr class=""><td>Clues</td><td>rising HbA1c, weight loss, recurrent DKA, falling grades</td></tr><tr class=""><td>Do</td><td>interview the teen ALONE with HEADSS (Home, Education, Activities, Drugs, Sex, Suicide/mood), open non-judgmental questions; diabetes team, psychologist, social worker, family, school; don&#x27;t just raise the dose</td></tr></table><div class="mem"><b>REMEMBER</b> Recurrent DKA in a teen = <span class="chip">missed insulin until proven otherwise</span>.</div></div><div data-node="ed" class="nt L" data-n="3"><div class="hd"><span class="nb sm">3</span>Education</div><div class="q sm">Newly diagnosed / poorly controlled child with type 1 diabetes and weight loss: best approach? <b>→ Educate the family on insulin use and diet basics now (plain language)</b><span class="sx">EXAM: not a pamphlet alone, not postponing education.</span></div><div class="q sm">Educator explains DKA as &#x27;needs to pee more, fruity smell, tummy pain, vomiting&#x27;: technique? <b>→ Plain language</b></div><div class="why">Why: day-to-day diabetes care happens at home and school, so families, teachers and the public learn injections, carbohydrate counting, lows and early warning signs. If the stem changes: school asks how to help → care plan to recognize lows.</div><table class="it"><tr class=""><td>Family</td><td>injections, carbohydrate counting, hypoglycemia, sick-day rules; books, leaflets, apps (Arabic and English)</td></tr><tr class=""><td>Support</td><td>self-help and peer groups, diabetes camps</td></tr><tr class=""><td>School</td><td>nurse, teachers, care plan to recognize lows</td></tr><tr class=""><td>Public</td><td>campaigns on early signs (thirst, polyuria, new bed-wetting, weight loss) so diabetes is caught before DKA</td></tr></table><div class="mem"><b>REMEMBER</b> Education = <span class="chip">family, school, community</span>.</div></div><div data-node="hy" class="nt R" data-n="4"><div class="hd"><span class="nb bk">4</span>Hypoglycemia</div><div class="q bk">Glucose dose for a patient with DKA (options written as mg/kg; read as mL/kg)? <b>→ <mark class="hy">Option C: 2 mL/kg of 10% dextrose</mark> (never D50)</b></div><div class="q sm">Child on basal–bolus insulin with repeated lows at NIGHT: best change? <b>→ Decrease the basal (long-acting) insulin</b></div><div class="why">Why: too much insulin for the food or exercise drops glucose below 3.9 mmol/L; adrenaline gives shaking and sweating, and the hungry brain gives confusion and seizures. Swallowing is unsafe when unconscious, so glucagon or IV dextrose is used. If the stem changes: conscious and able to swallow → fast sugar by mouth.</div><table class="it"><tr class=""><td>Cut-off</td><td>&lt; 3.9 mmol/L (70 mg/dL)</td></tr><tr class=""><td>Cause</td><td>too much insulin for the food or exercise, alcohol</td></tr><tr class=""><td>Symptoms</td><td>adrenergic (tremor, sweating, palpitations, hunger) or brain (headache, confusion, odd behavior, seizure, coma)</td></tr><tr class=""><td>Conscious</td><td>fast sugar (gel, juice), recheck in 15 min, then a snack</td></tr><tr class=""><td>Unconscious at home</td><td>glucagon IM/SC 0.5 mg if &lt; 20 kg, 1 mg if ≥ 20 kg (or intranasal)</td></tr><tr class=""><td>Hospital</td><td>IV 10% dextrose 2–5 mL/kg (never 50% in children)</td></tr><tr class=""><td>Night lows</td><td>reduce the basal (long-acting) insulin; not in your notes</td></tr><tr class=""><td>Rule of 15</td><td>15 g fast sugar, recheck in 15 min (Then a snack); not in your notes</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Unconscious → never sugar by mouth; GLUcagon goes in the muscle</span>.</div><div class="cf"><b>MCQ TRAP</b> your notes give 2–5 mL/kg → choose 2 mL/kg D10. MCQ TRAP: new unexplained lows with weight loss on an unchanged dose → think celiac or Addison disease, not just &#x27;too much insulin&#x27;.</div></div><div data-node="sd" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>Sick-day rules</div><div class="why">Why: illness releases stress hormones that raise glucose even without food, so insulin is never stopped; glucose and ketones are checked often and fluids kept up. If the stem changes: diabetic child vomiting with rising ketones → hospital.</div><table class="it"><tr class=""><td>Why</td><td>stress hormones RAISE glucose even if not eating</td></tr><tr class=""><td>Rules</td><td>never stop insulin; glucose every 2–4 h + ketones; extra rapid insulin for high glucose with ketones; keep fluids up</td></tr><tr class=""><td>Hospital if</td><td>persistent vomiting, rising ketones, belly pain, drowsiness, deep fast breathing</td></tr></table><div class="mem"><b>REMEMBER</b> Sick day = <span class="chip">never stop insulin</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Basal insulin</b> long-acting background insulin</div><div><b>Bolus insulin</b> rapid insulin with meals</div><div><b>Glargine</b> long-acting insulin</div><div><b>Aspart / lispro</b> rapid-acting insulins</div><div><b>Glucagon</b> hormone that raises glucose; given IM</div><div><b>Hypoglycemia</b> glucose &lt; 3.9 mmol/L</div><div><b>Ketones</b> acids from fat breakdown</div><div><b>Carbohydrate counting</b> matching insulin to carbs eaten</div><div><b>type 1 diabetes</b> autoimmune loss of insulin-making cells</div><div><b>polyuria</b> passing lots of urine</div><div><b>DKA</b> diabetic ketoacidosis</div><div><b>HbA1c</b> average glucose over ~3 months</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 18.2</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 18.3</span><div class="t">Diabetic ketoacidosis: recognize it, confirm it, grade it<small>Vomiting, belly pain, deep breathing → bedside glucose · DKA = glucose &gt; 11 + acidosis + ketones · worst pH or HCO3 decides severity (5, 7, 10%)</small></div><div class="r">Ch. 18 · Diabetes &amp; DKA · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:86.5mm"><svg width="81.0mm"
+ viewBox="0.00 0.00 287.00 369.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 365)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M150.5,-288C150.5,-288 240.5,-288 240.5,-288 246.5,-288 252.5,-294 252.5,-300 252.5,-300 252.5,-349 252.5,-349 252.5,-355 246.5,-361 240.5,-361 240.5,-361 150.5,-361 150.5,-361 144.5,-361 138.5,-355 138.5,-349 138.5,-349 138.5,-300 138.5,-300 138.5,-294 144.5,-288 150.5,-288"/>
+<text text-anchor="start" x="156" y="-348.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Vomiting, belly</text>
+<text text-anchor="start" x="167.5" y="-337.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">pain, deep</text>
+<text text-anchor="start" x="167.5" y="-326.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">breathing,</text>
+<text text-anchor="start" x="175.5" y="-315.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">drowsy</text>
+<text text-anchor="start" x="142.5" y="-296.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="155.5" y="-296.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="159.5" y="-296.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="168.5" y="-296.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Clinical picture</text>
+<path fill="none" stroke="#1e2a44" d="M150.5,-288C150.5,-288 240.5,-288 240.5,-288 246.5,-288 252.5,-294 252.5,-300 252.5,-300 252.5,-349 252.5,-349 252.5,-355 246.5,-361 240.5,-361 240.5,-361 150.5,-361 150.5,-361 144.5,-361 138.5,-355 138.5,-349 138.5,-349 138.5,-300 138.5,-300 138.5,-294 144.5,-288 150.5,-288"/>
+</g>
+<!-- gl -->
+<g id="node2" class="node">
+<title>gl</title>
+<path fill="#ffffff" stroke="transparent" d="M155,-188C155,-188 236,-188 236,-188 242,-188 248,-194 248,-200 248,-200 248,-251 248,-251 248,-257 242,-263 236,-263 236,-263 155,-263 155,-263 149,-263 143,-257 143,-251 143,-251 143,-200 143,-200 143,-194 149,-188 155,-188"/>
+<text text-anchor="start" x="151.5" y="-250.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Bedside glucose</text>
+<text text-anchor="start" x="181" y="-239.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">high?</text>
+<text text-anchor="start" x="157.5" y="-224.1" font-family="Inter" font-size="8.00" fill="#5a527a">Separates DKA from</text>
+<text text-anchor="start" x="182" y="-215.1" font-family="Inter" font-size="8.00" fill="#5a527a">mimics</text>
+<text text-anchor="start" x="147.5" y="-196.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="160.5" y="-196.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="164.5" y="-196.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="173.5" y="-196.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Glucose first</text>
+<path fill="none" stroke="#6d4bd8" d="M155,-188C155,-188 236,-188 236,-188 242,-188 248,-194 248,-200 248,-200 248,-251 248,-251 248,-257 242,-263 236,-263 236,-263 155,-263 155,-263 149,-263 143,-257 143,-251 143,-251 143,-200 143,-200 143,-194 149,-188 155,-188"/>
+</g>
+<!-- s&#45;&gt;gl -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;gl</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M195.5,-287.93C195.5,-281.85 195.5,-275.47 195.5,-269.23"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="197.6,-269.04 195.5,-263.04 193.4,-269.04 197.6,-269.04"/>
+</g>
+<!-- gs -->
+<g id="node3" class="node">
+<title>gs</title>
+<path fill="#ece7fb" stroke="transparent" d="M54,-90C54,-90 151,-90 151,-90 157,-90 163,-96 163,-102 163,-102 163,-143 163,-143 163,-149 157,-155 151,-155 151,-155 54,-155 54,-155 48,-155 42,-149 42,-143 42,-143 42,-102 42,-102 42,-96 48,-90 54,-90"/>
+<text text-anchor="start" x="71" y="-141.7" font-family="Inter" font-size="11.00" fill="#221a44">Blood gas +</text>
+<text text-anchor="start" x="66.5" y="-129.7" font-family="Inter" font-size="11.00" fill="#221a44">ketones: DKA</text>
+<text text-anchor="start" x="81.5" y="-117.7" font-family="Inter" font-size="11.00" fill="#221a44">criteria?</text>
+<text text-anchor="start" x="46.5" y="-98.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="55.5" y="-98.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Confirming DKA</text>
+<text text-anchor="start" x="142.5" y="-98.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="146.5" y="-98.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#c9bcf3" d="M54,-90C54,-90 151,-90 151,-90 157,-90 163,-96 163,-102 163,-102 163,-143 163,-143 163,-149 157,-155 151,-155 151,-155 54,-155 54,-155 48,-155 42,-149 42,-143 42,-143 42,-102 42,-102 42,-96 48,-90 54,-90"/>
+</g>
+<!-- gl&#45;&gt;gs -->
+<g id="edge2" class="edge">
+<title>gl&#45;&gt;gs</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M161.66,-187.75C153.18,-178.54 144.09,-168.67 135.65,-159.5"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="137.17,-158.05 131.56,-155.06 134.08,-160.89 137.17,-158.05"/>
+<text text-anchor="middle" x="157" y="-169.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">yes</text>
+</g>
+<!-- dd -->
+<g id="node5" class="node">
+<title>dd</title>
+<path fill="#e4f3e7" stroke="transparent" d="M186,-96C186,-96 267,-96 267,-96 273,-96 279,-102 279,-108 279,-108 279,-137 279,-137 279,-143 273,-149 267,-149 267,-149 186,-149 186,-149 180,-149 174,-143 174,-137 174,-137 174,-108 174,-108 174,-102 180,-96 186,-96"/>
+<text text-anchor="start" x="178.5" y="-135.7" font-family="Inter" font-size="11.00" fill="#16351f">Glucose normal →</text>
+<text text-anchor="start" x="208" y="-123.7" font-family="Inter" font-size="11.00" fill="#16351f">mimics</text>
+<text text-anchor="start" x="185.5" y="-104.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="198.5" y="-104.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="202.5" y="-104.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Look&#45;alikes</text>
+<path fill="none" stroke="#9ccfa9" d="M186,-96C186,-96 267,-96 267,-96 273,-96 279,-102 279,-108 279,-108 279,-137 279,-137 279,-143 273,-149 267,-149 267,-149 186,-149 186,-149 180,-149 174,-143 174,-137 174,-137 174,-108 174,-108 174,-102 180,-96 186,-96"/>
+</g>
+<!-- gl&#45;&gt;dd -->
+<g id="edge3" class="edge">
+<title>gl&#45;&gt;dd</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M206.78,-187.75C210.08,-177 213.65,-165.35 216.84,-154.96"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="218.92,-155.36 218.67,-149 214.9,-154.12 218.92,-155.36"/>
+<text text-anchor="middle" x="218" y="-169.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">no</text>
+</g>
+<!-- sv -->
+<g id="node4" class="node">
+<title>sv</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-6C12,-6 89,-6 89,-6 95,-6 101,-12 101,-18 101,-18 101,-47 101,-47 101,-53 95,-59 89,-59 89,-59 12,-59 12,-59 6,-59 0,-53 0,-47 0,-47 0,-18 0,-18 0,-12 6,-6 12,-6"/>
+<text text-anchor="start" x="19" y="-45.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Grade: mild,</text>
+<text text-anchor="start" x="4.5" y="-33.7" font-family="Inter" font-size="11.00" fill="#3d2b05">moderate, severe</text>
+<text text-anchor="start" x="16.5" y="-14.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑥ Severity</text>
+<text text-anchor="start" x="68.5" y="-14.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="72.5" y="-14.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M12,-6C12,-6 89,-6 89,-6 95,-6 101,-12 101,-18 101,-18 101,-47 101,-47 101,-53 95,-59 89,-59 89,-59 12,-59 12,-59 6,-59 0,-53 0,-47 0,-47 0,-18 0,-18 0,-12 6,-6 12,-6"/>
+</g>
+<!-- gs&#45;&gt;sv -->
+<g id="edge4" class="edge">
+<title>gs&#45;&gt;sv</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M83.73,-89.73C78.9,-81.57 73.72,-72.8 68.92,-64.67"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="70.52,-63.26 65.66,-59.16 66.91,-65.39 70.52,-63.26"/>
+</g>
+<!-- ca -->
+<g id="node6" class="node">
+<title>ca</title>
+<path fill="#fbe3e1" stroke="transparent" d="M124,0C124,0 185,0 185,0 191,0 197,-6 197,-12 197,-12 197,-53 197,-53 197,-59 191,-65 185,-65 185,-65 124,-65 124,-65 118,-65 112,-59 112,-53 112,-53 112,-12 112,-12 112,-6 118,0 124,0"/>
+<text text-anchor="start" x="124" y="-51.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Cause: new</text>
+<text text-anchor="start" x="124.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">diabetes or</text>
+<text text-anchor="start" x="116.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">missed insulin</text>
+<text text-anchor="start" x="117.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="130.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="134.5" y="-8.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="143.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Causes</text>
+<path fill="none" stroke="#e3a29b" d="M124,0C124,0 185,0 185,0 191,0 197,-6 197,-12 197,-12 197,-53 197,-53 197,-59 191,-65 185,-65 185,-65 124,-65 124,-65 118,-65 112,-59 112,-53 112,-53 112,-12 112,-12 112,-6 118,0 124,0"/>
+</g>
+<!-- gs&#45;&gt;ca -->
+<g id="edge5" class="edge">
+<title>gs&#45;&gt;ca</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M121.27,-89.73C124.96,-83.5 128.85,-76.91 132.62,-70.53"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="134.51,-71.46 135.75,-65.22 130.89,-69.32 134.51,-71.46"/>
+</g>
+</g>
+</svg>
+</div><div data-node="s" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>Clinical picture</div><div class="q bk">Common FIRST symptom of DKA? <b>→ <mark class="hy">Polyuria</mark></b></div><div class="q bk">2-year-old, lethargic a month, vomiting; pH 7.14, HCO3 8, Na 130, K 5.5, Cl 90, glucose 440? <b>→ <mark class="hy">Diabetic ketoacidosis</mark></b></div><div class="q bk">Type 1 diabetic &#x27;tired of the disease&#x27;, stopped insulin for days; polyuria, low consciousness, vomiting, belly pain, glucose 28? <b>→ <mark class="hy">Ketoacidosis</mark> (not HHS)</b></div><div class="why">Why: insulin lack lets glucose spill and ketones build up, so osmotic diuresis dehydrates the child, ketones make the blood acidic (deep Kussmaul breathing, fruity breath) and the belly hurts. If the stem changes: fever in DKA → look for an infection.</div><table class="it"><tr class=""><td>Symptoms</td><td>polyuria, thirst (first), weight loss → vomiting, abdominal pain (mimics surgery), lethargy, coma</td></tr><tr class=""><td>Signs</td><td>dehydration, fast pulse, Kussmaul breathing (deep, regular), fruity breath, soft tender belly</td></tr><tr class=""><td>Fever</td><td>unusual in DKA itself → look for infection</td></tr><tr class=""><td>Dehydration</td><td>hard to judge (dry mouth from breathing, vasoconstriction, polyuria hides low output); most are 5–10%</td></tr></table><div class="mem"><b>REMEMBER</b> DKA look = <span class="chip">deep breaths, fruity breath, sore belly, dry</span>.</div></div><div data-node="gl" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>Glucose first</div><div class="q bk">5-year-old, 5 days vomiting and diarrhea, now unresponsive with dilated pupils: next step? <b>→ <mark class="hy">Blood glucose level</mark></b></div><div class="q bk">DKA symptoms with fast breathing and fruity smell: diagnostic tool (glucose vs LFT)? <b>→ <mark class="hy">Serum glucose</mark></b></div><div class="why">Why: a bedside glucose instantly separates DKA from its look-alikes in a vomiting, dehydrated or deep-breathing child. If the stem changes: high glucose + vomiting → blood gas and ketones.</div><table class="it"><tr class=""><td>Rule</td><td>bedside glucose is the quickest clue in any child with vomiting, dehydration or deep breathing</td></tr><tr class=""><td>Missed DKA</td><td><mark class="hr">called gastroenteritis</mark></td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Vomiting + deep breathing = finger-prick first</span>.</div></div><div data-node="dd" class="nt L" data-n="3"><div class="hd"><span class="nb">3</span>Look-alikes</div><div class="why">Why: gastroenteritis, appendicitis, pneumonia and poisoning can look like DKA, but glucose is normal and urine output falls in gastroenteritis, while DKA keeps passing urine. If the stem changes: vomiting child still passing lots of urine → DKA.</div><table class="it"><tr class=""><td>Gastroenteritis</td><td>diarrhea, urine output FALLS (DKA keeps passing urine), glucose normal</td></tr><tr class=""><td>Appendicitis, pancreatitis</td><td>DKA pain settles with treatment</td></tr><tr class=""><td>Pneumonia, asthma, sepsis</td><td>DKA breathing is deep and regular, chest clear</td></tr><tr class=""><td>Salicylates, toxins, starvation</td><td>glucose normal or low</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Dry child still peeing a lot = DKA</span>.</div></div><div data-node="ca" class="nt L" data-n="4"><div class="hd"><span class="nb bk">4</span>Causes</div><div class="q bk">Most common cause of DKA in known diabetics? <b>→ <mark class="hy">Missing insulin doses</mark></b></div><div class="q bk">Process underlying DKA? <b>→ <mark class="hy">Low or absent insulin</mark></b></div><div class="why">Why: DKA comes from new diabetes or missed insulin, plus stress hormones from infection; missed doses in teens may signal depression or an eating disorder. If the stem changes: known diabetic in DKA → ask about missed doses and pump problems.</div><table class="it"><tr class=""><td>Causes</td><td>new type 1; missed doses (commonest in known diabetics, teens; may signal depression or eating disorder); infection without dose increase; pump failure; steroids</td></tr><tr class=""><td>Hormones</td><td>insulin lack + stress hormones (glucagon, cortisol, catecholamines, growth hormone)</td></tr><tr class=""><td>Danger</td><td>commonest diabetes death in children, mostly from cerebral edema</td></tr></table><div class="mem"><b>REMEMBER</b> DKA causes = <span class="chip">new, missed, infected, pump</span>.</div></div><div data-node="gs" class="nt R" data-n="5"><div class="hd"><span class="nb bk">5</span>Confirming DKA</div><div class="q bk">Acceptable part of the DKA definition? <b>→ <mark class="hy">pH &lt; 7.3</mark> (option D has the wrong unit)</b></div><div class="q bk">Which DKA finding is confirmatory? <b>→ <mark class="hy">All of the above</mark>: high glucose + ketones + acidosis</b></div><div class="q bk">Polyuria, polydipsia, breathless, glucose 24–28, urine ketones 4+: investigation that guides treatment? <b>→ <mark class="hy">Blood gas</mark> (ABG/VBG)</b><span class="cnt">×2</span></div><div class="why">Why: DKA needs all three: high glucose, acidosis and ketones; the extra tests look for the trigger and the danger electrolytes. If the stem changes: glucose 25 without acidosis or ketones → hyperglycemia, not DKA.</div><table class="it"><tr class=""><td>Criteria (all three)</td><td>glucose &gt; 11 mmol/L (200 mg/dL) · venous pH &lt; 7.3 or HCO3 &lt; 15 (ISPAD 2022: &lt; 18) · ketones (blood beta-hydroxybutyrate ≥ 3 or moderate–large urine ketones)</td></tr><tr class=""><td>Also send</td><td>electrolytes, urea, creatinine, Ca, phosphate, Mg, CBC, urinalysis, cultures if infection, HbA1c, ECG if K abnormal</td></tr><tr class=""><td>Reading the labs</td><td>Na falsely LOW: corrected Na = Na + 1.6 × (glucose − 5.5) ÷ 5.5 · K normal/high but body K depleted · urea, hematocrit up (thick blood) · WBC up from stress alone · anion gap = Na − (Cl + HCO3), high · blood beta-hydroxybutyrate preferred: urine dipsticks see only acetoacetate</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">DKA = Glucose high, Ketones, Acid</span>.</div><div class="cf"><b>SOURCE CONFLICT</b> bicarbonate cut-off &lt; 15 (lecture) vs &lt; 18 (ISPAD 2022). Exam: university → &lt; 15; SMLE → &lt; 18 (ISPAD 2022). A pH &lt; 7.3 alone confirms DKA under both.</div></div><div data-node="sv" class="nt R" data-n="6"><div class="hd"><span class="nb">6</span>Severity</div><div class="why">Why: the worst of pH and bicarbonate decides the grade, and the grade sets the assumed dehydration (5, 7, 10%) used in the fluid calculation. If the stem changes: pH 7.15, HCO3 8 → moderate → 7%.</div><table class="it"><tr class=""><td>Mild</td><td>pH &lt; 7.3, HCO3 &lt; 15 → assume 5% dehydration</td></tr><tr class=""><td>Moderate</td><td>pH &lt; 7.2, HCO3 &lt; 10 → 7%</td></tr><tr class=""><td>Severe</td><td>pH &lt; 7.1, HCO3 &lt; 5 → 10%</td></tr><tr class=""><td>Worked example</td><td>pH 7.15, HCO3 8 = moderate → 7%; Na 130 with glucose 33 → corrected ≈ 138</td></tr><tr class=""><td>Haifa, 13 y</td><td>glucose 28.3, pH 7.25, HCO3 16, PaCO2 22 → mild DKA (pH decides); corrected Na 137→143; anion gap 23; K 5.6 despite an empty body store; WBC 22.7 and hematocrit 55% from stress; cause = missed insulin with depression</td></tr><tr class=""><td>≥ 10% dehydration</td><td>no palpable pulses, low BP, low urine output, high urea or pH &lt; 7.1; a recent weight gives the exact figure</td></tr></table><div class="mem"><b>REMEMBER</b> Severity: <span class="chip">7.3, 7.2, 7.1 → 5, 7, 10%</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>DKA</b> diabetic ketoacidosis</div><div><b>Kussmaul breathing</b> deep regular breathing of acidosis</div><div><b>Beta-hydroxybutyrate</b> main blood ketone</div><div><b>Osmotic diuresis</b> glucose dragging water into urine</div><div><b>Corrected sodium</b> Na adjusted for high glucose</div><div><b>Anion gap</b> unmeasured acids</div><div><b>ISPAD</b> pediatric diabetes society</div><div><b>Bicarbonate</b> blood buffer</div><div><b>polyuria</b> passing lots of urine</div><div><b>polydipsia</b> excessive thirst</div><div><b>HbA1c</b> average glucose over ~3 months</div><div><b>HHS</b> hyperglycemic hyperosmolar state: very high glucose, few ketones</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 18.3</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 18.4</span><div class="t">Treating DKA: fluids, then insulin, potassium, dextrose — and watch the brain<small>10 mL/kg saline, deficit over 48 h · insulin 0.05–0.1 U/kg/h 1 h later, no bolus · K by the level · dextrose at 14–17 · headache + slowing pulse = cerebral edema → mannitol</small></div><div class="r">Ch. 18 · Diabetes &amp; DKA · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:80.6mm"><svg width="75.1mm"
+ viewBox="0.00 0.00 265.50 588.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 584)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M103.17,-560C103.17,-560 164.83,-560 164.83,-560 168.17,-560 171.5,-563.33 171.5,-566.67 171.5,-566.67 171.5,-573.33 171.5,-573.33 171.5,-576.67 168.17,-580 164.83,-580 164.83,-580 103.17,-580 103.17,-580 99.83,-580 96.5,-576.67 96.5,-573.33 96.5,-573.33 96.5,-566.67 96.5,-566.67 96.5,-563.33 99.83,-560 103.17,-560"/>
+<text text-anchor="start" x="101" y="-568.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Child in DKA</text>
+<path fill="none" stroke="#1e2a44" d="M103.17,-560C103.17,-560 164.83,-560 164.83,-560 168.17,-560 171.5,-563.33 171.5,-566.67 171.5,-566.67 171.5,-573.33 171.5,-573.33 171.5,-576.67 168.17,-580 164.83,-580 164.83,-580 103.17,-580 103.17,-580 99.83,-580 96.5,-576.67 96.5,-573.33 96.5,-573.33 96.5,-566.67 96.5,-566.67 96.5,-563.33 99.83,-560 103.17,-560"/>
+</g>
+<!-- ab -->
+<g id="node2" class="node">
+<title>ab</title>
+<path fill="#fbe3e1" stroke="transparent" d="M98,-470C98,-470 170,-470 170,-470 176,-470 182,-476 182,-482 182,-482 182,-523 182,-523 182,-529 176,-535 170,-535 170,-535 98,-535 98,-535 92,-535 86,-529 86,-523 86,-523 86,-482 86,-482 86,-476 92,-470 98,-470"/>
+<text text-anchor="start" x="100.5" y="-521.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">1 ABC; admit</text>
+<text text-anchor="start" x="98" y="-509.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">(ICU if severe</text>
+<text text-anchor="start" x="111.5" y="-497.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">or &lt; 5 y)</text>
+<text text-anchor="start" x="90" y="-478.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="103" y="-478.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="107" y="-478.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="116" y="-478.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① First steps</text>
+<path fill="none" stroke="#e3a29b" d="M98,-470C98,-470 170,-470 170,-470 176,-470 182,-476 182,-482 182,-482 182,-523 182,-523 182,-529 176,-535 170,-535 170,-535 98,-535 98,-535 92,-535 86,-529 86,-523 86,-523 86,-482 86,-482 86,-476 92,-470 98,-470"/>
+</g>
+<!-- s&#45;&gt;ab -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;ab</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M134,-559.89C134,-554.89 134,-548.3 134,-541.41"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="136.1,-541.02 134,-535.02 131.9,-541.02 136.1,-541.02"/>
+</g>
+<!-- fl -->
+<g id="node3" class="node">
+<title>fl</title>
+<path fill="#ece7fb" stroke="transparent" d="M103.5,-368C103.5,-368 164.5,-368 164.5,-368 170.5,-368 176.5,-374 176.5,-380 176.5,-380 176.5,-433 176.5,-433 176.5,-439 170.5,-445 164.5,-445 164.5,-445 103.5,-445 103.5,-445 97.5,-445 91.5,-439 91.5,-433 91.5,-433 91.5,-380 91.5,-380 91.5,-374 97.5,-368 103.5,-368"/>
+<text text-anchor="start" x="106" y="-431.7" font-family="Inter" font-size="11.00" fill="#221a44">2 Saline 10</text>
+<text text-anchor="start" x="103" y="-419.7" font-family="Inter" font-size="11.00" fill="#221a44">mL/kg, then</text>
+<text text-anchor="start" x="96" y="-407.7" font-family="Inter" font-size="11.00" fill="#221a44">deficit over 48</text>
+<text text-anchor="start" x="131" y="-395.7" font-family="Inter" font-size="11.00" fill="#221a44">h</text>
+<text text-anchor="start" x="96" y="-376.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="109" y="-376.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="113" y="-376.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="122" y="-376.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="131" y="-376.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Fluids</text>
+<path fill="none" stroke="#c9bcf3" d="M103.5,-368C103.5,-368 164.5,-368 164.5,-368 170.5,-368 176.5,-374 176.5,-380 176.5,-380 176.5,-433 176.5,-433 176.5,-439 170.5,-445 164.5,-445 164.5,-445 103.5,-445 103.5,-445 97.5,-445 91.5,-439 91.5,-433 91.5,-433 91.5,-380 91.5,-380 91.5,-374 97.5,-368 103.5,-368"/>
+</g>
+<!-- ab&#45;&gt;fl -->
+<g id="edge2" class="edge">
+<title>ab&#45;&gt;fl</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M134,-469.94C134,-463.94 134,-457.56 134,-451.26"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="136.1,-451 134,-445 131.9,-451 136.1,-451"/>
+</g>
+<!-- in -->
+<g id="node4" class="node">
+<title>in</title>
+<path fill="#ece7fb" stroke="transparent" d="M43,-264C43,-264 105,-264 105,-264 111,-264 117,-270 117,-276 117,-276 117,-317 117,-317 117,-323 111,-329 105,-329 105,-329 43,-329 43,-329 37,-329 31,-323 31,-317 31,-317 31,-276 31,-276 31,-270 37,-264 43,-264"/>
+<text text-anchor="start" x="51" y="-315.7" font-family="Inter" font-size="11.00" fill="#221a44">3 Insulin</text>
+<text text-anchor="start" x="43.5" y="-303.7" font-family="Inter" font-size="11.00" fill="#221a44">infusion 1 h</text>
+<text text-anchor="start" x="36" y="-291.7" font-family="Inter" font-size="11.00" fill="#221a44">later, no bolus</text>
+<text text-anchor="start" x="35" y="-272.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="48" y="-272.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="52" y="-272.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="61" y="-272.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="70" y="-272.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Insulin</text>
+<path fill="none" stroke="#c9bcf3" d="M43,-264C43,-264 105,-264 105,-264 111,-264 117,-270 117,-276 117,-276 117,-317 117,-317 117,-323 111,-329 105,-329 105,-329 43,-329 43,-329 37,-329 31,-323 31,-317 31,-317 31,-276 31,-276 31,-270 37,-264 43,-264"/>
+</g>
+<!-- fl&#45;&gt;in -->
+<g id="edge3" class="edge">
+<title>fl&#45;&gt;in</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M113.01,-367.73C107.09,-357.06 100.64,-345.45 94.73,-334.81"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="96.44,-333.57 91.69,-329.34 92.77,-335.61 96.44,-333.57"/>
+</g>
+<!-- ce -->
+<g id="node7" class="node">
+<title>ce</title>
+<path fill="#fbe3e1" stroke="transparent" d="M140.5,-258C140.5,-258 245.5,-258 245.5,-258 251.5,-258 257.5,-264 257.5,-270 257.5,-270 257.5,-323 257.5,-323 257.5,-329 251.5,-335 245.5,-335 245.5,-335 140.5,-335 140.5,-335 134.5,-335 128.5,-329 128.5,-323 128.5,-323 128.5,-270 128.5,-270 128.5,-264 134.5,-258 140.5,-258"/>
+<text text-anchor="start" x="165" y="-321.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Headache,</text>
+<text text-anchor="start" x="162.5" y="-309.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">falling GCS,</text>
+<text text-anchor="start" x="158" y="-297.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">slow pulse →</text>
+<text text-anchor="start" x="152" y="-285.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">cerebral edema</text>
+<text text-anchor="start" x="133" y="-266.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="142" y="-266.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="151" y="-266.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Cerebral edema</text>
+<text text-anchor="start" x="237" y="-266.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="241" y="-266.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M140.5,-258C140.5,-258 245.5,-258 245.5,-258 251.5,-258 257.5,-264 257.5,-270 257.5,-270 257.5,-323 257.5,-323 257.5,-329 251.5,-335 245.5,-335 245.5,-335 140.5,-335 140.5,-335 134.5,-335 128.5,-329 128.5,-323 128.5,-323 128.5,-270 128.5,-270 128.5,-264 134.5,-258 140.5,-258"/>
+</g>
+<!-- fl&#45;&gt;ce -->
+<g id="edge7" class="edge">
+<title>fl&#45;&gt;ce</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M154.64,-367.73C159.47,-358.88 164.65,-349.39 169.6,-340.34"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="171.44,-341.34 172.48,-335.07 167.76,-339.33 171.44,-341.34"/>
+<text text-anchor="middle" x="179.5" y="-349.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">4–12 h</text>
+</g>
+<!-- k -->
+<g id="node5" class="node">
+<title>k</title>
+<path fill="#fff3d4" stroke="transparent" d="M41.5,-180C41.5,-180 106.5,-180 106.5,-180 112.5,-180 118.5,-186 118.5,-192 118.5,-192 118.5,-221 118.5,-221 118.5,-227 112.5,-233 106.5,-233 106.5,-233 41.5,-233 41.5,-233 35.5,-233 29.5,-227 29.5,-221 29.5,-221 29.5,-192 29.5,-192 29.5,-186 35.5,-180 41.5,-180"/>
+<text text-anchor="start" x="34" y="-219.7" font-family="Inter" font-size="11.00" fill="#3d2b05">4 Potassium by</text>
+<text text-anchor="start" x="51.5" y="-207.7" font-family="Inter" font-size="11.00" fill="#3d2b05">the level</text>
+<text text-anchor="start" x="35.5" y="-188.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Potassium</text>
+<text text-anchor="start" x="96.5" y="-188.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="100.5" y="-188.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M41.5,-180C41.5,-180 106.5,-180 106.5,-180 112.5,-180 118.5,-186 118.5,-192 118.5,-192 118.5,-221 118.5,-221 118.5,-227 112.5,-233 106.5,-233 106.5,-233 41.5,-233 41.5,-233 35.5,-233 29.5,-227 29.5,-221 29.5,-221 29.5,-192 29.5,-192 29.5,-186 35.5,-180 41.5,-180"/>
+</g>
+<!-- in&#45;&gt;k -->
+<g id="edge4" class="edge">
+<title>in&#45;&gt;k</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M74,-263.73C74,-255.88 74,-247.47 74,-239.61"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="76.1,-239.16 74,-233.16 71.9,-239.16 76.1,-239.16"/>
+</g>
+<!-- dx -->
+<g id="node6" class="node">
+<title>dx</title>
+<path fill="#e4f3e7" stroke="transparent" d="M12,-90C12,-90 136,-90 136,-90 142,-90 148,-96 148,-102 148,-102 148,-143 148,-143 148,-149 142,-155 136,-155 136,-155 12,-155 12,-155 6,-155 0,-149 0,-143 0,-143 0,-102 0,-102 0,-96 6,-90 12,-90"/>
+<text text-anchor="start" x="32" y="-141.7" font-family="Inter" font-size="11.00" fill="#16351f">5 Glucose 14–17</text>
+<text text-anchor="start" x="31.5" y="-129.7" font-family="Inter" font-size="11.00" fill="#16351f">→ add dextrose,</text>
+<text text-anchor="start" x="41.5" y="-117.7" font-family="Inter" font-size="11.00" fill="#16351f">keep insulin</text>
+<text text-anchor="start" x="4" y="-98.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑥ Dextrose and monitoring</text>
+<text text-anchor="start" x="127" y="-98.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="131" y="-98.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M12,-90C12,-90 136,-90 136,-90 142,-90 148,-96 148,-102 148,-102 148,-143 148,-143 148,-149 142,-155 136,-155 136,-155 12,-155 12,-155 6,-155 0,-149 0,-143 0,-143 0,-102 0,-102 0,-96 6,-90 12,-90"/>
+</g>
+<!-- k&#45;&gt;dx -->
+<g id="edge5" class="edge">
+<title>k&#45;&gt;dx</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M74,-179.55C74,-173.71 74,-167.4 74,-161.18"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="76.1,-161.03 74,-155.03 71.9,-161.03 76.1,-161.03"/>
+</g>
+<!-- rs -->
+<g id="node8" class="node">
+<title>rs</title>
+<path fill="#e4f3e7" stroke="transparent" d="M41.5,0C41.5,0 106.5,0 106.5,0 112.5,0 118.5,-6 118.5,-12 118.5,-12 118.5,-53 118.5,-53 118.5,-59 112.5,-65 106.5,-65 106.5,-65 41.5,-65 41.5,-65 35.5,-65 29.5,-59 29.5,-53 29.5,-53 29.5,-12 29.5,-12 29.5,-6 35.5,0 41.5,0"/>
+<text text-anchor="start" x="34" y="-51.7" font-family="Inter" font-size="11.00" fill="#16351f">Resolved → SC</text>
+<text text-anchor="start" x="43.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#16351f">insulin, find</text>
+<text text-anchor="start" x="48" y="-27.7" font-family="Inter" font-size="11.00" fill="#16351f">the cause</text>
+<text text-anchor="start" x="35.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑦ Resolution</text>
+<text text-anchor="start" x="96.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="100.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M41.5,0C41.5,0 106.5,0 106.5,0 112.5,0 118.5,-6 118.5,-12 118.5,-12 118.5,-53 118.5,-53 118.5,-59 112.5,-65 106.5,-65 106.5,-65 41.5,-65 41.5,-65 35.5,-65 29.5,-59 29.5,-53 29.5,-53 29.5,-12 29.5,-12 29.5,-6 35.5,0 41.5,0"/>
+</g>
+<!-- dx&#45;&gt;rs -->
+<g id="edge6" class="edge">
+<title>dx&#45;&gt;rs</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M74,-89.73C74,-83.75 74,-77.44 74,-71.29"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="76.1,-71.22 74,-65.22 71.9,-71.22 76.1,-71.22"/>
+</g>
+</g>
+</svg>
+</div><div data-node="ab" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>First steps</div><div class="q bk">7-year-old with abdominal pain, polyuria and dehydration (DKA picture): what will you do? <b>→ <mark class="hy">Admit and investigate</mark></b></div><div class="why">Why: very drowsy or shocked children need airway and circulation support first, and young or severe cases go to ICU because cerebral edema is likeliest there. If the stem changes: DKA in a 3-year-old → ICU.</div><table class="it"><tr class=""><td>Do</td><td>airway/oxygen if very drowsy or shocked, NG tube if vomiting + drowsy, 2 IV lines, cardiac monitor, treat infection</td></tr><tr class=""><td>ICU</td><td>severe DKA, age &lt; 5, reduced consciousness</td></tr><tr class=""><td>Vomiting + drowsy</td><td>NG tube (Aspiration risk)</td></tr></table><div class="mem"><b>REMEMBER</b> DKA ICU = <span class="chip">severe, under 5, drowsy</span>.</div></div><div data-node="fl" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>Fluids</div><div class="q bk">14-year-old, 30 kg, moderate DKA (HR 120, BP 95/70): fluid order? <b>→ <mark class="hy">300 mL 0.9% saline</mark> (10 mL/kg) over 30–60 min</b><span class="cnt">×5</span></div><div class="q bk">Option &#x27;72 mL/h of normal saline&#x27; as the first order? <b>→ <mark class="hy">Not first</mark>: the bolus comes first, then deficit + maintenance</b></div><div class="q bk">Child in DKA (vomiting, deep breathing, dehydrated): initial / next step? <b>→ <mark class="hy">Correct dehydration: IV 0.9% saline bolus 10–20 mL/kg</mark> (948: not &#x27;fluid + K first&#x27; — K goes in when insulin starts)</b><span class="cnt">×4</span></div><div class="q bk">DKA with 15% dehydration, fast weak pulse (shock): first-line? <b>→ <mark class="hy">IV normal saline bolus 20 mL/kg</mark> (15% dehydration = shock; exam 20, not 10)</b><span class="cnt">×2</span></div><div class="q bk">Previously well 10-year-old with DKA: next step? <b>→ <mark class="hy">Bolus 10 mL/kg saline over 1 h, deficit over 48 h</mark></b></div><div class="q sm">10-year-old type 1: vomiting, deep breathing, glucose 380, pH 7.0–7.12, HCO3 10: initial management? <b>→ IV fluids and regular insulin infusion (fluids first)</b><span class="sx">EXAM: not bicarbonate, not SC insulin.</span></div><div class="why">Why: small, slow fluid volumes let plasma osmolality fall gradually, so water doesn&#x27;t rush into brain cells; the deficit is replaced evenly over 48 h. If the stem changes: shocked DKA child → 20 mL/kg fast until perfused.</div><table class="it"><tr class=""><td>Bolus</td><td>0.9% saline 10 mL/kg over 30–60 min (10–20); shock: 20 mL/kg fast, repeat until perfused</td></tr><tr class=""><td>Deficit</td><td>% dehydration × 10 × kg, minus the bolus, evenly over 48 h + maintenance, 0.9% (0.45–0.9%) saline with K</td></tr><tr class=""><td>Don&#x27;t</td><td>replace urine losses routinely; corrected Na &gt; 150 → slower</td></tr></table><div class="mem"><b>REMEMBER</b> DKA fluids = <span class="chip">10 mL/kg, then slow over 48 hours</span>.</div></div><div data-node="in" class="nt L" data-n="3"><div class="hd"><span class="nb bk">3</span>Insulin</div><div class="q bk">&#x27;Bolus of 0.05 unit of insulin&#x27; as an early order? <b>→ <mark class="hy">Wrong</mark>: never an insulin bolus</b></div><div class="q sm">17-year-old: polyuria, weight loss, belly pain, drowsy; glucose 25, pH 7.10, HCO3 10, K 4.4, BP 95/53: next step (ceftriaxone, IV insulin, IV KCl, bicarbonate)? <b>→ IV insulin infusion (after the saline bolus; add K at 3.5–5.5)</b><span class="sx">EXAM: fluids first if offered; of these options, insulin.</span></div><div class="why">Why: insulin, not fluid, switches off ketone production, but starting it before fluids or as a bolus drops osmolality too fast and raises cerebral edema risk. If the stem changes: &#x27;IV insulin bolus&#x27; → wrong.</div><table class="it"><tr class=""><td>Dose</td><td>regular insulin IV 0.05–0.1 U/kg/h, started 1 hour AFTER fluids; NO bolus</td></tr><tr class=""><td>Aim</td><td>glucose falls ≤ 5 mmol/L (90–100 mg/dL) per hour</td></tr><tr class=""><td>Rate</td><td>0.05–0.1 U/kg/h (Gentle glucose fall)</td></tr></table><div class="mem"><b>REMEMBER</b> Insulin: <span class="chip">1 hour after fluids, no bolus</span>.</div><div class="cf"><b>MCQ TRAPS</b> insulin before fluids or an insulin bolus; stopping insulin when glucose normalizes; withholding K because the first K was normal/high; bicarbonate for &#x27;severe acidosis&#x27;.</div></div><div data-node="ce" class="nt R" data-n="4"><div class="hd"><span class="nb bk">4</span>Cerebral edema</div><div class="q bk">Complication of correcting DKA dehydration too fast? <b>→ <mark class="hy">Cerebral edema</mark></b></div><div class="q bk">Risk factor for cerebral edema in DKA (options: Kussmaul, polydipsia, low consciousness, polyuria)? <b>→ <mark class="hy">Kussmaul breathing</mark> (blows off CO2 → low PaCO2, a listed risk factor); low consciousness is a SIGN of edema, not a cause</b></div><div class="q bk">4-year-old in DKA (pH 7.11, HCO3 8) now drowsy: risk factor for cerebral edema? <b>→ <mark class="hy">Age under 5</mark></b></div><div class="q sm">Child in DKA, 2 h into fluids and insulin, becomes confused and drowsy? <b>→ IV mannitol (cerebral edema)</b></div><div class="q sm">4-year-old, new type 1 in DKA (pH 7.2, glucose 20) on fluids + low-dose insulin: complication to watch for? <b>→ Cerebral edema</b></div><div class="why">Why: brain cells adapt to high osmolality, so a fast fall during treatment lets water swell them, usually 4–12 h in, often after early improvement; mannitol or hypertonic saline pull water out. If the stem changes: headache and slowing pulse 6 h into DKA treatment → mannitol now.</div><table class="it"><tr class=""><td>Numbers</td><td>0.5–1% of DKA; mortality 21–25%; 4–12 h into treatment, often after early improvement</td></tr><tr class=""><td>Risk factors</td><td>age &lt; 5, new-onset, pH &lt; 7.1, low PaCO2, high urea, bicarbonate given, corrected Na not rising, big early fluids, insulin in the first hour</td></tr><tr class=""><td>Warning signs</td><td>headache, vomiting, irritability, falling GCS, incontinence, slowing pulse (&gt; 20/min fall), rising BP, irregular breathing; late: unequal pupils, cranial nerve palsy, posturing, seizures</td></tr><tr class=""><td>Treat NOW (no scan first)</td><td>head up 30°, cut fluids by ~1/3, mannitol 0.5–1 g/kg IV over 10–15 min (or 3% saline), ICU; intubate only for airway/breathing failure; CT once stable</td></tr><tr class=""><td>Other complications</td><td>low K, low glucose, low phosphate, hyperchloremic acidosis, kidney injury, thrombosis, aspiration</td></tr></table><div class="mem"><b>REMEMBER</b> Brain swelling = <span class="chip">MAN-it-ol, HEAD-up, fluid-DOWN</span>.</div><div class="cf"><b>RED FLAGS</b> headache, slowing heart rate, rising BP, falling consciousness or new confusion during DKA treatment = cerebral edema → mannitol (or 3% saline) NOW, head up, cut fluids; do not wait for a CT scan.</div></div><div data-node="k" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>Potassium</div><div class="why">Why: acidosis and insulin lack push potassium out of cells while the kidneys lose it, so blood K looks normal while the body is empty; insulin drives K back in, so K must be replaced. If the stem changes: K 3.2 → give K and delay insulin.</div><table class="it"><tr class=""><td>K &lt; 3.5</td><td>give K with the bolus and DELAY insulin until corrected</td></tr><tr class=""><td>K 3.5–5.5</td><td>add 40 mmol/L to fluids when insulin starts</td></tr><tr class=""><td>K &gt; 5.5</td><td>no K until &lt; 5.5 and urine passed</td></tr><tr class=""><td>Max</td><td>0.5 mmol/kg/h; half KCl, half K phosphate</td></tr><tr class=""><td>Bicarbonate</td><td>NOT routine; only pH &lt; 6.9 with poor heart contraction or life-threatening high K — worsens brain acidosis and low K; linked to cerebral edema</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">K paradox: blood says FULL, body is EMPTY</span>.</div></div><div data-node="dx" class="nt R" data-n="6"><div class="hd"><span class="nb">6</span>Dextrose and monitoring</div><div class="why">Why: glucose falls faster than ketones clear, so dextrose is added at 14–17 mmol/L while insulin continues until the acidosis resolves; hourly brain checks catch cerebral edema. If the stem changes: glucose 15 with pH 7.2 → add dextrose, keep insulin.</div><table class="it"><tr class=""><td>When</td><td>glucose 14–17 mmol/L (250–300 mg/dL) or falling &gt; 5/h → add 5% then 10% dextrose; KEEP insulin ≥ 0.05 U/kg/h</td></tr><tr class=""><td>Hourly</td><td>glucose, vitals, brain checks (GCS, pupils, headache), fluid in/out</td></tr><tr class=""><td>Every 2 h</td><td>gas, electrolytes, ketones, corrected Na (should RISE as glucose falls)</td></tr><tr class=""><td>Ketones</td><td>urine may look worse early; follow blood ketones and pH</td></tr><tr class=""><td>Every 4–6 h</td><td>Ca, phosphate, Mg, urea, creatinine; continuous ECG (T waves from K)</td></tr><tr class=""><td>Warning</td><td>FALLING corrected Na = too much free water → cerebral edema risk</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Add sugar, keep insulin</span>.</div></div><div data-node="rs" class="nt R" data-n="7"><div class="hd"><span class="nb">7</span>Resolution</div><div class="why">Why: IV insulin lasts only minutes, so subcutaneous rapid insulin is given 15–30 min before stopping the drip, or ketoacidosis returns. If the stem changes: drip stopped before SC insulin → DKA recurs.</div><table class="it"><tr class=""><td>Resolved</td><td>pH &gt; 7.3, HCO3 &gt; 15 (ISPAD &gt; 18), ketones clearing, eating</td></tr><tr class=""><td>Switch</td><td>SC rapid insulin 15–30 min BEFORE stopping the drip (IV insulin lasts minutes), start basal</td></tr><tr class=""><td>Before discharge</td><td>treat the trigger; review injections, hypos, sick-day rules, psychosocial issues</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">SC insulin first, then stop the drip</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Cerebral edema</b> brain swelling during DKA treatment</div><div><b>Mannitol</b> osmotic drug that draws water from the brain</div><div><b>Hypertonic saline</b> 3% saline</div><div><b>Regular insulin</b> short-acting insulin used IV</div><div><b>Potassium phosphate</b> K salt that also replaces phosphate</div><div><b>GCS</b> Glasgow Coma Scale</div><div><b>Cushing triad</b> high BP, slow pulse, irregular breathing</div><div><b>Maintenance fluid</b> daily fluid need</div><div><b>polyuria</b> passing lots of urine</div><div><b>polydipsia</b> excessive thirst</div><div><b>DKA</b> diabetic ketoacidosis</div><div><b>osmolality</b> concentration of blood particles</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 18.4</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 18.5</span><div class="t">Beyond diabetes: the hypoglycemia work-up, thyroid and adrenal (exam extras)<small>Critical sample before treating a low · low ketones + insulin present = hyperinsulinism · TSH tells high vs low thyroid · cortisol before thyroxine</small></div><div class="r">Ch. 18 · Diabetes &amp; DKA · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:119.8mm"><svg width="114.3mm"
+ viewBox="0.00 0.00 405.00 269.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 265)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M163.5,-220C163.5,-220 235.5,-220 235.5,-220 241.5,-220 247.5,-226 247.5,-232 247.5,-232 247.5,-249 247.5,-249 247.5,-255 241.5,-261 235.5,-261 235.5,-261 163.5,-261 163.5,-261 157.5,-261 151.5,-255 151.5,-249 151.5,-249 151.5,-232 151.5,-232 151.5,-226 157.5,-220 163.5,-220"/>
+<text text-anchor="start" x="164" y="-248.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Low glucose,</text>
+<text text-anchor="start" x="173.5" y="-237.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">thyroid or</text>
+<text text-anchor="start" x="155.5" y="-226.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">adrenal problem</text>
+<path fill="none" stroke="#1e2a44" d="M163.5,-220C163.5,-220 235.5,-220 235.5,-220 241.5,-220 247.5,-226 247.5,-232 247.5,-232 247.5,-249 247.5,-249 247.5,-255 241.5,-261 235.5,-261 235.5,-261 163.5,-261 163.5,-261 157.5,-261 151.5,-255 151.5,-249 151.5,-249 151.5,-232 151.5,-232 151.5,-226 157.5,-220 163.5,-220"/>
+</g>
+<!-- hg -->
+<g id="node2" class="node">
+<title>hg</title>
+<path fill="#ffffff" stroke="transparent" d="M12,-100C12,-100 131,-100 131,-100 137,-100 143,-106 143,-112 143,-112 143,-185 143,-185 143,-191 137,-197 131,-197 131,-197 12,-197 12,-197 6,-197 0,-191 0,-185 0,-185 0,-112 0,-112 0,-106 6,-100 12,-100"/>
+<text text-anchor="start" x="36.5" y="-184.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Low glucose:</text>
+<text text-anchor="start" x="39" y="-173.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">ketones and</text>
+<text text-anchor="start" x="38.5" y="-162.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">insulin in the</text>
+<text text-anchor="start" x="29.5" y="-151.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">critical sample?</text>
+<text text-anchor="start" x="31" y="-136.1" font-family="Inter" font-size="8.00" fill="#5a527a">Fasting physiology or</text>
+<text text-anchor="start" x="66" y="-127.1" font-family="Inter" font-size="8.00" fill="#5a527a">not</text>
+<text text-anchor="start" x="4.5" y="-108.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17.5" y="-108.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21.5" y="-108.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Hypoglycemia work&#45;up</text>
+<path fill="none" stroke="#6d4bd8" d="M12,-100C12,-100 131,-100 131,-100 137,-100 143,-106 143,-112 143,-112 143,-185 143,-185 143,-191 137,-197 131,-197 131,-197 12,-197 12,-197 6,-197 0,-191 0,-185 0,-185 0,-112 0,-112 0,-106 6,-100 12,-100"/>
+</g>
+<!-- s&#45;&gt;hg -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;hg</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M171.73,-219.97C163.46,-214.16 153.99,-207.5 144.25,-200.65"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="145.25,-198.79 139.14,-197.06 142.84,-202.23 145.25,-198.79"/>
+</g>
+<!-- th -->
+<g id="node4" class="node">
+<title>th</title>
+<path fill="#fff3d4" stroke="transparent" d="M166,-122C166,-122 233,-122 233,-122 239,-122 245,-128 245,-134 245,-134 245,-163 245,-163 245,-169 239,-175 233,-175 233,-175 166,-175 166,-175 160,-175 154,-169 154,-163 154,-163 154,-134 154,-134 154,-128 160,-122 166,-122"/>
+<text text-anchor="start" x="158.5" y="-161.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Thyroid: high or</text>
+<text text-anchor="start" x="162" y="-149.7" font-family="Inter" font-size="11.00" fill="#3d2b05">low hormone?</text>
+<text text-anchor="start" x="162.5" y="-130.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="171.5" y="-130.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Thyroid</text>
+<text text-anchor="start" x="220.5" y="-130.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="224.5" y="-130.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M166,-122C166,-122 233,-122 233,-122 239,-122 245,-128 245,-134 245,-134 245,-163 245,-163 245,-169 239,-175 233,-175 233,-175 166,-175 166,-175 160,-175 154,-169 154,-163 154,-163 154,-134 154,-134 154,-128 160,-122 166,-122"/>
+</g>
+<!-- s&#45;&gt;th -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;th</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M199.5,-219.97C199.5,-208.69 199.5,-194.22 199.5,-181.33"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="201.6,-181.15 199.5,-175.15 197.4,-181.15 201.6,-181.15"/>
+</g>
+<!-- ad -->
+<g id="node5" class="node">
+<title>ad</title>
+<path fill="#fff3d4" stroke="transparent" d="M268,-116C268,-116 385,-116 385,-116 391,-116 397,-122 397,-128 397,-128 397,-169 397,-169 397,-175 391,-181 385,-181 385,-181 268,-181 268,-181 262,-181 256,-175 256,-169 256,-169 256,-128 256,-128 256,-122 262,-116 268,-116"/>
+<text text-anchor="start" x="303" y="-167.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Adrenal /</text>
+<text text-anchor="start" x="303.5" y="-155.7" font-family="Inter" font-size="11.00" fill="#3d2b05">pituitary:</text>
+<text text-anchor="start" x="295" y="-143.7" font-family="Inter" font-size="11.00" fill="#3d2b05">cortisol first</text>
+<text text-anchor="start" x="260.5" y="-124.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="269.5" y="-124.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Adrenal and pituitary</text>
+<text text-anchor="start" x="376.5" y="-124.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="380.5" y="-124.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M268,-116C268,-116 385,-116 385,-116 391,-116 397,-122 397,-128 397,-128 397,-169 397,-169 397,-175 391,-181 385,-181 385,-181 268,-181 268,-181 262,-181 256,-175 256,-169 256,-169 256,-128 256,-128 256,-122 262,-116 268,-116"/>
+</g>
+<!-- s&#45;&gt;ad -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;ad</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M227.06,-219.97C241.6,-209.66 259.9,-196.7 276.82,-184.71"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="278.34,-186.2 282.02,-181.02 275.91,-182.78 278.34,-186.2"/>
+</g>
+<!-- hi -->
+<g id="node3" class="node">
+<title>hi</title>
+<path fill="#fbe3e1" stroke="transparent" d="M23.5,0C23.5,0 119.5,0 119.5,0 125.5,0 131.5,-6 131.5,-12 131.5,-12 131.5,-65 131.5,-65 131.5,-71 125.5,-77 119.5,-77 119.5,-77 23.5,-77 23.5,-77 17.5,-77 11.5,-71 11.5,-65 11.5,-65 11.5,-12 11.5,-12 11.5,-6 17.5,0 23.5,0"/>
+<text text-anchor="start" x="34.5" y="-63.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Ketones LOW,</text>
+<text text-anchor="start" x="53.5" y="-51.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">insulin</text>
+<text text-anchor="start" x="36.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">detectable →</text>
+<text text-anchor="start" x="29" y="-27.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">hyperinsulinism</text>
+<text text-anchor="start" x="15.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="28.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="32.5" y="-8.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="41.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Hyperinsulinism</text>
+<path fill="none" stroke="#e3a29b" d="M23.5,0C23.5,0 119.5,0 119.5,0 125.5,0 131.5,-6 131.5,-12 131.5,-12 131.5,-65 131.5,-65 131.5,-71 125.5,-77 119.5,-77 119.5,-77 23.5,-77 23.5,-77 17.5,-77 11.5,-71 11.5,-65 11.5,-65 11.5,-12 11.5,-12 11.5,-6 17.5,0 23.5,0"/>
+</g>
+<!-- hg&#45;&gt;hi -->
+<g id="edge2" class="edge">
+<title>hg&#45;&gt;hi</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M71.5,-99.82C71.5,-94.37 71.5,-88.84 71.5,-83.45"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="73.6,-83.2 71.5,-77.2 69.4,-83.2 73.6,-83.2"/>
+</g>
+</g>
+</svg>
+</div><div data-node="hg" class="nt L" data-n="1"><div class="hd"><span class="nb">1</span>Hypoglycemia work-up</div><div class="why">Why: the blood taken during the low glucose (before treatment) shows whether the body is making ketones; high ketones mean fasting physiology (ketotic, adrenal, GH), low ketones mean insulin excess or fatty-acid defects. If the stem changes: low glucose, low ketones → hyperinsulinism or FAOD.</div><table class="it"><tr class=""><td>Critical sample</td><td>before giving glucose: glucose, insulin, C-peptide, beta-hydroxybutyrate, free fatty acids, cortisol, growth hormone, lactate, ammonia</td></tr><tr class=""><td>Ketones HIGH</td><td>ketotic hypoglycemia, adrenal insufficiency, growth hormone lack</td></tr><tr class=""><td>Ketones LOW</td><td>hyperinsulinism or fatty acid oxidation defect (FAOD: avoid fasting, glucose during illness)</td></tr><tr class=""><td>Source</td><td>not in your notes: standard endocrine teaching</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Take the critical sample before the sugar</span>.</div></div><div data-node="hi" class="nt L" data-n="2"><div class="hd"><span class="nb sm">2</span>Hyperinsulinism</div><div class="q sm">Infant with glucose 2.2 mmol/L (38 mg/dL); critical sample: insulin 40–44 (&#x27;normal&#x27;), beta-hydroxybutyrate very low, cortisol slightly high? <b>→ Hyperinsulinism</b><span class="sx">EXAM: any measurable insulin with low glucose and no ketones is abnormal.</span></div><div class="why">Why: insulin should be undetectable when glucose is low; any measurable insulin then is inappropriate and also blocks ketone production. If the stem changes: big baby of a diabetic mother with low glucose → hyperinsulinism.</div><table class="it"><tr class=""><td>Clue</td><td>insulin &#x27;normal&#x27; or detectable while glucose is LOW is inappropriate; low ketones</td></tr><tr class=""><td>Newborn</td><td>infant of a diabetic mother (Ch 21), Beckwith–Wiedemann</td></tr><tr class=""><td>Treat</td><td>frequent feeds, glucose; diazoxide (not in your notes)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Low sugar + insulin present = hyperinsulinism</span>.</div></div><div data-node="th" class="nt R" data-n="3"><div class="hd"><span class="nb sm">3</span>Thyroid</div><div class="q sm">Child: weight loss despite big appetite, heat intolerance, tremor; high free T4, suppressed TSH: initial treatment? <b>→ Methimazole</b></div><div class="q sm">9-year-old after a URTI with a tender neck, high ESR/CRP (TSH and T4 low)? <b>→ Subacute thyroiditis</b><span class="sx">EXAM: the tender neck after a URTI decides.</span></div><div class="why">Why: too much thyroid hormone speeds metabolism (weight loss, tremor, palpitations) and suppresses TSH; too little (Hashimoto) slows it and raises TSH. If the stem changes: tender thyroid after a cold with high ESR → subacute thyroiditis.</div><table class="it"><tr class=""><td>Hyperthyroid (Graves)</td><td>weight loss with big appetite, heat intolerance, palpitations, tremor; high free T4, suppressed TSH → methimazole</td></tr><tr class=""><td>Subacute thyroiditis</td><td>after a URTI: tender thyroid, high ESR/CRP</td></tr><tr class=""><td>Hashimoto</td><td>high TSH, low T4; anti-TPO antibodies; screen in type 1 diabetes</td></tr><tr class=""><td>Source</td><td>your notes Ch 2 (Growth: endocrine causes)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">TSH low = too much hormone; TSH high = too little</span>.</div></div><div data-node="ad" class="nt R" data-n="4"><div class="hd"><span class="nb sm">4</span>Adrenal and pituitary</div><div class="q sm">10-year-old with Cushing from a left adrenal adenoma, adrenalectomy planned: post-op steroids? <b>→ Stress-dose steroids, then taper gradually</b></div><div class="q sm">Newborn with midline face defect and panhypopituitarism (low thyroid, cortisol, GH): first treatment? <b>→ Hydrocortisone</b></div><div class="q sm">13-year-old obese, hypertensive, acanthosis, PLUS headache, sweating, palpitations: next test? <b>→ Catecholamines (metanephrines): pheochromocytoma</b><span class="sx">EXAM: if the stem has no headache, sweating or palpitations: obese teen with acanthosis and repeated high BP → ambulatory BP monitoring.</span></div><div class="why">Why: thyroid hormone speeds cortisol breakdown, so in panhypopituitarism cortisol is replaced first or an adrenal crisis follows; after removing a cortisol-making adenoma the other adrenal is asleep, so steroids are tapered. If the stem changes: hypopituitary child → hydrocortisone before levothyroxine.</div><table class="it"><tr class=""><td>Cushing adenoma removed</td><td>the other adrenal is suppressed → stress-dose steroids, then TAPER</td></tr><tr class=""><td>Panhypopituitarism</td><td>replace cortisol FIRST (hydrocortisone), then levothyroxine</td></tr><tr class=""><td>Pheochromocytoma</td><td>high BP with headache, sweating, palpitations → plasma/urine catecholamines (metanephrines); not in your notes</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Cortisol before thyroxine</span>.</div><div class="cf"><b>MUST KNOW</b> Giving levothyroxine before cortisol can precipitate an adrenal crisis.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Critical sample</b> blood taken during hypoglycemia</div><div><b>Hyperinsulinism</b> too much insulin for the glucose</div><div><b>FAOD</b> fatty acid oxidation defect</div><div><b>C-peptide</b> marker of the body&#x27;s own insulin</div><div><b>Graves disease</b> autoimmune hyperthyroidism</div><div><b>Hashimoto thyroiditis</b> autoimmune hypothyroidism</div><div><b>Panhypopituitarism</b> loss of all pituitary hormones</div><div><b>Methimazole</b> antithyroid drug</div><div><b>type 1 diabetes</b> autoimmune loss of insulin-making cells</div><div><b>Hashimoto</b> autoimmune underactive thyroid</div><div><b>TSH</b> thyroid-stimulating hormone</div><div><b>hypoglycemia</b> low blood glucose</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 18.5</span></div></div></div></div><script>const ANCH=[{"h":1784.0,"a":[[26.45,26.45,1069.61,72.42],[431.44,113.98,259.64,496.45],[26.45,149.59,268.34,484.42],[26.45,640.59,268.34,244.66],[26.45,892.59,268.34,324.86],[26.45,1224.59,268.34,462],[827.72,442.84,268.34,724.69],[827.72,1174.84,268.34,383.14],[431.44,617.44,259.64,241.17]]},{"h":1553.28,"a":[[26.45,26.45,1069.61,72.42],[335.44,113.98,451.64,249.09],[26.45,204,268.34,283.91],[26.45,495,268.34,486.64],[26.45,989,268.34,467.17],[827.72,302.11,268.34,645.42],[827.72,954.11,268.34,281.97],[335.44,370.08,451.64,137.17]]},{"h":1780.16,"a":[[26.45,26.45,1069.61,72.42],[397.8,113.98,326.92,414.48],[26.45,149.61,268.34,490.53],[26.45,647.61,268.34,311.92],[26.45,966.61,268.34,273.95],[26.45,1247.61,268.34,436.03],[827.72,365.09,268.34,615.08],[827.72,987.09,268.34,402.41],[397.8,535.47,326.92,163.17]]},{"h":2441.28,"a":[[26.45,26.45,1069.61,93.89],[408.94,135.45,304.63,649.45],[26.45,215,268.34,320.63],[26.45,543,268.34,661.84],[26.45,1212,268.34,448.06],[827.72,435.22,268.34,857.42],[827.72,1299.22,268.34,359.67],[827.72,1666.22,268.34,416.39],[827.72,2089.22,268.34,255.22],[408.94,791.91,304.63,176.17]]},{"h":1386.56,"a":[[26.45,26.45,1069.61,93.89],[334.86,135.45,452.78,307.8],[26.45,252.14,268.34,368.5],[26.45,628.14,268.34,346.61],[827.72,252.14,268.34,441.66],[827.72,701.14,268.34,586.83],[334.86,450.25,452.78,163.17]]}];</script><script>(function(){
+const S={z:1};let ready=false;
+const wraps=[...document.querySelectorAll(".wrap")];
+const root=document.getElementById("root"),sizer=document.getElementById("sizer");
+function fit(){return Math.min(1,(window.innerWidth-8)/root.offsetWidth)}
+function scale(){return fit()*S.z}
+function apply(){const s=scale();root.style.transform="scale("+s+")";sizer.style.width=root.offsetWidth*s+"px";sizer.style.height=root.offsetHeight*s+"px";if(parent!==window)parent.postMessage({ix:"zoomed",z:S.z},"*")}
+function edgeEnds(g){const t=g.querySelector("title").textContent;const i=t.indexOf("->");return[t.slice(0,i),t.slice(i+2)]}
+wraps.forEach(w=>{
+  const nodes={},kids={},inc={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const id=g.querySelector("title").textContent;nodes[id]=g;kids[id]=[];g.classList.add("ixn")});
+  const edges=[...w.querySelectorAll(".mapbox g.edge")].map(g=>{const [a,b]=edgeEnds(g);if(kids[a])kids[a].push(b);inc[b]=1;return{g,a,b}});
+  const start=Object.keys(nodes).find(id=>!inc[id])||Object.keys(nodes)[0];
+  const roots=Object.keys(nodes).filter(id=>!inc[id]);if(!roots.length)roots.push(start);
+  const st={rev:new Set(roots),open:new Set()};w._st=st;
+  const notes=[...w.querySelectorAll(".nt")];
+  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo"))go(n)})});
+  const terms=w.querySelector(".terms");if(terms){terms.querySelector(".th").addEventListener("click",()=>{if(moved)return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)})}
+  function paint(){
+    for(const id in nodes){nodes[id].classList.toggle("ixh",!st.rev.has(id));nodes[id].classList.toggle("ixc",st.rev.has(id)&&!st.open.has(id))}
+    edges.forEach(e=>e.g.classList.toggle("ixh",!st.open.has(e.a)));
+    notes.forEach(n=>n.classList.toggle("ixh",!st.open.has(n.dataset.node)));
+    if(terms)terms.classList.toggle("ixh",st.open.size===0);
+    layout(w);
+  }
+  w._paint=paint;
+  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved)return;
+    let target=null;
+    if(!st.open.has(id)){st.open.add(id);kids[id].forEach(k=>st.rev.add(k));const k0=kids[id].find(k=>nodes[k]);if(k0)target=nodes[k0]}
+    else{const ns=notes.filter(n=>n.dataset.node===id);const anyClosed=ns.some(n=>!n.classList.contains("ixo"));ns.forEach(n=>n.classList.toggle("ixo",anyClosed));if(anyClosed&&ns[0])target=ns[0]}
+    paint();if(target)go(target,target.tagName==="g")});
+  const bar=document.createElement("div");bar.className="ixbar";
+  bar.innerHTML='<span>Tap the dark box to start · tap a box again to open its notes</span><button data-a="all">Show all</button><button data-a="notes">Open all notes</button><button data-a="reset">Collapse all</button>';
+  w.insertBefore(bar,w.querySelector(".body"));
+  bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==="all"||a==="notes"){for(const id in nodes){st.rev.add(id);st.open.add(id)}if(a==="notes")notes.forEach(n=>n.classList.add("ixo"));if(terms&&a==="notes")terms.classList.add("ixo")}
+    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo")}
+    paint()});
+  paint();
+});
+function go(el,near){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=12;
+  if(near){if(r.top>=m&&r.bottom<=innerHeight-m&&r.left>=0&&r.right<=innerWidth)return;
+    scrollTo({top:scrollY+r.top-innerHeight/2+r.height/2,left:scrollX+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
+  scrollTo({top:scrollY+r.top-m,left:scrollX+r.left-Math.max(m,(innerWidth-r.width)/2),behavior:"smooth"})})}
+function layout(w){
+  const s=scale(),body=w.querySelector(".body"),mb=w.querySelector(".mapbox"),B=body.getBoundingClientRect(),pos={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const r=g.getBoundingClientRect();pos[g.querySelector("title").textContent]=((r.top+r.bottom)/2-B.top)/s});
+  const gap=7;let hL=0,hR=0;
+  ["L","R"].forEach(sd=>{let y=0;
+    [...w.querySelectorAll(".nt."+sd)].filter(n=>!n.classList.contains("ixh")).sort((a,b)=>pos[a.dataset.node]-pos[b.dataset.node]).forEach(n=>{
+      const top=Math.max(Math.max(0,pos[n.dataset.node]-18),y);n.style.top=top+"px";y=top+n.offsetHeight+gap});
+    if(sd==="L")hL=y;else hR=y});
+  const mr=mb.getBoundingClientRect();let mapBottom=(mr.bottom-B.top)/s;const left=(mr.left-B.left)/s,width=mr.width/s;
+  const t=w.querySelector(".terms");
+  if(t&&!t.classList.contains("ixh")){t.style.left=left+"px";t.style.width=width+"px";t.style.top=(mapBottom+gap)+"px";mapBottom+=gap+t.offsetHeight}
+  const cb=w.querySelector(".cbox");
+  if(cb){cb.style.left=left+"px";cb.style.width=width+"px";cb.style.top=(mapBottom+gap)+"px";const vis=[...cb.children].some(n=>!n.classList.contains("ixh"));cb.style.display=vis?"":"none";if(vis)mapBottom+=gap+cb.offsetHeight}
+  body.style.height=(Math.max(mapBottom,hL,hR)+4)+"px";
+  if(ready)ink(w);
+  apply();
+}
+let moved=false,drag=null;
+// ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
+const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg";
+let pen=false,color="yellow",list=[],live=null;
+const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
+  const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
+  const o={el,x,y,w:wd,h,svg,p:i+1,H:ANCH[i].h};el._an=o;return o}));
+function home(k){let best=null,n=0;for(const o of anch[k.p-1]||[]){const c=k.pts.filter(([x,y])=>{x=x*PW-o.x;y=y*o.H-o.y;return x>=-1&&y>=-1&&x<=o.w+1&&y<=o.h+1}).length;if(c>n){n=c;best=o}}return best}
+function nodeAt(o,k){const R=o.el.getBoundingClientRect(),s=scale(),m=k.pts[k.pts.length>>1],x=R.left+(m[0]*PW-o.x)*s,y=R.top+(m[1]*o.H-o.y)*s;
+  return [...o.el.querySelectorAll("g.node")].find(g=>{const r=g.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})}
+function ink(w){const i=wraps.indexOf(w);if(i<0)return;
+  for(const o of anch[i]){const q=o.svg.style;q.left=-o.el.clientLeft+"px";q.top=-o.el.clientTop+"px";q.width=o.el.offsetWidth+"px";q.setProperty("height",o.el.offsetHeight+"px","important");o.svg.replaceChildren()}
+  for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
+    if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
+    const e=document.createElementNS(NS,"path");
+    e.setAttribute("d",k.pts.map(([x,y],n)=>(n?"L":"M")+(x*PW-o.x).toFixed(1)+" "+(y*o.H-o.y).toFixed(1)).join("")+(k.pts.length===1?"h.5":""));
+    e.setAttribute("stroke",COL[k.c]||COL.yellow);e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
+function put(o,e){const R=o.el.getBoundingClientRect(),s=scale(),x=Math.max(0,Math.min(o.el.offsetWidth,(e.clientX-R.left)/s)),y=Math.max(0,Math.min(o.el.offsetHeight,(e.clientY-R.top)/s));
+  return[+((o.x+x)/PW).toFixed(5),+((o.y+y)/o.H).toFixed(5)]}
+document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===false)return;moved=false;
+  const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
+  if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:put(el._an,e),k:null};return}
+  drag={x:e.clientX,y:e.clientY,l:scrollX,t:scrollY,id:e.pointerId}});
+document.addEventListener("pointermove",e=>{
+  if(live){if(e.pointerId!==live.id)return;
+    if(!live.k){if(Math.hypot(e.clientX-live.x,e.clientY-live.y)<6)return;moved=true;live.k={p:live.o.p,c:color,w:+(16/(PW*scale())).toFixed(5),pts:[live.first]}}
+    const a=put(live.o,e),l=live.k.pts[live.k.pts.length-1];if(Math.hypot((a[0]-l[0])*PW,(a[1]-l[1])*live.o.H)*scale()>2){live.k.pts.push(a);ink(wraps[live.o.p-1])}return}
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
+  if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");scrollTo(drag.l-dx,drag.t-dy)});
+function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
+  drag=null;document.body.classList.remove("ixdrag")}
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(k==="escape")c="close";else if(e.ctrlKey||e.metaKey){if(k==="z")c=e.shiftKey?"redo":"undo";else if(k==="y")c="redo"}
+  if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
+addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
+  if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="setzoom"){const cx=(scrollX+innerWidth/2)/sizer.offsetWidth,cy=(scrollY+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
+ready=true;wraps.forEach(ink);
+addEventListener("resize",()=>{apply();wraps.forEach(layout)});
+document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+})();
+</script></body></html>

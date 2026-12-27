@@ -1,0 +1,319 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>OSCE · Bilirubin chart (neonatal jaundice)</title><style>
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #1F2937; width: 297mm; }
+.wrap { position: relative; padding: 7mm 7mm 4mm; }
+.ban { background: linear-gradient(90deg, #4A2A9E, #6D4BD8); color: #fff; border-radius: 3mm; padding: 3mm 4.5mm; display: flex; align-items: center; gap: 4mm; }
+.ban .lo { background: rgba(255,255,255,.18); border-radius: 2mm; padding: 1.5mm 2.5mm; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+.ban .t { font-weight: 700; font-size: 14pt; line-height: 1.15; flex: 1; } .ban .t small { display: block; font-weight: 400; font-size: 8.5pt; opacity: .9; margin-top: .6mm; }
+.ban .r { font-size: 7.4pt; opacity: .9; width: 78mm; text-align: right; }
+.body { position: relative; margin-top: 4mm; }
+.mapbox { margin: 0 auto; border: 1.2px solid #6D4BD8; border-radius: 3mm; padding: 2.5mm; background: #fff; }
+.mapbox svg { display: block; margin: 0 auto; height: auto; }
+.nt { position: absolute; width: 71mm; background: #F4F5F8; border: 1px solid #DCDFE6; border-radius: 2.4mm; padding: 1.8mm 2.2mm; }
+.cbox { position: absolute; column-count: 2; column-gap: 3mm; } .cbox .nt { position: static; width: auto; break-inside: avoid; margin-bottom: 3mm; border-top: 3px solid #3B5BB5; }
+.cbox .nt.xw { column-span: all; background: #FFFBEA; border-color: #EBD9A0; border-top-color: #C98A00; }
+.nt.L { left: 0; border-right: 3px solid #6D4BD8; } .nt.R { right: 0; border-left: 3px solid #6D4BD8; }
+.hd { font-weight: 700; color: #4A2A9E; font-size: 8.8pt; margin-bottom: 1mm; display: flex; align-items: center; gap: 1.4mm; }
+.nb { display: inline-flex; width: 5mm; height: 5mm; border-radius: 50%; align-items: center; justify-content: center; font-size: 7.6pt; border: 1.3px solid #6D4BD8; color: #6D4BD8; flex: none; position: relative; }
+.nb.bk { background: #2E9B57; border-color: #2E9B57; color: #fff; }
+.nb.sm { background: #2F6FC0; border-color: #2F6FC0; color: #fff; }
+.q.sm { background: #E4EEFB; border-left: 2.6px solid #2F6FC0; } .q.sm b { color: #1F4E8C; } .sx { display: block; color: #3B4A63; font-size: 6.9pt; margin-top: 0.4mm; }
+.nb.nw { background: #FFF3D4; }
+.q { border-radius: 1.4mm; padding: .9mm 1.6mm; margin: .7mm 0; line-height: 1.32; }
+.q.bk { background: #E3F2E6; border-left: 2.6px solid #2E9B57; } .q.nw { background: #FFF2CC; border-left: 2.6px solid #E3B12A; }
+.q b { color: #5B3CC4; } .cnt { display: none !important; } .cnt { display: inline-block; margin-left: 1mm; background: #2E9B57; color: #fff; font-size: 6.4pt; font-weight: 700; border-radius: 1.2mm; padding: 0 1mm; }
+.why { color: #374151; margin: .9mm 0; line-height: 1.34; }
+table.it { width: 100%; border-collapse: collapse; margin-top: .6mm; } table.it td { padding: .55mm .9mm; vertical-align: top; border-top: 1px solid #E2E4EA; line-height: 1.3; }
+table.it td:first-child { font-weight: 700; width: 25mm; color: #2A2A2A; } table.it tr.bk td { background: #E6F5EB; } table.it tr.bk td:first-child { box-shadow: inset 2.6px 0 0 #2E9B57; }
+.mem { margin-top: 1mm; background: #E9F7EE; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .mem b { color: #1F7A44; font-size: 6.8pt; letter-spacing: .4px; }
+.cf { margin-top: 1mm; background: #FDECEC; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .cf b { color: #B23B3B; font-size: 6.8pt; letter-spacing: .4px; }
+.terms { position: absolute; background: #FFF9EC; border: 1px dashed #E2C27A; border-radius: 2.4mm; padding: 2mm 2.6mm; columns: 2; column-gap: 4mm; font-size: 7.4pt; line-height: 1.32; }
+.terms .th { column-span: all; font-weight: 700; color: #9A6A00; font-size: 7pt; letter-spacing: .5px; margin-bottom: 1mm; } .terms b { color: #7A4F00; } .terms div { break-inside: avoid; }
+mark.hy { -webkit-box-decoration-break: clone; background: #FFE874; padding: 0 .4mm; border-radius: .6mm; color: inherit; } mark.hr { background: #E5484D; color: #fff; padding: 0 .5mm; border-radius: .6mm; }
+.chip { background: #2E9B57; color: #fff; font-weight: 700; padding: 0 1mm; border-radius: 1mm; white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.45; }
+.foot { margin-top: 3mm; font-size: 7pt; color: #4F4870; display: flex; flex-wrap: wrap; gap: 3.5mm; align-items: center; border-top: 1px solid #E3E7F0; padding-top: 1.8mm; }
+.foot .k { display: inline-flex; align-items: center; gap: 1mm; }
+@font-face{font-family:Inter;font-weight:400;font-display:block;src:url(../lib/inter-400.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:block;src:url(../lib/inter-600.woff2)}@font-face{font-family:Inter;font-weight:700;font-display:block;src:url(../lib/inter-700.woff2)}
+html,body{margin:0;background:#E9E6EF}body{width:auto;overflow-x:auto}
+#sizer{position:relative;margin:4px auto}#root{position:absolute;left:0;top:0;width:297mm;transform-origin:0 0}
+.wrap{background:#fff;margin-bottom:6mm}
+.ixh{display:none!important}g.node.ixh,g.edge.ixh{display:inline!important;visibility:hidden}
+g.ixn{cursor:pointer}g.ixc>path,g.ixc>polygon,g.ixc>ellipse{stroke:#D9B84A!important;stroke-width:1.6px!important;filter:drop-shadow(0 0 1.2px rgba(245,197,66,.55))}
+.nt .hd{cursor:pointer}.nt .hd::after{content:"▸";margin-left:auto;color:#8b7fa3;transition:transform .2s}.nt.ixo .hd::after{transform:rotate(90deg)}
+.nt:not(.ixo)>*:not(.hd){display:none}.nt:not(.ixo) .hd{margin-bottom:0}
+.terms .th{cursor:pointer}.terms:not(.ixo)>div:not(.th){display:none}.terms:not(.ixo){columns:1}
+.ixbar{display:flex;gap:3mm;align-items:center;flex-wrap:wrap;margin-top:3mm;font-size:8pt;color:#5b4a7a}
+.ixbar span{flex:1}.ixbar button{font:600 8pt Inter,sans-serif;border:1px solid #b9a8dc;background:#f4effc;color:#3d2466;border-radius:3mm;padding:1.6mm 3mm;cursor:pointer}
+body.ixdrag{cursor:grabbing;user-select:none}
+.ban,.mapbox,.cbox .nt{position:relative}.hd{position:relative}.nt .hd::after{position:absolute;right:-1mm;top:0}
+svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
+svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:none}
+body.ixpen .ban,body.ixpen .mapbox,body.ixpen .terms,body.ixpen .nt{cursor:crosshair}
+</style></head><body><div id="sizer"><div id="root"><div class="wrap"><div class="ban"><span class="lo">OSCE 14.1</span><div class="t">Bilirubin chart ① — brief history, convert to HOURS, pick the risk chart, plot<small>Past station: &quot;bilirubin 375 at 4 days — plot it&quot; · brief history: onset (&lt; 24 h?), gestation, risk factors, kernicterus symptoms · days → hours (4 days = 96 h) · choose low / medium / high-risk chart (three charts in the room) · plot level (y) against age in hours (x)</small></div><div class="r">OSCE · Bilirubin chart (neonatal jaundice) · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:49.0mm"><svg width="43.5mm"
+ viewBox="0.00 0.00 154.00 355.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 351)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M33.5,-317C33.5,-317 112.5,-317 112.5,-317 117.5,-317 122.5,-322 122.5,-327 122.5,-327 122.5,-337 122.5,-337 122.5,-342 117.5,-347 112.5,-347 112.5,-347 33.5,-347 33.5,-347 28.5,-347 23.5,-342 23.5,-337 23.5,-337 23.5,-327 23.5,-327 23.5,-322 28.5,-317 33.5,-317"/>
+<text text-anchor="start" x="28" y="-335.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Read: 4&#45;day&#45;old,</text>
+<text text-anchor="start" x="40.5" y="-324.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">bilirubin 375</text>
+<path fill="none" stroke="#1e2a44" d="M33.5,-317C33.5,-317 112.5,-317 112.5,-317 117.5,-317 122.5,-322 122.5,-327 122.5,-327 122.5,-337 122.5,-337 122.5,-342 117.5,-347 112.5,-347 112.5,-347 33.5,-347 33.5,-347 28.5,-347 23.5,-342 23.5,-337 23.5,-337 23.5,-327 23.5,-327 23.5,-322 28.5,-317 33.5,-317"/>
+</g>
+<!-- hx -->
+<g id="node2" class="node">
+<title>hx</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-241C12,-241 134,-241 134,-241 140,-241 146,-247 146,-253 146,-253 146,-282 146,-282 146,-288 140,-294 134,-294 134,-294 12,-294 12,-294 6,-294 0,-288 0,-282 0,-282 0,-253 0,-253 0,-247 6,-241 12,-241"/>
+<text text-anchor="start" x="40" y="-280.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Brief history</text>
+<text text-anchor="start" x="33.5" y="-268.7" font-family="Inter" font-size="11.00" fill="#3d2b05">(red flags only)</text>
+<text text-anchor="start" x="4" y="-249.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-249.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-249.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Brief history (focus on…</text>
+<path fill="none" stroke="#e3b84f" d="M12,-241C12,-241 134,-241 134,-241 140,-241 146,-247 146,-253 146,-253 146,-282 146,-282 146,-288 140,-294 134,-294 134,-294 12,-294 12,-294 6,-294 0,-288 0,-282 0,-282 0,-253 0,-253 0,-247 6,-241 12,-241"/>
+</g>
+<!-- s&#45;&gt;hx -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;hx</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M73,-316.82C73,-311.95 73,-306.29 73,-300.59"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="75.1,-300.42 73,-294.42 70.9,-300.42 75.1,-300.42"/>
+</g>
+<!-- hr -->
+<g id="node3" class="node">
+<title>hr</title>
+<path fill="#ffffff" stroke="transparent" d="M15,-152C15,-152 131,-152 131,-152 137,-152 143,-158 143,-164 143,-164 143,-206 143,-206 143,-212 137,-218 131,-218 131,-218 15,-218 15,-218 9,-218 3,-212 3,-206 3,-206 3,-164 3,-164 3,-158 9,-152 15,-152"/>
+<text text-anchor="start" x="33.5" y="-206.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Convert age to</text>
+<text text-anchor="start" x="53" y="-195.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">HOURS</text>
+<text text-anchor="start" x="46" y="-179.6" font-family="Inter" font-size="8.00" fill="#5a527a">4 days = 96 h</text>
+<text text-anchor="start" x="7" y="-160.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Convert age to hours…</text>
+<text text-anchor="start" x="122" y="-160.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="126" y="-160.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M15,-152C15,-152 131,-152 131,-152 137,-152 143,-158 143,-164 143,-164 143,-206 143,-206 143,-212 137,-218 131,-218 131,-218 15,-218 15,-218 9,-218 3,-212 3,-206 3,-206 3,-164 3,-164 3,-158 9,-152 15,-152"/>
+</g>
+<!-- hx&#45;&gt;hr -->
+<g id="edge2" class="edge">
+<title>hx&#45;&gt;hr</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M73,-240.59C73,-235.32 73,-229.68 73,-224.09"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="75.1,-224.07 73,-218.07 70.9,-224.07 75.1,-224.07"/>
+</g>
+<!-- rk -->
+<g id="node4" class="node">
+<title>rk</title>
+<path fill="#fbe3e1" stroke="transparent" d="M15,-76C15,-76 131,-76 131,-76 137,-76 143,-82 143,-88 143,-88 143,-117 143,-117 143,-123 137,-129 131,-129 131,-129 15,-129 15,-129 9,-129 3,-123 3,-117 3,-117 3,-88 3,-88 3,-82 9,-76 15,-76"/>
+<text text-anchor="start" x="30.5" y="-115.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Choose the risk</text>
+<text text-anchor="start" x="59" y="-103.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">chart</text>
+<text text-anchor="start" x="7" y="-84.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="20" y="-84.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="24" y="-84.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Choose the right risk…</text>
+<path fill="none" stroke="#e3a29b" d="M15,-76C15,-76 131,-76 131,-76 137,-76 143,-82 143,-88 143,-88 143,-117 143,-117 143,-123 137,-129 131,-129 131,-129 15,-129 15,-129 9,-129 3,-123 3,-117 3,-117 3,-88 3,-88 3,-82 9,-76 15,-76"/>
+</g>
+<!-- hr&#45;&gt;rk -->
+<g id="edge3" class="edge">
+<title>hr&#45;&gt;rk</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M73,-151.72C73,-146.31 73,-140.71 73,-135.31"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="75.1,-135.1 73,-129.1 70.9,-135.1 75.1,-135.1"/>
+</g>
+<!-- pl -->
+<g id="node5" class="node">
+<title>pl</title>
+<path fill="#fff3d4" stroke="transparent" d="M16.5,0C16.5,0 129.5,0 129.5,0 135.5,0 141.5,-6 141.5,-12 141.5,-12 141.5,-41 141.5,-41 141.5,-47 135.5,-53 129.5,-53 129.5,-53 16.5,-53 16.5,-53 10.5,-53 4.5,-47 4.5,-41 4.5,-41 4.5,-12 4.5,-12 4.5,-6 10.5,0 16.5,0"/>
+<text text-anchor="start" x="38.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Plot and read</text>
+<text text-anchor="start" x="50" y="-27.7" font-family="Inter" font-size="11.00" fill="#3d2b05">the zone</text>
+<text text-anchor="start" x="9" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Plot and read the zone</text>
+<text text-anchor="start" x="121" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="125" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M16.5,0C16.5,0 129.5,0 129.5,0 135.5,0 141.5,-6 141.5,-12 141.5,-12 141.5,-41 141.5,-41 141.5,-47 135.5,-53 129.5,-53 129.5,-53 16.5,-53 16.5,-53 10.5,-53 4.5,-47 4.5,-41 4.5,-41 4.5,-12 4.5,-12 4.5,-6 10.5,0 16.5,0"/>
+</g>
+<!-- rk&#45;&gt;pl -->
+<g id="edge4" class="edge">
+<title>rk&#45;&gt;pl</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M73,-75.62C73,-70.41 73,-64.87 73,-59.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="75.1,-59.24 73,-53.24 70.9,-59.24 75.1,-59.24"/>
+</g>
+</g>
+</svg>
+</div><div data-node="hx" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Brief history (focus on red flags)</div><div class="q nw">Examiner: &#x27;What would you like to know more about the case?&#x27; <b>→ <mark class="hy">Onset (before/after 24 h), gestational age, feeding, blood groups of mother and baby, risk factors (BBDD + TIPED), kernicterus symptoms</mark></b></div><div class="why">Why: in this 7-minute station the history is short and aimed at the facts that change the chart and the urgency: onset, gestation, risk factors and brain signs. If the stem changes: the examiner says &quot;do not take PDFS and BIND&quot; → go straight to SOCRATES, risk factors and red flags (past batch instruction).</div><table class="it"><tr class=""><td>Intro</td><td>wash, introduce, confirm baby&#x27;s name/age and mother, privacy</td></tr><tr class=""><td>Onset</td><td><mark class="hy">started in the first 24 hours?</mark> (= hemolysis)</td></tr><tr class=""><td>Gestation</td><td><mark class="hy">term (≥ 38 weeks) or 35–37 weeks?</mark> — decides the chart</td></tr><tr class=""><td>Risk factors</td><td>mother <mark class="hy">O or Rh-negative</mark> (ABO/Rh), G6PD, cephalohematoma/bruising, sepsis, prematurity, poor feeding/weight loss &gt; 10%, delayed meconium, sibling needed phototherapy</td></tr><tr class=""><td>Kernicterus</td><td>poor feeding, lethargy, high-pitched cry, abnormal tone, arching, seizures</td></tr><tr class=""><td>Stool + urine</td><td>pale stools / dark urine (conjugated — chart does not apply)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">24 h?, how many weeks?, blood groups, brain signs</span>.</div><div class="cf"><b>PAST STATION</b> a 4-day-old, bilirubin 375 µmol/L — ask gestational age, find the cause (ABO incompatibility in that case), investigations (CBC, Coombs, blood type), management (intensive phototherapy + fluids; near the exchange line → repeat in 2–3 h, prepare for exchange, IVIG for ABO hemolysis).</div></div><div data-node="rk" class="nt L" data-n="3"><div class="hd"><span class="nb nw">3</span>Choose the right risk chart</div><div class="q nw">Examiner: &#x27;Which chart for a term baby with ABO hemolysis?&#x27; <b>→ <mark class="hy">Medium-risk chart (≥ 38 weeks WITH risk factors)</mark></b></div><div class="why">Why: bilirubin damages the brain at lower levels in preterm babies and in those with hemolysis, sepsis or acidosis, so the treatment lines are lower on the higher-risk charts. If the stem changes: 36-week baby with G6PD deficiency → high-risk chart.</div><table class="it"><tr class=""><td>Lower risk</td><td><mark class="hy">≥ 38 weeks and well</mark></td></tr><tr class=""><td>Medium risk</td><td><mark class="hy">≥ 38 weeks WITH risk factors</mark>, or <mark class="hy">35–37 6/7 weeks and well</mark></td></tr><tr class=""><td>Higher risk</td><td><mark class="hy">35–37 6/7 weeks WITH risk factors</mark></td></tr><tr class=""><td>Neurotoxicity risk factors</td><td>isoimmune hemolysis (ABO/Rh), G6PD deficiency, asphyxia, sepsis, acidosis, low albumin, temperature instability, lethargy</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Term and well = low; term + risk or late-preterm well = medium; late-preterm + risk = high</span>.</div><div class="cf"><b>SOURCE CONFLICT</b> one past candidate wrote &quot;full term with only 1 risk factor = standard risk&quot;, but the AAP chart (and the Station 6 case) puts a term baby WITH a risk factor on the MEDIUM-risk chart. Exam: medium risk; and if the examiner names the chart, use theirs.</div></div><div data-node="hr" class="nt R" data-n="2"><div class="hd"><span class="nb nw">2</span>Convert age to hours (and units if needed)</div><div class="q nw">Examiner: &#x27;Convert 375 µmol/L to mg/dL.&#x27; <b>→ <mark class="hy">375 ÷ 17.1 ≈ 21.9 mg/dL</mark> (1 mg/dL ≈ 17.1 µmol/L)</b></div><div class="why">Why: the nomogram x-axis is age in HOURS, not days, and the y-axis may be in mg/dL or µmol/L, so a conversion error puts the dot in the wrong zone. If the stem changes: &quot;3 days and 6 hours&quot; → 78 hours.</div><table class="it"><tr class=""><td>Days → hours</td><td><mark class="hy">days × 24 + extra hours</mark> (4 days = <mark class="hy">96 h</mark>; 3 days = 72 h; 5 days = 120 h)</td></tr><tr class=""><td>µmol/L → mg/dL</td><td>÷ 17.1 (e.g., 342 µmol/L ≈ 20 mg/dL)</td></tr><tr class=""><td>Check</td><td>which units the chart uses before plotting</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Days times 24; micromoles divided by 17</span>.</div></div><div data-node="pl" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Plot and read the zone</div><div class="why">Why: where the dot falls relative to the phototherapy and exchange lines decides the treatment, not the number alone. If the stem changes: the dot is at or above the exchange line, or the baby has neuro signs → exchange transfusion.</div><table class="it"><tr class=""><td>Plot</td><td>x-axis = age in hours · y-axis = total bilirubin · neat dot, label it</td></tr><tr class=""><td>Below phototherapy line</td><td>repeat bilirubin according to the zone; support feeding</td></tr><tr class=""><td>Above phototherapy line</td><td><mark class="hy">phototherapy</mark> (intensive if well above or rising fast)</td></tr><tr class=""><td>Near / above exchange line</td><td><mark class="hy">intensive phototherapy now</mark>, repeat in 2–3 h, <mark class="hy">prepare for exchange transfusion</mark></td></tr><tr class=""><td>Past case</td><td>375 µmol/L (≈ 22 mg/dL) at 96 h on the medium-risk chart → <mark class="hy">above the phototherapy line and close to the exchange line → intensive phototherapy now + hydration, repeat bilirubin in 2–3 h, prepare for exchange; IVIG for ABO hemolysis (Coombs positive)</mark></td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Above the photo line = light; at the exchange line = swap blood</span>.</div><div class="cf"><b>MARKS</b> say the zone in words — &quot;the level is above the phototherapy line for his age and risk group, below/near the exchange line&quot;.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Nomogram</b> chart of bilirubin by age in hours</div><div><b>µmol/L</b> micromoles per liter</div><div><b>mg/dL</b> milligrams per deciliter</div><div><b>ABO incompatibility</b> mother O, baby A or B</div><div><b>G6PD</b> red-cell enzyme deficiency</div><div><b>Kernicterus</b> bilirubin brain damage</div><div><b>Exchange transfusion</b> swapping the baby&#x27;s blood</div><div><b>Late preterm</b> 35–37 weeks</div></div></div><div class="foot"><span class="k"><span class="nb">1</span> number = step order in the station</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = examiner question + model answer</span><span class="k"><b style="color:#B23B3B">red box</b> = MARKS / traps / source conflict</span><span class="k">“quotes” = say it out loud, word for word</span><span class="k">solid arrow = order to perform</span><span style="margin-left:auto">OSCE 14.1</span></div></div><div class="wrap"><div class="ban"><span class="lo">OSCE 14.2</span><div class="t">Bilirubin chart ② — investigations, management, phototherapy care, and examiner questions<small>Tests: total + direct bilirubin, CBC + retics, smear, blood group + DCT (Coombs), G6PD · management: admit, intensive phototherapy + hydration, recheck · exchange transfusion at the line or with neuro signs · IVIG in isoimmune hemolysis · phototherapy side effects · follow-up hearing test</small></div><div class="r">OSCE · Bilirubin chart (neonatal jaundice) · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:51.5mm"><svg width="46.0mm"
+ viewBox="0.00 0.00 163.00 318.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 314)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M40.5,-280C40.5,-280 114.5,-280 114.5,-280 119.5,-280 124.5,-285 124.5,-290 124.5,-290 124.5,-300 124.5,-300 124.5,-305 119.5,-310 114.5,-310 114.5,-310 40.5,-310 40.5,-310 35.5,-310 30.5,-305 30.5,-300 30.5,-300 30.5,-290 30.5,-290 30.5,-285 35.5,-280 40.5,-280"/>
+<text text-anchor="start" x="34.5" y="-298.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Dot is above the</text>
+<text text-anchor="start" x="67.5" y="-287.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">line</text>
+<path fill="none" stroke="#1e2a44" d="M40.5,-280C40.5,-280 114.5,-280 114.5,-280 119.5,-280 124.5,-285 124.5,-290 124.5,-290 124.5,-300 124.5,-300 124.5,-305 119.5,-310 114.5,-310 114.5,-310 40.5,-310 40.5,-310 35.5,-310 30.5,-305 30.5,-300 30.5,-300 30.5,-290 30.5,-290 30.5,-285 35.5,-280 40.5,-280"/>
+</g>
+<!-- iv -->
+<g id="node2" class="node">
+<title>iv</title>
+<path fill="#fff3d4" stroke="transparent" d="M39,-216C39,-216 116,-216 116,-216 122,-216 128,-222 128,-228 128,-228 128,-245 128,-245 128,-251 122,-257 116,-257 116,-257 39,-257 39,-257 33,-257 27,-251 27,-245 27,-245 27,-228 27,-228 27,-222 33,-216 39,-216"/>
+<text text-anchor="start" x="41" y="-243.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Investigations</text>
+<text text-anchor="start" x="31.5" y="-224.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="44.5" y="-224.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="48.5" y="-224.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Investigations</text>
+<path fill="none" stroke="#e3b84f" d="M39,-216C39,-216 116,-216 116,-216 122,-216 128,-222 128,-228 128,-228 128,-245 128,-245 128,-251 122,-257 116,-257 116,-257 39,-257 39,-257 33,-257 27,-251 27,-245 27,-245 27,-228 27,-228 27,-222 33,-216 39,-216"/>
+</g>
+<!-- s&#45;&gt;iv -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;iv</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M77.5,-279.74C77.5,-274.75 77.5,-268.98 77.5,-263.33"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="79.6,-263.3 77.5,-257.3 75.4,-263.3 79.6,-263.3"/>
+</g>
+<!-- mx -->
+<g id="node3" class="node">
+<title>mx</title>
+<path fill="#fbe3e1" stroke="transparent" d="M40.5,-152C40.5,-152 114.5,-152 114.5,-152 120.5,-152 126.5,-158 126.5,-164 126.5,-164 126.5,-181 126.5,-181 126.5,-187 120.5,-193 114.5,-193 114.5,-193 40.5,-193 40.5,-193 34.5,-193 28.5,-187 28.5,-181 28.5,-181 28.5,-164 28.5,-164 28.5,-158 34.5,-152 40.5,-152"/>
+<text text-anchor="start" x="42.5" y="-179.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Management</text>
+<text text-anchor="start" x="32.5" y="-160.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Management</text>
+<text text-anchor="start" x="105.5" y="-160.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="109.5" y="-160.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M40.5,-152C40.5,-152 114.5,-152 114.5,-152 120.5,-152 126.5,-158 126.5,-164 126.5,-164 126.5,-181 126.5,-181 126.5,-187 120.5,-193 114.5,-193 114.5,-193 40.5,-193 40.5,-193 34.5,-193 28.5,-187 28.5,-181 28.5,-181 28.5,-164 28.5,-164 28.5,-158 34.5,-152 40.5,-152"/>
+</g>
+<!-- iv&#45;&gt;mx -->
+<g id="edge2" class="edge">
+<title>iv&#45;&gt;mx</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M77.5,-215.88C77.5,-210.68 77.5,-204.98 77.5,-199.5"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="79.6,-199.2 77.5,-193.2 75.4,-199.2 79.6,-199.2"/>
+</g>
+<!-- pt -->
+<g id="node4" class="node">
+<title>pt</title>
+<path fill="#fff3d4" stroke="transparent" d="M20.5,-64C20.5,-64 134.5,-64 134.5,-64 140.5,-64 146.5,-70 146.5,-76 146.5,-76 146.5,-117 146.5,-117 146.5,-123 140.5,-129 134.5,-129 134.5,-129 20.5,-129 20.5,-129 14.5,-129 8.5,-123 8.5,-117 8.5,-117 8.5,-76 8.5,-76 8.5,-70 14.5,-64 20.5,-64"/>
+<text text-anchor="start" x="40" y="-115.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Phototherapy:</text>
+<text text-anchor="start" x="48" y="-103.7" font-family="Inter" font-size="11.00" fill="#3d2b05">how + side</text>
+<text text-anchor="start" x="59" y="-91.7" font-family="Inter" font-size="11.00" fill="#3d2b05">effects</text>
+<text text-anchor="start" x="12.5" y="-72.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="25.5" y="-72.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="29.5" y="-72.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Phototherapy: how it…</text>
+<path fill="none" stroke="#e3b84f" d="M20.5,-64C20.5,-64 134.5,-64 134.5,-64 140.5,-64 146.5,-70 146.5,-76 146.5,-76 146.5,-117 146.5,-117 146.5,-123 140.5,-129 134.5,-129 134.5,-129 20.5,-129 20.5,-129 14.5,-129 8.5,-123 8.5,-117 8.5,-117 8.5,-76 8.5,-76 8.5,-70 14.5,-64 20.5,-64"/>
+</g>
+<!-- mx&#45;&gt;pt -->
+<g id="edge3" class="edge">
+<title>mx&#45;&gt;pt</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M77.5,-151.67C77.5,-146.58 77.5,-140.93 77.5,-135.25"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="79.6,-135.11 77.5,-129.11 75.4,-135.11 79.6,-135.11"/>
+</g>
+<!-- cl -->
+<g id="node5" class="node">
+<title>cl</title>
+<path fill="#e4f3e7" stroke="transparent" d="M12,0C12,0 143,0 143,0 149,0 155,-6 155,-12 155,-12 155,-29 155,-29 155,-35 149,-41 143,-41 143,-41 12,-41 12,-41 6,-41 0,-35 0,-29 0,-29 0,-12 0,-12 0,-6 6,0 12,0"/>
+<text text-anchor="start" x="34.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#16351f">Counsel + close</text>
+<text text-anchor="start" x="4.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Counsel the parents and…</text>
+<text text-anchor="start" x="134.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="138.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M12,0C12,0 143,0 143,0 149,0 155,-6 155,-12 155,-12 155,-29 155,-29 155,-35 149,-41 143,-41 143,-41 12,-41 12,-41 6,-41 0,-35 0,-29 0,-29 0,-12 0,-12 0,-6 6,0 12,0"/>
+</g>
+<!-- pt&#45;&gt;cl -->
+<g id="edge4" class="edge">
+<title>pt&#45;&gt;cl</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M77.5,-63.69C77.5,-58.17 77.5,-52.49 77.5,-47.17"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="79.6,-47.1 77.5,-41.1 75.4,-47.1 79.6,-47.1"/>
+</g>
+</g>
+</svg>
+</div><div data-node="iv" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Investigations</div><div class="q nw">Examiner: &#x27;What investigations would you like to order?&#x27; <b>→ <mark class="hy">CBC with retics, blood smear, blood type (mother + baby), direct Coombs test (DCT), total + direct bilirubin, G6PD</mark></b></div><div class="why">Why: the tests confirm the level and type of bilirubin and look for hemolysis, which explains early or fast-rising jaundice and changes the risk group. If the stem changes: the baby is unwell with fever → add blood culture, urine and consider CSF.</div><table class="it"><tr class=""><td>Level + type</td><td>total and <mark class="hy">direct (conjugated)</mark> bilirubin</td></tr><tr class=""><td>Hemolysis</td><td><mark class="hy">CBC with reticulocytes</mark>, <mark class="hy">blood smear</mark>, <mark class="hy">blood type</mark> of mother and baby, <mark class="hy">direct Coombs (DCT/DAT)</mark>, <mark class="hy">G6PD</mark></td></tr><tr class=""><td>If ill</td><td>septic work-up</td></tr><tr class=""><td>If prolonged/conjugated</td><td>split bilirubin, liver tests, thyroid, ultrasound — not a phototherapy problem</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Count, retics, smear, groups, Coombs, G6PD</span>.</div></div><div data-node="pt" class="nt L" data-n="3"><div class="hd"><span class="nb nw">3</span>Phototherapy: how it works and side effects</div><div class="q nw">Examiner: &#x27;Commonest side effect of phototherapy?&#x27; <b>→ <mark class="hy">Dehydration (insensible water loss)</mark>; also loose stools, rash, temperature instability, bronze baby (with conjugated jaundice)</b></div><div class="why">Why: blue light (430–490 nm) converts bilirubin in the skin into lumirubin, which leaves in bile and urine without needing the liver, but the lamps also increase water loss. If the stem changes: a baby with conjugated jaundice under lights turns gray-brown → bronze baby syndrome (phototherapy does not treat conjugated jaundice).</div><table class="it"><tr class=""><td>How</td><td>blue light → lumirubin (water-soluble), excreted without conjugation</td></tr><tr class=""><td>Care</td><td>maximal skin exposure, <mark class="hy">eye shields</mark>, temperature checks, continue feeds, monitor weight and urine</td></tr><tr class=""><td>Side effects</td><td><mark class="hy">dehydration (commonest)</mark>, loose stools, rash, temperature instability, bronze baby</td></tr><tr class=""><td>Stop</td><td>when bilirubin falls well below the line; check for rebound</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Blue light makes bilirubin water-soluble — so give water by feeding</span>.</div></div><div data-node="mx" class="nt R" data-n="2"><div class="hd"><span class="nb nw">2</span>Management</div><div class="q nw">Examiner: &#x27;What is the patient&#x27;s management?&#x27; <b>→ <mark class="hy">Admission, intensive phototherapy, hydration (continue breastfeeding ± supplement), repeat bilirubin in a few hours</mark></b></div><div class="q nw">Examiner: &#x27;Indications for exchange transfusion?&#x27; <b>→ <mark class="hy">Level at the exchange line, failure of intensive phototherapy, or any sign of acute bilirubin encephalopathy</mark></b></div><div class="why">Why: phototherapy turns skin bilirubin into water-soluble forms the baby can excrete, hydration supports excretion, and exchange transfusion removes bilirubin and antibodies fastest when the brain is at risk. If the stem changes: rising bilirubin in Rh/ABO disease despite intensive phototherapy → IVIG.</div><table class="it"><tr class=""><td>1 Admit</td><td><mark class="hy">admission</mark> under the neonatal team</td></tr><tr class=""><td>2 Light</td><td><mark class="hy">intensive phototherapy</mark> (maximum skin exposure, eye shields)</td></tr><tr class=""><td>3 Fluids</td><td><mark class="hy">hydration</mark> — keep breastfeeding 8–12 times/day, supplement if poor intake; IV fluids if dehydrated</td></tr><tr class=""><td>4 Recheck</td><td>bilirubin in <mark class="hy">2–6 h</mark> (lecture: every 6–24 h depending on level)</td></tr><tr class=""><td>5 Escalate</td><td><mark class="hy">exchange transfusion</mark> (double volume, O Rh-negative) at the exchange line/neuro signs · <mark class="hy">IVIG</mark> for isoimmune hemolysis rising despite phototherapy</td></tr><tr class=""><td>6 Cause</td><td>treat sepsis, stop G6PD triggers, etc.</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Admit, light, fluids, recheck, escalate</span>.</div><div class="cf"><b>MCQ TRAP</b> a simple blood transfusion is not the answer, and water or glucose water is never given — bilirubin leaves in stool.</div></div><div data-node="cl" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Counsel the parents and close</div><div class="why">Why: parents worry about the lights and the eye shields, so a short explanation, a plan and follow-up (hearing test after severe jaundice) close the station well. If the stem changes: the jaundice was severe → arrange an ABR hearing test and developmental follow-up.</div><table class="it"><tr class=""><td>Explain</td><td>“Your baby&#x27;s yellow color is from a substance called bilirubin. The level is higher than is safe for his age, so we will treat it with a special blue light, which is safe.”</td></tr><tr class=""><td>Plan</td><td>admission, lights, feeding, repeat blood tests; very rarely a blood exchange</td></tr><tr class=""><td>Follow-up</td><td>after severe jaundice: <mark class="hy">hearing test (ABR)</mark> and development follow-up; G6PD trigger list if deficient</td></tr><tr class=""><td>Close</td><td>check understanding, questions, thank, wash hands</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Explain the light, plan the tests, book the hearing test</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>DCT/DAT</b> direct Coombs (antiglobulin) test</div><div><b>Reticulocytes</b> young red cells</div><div><b>IVIG</b> intravenous immunoglobulin</div><div><b>Lumirubin</b> water-soluble light-made bilirubin</div><div><b>Bronze baby</b> gray-brown skin under lights</div><div><b>ABR</b> auditory brainstem response</div><div><b>Isoimmune hemolysis</b> maternal antibodies destroying baby&#x27;s red cells</div><div><b>Insensible loss</b> water lost through skin and breath</div></div></div><div class="foot"><span class="k"><span class="nb">1</span> number = step order in the station</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = examiner question + model answer</span><span class="k"><b style="color:#B23B3B">red box</b> = MARKS / traps / source conflict</span><span class="k">“quotes” = say it out loud, word for word</span><span class="k">solid arrow = order to perform</span><span style="margin-left:auto">OSCE 14.2</span></div></div></div></div><script>const ANCH=[{"h":1432.0,"a":[[26.45,26.45,1069.61,106.91],[468.66,148.47,185.19,399.86],[26.45,230.05,268.34,652.23],[26.45,889.05,268.34,470.8],[827.72,318.11,268.34,303.19],[827.72,628.11,268.34,489.78],[468.66,555.33,185.19,215.17]]},{"h":1386.56,"a":[[26.45,26.45,1069.61,106.91],[463.94,148.47,194.64,360.02],[26.45,223.55,268.34,378.67],[26.45,609.55,268.34,454.66],[827.72,291.81,268.34,635.11],[827.72,933.81,268.34,381.27],[463.94,515.48,194.64,228.17]]}];</script><script>(function(){
+const S={z:1};let ready=false;
+const wraps=[...document.querySelectorAll(".wrap")];
+const root=document.getElementById("root"),sizer=document.getElementById("sizer");
+function fit(){return Math.min(1,(window.innerWidth-8)/root.offsetWidth)}
+function scale(){return fit()*S.z}
+function apply(){const s=scale();root.style.transform="scale("+s+")";sizer.style.width=root.offsetWidth*s+"px";sizer.style.height=root.offsetHeight*s+"px";if(parent!==window)parent.postMessage({ix:"zoomed",z:S.z},"*")}
+function edgeEnds(g){const t=g.querySelector("title").textContent;const i=t.indexOf("->");return[t.slice(0,i),t.slice(i+2)]}
+wraps.forEach(w=>{
+  const nodes={},kids={},inc={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const id=g.querySelector("title").textContent;nodes[id]=g;kids[id]=[];g.classList.add("ixn")});
+  const edges=[...w.querySelectorAll(".mapbox g.edge")].map(g=>{const [a,b]=edgeEnds(g);if(kids[a])kids[a].push(b);inc[b]=1;return{g,a,b}});
+  const start=Object.keys(nodes).find(id=>!inc[id])||Object.keys(nodes)[0];
+  const roots=Object.keys(nodes).filter(id=>!inc[id]);if(!roots.length)roots.push(start);
+  const st={rev:new Set(roots),open:new Set()};w._st=st;
+  const notes=[...w.querySelectorAll(".nt")];
+  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo"))go(n)})});
+  const terms=w.querySelector(".terms");if(terms){terms.querySelector(".th").addEventListener("click",()=>{if(moved)return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)})}
+  function paint(){
+    for(const id in nodes){nodes[id].classList.toggle("ixh",!st.rev.has(id));nodes[id].classList.toggle("ixc",st.rev.has(id)&&!st.open.has(id))}
+    edges.forEach(e=>e.g.classList.toggle("ixh",!st.open.has(e.a)));
+    notes.forEach(n=>n.classList.toggle("ixh",!st.open.has(n.dataset.node)));
+    if(terms)terms.classList.toggle("ixh",st.open.size===0);
+    layout(w);
+  }
+  w._paint=paint;
+  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved)return;
+    let target=null;
+    if(!st.open.has(id)){st.open.add(id);kids[id].forEach(k=>st.rev.add(k));const k0=kids[id].find(k=>nodes[k]);if(k0)target=nodes[k0]}
+    else{const ns=notes.filter(n=>n.dataset.node===id);const anyClosed=ns.some(n=>!n.classList.contains("ixo"));ns.forEach(n=>n.classList.toggle("ixo",anyClosed));if(anyClosed&&ns[0])target=ns[0]}
+    paint();if(target)go(target,target.tagName==="g")});
+  const bar=document.createElement("div");bar.className="ixbar";
+  bar.innerHTML='<span>Tap the dark box to start · tap a box again to open its notes</span><button data-a="all">Show all</button><button data-a="notes">Open all notes</button><button data-a="reset">Collapse all</button>';
+  w.insertBefore(bar,w.querySelector(".body"));
+  bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==="all"||a==="notes"){for(const id in nodes){st.rev.add(id);st.open.add(id)}if(a==="notes")notes.forEach(n=>n.classList.add("ixo"));if(terms&&a==="notes")terms.classList.add("ixo")}
+    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo")}
+    paint()});
+  paint();
+});
+function go(el,near){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=12;
+  if(near){if(r.top>=m&&r.bottom<=innerHeight-m&&r.left>=0&&r.right<=innerWidth)return;
+    scrollTo({top:scrollY+r.top-innerHeight/2+r.height/2,left:scrollX+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
+  scrollTo({top:scrollY+r.top-m,left:scrollX+r.left-Math.max(m,(innerWidth-r.width)/2),behavior:"smooth"})})}
+function layout(w){
+  const s=scale(),body=w.querySelector(".body"),mb=w.querySelector(".mapbox"),B=body.getBoundingClientRect(),pos={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const r=g.getBoundingClientRect();pos[g.querySelector("title").textContent]=((r.top+r.bottom)/2-B.top)/s});
+  const gap=7;let hL=0,hR=0;
+  ["L","R"].forEach(sd=>{let y=0;
+    [...w.querySelectorAll(".nt."+sd)].filter(n=>!n.classList.contains("ixh")).sort((a,b)=>pos[a.dataset.node]-pos[b.dataset.node]).forEach(n=>{
+      const top=Math.max(Math.max(0,pos[n.dataset.node]-18),y);n.style.top=top+"px";y=top+n.offsetHeight+gap});
+    if(sd==="L")hL=y;else hR=y});
+  const mr=mb.getBoundingClientRect();let mapBottom=(mr.bottom-B.top)/s;const left=(mr.left-B.left)/s,width=mr.width/s;
+  const t=w.querySelector(".terms");
+  if(t&&!t.classList.contains("ixh")){t.style.left=left+"px";t.style.width=width+"px";t.style.top=(mapBottom+gap)+"px";mapBottom+=gap+t.offsetHeight}
+  const cb=w.querySelector(".cbox");
+  if(cb){cb.style.left=left+"px";cb.style.width=width+"px";cb.style.top=(mapBottom+gap)+"px";const vis=[...cb.children].some(n=>!n.classList.contains("ixh"));cb.style.display=vis?"":"none";if(vis)mapBottom+=gap+cb.offsetHeight}
+  body.style.height=(Math.max(mapBottom,hL,hR)+4)+"px";
+  if(ready)ink(w);
+  apply();
+}
+let moved=false,drag=null;
+// ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
+const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg";
+let pen=false,color="yellow",list=[],live=null;
+const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
+  const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
+  const o={el,x,y,w:wd,h,svg,p:i+1,H:ANCH[i].h};el._an=o;return o}));
+function home(k){let best=null,n=0;for(const o of anch[k.p-1]||[]){const c=k.pts.filter(([x,y])=>{x=x*PW-o.x;y=y*o.H-o.y;return x>=-1&&y>=-1&&x<=o.w+1&&y<=o.h+1}).length;if(c>n){n=c;best=o}}return best}
+function nodeAt(o,k){const R=o.el.getBoundingClientRect(),s=scale(),m=k.pts[k.pts.length>>1],x=R.left+(m[0]*PW-o.x)*s,y=R.top+(m[1]*o.H-o.y)*s;
+  return [...o.el.querySelectorAll("g.node")].find(g=>{const r=g.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})}
+function ink(w){const i=wraps.indexOf(w);if(i<0)return;
+  for(const o of anch[i]){const q=o.svg.style;q.left=-o.el.clientLeft+"px";q.top=-o.el.clientTop+"px";q.width=o.el.offsetWidth+"px";q.setProperty("height",o.el.offsetHeight+"px","important");o.svg.replaceChildren()}
+  for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
+    if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
+    const e=document.createElementNS(NS,"path");
+    e.setAttribute("d",k.pts.map(([x,y],n)=>(n?"L":"M")+(x*PW-o.x).toFixed(1)+" "+(y*o.H-o.y).toFixed(1)).join("")+(k.pts.length===1?"h.5":""));
+    e.setAttribute("stroke",COL[k.c]||COL.yellow);e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
+function put(o,e){const R=o.el.getBoundingClientRect(),s=scale(),x=Math.max(0,Math.min(o.el.offsetWidth,(e.clientX-R.left)/s)),y=Math.max(0,Math.min(o.el.offsetHeight,(e.clientY-R.top)/s));
+  return[+((o.x+x)/PW).toFixed(5),+((o.y+y)/o.H).toFixed(5)]}
+document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===false)return;moved=false;
+  const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
+  if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:put(el._an,e),k:null};return}
+  drag={x:e.clientX,y:e.clientY,l:scrollX,t:scrollY,id:e.pointerId}});
+document.addEventListener("pointermove",e=>{
+  if(live){if(e.pointerId!==live.id)return;
+    if(!live.k){if(Math.hypot(e.clientX-live.x,e.clientY-live.y)<6)return;moved=true;live.k={p:live.o.p,c:color,w:+(16/(PW*scale())).toFixed(5),pts:[live.first]}}
+    const a=put(live.o,e),l=live.k.pts[live.k.pts.length-1];if(Math.hypot((a[0]-l[0])*PW,(a[1]-l[1])*live.o.H)*scale()>2){live.k.pts.push(a);ink(wraps[live.o.p-1])}return}
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
+  if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");scrollTo(drag.l-dx,drag.t-dy)});
+function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
+  drag=null;document.body.classList.remove("ixdrag")}
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(k==="escape")c="close";else if(e.ctrlKey||e.metaKey){if(k==="z")c=e.shiftKey?"redo":"undo";else if(k==="y")c="redo"}
+  if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
+addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
+  if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="setzoom"){const cx=(scrollX+innerWidth/2)/sizer.offsetWidth,cy=(scrollY+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
+ready=true;wraps.forEach(ink);
+addEventListener("resize",()=>{apply();wraps.forEach(layout)});
+document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+})();
+</script></body></html>

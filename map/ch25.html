@@ -1,0 +1,769 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ch. 25 · Pediatric Radiology</title><style>
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #1F2937; width: 297mm; }
+.wrap { position: relative; padding: 7mm 7mm 4mm; }
+.ban { background: linear-gradient(90deg, #4A2A9E, #6D4BD8); color: #fff; border-radius: 3mm; padding: 3mm 4.5mm; display: flex; align-items: center; gap: 4mm; }
+.ban .lo { background: rgba(255,255,255,.18); border-radius: 2mm; padding: 1.5mm 2.5mm; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+.ban .t { font-weight: 700; font-size: 14pt; line-height: 1.15; flex: 1; } .ban .t small { display: block; font-weight: 400; font-size: 8.5pt; opacity: .9; margin-top: .6mm; }
+.ban .r { font-size: 7.4pt; opacity: .9; width: 78mm; text-align: right; }
+.body { position: relative; margin-top: 4mm; }
+.mapbox { margin: 0 auto; border: 1.2px solid #6D4BD8; border-radius: 3mm; padding: 2.5mm; background: #fff; }
+.mapbox svg { display: block; margin: 0 auto; height: auto; }
+.nt { position: absolute; width: 71mm; background: #F4F5F8; border: 1px solid #DCDFE6; border-radius: 2.4mm; padding: 1.8mm 2.2mm; }
+.cbox { position: absolute; column-count: 2; column-gap: 3mm; } .cbox .nt { position: static; width: auto; break-inside: avoid; margin-bottom: 3mm; border-top: 3px solid #3B5BB5; }
+.cbox .nt.xw { column-span: all; background: #FFFBEA; border-color: #EBD9A0; border-top-color: #C98A00; }
+.nt.L { left: 0; border-right: 3px solid #6D4BD8; } .nt.R { right: 0; border-left: 3px solid #6D4BD8; }
+.hd { font-weight: 700; color: #4A2A9E; font-size: 8.8pt; margin-bottom: 1mm; display: flex; align-items: center; gap: 1.4mm; }
+.nb { display: inline-flex; width: 5mm; height: 5mm; border-radius: 50%; align-items: center; justify-content: center; font-size: 7.6pt; border: 1.3px solid #6D4BD8; color: #6D4BD8; flex: none; position: relative; }
+.nb.bk { background: #2E9B57; border-color: #2E9B57; color: #fff; }
+.nb.sm { background: #2F6FC0; border-color: #2F6FC0; color: #fff; }
+.q.sm { background: #E4EEFB; border-left: 2.6px solid #2F6FC0; } .q.sm b { color: #1F4E8C; } .sx { display: block; color: #3B4A63; font-size: 6.9pt; margin-top: 0.4mm; }
+.nb.nw { background: #FFF3D4; }
+.q { border-radius: 1.4mm; padding: .9mm 1.6mm; margin: .7mm 0; line-height: 1.32; }
+.q.bk { background: #E3F2E6; border-left: 2.6px solid #2E9B57; } .q.nw { background: #FFF2CC; border-left: 2.6px solid #E3B12A; }
+.q b { color: #5B3CC4; } .cnt { display: none !important; } .cnt { display: inline-block; margin-left: 1mm; background: #2E9B57; color: #fff; font-size: 6.4pt; font-weight: 700; border-radius: 1.2mm; padding: 0 1mm; }
+.why { color: #374151; margin: .9mm 0; line-height: 1.34; }
+table.it { width: 100%; border-collapse: collapse; margin-top: .6mm; } table.it td { padding: .55mm .9mm; vertical-align: top; border-top: 1px solid #E2E4EA; line-height: 1.3; }
+table.it td:first-child { font-weight: 700; width: 25mm; color: #2A2A2A; } table.it tr.bk td { background: #E6F5EB; } table.it tr.bk td:first-child { box-shadow: inset 2.6px 0 0 #2E9B57; }
+.mem { margin-top: 1mm; background: #E9F7EE; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .mem b { color: #1F7A44; font-size: 6.8pt; letter-spacing: .4px; }
+.cf { margin-top: 1mm; background: #FDECEC; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .cf b { color: #B23B3B; font-size: 6.8pt; letter-spacing: .4px; }
+.terms { position: absolute; background: #FFF9EC; border: 1px dashed #E2C27A; border-radius: 2.4mm; padding: 2mm 2.6mm; columns: 2; column-gap: 4mm; font-size: 7.4pt; line-height: 1.32; }
+.terms .th { column-span: all; font-weight: 700; color: #9A6A00; font-size: 7pt; letter-spacing: .5px; margin-bottom: 1mm; } .terms b { color: #7A4F00; } .terms div { break-inside: avoid; }
+mark.hy { -webkit-box-decoration-break: clone; background: #FFE874; padding: 0 .4mm; border-radius: .6mm; color: inherit; } mark.hr { background: #E5484D; color: #fff; padding: 0 .5mm; border-radius: .6mm; }
+.chip { background: #2E9B57; color: #fff; font-weight: 700; padding: 0 1mm; border-radius: 1mm; white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.45; }
+.foot { margin-top: 3mm; font-size: 7pt; color: #4F4870; display: flex; flex-wrap: wrap; gap: 3.5mm; align-items: center; border-top: 1px solid #E3E7F0; padding-top: 1.8mm; }
+.foot .k { display: inline-flex; align-items: center; gap: 1mm; }
+@font-face{font-family:Inter;font-weight:400;font-display:block;src:url(../lib/inter-400.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:block;src:url(../lib/inter-600.woff2)}@font-face{font-family:Inter;font-weight:700;font-display:block;src:url(../lib/inter-700.woff2)}
+html,body{margin:0;background:#E9E6EF}body{width:auto;overflow-x:auto}
+#sizer{position:relative;margin:4px auto}#root{position:absolute;left:0;top:0;width:297mm;transform-origin:0 0}
+.wrap{background:#fff;margin-bottom:6mm}
+.ixh{display:none!important}g.node.ixh,g.edge.ixh{display:inline!important;visibility:hidden}
+g.ixn{cursor:pointer}g.ixc>path,g.ixc>polygon,g.ixc>ellipse{stroke:#D9B84A!important;stroke-width:1.6px!important;filter:drop-shadow(0 0 1.2px rgba(245,197,66,.55))}
+.nt .hd{cursor:pointer}.nt .hd::after{content:"▸";margin-left:auto;color:#8b7fa3;transition:transform .2s}.nt.ixo .hd::after{transform:rotate(90deg)}
+.nt:not(.ixo)>*:not(.hd){display:none}.nt:not(.ixo) .hd{margin-bottom:0}
+.terms .th{cursor:pointer}.terms:not(.ixo)>div:not(.th){display:none}.terms:not(.ixo){columns:1}
+.ixbar{display:flex;gap:3mm;align-items:center;flex-wrap:wrap;margin-top:3mm;font-size:8pt;color:#5b4a7a}
+.ixbar span{flex:1}.ixbar button{font:600 8pt Inter,sans-serif;border:1px solid #b9a8dc;background:#f4effc;color:#3d2466;border-radius:3mm;padding:1.6mm 3mm;cursor:pointer}
+body.ixdrag{cursor:grabbing;user-select:none}
+.ban,.mapbox,.cbox .nt{position:relative}.hd{position:relative}.nt .hd::after{position:absolute;right:-1mm;top:0}
+svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
+svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:none}
+body.ixpen .ban,body.ixpen .mapbox,body.ixpen .terms,body.ixpen .nt{cursor:crosshair}
+</style></head><body><div id="sizer"><div id="root"><div class="wrap"><div class="ban"><span class="lo">LO 25.1</span><div class="t">Reading a pediatric film: five densities, the silhouette sign, radiation sense<small>Air black → fat → soft tissue/fluid → bone → metal white · lost heart border = right middle lobe or lingula · ALARA: prefer ultrasound/MRI · normal thymus fades at 2–8 years</small></div><div class="r">Ch. 25 · Pediatric Radiology · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:128.8mm"><svg width="123.3mm"
+ viewBox="0.00 0.00 436.50 225.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 221)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M168.17,-197C168.17,-197 243.83,-197 243.83,-197 247.17,-197 250.5,-200.33 250.5,-203.67 250.5,-203.67 250.5,-210.33 250.5,-210.33 250.5,-213.67 247.17,-217 243.83,-217 243.83,-217 168.17,-217 168.17,-217 164.83,-217 161.5,-213.67 161.5,-210.33 161.5,-210.33 161.5,-203.67 161.5,-203.67 161.5,-200.33 164.83,-197 168.17,-197"/>
+<text text-anchor="start" x="166" y="-205.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Pediatric X&#45;ray</text>
+<path fill="none" stroke="#1e2a44" d="M168.17,-197C168.17,-197 243.83,-197 243.83,-197 247.17,-197 250.5,-200.33 250.5,-203.67 250.5,-203.67 250.5,-210.33 250.5,-210.33 250.5,-213.67 247.17,-217 243.83,-217 243.83,-217 168.17,-217 168.17,-217 164.83,-217 161.5,-213.67 161.5,-210.33 161.5,-210.33 161.5,-203.67 161.5,-203.67 161.5,-200.33 164.83,-197 168.17,-197"/>
+</g>
+<!-- de -->
+<g id="node2" class="node">
+<title>de</title>
+<path fill="#ffffff" stroke="transparent" d="M12,-86C12,-86 118,-86 118,-86 124,-86 130,-92 130,-98 130,-98 130,-160 130,-160 130,-166 124,-172 118,-172 118,-172 12,-172 12,-172 6,-172 0,-166 0,-160 0,-160 0,-98 0,-98 0,-92 6,-86 12,-86"/>
+<text text-anchor="start" x="27.5" y="-160.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Five densities</text>
+<text text-anchor="start" x="45" y="-149.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">and the</text>
+<text text-anchor="start" x="25.5" y="-138.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">silhouette sign</text>
+<text text-anchor="start" x="28.5" y="-122.6" font-family="Inter" font-size="8.00" fill="#5a527a">Edges show where</text>
+<text text-anchor="start" x="37.5" y="-113.6" font-family="Inter" font-size="8.00" fill="#5a527a">densities meet</text>
+<text text-anchor="start" x="4" y="-94.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-94.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-94.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Densities and edges</text>
+<path fill="none" stroke="#6d4bd8" d="M12,-86C12,-86 118,-86 118,-86 124,-86 130,-92 130,-98 130,-98 130,-160 130,-160 130,-166 124,-172 118,-172 118,-172 12,-172 12,-172 6,-172 0,-166 0,-160 0,-160 0,-98 0,-98 0,-92 6,-86 12,-86"/>
+</g>
+<!-- s&#45;&gt;de -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;de</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M185.86,-196.97C172.68,-190.92 155.04,-182.57 135.4,-172.17"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="136.37,-170.3 130.09,-169.33 134.39,-174.01 136.37,-170.3"/>
+</g>
+<!-- ra -->
+<g id="node3" class="node">
+<title>ra</title>
+<path fill="#fbe3e1" stroke="transparent" d="M153,-102.5C153,-102.5 259,-102.5 259,-102.5 265,-102.5 271,-108.5 271,-114.5 271,-114.5 271,-143.5 271,-143.5 271,-149.5 265,-155.5 259,-155.5 259,-155.5 153,-155.5 153,-155.5 147,-155.5 141,-149.5 141,-143.5 141,-143.5 141,-114.5 141,-114.5 141,-108.5 147,-102.5 153,-102.5"/>
+<text text-anchor="start" x="163.5" y="-142.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">Radiation safety</text>
+<text text-anchor="start" x="184.5" y="-130.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">(ALARA)</text>
+<text text-anchor="start" x="145" y="-110.8" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="154" y="-110.8" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="163" y="-110.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Radiation safety</text>
+<text text-anchor="start" x="250" y="-110.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="254" y="-110.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M153,-102.5C153,-102.5 259,-102.5 259,-102.5 265,-102.5 271,-108.5 271,-114.5 271,-114.5 271,-143.5 271,-143.5 271,-149.5 265,-155.5 259,-155.5 259,-155.5 153,-155.5 153,-155.5 147,-155.5 141,-149.5 141,-143.5 141,-143.5 141,-114.5 141,-114.5 141,-108.5 147,-102.5 153,-102.5"/>
+</g>
+<!-- s&#45;&gt;ra -->
+<g id="edge2" class="edge">
+<title>s&#45;&gt;ra</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M206,-196.98C206,-188.27 206,-174.54 206,-161.77"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="208.1,-161.61 206,-155.61 203.9,-161.61 208.1,-161.61"/>
+</g>
+<!-- cx -->
+<g id="node5" class="node">
+<title>cx</title>
+<path fill="#fff3d4" stroke="transparent" d="M297.5,-102.5C297.5,-102.5 416.5,-102.5 416.5,-102.5 422.5,-102.5 428.5,-108.5 428.5,-114.5 428.5,-114.5 428.5,-143.5 428.5,-143.5 428.5,-149.5 422.5,-155.5 416.5,-155.5 416.5,-155.5 297.5,-155.5 297.5,-155.5 291.5,-155.5 285.5,-149.5 285.5,-143.5 285.5,-143.5 285.5,-114.5 285.5,-114.5 285.5,-108.5 291.5,-102.5 297.5,-102.5"/>
+<text text-anchor="start" x="322.5" y="-142.2" font-family="Inter" font-size="11.00" fill="#3d2b05">The pediatric</text>
+<text text-anchor="start" x="331.5" y="-130.2" font-family="Inter" font-size="11.00" fill="#3d2b05">chest film</text>
+<text text-anchor="start" x="290" y="-110.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ The pediatric chest film</text>
+<text text-anchor="start" x="408" y="-110.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="412" y="-110.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M297.5,-102.5C297.5,-102.5 416.5,-102.5 416.5,-102.5 422.5,-102.5 428.5,-108.5 428.5,-114.5 428.5,-114.5 428.5,-143.5 428.5,-143.5 428.5,-149.5 422.5,-155.5 416.5,-155.5 416.5,-155.5 297.5,-155.5 297.5,-155.5 291.5,-155.5 285.5,-149.5 285.5,-143.5 285.5,-143.5 285.5,-114.5 285.5,-114.5 285.5,-108.5 291.5,-102.5 297.5,-102.5"/>
+</g>
+<!-- s&#45;&gt;cx -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;cx</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M225.08,-196.9C239.19,-190.13 258.85,-180.61 276,-172 284.68,-167.64 293.84,-162.97 302.76,-158.37"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="303.91,-160.14 308.28,-155.53 301.98,-156.41 303.91,-160.14"/>
+</g>
+<!-- mo -->
+<g id="node4" class="node">
+<title>mo</title>
+<path fill="#ece7fb" stroke="transparent" d="M136,0C136,0 272,0 272,0 278,0 284,-6 284,-12 284,-12 284,-41 284,-41 284,-47 278,-53 272,-53 272,-53 136,-53 136,-53 130,-53 124,-47 124,-41 124,-41 124,-12 124,-12 124,-6 130,0 136,0"/>
+<text text-anchor="start" x="159" y="-39.7" font-family="Inter" font-size="11.00" fill="#221a44">Choose the right</text>
+<text text-anchor="start" x="193.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#221a44">test</text>
+<text text-anchor="start" x="128" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="141" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="145" y="-8.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="154" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Which test answers the…</text>
+<path fill="none" stroke="#c9bcf3" d="M136,0C136,0 272,0 272,0 278,0 284,-6 284,-12 284,-12 284,-41 284,-41 284,-47 278,-53 272,-53 272,-53 136,-53 136,-53 130,-53 124,-47 124,-41 124,-41 124,-12 124,-12 124,-6 130,0 136,0"/>
+</g>
+<!-- ra&#45;&gt;mo -->
+<g id="edge3" class="edge">
+<title>ra&#45;&gt;mo</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M205.49,-102.38C205.23,-89.27 204.91,-73.18 204.63,-59.29"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="206.73,-59.03 204.51,-53.07 202.53,-59.11 206.73,-59.03"/>
+</g>
+<!-- th -->
+<g id="node6" class="node">
+<title>th</title>
+<path fill="#e4f3e7" stroke="transparent" d="M307.5,0C307.5,0 416.5,0 416.5,0 422.5,0 428.5,-6 428.5,-12 428.5,-12 428.5,-41 428.5,-41 428.5,-47 422.5,-53 416.5,-53 416.5,-53 307.5,-53 307.5,-53 301.5,-53 295.5,-47 295.5,-41 295.5,-41 295.5,-12 295.5,-12 295.5,-6 301.5,0 307.5,0"/>
+<text text-anchor="start" x="318.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#16351f">Thymus: sail and</text>
+<text text-anchor="start" x="348.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#16351f">wave</text>
+<text text-anchor="start" x="300" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="313" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="317" y="-8.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="326" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ The normal thymus</text>
+<path fill="none" stroke="#9ccfa9" d="M307.5,0C307.5,0 416.5,0 416.5,0 422.5,0 428.5,-6 428.5,-12 428.5,-12 428.5,-41 428.5,-41 428.5,-47 422.5,-53 416.5,-53 416.5,-53 307.5,-53 307.5,-53 301.5,-53 295.5,-47 295.5,-41 295.5,-41 295.5,-12 295.5,-12 295.5,-6 301.5,0 307.5,0"/>
+</g>
+<!-- cx&#45;&gt;th -->
+<g id="edge5" class="edge">
+<title>cx&#45;&gt;th</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M358.27,-102.38C358.93,-89.27 359.73,-73.18 360.42,-59.29"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="362.53,-59.17 360.73,-53.07 358.33,-58.96 362.53,-59.17"/>
+<text text-anchor="middle" x="383" y="-67.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">not a mass</text>
+</g>
+</g>
+</svg>
+</div><div data-node="de" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Densities and edges</div><div class="q nw">4-year-old asthmatic: right heart border lost on the frontal film? <b>→ <mark class="hy">Right middle lobe collapse or consolidation</mark> (silhouette sign)</b></div><div class="why">Why: X-rays pass through air easily and bone hardly at all, so five densities (air, fat, soft tissue/fluid, bone, metal) run from black to white, and an edge shows only where two different densities touch. If the stem changes: right heart border lost → right middle lobe consolidation (silhouette sign).</div><table class="it"><tr class=""><td>Five densities (dark → white)</td><td>air (black: lungs, bowel gas, free air) → fat (dark gray) → soft tissue/fluid (mid-gray: heart, liver, blood, pus, effusion — all look alike) → bone/calcium (white) → metal (brightest, sharp edges: coins, batteries, clips, contrast)</td></tr><tr class=""><td>Silhouette sign</td><td>an edge shows only where two densities meet; fluid against the heart or diaphragm wipes the border out → right heart border = right middle lobe · left heart border = lingula · hemidiaphragm = lower lobe</td></tr></table><div class="mem"><b>REMEMBER</b> Five densities = <span class="chip">air, fat, water, bone, metal</span>, black to white.</div></div><div data-node="mo" class="nt L" data-n="2"><div class="hd"><span class="nb sm">2</span>Which test answers the question?</div><div class="q sm">8-year-old: increasing focal leg pain, warmth, tenderness, fever after a fall with a (penetrating) wound. Radiological investigation? <b>→ Plain X-ray first</b><span class="sx">EXAM: X-ray is the FIRST test (fracture, foreign body, baseline) but is normal for 10–14 days in osteomyelitis; MRI is the most sensitive. Exam: &#x27;initial/first&#x27; → X-ray; &#x27;best/most sensitive/confirm&#x27; → MRI (Ch 10).</span></div><div class="q sm">17-year-old: 18 weeks&#x27; amenorrhea, uterus 22-week size and doughy; ultrasound &#x27;snowstorm&#x27;, no fetal pole? <b>→ Complete hydatidiform mole</b><span class="sx">EXAM (obstetrics, not in your notes): uterus larger than dates + snowstorm + no fetal pole = complete mole; a partial mole has a fetus or fetal parts.</span></div><div class="why">Why: each test sees different things: ultrasound sees fluid and soft tissue without radiation, plain films bones and air, MRI marrow and brain, CT detail at a high dose. If the stem changes: suspected intussusception → ultrasound.</div><table class="it"><tr class=""><td>Ultrasound</td><td>no radiation: pyloric stenosis, intussusception, hips &lt; 4–6 months, kidneys, effusions, pelvis/pregnancy</td></tr><tr class=""><td>Plain film</td><td>first look for bones, chest, obstruction, swallowed objects, tubes and lines</td></tr><tr class=""><td>MRI</td><td>most sensitive for bone marrow (osteomyelitis), brain, spine — no radiation but often needs sedation</td></tr><tr class=""><td>CT</td><td>trauma (skull base fracture), complex chest/abdomen — highest dose</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">No radiation if ultrasound can answer</span>: US soft tissue, film bone/air, MRI marrow/brain, CT trauma detail.</div></div><div data-node="th" class="nt L" data-n="3"><div class="hd"><span class="nb bk">3</span>The normal thymus</div><div class="q bk">Normal anterior mediastinal (thymic) shadow on CXR becomes gradually less evident between which ages? <b>→ <mark class="hy">2–8 years</mark></b><span class="cnt">×2</span></div><div class="q nw">9-month-old: triangular right upper mediastinal shadow with a wavy left edge. Next step? <b>→ <mark class="hy">Nothing — normal thymus</mark> (sail and wave signs)</b></div><div class="why">Why: the infant thymus is large and soft, so it makes a sail-shaped shadow and a wavy edge against the ribs, and shrinks with stress; it does not compress the airway. If the stem changes: anterior mass that pushes the trachea → a true tumor, not thymus.</div><table class="it"><tr class=""><td>Signs</td><td>sail sign (triangular right-sided shadow); wave sign (edge rippled by the ribs)</td></tr><tr class=""><td>Behavior</td><td>shrinks within hours with stress or illness; rebounds after chemotherapy; not seen on the frontal film after ~8 years</td></tr><tr class=""><td>Not a mass</td><td>can mimic cardiomegaly or a mass in infants; a TRUE mediastinal mass displaces the trachea on the lateral film</td></tr></table><div class="mem"><b>REMEMBER</b> Thymus = <span class="chip">sail and wave, soft and harmless</span>.</div><div class="cf"><b>SOURCE CONFLICT</b> lecture says the thymus fades between 2 and 8 years; older sources say &#x27;6 months–2 years&#x27;. Exam: 2–8 years.</div></div><div data-node="ra" class="nt R" data-n="4"><div class="hd"><span class="nb bk">4</span>Radiation safety</div><div class="q bk">What is true about radiation from CT / medical imaging? <b>→ <mark class="hy">In-utero CT exposure increases the lifetime risk of leukemia</mark></b><span class="cnt">×2</span></div><div class="q sm">An X-ray was done and the patient is later found to be in the first trimester of pregnancy. What should the doctor do? <b>→ Confirm the fetal gestational age (to estimate dose and risk)</b><span class="sx">EXAM: after an accidental exposure you find out how far along the pregnancy is and estimate the fetal dose; a single plain film is far below harmful doses (not in your notes). Not &#x27;defer indefinitely&#x27; or &#x27;ignore dose&#x27;.</span></div><div class="why">Why: children&#x27;s dividing tissues are more sensitive to radiation and they live longer to develop cancer, so imaging is done only when it changes management, at the lowest dose. If the stem changes: suspected appendicitis in a child → ultrasound before CT (example not in your notes).</div><table class="it"><tr class=""><td>Why care</td><td>children are more sensitive to radiation</td></tr><tr class=""><td>ALARA</td><td>As Low As Reasonably Achievable: image only if it changes management; prefer ultrasound or MRI (no ionizing radiation)</td></tr><tr class=""><td>CT</td><td>many times the dose of a plain film; in-utero CT raises childhood leukemia and cancer risk</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">ALARA: As Low As Reasonably Achievable</span>.</div><div class="cf"><b>MCQ TRAP</b> children are NOT at the same risk as adults, ionizing radiation IS carcinogenic, and abdominal CT is NOT the same dose as an abdominal X-ray.</div></div><div data-node="cx" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>The pediatric chest film</div><div class="why">Why: infants are filmed lying down (AP), so the heart looks bigger and the chest more triangular; a fixed reading order stops you missing things. If the stem changes: CTR 58% in a newborn → normal (limit 60%).</div><table class="it"><tr class=""><td>Technique</td><td>neonates and ICU patients supine AP; older children upright; one frontal view usually enough; check inspiration (~6 anterior ribs) — an expiratory film makes the heart big and lungs hazy</td></tr><tr class=""><td>Shape</td><td>infant chest is triangular; trachea may buckle to the right on expiration</td></tr><tr class=""><td>Read in order</td><td>technique → situs and heart position → heart size → mediastinum → lungs and airways → pleura, diaphragm, bones → tubes and lines</td></tr><tr class=""><td>Heart size</td><td>cardiothoracic ratio (widest heart ÷ widest inner chest): &lt; 50% in older children, up to 60% in newborns (falls to 50% by 1–2 years); lateral: heart big if its back border passes behind a line down the front of the trachea</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Technique, situs, heart, mediastinum, lungs, bones</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>ALARA</b> as low as reasonably achievable</div><div><b>Silhouette sign</b> lost edge where densities touch</div><div><b>AP film</b> front-to-back X-ray</div><div><b>CTR</b> cardiothoracic ratio</div><div><b>Sail sign</b> thymus shadow</div><div><b>CT</b> computed tomography</div><div><b>MRI</b> magnetic resonance imaging</div><div><b>Situs</b> position of organs</div><div><b>lingula</b> lower part of the left upper lobe</div><div><b>hemidiaphragm</b> one side of the diaphragm</div><div><b>consolidation</b> lung filled with pus or fluid</div><div><b>effusion</b> fluid around the lung</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 25.1</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 25.2</span><div class="t">Upper airway and foreign bodies: steeple, thumb, coin and air trapping<small>Croup = steeple (AP) · epiglottitis = thumb (lateral), never send to X-ray alone · esophageal coin lies flat on AP · button battery = double ring → remove now · unilateral hyperlucent lung = foreign body → expiratory film</small></div><div class="r">Ch. 25 · Pediatric Radiology · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:139.5mm"><svg width="134.0mm"
+ viewBox="0.00 0.00 708.00 158.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 154)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M300.5,-109C300.5,-109 369.5,-109 369.5,-109 375.5,-109 381.5,-115 381.5,-121 381.5,-121 381.5,-138 381.5,-138 381.5,-144 375.5,-150 369.5,-150 369.5,-150 300.5,-150 300.5,-150 294.5,-150 288.5,-144 288.5,-138 288.5,-138 288.5,-121 288.5,-121 288.5,-115 294.5,-109 300.5,-109"/>
+<text text-anchor="start" x="293" y="-137.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Stridor, choking</text>
+<text text-anchor="start" x="300" y="-126.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">or swallowed</text>
+<text text-anchor="start" x="318.5" y="-115.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">object</text>
+<path fill="none" stroke="#1e2a44" d="M300.5,-109C300.5,-109 369.5,-109 369.5,-109 375.5,-109 381.5,-115 381.5,-121 381.5,-121 381.5,-138 381.5,-138 381.5,-144 375.5,-150 369.5,-150 369.5,-150 300.5,-150 300.5,-150 294.5,-150 288.5,-144 288.5,-138 288.5,-138 288.5,-121 288.5,-121 288.5,-115 294.5,-109 300.5,-109"/>
+</g>
+<!-- cr -->
+<g id="node2" class="node">
+<title>cr</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-16.5C12,-16.5 134,-16.5 134,-16.5 140,-16.5 146,-22.5 146,-28.5 146,-28.5 146,-57.5 146,-57.5 146,-63.5 140,-69.5 134,-69.5 134,-69.5 12,-69.5 12,-69.5 6,-69.5 0,-63.5 0,-57.5 0,-57.5 0,-28.5 0,-28.5 0,-22.5 6,-16.5 12,-16.5"/>
+<text text-anchor="start" x="33.5" y="-56.2" font-family="Inter" font-size="11.00" fill="#3d2b05">Croup: steeple</text>
+<text text-anchor="start" x="49" y="-44.2" font-family="Inter" font-size="11.00" fill="#3d2b05">sign (AP)</text>
+<text text-anchor="start" x="4" y="-24.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-24.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-24.8" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="30" y="-24.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Croup (parainfluenza)</text>
+<path fill="none" stroke="#e3b84f" d="M12,-16.5C12,-16.5 134,-16.5 134,-16.5 140,-16.5 146,-22.5 146,-28.5 146,-28.5 146,-57.5 146,-57.5 146,-63.5 140,-69.5 134,-69.5 134,-69.5 12,-69.5 12,-69.5 6,-69.5 0,-63.5 0,-57.5 0,-57.5 0,-28.5 0,-28.5 0,-22.5 6,-16.5 12,-16.5"/>
+</g>
+<!-- s&#45;&gt;cr -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;cr</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M288.25,-121.26C250.44,-114.57 196.25,-103.06 151,-86 141.04,-82.25 130.77,-77.45 121.08,-72.46"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="122.05,-70.6 115.76,-69.67 120.1,-74.32 122.05,-70.6"/>
+</g>
+<!-- ep -->
+<g id="node3" class="node">
+<title>ep</title>
+<path fill="#fbe3e1" stroke="transparent" d="M169,-10.5C169,-10.5 231,-10.5 231,-10.5 237,-10.5 243,-16.5 243,-22.5 243,-22.5 243,-63.5 243,-63.5 243,-69.5 237,-75.5 231,-75.5 231,-75.5 169,-75.5 169,-75.5 163,-75.5 157,-69.5 157,-63.5 157,-63.5 157,-22.5 157,-22.5 157,-16.5 163,-10.5 169,-10.5"/>
+<text text-anchor="start" x="170.5" y="-62.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">Epiglottitis:</text>
+<text text-anchor="start" x="170" y="-50.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">thumb sign</text>
+<text text-anchor="start" x="179.5" y="-38.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">(lateral)</text>
+<text text-anchor="start" x="161" y="-18.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Epiglottitis</text>
+<text text-anchor="start" x="222" y="-18.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="226" y="-18.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M169,-10.5C169,-10.5 231,-10.5 231,-10.5 237,-10.5 243,-16.5 243,-22.5 243,-22.5 243,-63.5 243,-63.5 243,-69.5 237,-75.5 231,-75.5 231,-75.5 169,-75.5 169,-75.5 163,-75.5 157,-69.5 157,-63.5 157,-63.5 157,-22.5 157,-22.5 157,-16.5 163,-10.5 169,-10.5"/>
+</g>
+<!-- s&#45;&gt;ep -->
+<g id="edge2" class="edge">
+<title>s&#45;&gt;ep</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M289.04,-108.85C275.42,-102.29 260.74,-94.47 248,-86 244.91,-83.95 241.81,-81.72 238.76,-79.38"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="240.01,-77.7 234,-75.65 237.42,-81.01 240.01,-77.7"/>
+</g>
+<!-- rp -->
+<g id="node4" class="node">
+<title>rp</title>
+<path fill="#ffffff" stroke="transparent" d="M266,0C266,0 404,0 404,0 410,0 416,-6 416,-12 416,-12 416,-74 416,-74 416,-80 410,-86 404,-86 404,-86 266,-86 266,-86 260,-86 254,-80 254,-74 254,-74 254,-12 254,-12 254,-6 260,0 266,0"/>
+<text text-anchor="start" x="289.5" y="-74.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Retropharyngeal</text>
+<text text-anchor="start" x="310.5" y="-63.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">abscess,</text>
+<text text-anchor="start" x="309" y="-52.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">tracheitis</text>
+<text text-anchor="start" x="291.5" y="-36.6" font-family="Inter" font-size="8.00" fill="#5a527a">Lateral neck shows the</text>
+<text text-anchor="start" x="323" y="-27.6" font-family="Inter" font-size="8.00" fill="#5a527a">space</text>
+<text text-anchor="start" x="258" y="-8.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="271" y="-8.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="275" y="-8.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Retropharyngeal abscess…</text>
+<path fill="none" stroke="#6d4bd8" d="M266,0C266,0 404,0 404,0 410,0 416,-6 416,-12 416,-12 416,-74 416,-74 416,-80 410,-86 404,-86 404,-86 266,-86 266,-86 260,-86 254,-80 254,-74 254,-74 254,-12 254,-12 254,-6 260,0 266,0"/>
+</g>
+<!-- s&#45;&gt;rp -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;rp</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M335,-108.9C335,-103.89 335,-98.27 335,-92.5"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="337.1,-92.19 335,-86.19 332.9,-92.19 337.1,-92.19"/>
+</g>
+<!-- sw -->
+<g id="node5" class="node">
+<title>sw</title>
+<path fill="#ece7fb" stroke="transparent" d="M439,-16.5C439,-16.5 537,-16.5 537,-16.5 543,-16.5 549,-22.5 549,-28.5 549,-28.5 549,-57.5 549,-57.5 549,-63.5 543,-69.5 537,-69.5 537,-69.5 439,-69.5 439,-69.5 433,-69.5 427,-63.5 427,-57.5 427,-57.5 427,-28.5 427,-28.5 427,-22.5 433,-16.5 439,-16.5"/>
+<text text-anchor="start" x="446.5" y="-56.2" font-family="Inter" font-size="11.00" fill="#221a44">Swallowed coin</text>
+<text text-anchor="start" x="462" y="-44.2" font-family="Inter" font-size="11.00" fill="#221a44">or battery</text>
+<text text-anchor="start" x="431" y="-24.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="444" y="-24.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="448" y="-24.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Swallowed objects</text>
+<path fill="none" stroke="#c9bcf3" d="M439,-16.5C439,-16.5 537,-16.5 537,-16.5 543,-16.5 549,-22.5 549,-28.5 549,-28.5 549,-57.5 549,-57.5 549,-63.5 543,-69.5 537,-69.5 537,-69.5 439,-69.5 439,-69.5 433,-69.5 427,-63.5 427,-57.5 427,-57.5 427,-28.5 427,-28.5 427,-22.5 433,-16.5 439,-16.5"/>
+</g>
+<!-- s&#45;&gt;sw -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;sw</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M377.53,-108.9C391.84,-102 407.77,-93.97 422,-86 429.18,-81.98 436.65,-77.51 443.88,-73.03"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="445.38,-74.57 449.35,-69.61 443.15,-71.01 445.38,-74.57"/>
+</g>
+<!-- fb -->
+<g id="node6" class="node">
+<title>fb</title>
+<path fill="#fbe3e1" stroke="transparent" d="M572,-10.5C572,-10.5 688,-10.5 688,-10.5 694,-10.5 700,-16.5 700,-22.5 700,-22.5 700,-63.5 700,-63.5 700,-69.5 694,-75.5 688,-75.5 688,-75.5 572,-75.5 572,-75.5 566,-75.5 560,-69.5 560,-63.5 560,-63.5 560,-22.5 560,-22.5 560,-16.5 566,-10.5 572,-10.5"/>
+<text text-anchor="start" x="590" y="-62.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">Inhaled foreign</text>
+<text text-anchor="start" x="607" y="-50.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">body: air</text>
+<text text-anchor="start" x="607.5" y="-38.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">trapping</text>
+<text text-anchor="start" x="564" y="-18.8" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="573" y="-18.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Inhaled foreign body</text>
+<text text-anchor="start" x="679" y="-18.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="683" y="-18.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M572,-10.5C572,-10.5 688,-10.5 688,-10.5 694,-10.5 700,-16.5 700,-22.5 700,-22.5 700,-63.5 700,-63.5 700,-69.5 694,-75.5 688,-75.5 688,-75.5 572,-75.5 572,-75.5 566,-75.5 560,-69.5 560,-63.5 560,-63.5 560,-22.5 560,-22.5 560,-16.5 566,-10.5 572,-10.5"/>
+</g>
+<!-- s&#45;&gt;fb -->
+<g id="edge5" class="edge">
+<title>s&#45;&gt;fb</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M381.66,-123.87C427,-118.35 497.28,-107.11 555,-86 561.01,-83.8 567.11,-81.16 573.1,-78.29"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="574.12,-80.13 578.57,-75.59 572.26,-76.36 574.12,-80.13"/>
+</g>
+</g>
+</svg>
+</div><div data-node="cr" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>Croup (parainfluenza)</div><div class="q bk">2-year-old: harsh barking cough then inspiratory stridor; neck films suggest croup. Findings? <b>→ <mark class="hy">Symmetric subglottic narrowing — steeple sign</mark></b><span class="cnt">×3</span></div><div class="q bk">10-month-old after a cold: barking cough, intermittent stridor worse at night, low fever. X-ray finding? <b>→ <mark class="hy">Steeple sign</mark> (offered as &#x27;lateral neck X-ray&#x27;)</b></div><div class="why">Why: viral swelling just below the vocal cords narrows the trachea, giving a steeple-shaped tip on the AP film; the diagnosis is clinical, and X-ray only helps when unsure. If the stem changes: barking cough, stridor, well child → no X-ray, give dexamethasone.</div><table class="it"><tr class=""><td>Who</td><td>6 months–3 years; cold, then barking cough and stridor at night</td></tr><tr class=""><td>X-ray</td><td>AP: symmetric subglottic narrowing 5–10 mm below the cords like a church steeple; normal subglottis has rounded &#x27;shoulders&#x27;; X-ray rarely needed (treat with dexamethasone, Ch 11)</td></tr></table><div class="mem"><b>REMEMBER</b> Croup = <span class="chip">steeple on the front view</span>.</div><div class="cf"><b>MCQ TRAP</b> the steeple sign is seen on the AP (frontal) film; one question says &#x27;lateral&#x27;. Still pick steeple — the thumb sign belongs to epiglottitis.</div></div><div data-node="rp" class="nt L" data-n="2"><div class="hd"><span class="nb">2</span>Retropharyngeal abscess and bacterial tracheitis</div><div class="why">Why: pus behind the pharynx widens the soft tissue in front of the spine on the lateral film, while tracheitis shows ragged membranes in the trachea of a very sick child. If the stem changes: stiff neck, torticollis, wide prevertebral space → retropharyngeal abscess.</div><table class="it"><tr class=""><td>Retropharyngeal abscess (Staph, Strep)</td><td>infants/young children; cold then fever, stiff neck, torticollis, trouble swallowing (dysphagia), drooling · lateral: convex WIDENING of prevertebral soft tissue pushing the airway forward, lost cervical curve; CT shows a rim-enhancing collection</td></tr><tr class=""><td>Bacterial tracheitis</td><td>6 months–3 years, sicker than croup · subglottic narrowing + irregular membranes in the trachea</td></tr><tr class=""><td>Normal lateral neck</td><td>epiglottis thin and omega-shaped; prevertebral tissue at C2–C3 is thin</td></tr><tr class=""><td>Adenoids</td><td>visible from 3–6 months; big ones narrow the nasopharyngeal airway on the lateral film</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Wide space in front of the spine = abscess</span>.</div></div><div data-node="sw" class="nt L" data-n="3"><div class="hd"><span class="nb">3</span>Swallowed objects</div><div class="why">Why: the esophagus is wide side to side, so a coin sits flat (full circle) on the AP film; a button battery&#x27;s double ring means it can burn through the wall (fast; not in your notes). If the stem changes: double-ring coin in the esophagus → urgent endoscopy.</div><table class="it"><tr class=""><td>Coin in esophagus</td><td>lies FLAT (full circle) on the AP film — the esophagus is widest side to side</td></tr><tr class=""><td>Coin in trachea</td><td>seen edge-on on AP (full circle on the lateral)</td></tr><tr class=""><td>Button battery</td><td>double ring (halo) edge → emergency endoscopic removal</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Double ring = battery = urgent</span>.</div></div><div data-node="ep" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Epiglottitis</div><div class="why">Why: a swollen epiglottis can obstruct the airway at any moment, so it looks like a thumb on the lateral film, but the child must never be sent for X-ray alone. If the stem changes: drooling, tripod, toxic child → airway in theater first.</div><table class="it"><tr class=""><td>Who</td><td>2–7 years (peak 3–6; formerly Hib); toxic, high fever, drooling, tripod posture, no prodrome</td></tr><tr class=""><td>X-ray</td><td>lateral: thumb sign (swollen epiglottis), thick aryepiglottic folds, distended hypopharynx; normal epiglottis is thin and curved</td></tr><tr class=""><td>Rule</td><td>clinical diagnosis — never send for X-ray without someone able to intubate</td></tr></table><div class="mem"><b>REMEMBER</b> Epiglottitis = <span class="chip">thumb on the side view; never leave the child</span>.</div></div><div data-node="fb" class="nt R" data-n="5"><div class="hd"><span class="nb bk">5</span>Inhaled foreign body</div><div class="q bk">X-ray sign that indicates an inhaled foreign body? <b>→ <mark class="hy">Increased lucency of one lung</mark> (e.g., right)</b></div><div class="q bk">Peanut lodged in the right main bronchus, partial obstruction: expected CXR? <b>→ <mark class="hy">Increased volume and lucency of the RIGHT lung</mark> (air trapping)</b></div><div class="q bk">Unilateral wheeze; CXR: one lung more lucent. Next step to confirm? <b>→ <mark class="hy">Expiratory X-ray</mark></b><span class="cnt">×3</span></div><div class="why">Why: most inhaled objects are food and invisible, but they act as a ball valve, so the blocked lung stays inflated on expiration and pushes the mediastinum away. If the stem changes: sudden choking, unilateral wheeze → rigid bronchoscopy.</div><table class="it"><tr class=""><td>Who</td><td>6 months–3 years (table: up to 4 years): sudden cough, choking, one-sided wheeze or reduced air entry; a choking episode is recalled in ~80%</td></tr><tr class=""><td>Why the film looks odd</td><td>most objects (nuts, food) are radiolucent → look for their EFFECT: a partly blocking object = ball valve → air in, not out → that lung is darker and larger; right side slightly more common; complete block → collapse; retained → recurrent pneumonia, bronchiectasis; tracheal FB may give a normal film</td></tr><tr class=""><td>Confirm air trapping</td><td>expiratory film: obstructed lung fails to deflate, mediastinum shifts AWAY; child who can&#x27;t cooperate → lateral decubitus films (dependent obstructed lung stays inflated)</td></tr><tr class=""><td>Treat</td><td>rigid bronchoscopy — diagnostic and therapeutic; do it if suspicion is high even with normal films</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Darker lung is the trapped one</span>.</div><div class="cf"><b>MCQ TRAP</b> don&#x27;t assume the darker, larger lung is the normal side — it is the trapped one.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Steeple sign</b> subglottic narrowing in croup</div><div><b>Thumb sign</b> swollen epiglottis</div><div><b>Prevertebral space</b> soft tissue in front of the spine</div><div><b>Button battery</b> disc battery</div><div><b>Air trapping</b> lung fails to empty</div><div><b>Rigid bronchoscopy</b> removal of inhaled objects</div><div><b>Radiolucent</b> invisible on X-ray</div><div><b>Hib</b> Haemophilus influenzae type b</div><div><b>AP</b> front-to-back</div><div><b>mediastinum</b> middle of the chest</div><div><b>CT</b> computed tomography scan</div><div><b>stridor</b> harsh noise on breathing in</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 25.2</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 25.3</span><div class="t">Chest pathology: pneumonia, air, fluid and a big heart<small>Lobar consolidation + air bronchograms = bacterial · perihilar streaks + hyperinflation = viral · round pneumonia &lt; 8 y mimics a tumor · tension pneumothorax: decompress, don&#x27;t wait for the film</small></div><div class="r">Ch. 25 · Pediatric Radiology · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:139.5mm"><svg width="134.0mm"
+ viewBox="0.00 0.00 604.00 146.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 142)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M278.5,-108C278.5,-108 351.5,-108 351.5,-108 356.5,-108 361.5,-113 361.5,-118 361.5,-118 361.5,-128 361.5,-128 361.5,-133 356.5,-138 351.5,-138 351.5,-138 278.5,-138 278.5,-138 273.5,-138 268.5,-133 268.5,-128 268.5,-128 268.5,-118 268.5,-118 268.5,-113 273.5,-108 278.5,-108"/>
+<text text-anchor="start" x="273" y="-126.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Abnormal chest</text>
+<text text-anchor="start" x="305" y="-115.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">film</text>
+<path fill="none" stroke="#1e2a44" d="M278.5,-108C278.5,-108 351.5,-108 351.5,-108 356.5,-108 361.5,-113 361.5,-118 361.5,-118 361.5,-128 361.5,-128 361.5,-133 356.5,-138 351.5,-138 351.5,-138 278.5,-138 278.5,-138 273.5,-138 268.5,-133 268.5,-128 268.5,-128 268.5,-118 268.5,-118 268.5,-113 273.5,-108 278.5,-108"/>
+</g>
+<!-- pn -->
+<g id="node2" class="node">
+<title>pn</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-5C12,-5 116,-5 116,-5 122,-5 128,-11 128,-17 128,-17 128,-58 128,-58 128,-64 122,-70 116,-70 116,-70 12,-70 12,-70 6,-70 0,-64 0,-58 0,-58 0,-17 0,-17 0,-11 6,-5 12,-5"/>
+<text text-anchor="start" x="17.5" y="-56.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Pneumonia: lobar</text>
+<text text-anchor="start" x="37.5" y="-44.7" font-family="Inter" font-size="11.00" fill="#3d2b05">vs viral vs</text>
+<text text-anchor="start" x="48.5" y="-32.7" font-family="Inter" font-size="11.00" fill="#3d2b05">round</text>
+<text text-anchor="start" x="4" y="-13.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-13.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-13.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Pneumonia on X&#45;ray</text>
+<path fill="none" stroke="#e3b84f" d="M12,-5C12,-5 116,-5 116,-5 122,-5 128,-11 128,-17 128,-17 128,-58 128,-58 128,-64 122,-70 116,-70 116,-70 12,-70 12,-70 6,-70 0,-64 0,-58 0,-58 0,-17 0,-17 0,-11 6,-5 12,-5"/>
+</g>
+<!-- s&#45;&gt;pn -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;pn</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M268.44,-113.12C231.1,-105.26 177.73,-92.33 133,-75 130.92,-74.19 128.82,-73.34 126.71,-72.45"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="127.47,-70.49 121.13,-70.01 125.79,-74.34 127.47,-70.49"/>
+</g>
+<!-- px -->
+<g id="node3" class="node">
+<title>px</title>
+<path fill="#fbe3e1" stroke="transparent" d="M151,-11C151,-11 231,-11 231,-11 237,-11 243,-17 243,-23 243,-23 243,-52 243,-52 243,-58 237,-64 231,-64 231,-64 151,-64 151,-64 145,-64 139,-58 139,-52 139,-52 139,-23 139,-23 139,-17 145,-11 151,-11"/>
+<text text-anchor="start" x="148.5" y="-50.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Pneumothorax /</text>
+<text text-anchor="start" x="171" y="-38.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">tension</text>
+<text text-anchor="start" x="143" y="-19.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Pneumothorax</text>
+<text text-anchor="start" x="222" y="-19.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="226" y="-19.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M151,-11C151,-11 231,-11 231,-11 237,-11 243,-17 243,-23 243,-23 243,-52 243,-52 243,-58 237,-64 231,-64 231,-64 151,-64 151,-64 145,-64 139,-58 139,-52 139,-52 139,-23 139,-23 139,-17 145,-11 151,-11"/>
+</g>
+<!-- s&#45;&gt;px -->
+<g id="edge2" class="edge">
+<title>s&#45;&gt;px</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M293.97,-107.84C277.66,-96.85 254.51,-81.27 234.29,-67.65"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="235.37,-65.84 229.22,-64.23 233.02,-69.33 235.37,-65.84"/>
+</g>
+<!-- ef -->
+<g id="node4" class="node">
+<title>ef</title>
+<path fill="#ffffff" stroke="transparent" d="M266,0C266,0 364,0 364,0 370,0 376,-6 376,-12 376,-12 376,-63 376,-63 376,-69 370,-75 364,-75 364,-75 266,-75 266,-75 260,-75 254,-69 254,-63 254,-63 254,-12 254,-12 254,-6 260,0 266,0"/>
+<text text-anchor="start" x="289" y="-62.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Effusion /</text>
+<text text-anchor="start" x="288" y="-51.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">empyema</text>
+<text text-anchor="start" x="277.5" y="-36.1" font-family="Inter" font-size="8.00" fill="#5a527a">Ultrasound decides</text>
+<text text-anchor="start" x="298" y="-27.1" font-family="Inter" font-size="8.00" fill="#5a527a">drainage</text>
+<text text-anchor="start" x="258" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="271" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="275" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Pleural effusion /…</text>
+<path fill="none" stroke="#6d4bd8" d="M266,0C266,0 364,0 364,0 370,0 376,-6 376,-12 376,-12 376,-63 376,-63 376,-69 370,-75 364,-75 364,-75 266,-75 266,-75 260,-75 254,-69 254,-63 254,-63 254,-12 254,-12 254,-6 260,0 266,0"/>
+</g>
+<!-- s&#45;&gt;ef -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;ef</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M315,-107.84C315,-100.36 315,-90.75 315,-81.08"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="317.1,-81.07 315,-75.07 312.9,-81.07 317.1,-81.07"/>
+</g>
+<!-- cm -->
+<g id="node5" class="node">
+<title>cm</title>
+<path fill="#e4f3e7" stroke="transparent" d="M399,-17C399,-17 477,-17 477,-17 483,-17 489,-23 489,-29 489,-29 489,-46 489,-46 489,-52 483,-58 477,-58 477,-58 399,-58 399,-58 393,-58 387,-52 387,-46 387,-46 387,-29 387,-29 387,-23 393,-17 399,-17"/>
+<text text-anchor="start" x="401.5" y="-44.7" font-family="Inter" font-size="11.00" fill="#16351f">Cardiomegaly</text>
+<text text-anchor="start" x="391" y="-25.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Cardiomegaly</text>
+<text text-anchor="start" x="468" y="-25.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="472" y="-25.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M399,-17C399,-17 477,-17 477,-17 483,-17 489,-23 489,-29 489,-29 489,-46 489,-46 489,-52 483,-58 477,-58 477,-58 399,-58 399,-58 393,-58 387,-52 387,-46 387,-46 387,-29 387,-29 387,-23 393,-17 399,-17"/>
+</g>
+<!-- s&#45;&gt;cm -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;cm</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M335.87,-107.84C354.52,-95.17 382.2,-76.38 404.05,-61.55"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="405.39,-63.17 409.18,-58.07 403.04,-59.7 405.39,-63.17"/>
+</g>
+<!-- cd -->
+<g id="node6" class="node">
+<title>cd</title>
+<path fill="#ece7fb" stroke="transparent" d="M512,-11C512,-11 584,-11 584,-11 590,-11 596,-17 596,-23 596,-23 596,-52 596,-52 596,-58 590,-64 584,-64 584,-64 512,-64 512,-64 506,-64 500,-58 500,-52 500,-52 500,-23 500,-23 500,-17 506,-11 512,-11"/>
+<text text-anchor="start" x="514.5" y="-50.7" font-family="Inter" font-size="11.00" fill="#221a44">Bowel in the</text>
+<text text-anchor="start" x="517.5" y="-38.7" font-family="Inter" font-size="11.00" fill="#221a44">chest: CDH</text>
+<text text-anchor="start" x="504" y="-19.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="517" y="-19.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="521" y="-19.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Congenital…</text>
+<path fill="none" stroke="#c9bcf3" d="M512,-11C512,-11 584,-11 584,-11 590,-11 596,-17 596,-23 596,-23 596,-52 596,-52 596,-58 590,-64 584,-64 584,-64 512,-64 512,-64 506,-64 500,-58 500,-52 500,-52 500,-23 500,-23 500,-17 506,-11 512,-11"/>
+</g>
+<!-- s&#45;&gt;cd -->
+<g id="edge5" class="edge">
+<title>s&#45;&gt;cd</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M361.7,-114.23C398.7,-107.02 451.13,-94.43 494,-75 498.92,-72.77 503.88,-70.1 508.7,-67.24"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="509.85,-69 513.86,-64.06 507.65,-65.42 509.85,-69"/>
+<text text-anchor="middle" x="480" y="-89.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">newborn</text>
+</g>
+</g>
+</svg>
+</div><div data-node="pn" class="nt L" data-n="1"><div class="hd"><span class="nb">1</span>Pneumonia on X-ray</div><div class="why">Why: bacteria fill alveoli so a lobe turns white with air bronchograms, while viruses inflame airways, giving perihilar streaks and hyperinflation; young children can show a round pneumonia. If the stem changes: round opacity in a febrile 4-year-old → round pneumonia, not a tumor.</div><table class="it"><tr class=""><td>Bacterial (S. pneumoniae)</td><td>lobar or segmental consolidation with air bronchograms (air-filled bronchi against white lung) and a silhouette sign</td></tr><tr class=""><td>Viral</td><td>bilateral perihilar streaks and hyperinflation</td></tr><tr class=""><td>Round pneumonia</td><td>spherical consolidation in children &lt; 8 years (poor collateral air channels) — mimics a tumor → repeat the film after treatment</td></tr><tr class=""><td>More</td><td>effusion/empyema below; management Ch 11</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Lobar white = bacteria; streaky both sides = virus</span>.</div></div><div data-node="ef" class="nt L" data-n="2"><div class="hd"><span class="nb">2</span>Pleural effusion / empyema</div><div class="why">Why: fluid falls to the base and blunts the angle, and ultrasound shows whether it is free or loculated (empyema), which decides drainage. If the stem changes: pneumonia still febrile at 72 h with dullness → ultrasound for empyema.</div><table class="it"><tr class=""><td>X-ray</td><td>blunted costophrenic angle, opacity with a curved upper edge (meniscus); large → mediastinum pushed away; supine → diffuse haze</td></tr><tr class=""><td>Next</td><td>ultrasound confirms fluid, shows loculations (empyema) and guides drainage; lateral decubitus film shows layering fluid</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Blunted angle → ultrasound</span>.</div></div><div data-node="cd" class="nt L" data-n="3"><div class="hd"><span class="nb">3</span>Congenital diaphragmatic hernia</div><div class="why">Why: bowel herniates through a posterior defect (mostly left) into the chest, so loops replace lung, the heart shifts right and the abdomen is scaphoid (sunken; not in your notes). If the stem changes: NG tube tip seen in the left chest → CDH.</div><table class="it"><tr class=""><td>X-ray</td><td>Bochdalek (back, mostly LEFT): air-filled bowel loops in the left chest, mediastinum shifted right, few gas loops in the abdomen, NG tube tip in the chest; that lung is small (hypoplastic)</td></tr></table><div class="mem"><b>REMEMBER</b> CDH = <span class="chip">Bochdalek: Back and Left</span>.</div></div><div data-node="px" class="nt R" data-n="4"><div class="hd"><span class="nb nw">4</span>Pneumothorax</div><div class="q nw">Ventilated child suddenly desaturates, absent breath sounds one side, hypotensive. Next? <b>→ <mark class="hy">Needle decompression of tension pneumothorax — don&#x27;t wait for an X-ray</mark></b></div><div class="why">Why: air outside the lung shows as black space without lung markings; under tension it shifts the mediastinum and kills, so it is treated before any film. If the stem changes: ventilated baby suddenly desaturates with absent breath sounds → needle decompression.</div><table class="it"><tr class=""><td>X-ray</td><td>black space with NO lung markings beyond a thin pleural line; supine: deep sulcus sign</td></tr><tr class=""><td>Tension</td><td>plus mediastinum and trachea shifted to the other side, flat/inverted diaphragm, wide rib spaces → CLINICAL diagnosis: needle at 2nd intercostal space mid-clavicular (or 4th–5th mid-axillary) → chest drain</td></tr><tr class=""><td>Simple</td><td>small and stable: observe/oxygen; large or symptomatic: aspiration or drain</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Tension: needle first, film later</span>.</div><div class="cf"><b>MCQ TRAP</b> waiting for the X-ray in tension pneumothorax.</div></div><div data-node="cm" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>Cardiomegaly</div><div class="why">Why: a heart wider than half the chest (60% in newborns) suggests enlargement, but the thymus and an AP film can fake it, so echo decides. If the stem changes: big heart shadow in a well newborn → check for thymus first.</div><table class="it"><tr class=""><td>Definition</td><td>CTR &gt; 50% (&gt; 60% newborn) — first check it isn&#x27;t the thymus or an expiratory film</td></tr><tr class=""><td>Next</td><td>echocardiography (causes Ch 12)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">CTR &gt; 50% (newborn &gt; 60%) → echo</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Consolidation</b> air spaces filled</div><div><b>Air bronchogram</b> airways seen in white lung</div><div><b>Round pneumonia</b> spherical consolidation</div><div><b>Tension pneumothorax</b> air under pressure</div><div><b>Empyema</b> pus in the pleura</div><div><b>Cardiomegaly</b> big heart</div><div><b>CDH</b> congenital diaphragmatic hernia</div><div><b>Bochdalek</b> posterior diaphragm defect</div><div><b>silhouette sign</b> lost organ edge where fluid touches it</div><div><b>effusion</b> fluid around the lung</div><div><b>supine</b> lying on the back</div><div><b>AP</b> front-to-back</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 25.3</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 25.4</span><div class="t">Neonatal films: volume tells the lung story, gas tells the gut story<small>Low volume + ground glass = RDS · normal/high + fissure fluid = TTN · hyperinflated patchy = MAS · pneumatosis = NEC · double bubble = duodenal atresia · bilious vomiting = malrotation → urgent contrast</small></div><div class="r">Ch. 25 · Pediatric Radiology · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:131.4mm"><svg width="125.9mm"
+ viewBox="0.00 0.00 446.00 235.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 231)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M189,-186C189,-186 255,-186 255,-186 261,-186 267,-192 267,-198 267,-198 267,-215 267,-215 267,-221 261,-227 255,-227 255,-227 189,-227 189,-227 183,-227 177,-221 177,-215 177,-215 177,-198 177,-198 177,-192 183,-186 189,-186"/>
+<text text-anchor="start" x="183" y="-214.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Sick newborn:</text>
+<text text-anchor="start" x="181" y="-203.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">chest and belly</text>
+<text text-anchor="start" x="208.5" y="-192.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">films</text>
+<path fill="none" stroke="#1e2a44" d="M189,-186C189,-186 255,-186 255,-186 261,-186 267,-192 267,-198 267,-198 267,-215 267,-215 267,-221 261,-227 255,-227 255,-227 189,-227 189,-227 183,-227 177,-221 177,-215 177,-215 177,-198 177,-198 177,-192 183,-186 189,-186"/>
+</g>
+<!-- ch -->
+<g id="node2" class="node">
+<title>ch</title>
+<path fill="#ffffff" stroke="transparent" d="M12,-86C12,-86 144,-86 144,-86 150,-86 156,-92 156,-98 156,-98 156,-149 156,-149 156,-155 150,-161 144,-161 144,-161 12,-161 12,-161 6,-161 0,-155 0,-149 0,-149 0,-98 0,-98 0,-92 6,-86 12,-86"/>
+<text text-anchor="start" x="32.5" y="-148.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Chest: check the</text>
+<text text-anchor="start" x="41.5" y="-137.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">lung VOLUME</text>
+<text text-anchor="start" x="42.5" y="-122.1" font-family="Inter" font-size="8.00" fill="#5a527a">Low = RDS, high =</text>
+<text text-anchor="start" x="59" y="-113.1" font-family="Inter" font-size="8.00" fill="#5a527a">MAS/TTN</text>
+<text text-anchor="start" x="4" y="-94.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-94.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-94.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="30" y="-94.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="39" y="-94.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Neonatal respiratory…</text>
+<path fill="none" stroke="#6d4bd8" d="M12,-86C12,-86 144,-86 144,-86 150,-86 156,-92 156,-98 156,-98 156,-149 156,-149 156,-155 150,-161 144,-161 144,-161 12,-161 12,-161 6,-161 0,-155 0,-149 0,-149 0,-98 0,-98 0,-92 6,-86 12,-86"/>
+</g>
+<!-- s&#45;&gt;ch -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;ch</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M187.14,-185.89C175.38,-179.28 161.81,-171.64 148.31,-164.05"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="149.2,-162.14 142.94,-161.03 147.14,-165.8 149.2,-162.14"/>
+</g>
+<!-- ne -->
+<g id="node3" class="node">
+<title>ne</title>
+<path fill="#fbe3e1" stroke="transparent" d="M179.5,-97C179.5,-97 264.5,-97 264.5,-97 270.5,-97 276.5,-103 276.5,-109 276.5,-109 276.5,-138 276.5,-138 276.5,-144 270.5,-150 264.5,-150 264.5,-150 179.5,-150 179.5,-150 173.5,-150 167.5,-144 167.5,-138 167.5,-138 167.5,-109 167.5,-109 167.5,-103 173.5,-97 179.5,-97"/>
+<text text-anchor="start" x="181.5" y="-136.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">NEC: gas in the</text>
+<text text-anchor="start" x="194" y="-124.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">bowel wall</text>
+<text text-anchor="start" x="172" y="-105.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="181" y="-105.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Necrotizing…</text>
+<text text-anchor="start" x="256" y="-105.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="260" y="-105.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M179.5,-97C179.5,-97 264.5,-97 264.5,-97 270.5,-97 276.5,-103 276.5,-109 276.5,-109 276.5,-138 276.5,-138 276.5,-144 270.5,-150 264.5,-150 264.5,-150 179.5,-150 179.5,-150 173.5,-150 167.5,-144 167.5,-138 167.5,-138 167.5,-109 167.5,-109 167.5,-103 173.5,-97 179.5,-97"/>
+</g>
+<!-- s&#45;&gt;ne -->
+<g id="edge2" class="edge">
+<title>s&#45;&gt;ne</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M222,-185.89C222,-176.97 222,-166.2 222,-156.17"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="224.1,-156.06 222,-150.06 219.9,-156.06 224.1,-156.06"/>
+</g>
+<!-- ob -->
+<g id="node5" class="node">
+<title>ob</title>
+<path fill="#fff3d4" stroke="transparent" d="M306.5,-97C306.5,-97 413.5,-97 413.5,-97 419.5,-97 425.5,-103 425.5,-109 425.5,-109 425.5,-138 425.5,-138 425.5,-144 419.5,-150 413.5,-150 413.5,-150 306.5,-150 306.5,-150 300.5,-150 294.5,-144 294.5,-138 294.5,-138 294.5,-109 294.5,-109 294.5,-103 300.5,-97 306.5,-97"/>
+<text text-anchor="start" x="329" y="-136.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Obstruction</text>
+<text text-anchor="start" x="338.5" y="-124.7" font-family="Inter" font-size="11.00" fill="#3d2b05">patterns</text>
+<text text-anchor="start" x="299" y="-105.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Neonatal obstruction</text>
+<text text-anchor="start" x="405" y="-105.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="409" y="-105.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M306.5,-97C306.5,-97 413.5,-97 413.5,-97 419.5,-97 425.5,-103 425.5,-109 425.5,-109 425.5,-138 425.5,-138 425.5,-144 419.5,-150 413.5,-150 413.5,-150 306.5,-150 306.5,-150 300.5,-150 294.5,-144 294.5,-138 294.5,-138 294.5,-109 294.5,-109 294.5,-103 300.5,-97 306.5,-97"/>
+</g>
+<!-- s&#45;&gt;ob -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;ob</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M255.41,-185.89C272.03,-176.13 292.46,-164.15 310.83,-153.36"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="312.35,-154.9 316.46,-150.06 310.22,-151.28 312.35,-154.9"/>
+</g>
+<!-- fa -->
+<g id="node4" class="node">
+<title>fa</title>
+<path fill="#fbe3e1" stroke="transparent" d="M149,0C149,0 283,0 283,0 289,0 295,-6 295,-12 295,-12 295,-41 295,-41 295,-47 289,-53 283,-53 283,-53 149,-53 149,-53 143,-53 137,-47 137,-41 137,-41 137,-12 137,-12 137,-6 143,0 149,0"/>
+<text text-anchor="start" x="194.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Free air:</text>
+<text text-anchor="start" x="177.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">football, Rigler</text>
+<text text-anchor="start" x="141" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Pneumoperitoneum (free…</text>
+<text text-anchor="start" x="274" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="278" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M149,0C149,0 283,0 283,0 289,0 295,-6 295,-12 295,-12 295,-41 295,-41 295,-47 289,-53 283,-53 283,-53 149,-53 149,-53 143,-53 137,-47 137,-41 137,-41 137,-12 137,-12 137,-6 143,0 149,0"/>
+</g>
+<!-- ne&#45;&gt;fa -->
+<g id="edge3" class="edge">
+<title>ne&#45;&gt;fa</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M220.36,-96.54C219.63,-85.03 218.77,-71.38 218.01,-59.27"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="220.09,-58.95 217.62,-53.1 215.9,-59.22 220.09,-58.95"/>
+<text text-anchor="middle" x="242" y="-67.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">perforation</text>
+</g>
+<!-- us -->
+<g id="node6" class="node">
+<title>us</title>
+<path fill="#ece7fb" stroke="transparent" d="M318,0C318,0 426,0 426,0 432,0 438,-6 438,-12 438,-12 438,-41 438,-41 438,-47 432,-53 426,-53 426,-53 318,-53 318,-53 312,-53 306,-47 306,-41 306,-41 306,-12 306,-12 306,-6 312,0 318,0"/>
+<text text-anchor="start" x="342.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#221a44">Ultrasound</text>
+<text text-anchor="start" x="345.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#221a44">questions</text>
+<text text-anchor="start" x="310" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="323" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="327" y="-8.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="336" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Ultrasound in the…</text>
+<path fill="none" stroke="#c9bcf3" d="M318,0C318,0 426,0 426,0 432,0 438,-6 438,-12 438,-12 438,-41 438,-41 438,-47 432,-53 426,-53 426,-53 318,-53 318,-53 312,-53 306,-47 306,-41 306,-41 306,-12 306,-12 306,-6 312,0 318,0"/>
+</g>
+<!-- ob&#45;&gt;us -->
+<g id="edge5" class="edge">
+<title>ob&#45;&gt;us</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M363.28,-96.54C364.73,-85.03 366.46,-71.38 367.99,-59.27"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="370.1,-59.31 368.77,-53.1 365.93,-58.79 370.1,-59.31"/>
+</g>
+</g>
+</svg>
+</div><div data-node="ch" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>Neonatal respiratory distress on X-ray</div><div class="q nw">Preterm: ground-glass lungs, air bronchograms, low volumes? <b>→ <mark class="hy">RDS</mark> (hyaline membrane disease) → CPAP + surfactant (Ch 21)</b></div><div class="q bk">Who is most at risk of germinal matrix (intraventricular) hemorrhage? <b>→ <mark class="hy">The most premature baby</mark> (24 weeks&#x27; gestation, with PDA)</b></div><div class="q sm">30-week boy, 6 hours old, grunting and respiratory distress. Initial method? <b>→ Chest X-ray</b><span class="sx">EXAM: the CXR is the first test (RDS vs pneumonia vs air leak); blood culture + antibiotics follow because GBS pneumonia mimics RDS. Pick &#x27;culture + antibiotics&#x27; only if X-ray is not offered.</span></div><div class="why">Why: lung volume sorts the causes: surfactant deficiency collapses the lungs (low volume, ground glass), while meconium and retained fluid trap or add air and fluid (high volume). If the stem changes: preterm, low volume, air bronchograms → RDS.</div><table class="it"><tr class=""><td>RDS / HMD (surfactant deficiency)</td><td>preterm · LOW volume · uniform ground-glass/granular opacity, symmetric air bronchograms; severe = white-out · worsens over 48–72 h without surfactant</td></tr><tr class=""><td>TTN (retained fluid)</td><td>term, cesarean · normal or HIGH volume · fluid in the fissures, perihilar streaks, small effusions · clears in 24–72 h</td></tr><tr class=""><td>MAS</td><td>term/post-term, meconium-stained · HIGH volume (hyperinflated) · coarse patchy asymmetric opacities with over-aerated areas (&#x27;mixed bag&#x27;); air leak · can&#x27;t be told from pneumonia → antibiotics</td></tr><tr class=""><td>Brain bleed risk</td><td>germinal matrix hemorrhage: most premature babies (e.g., 24 weeks) → routine cranial ultrasound</td></tr><tr class=""><td>Neonatal pneumonia (GBS)</td><td>maternal fever or prolonged rupture of membranes · can look exactly like RDS or MAS → antibiotics</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Low volume RDS; high volume MAS or TTN</span>.</div><div class="cf"><b>CLINICAL REASONING</b> volume first (low = RDS; high = MAS or TTN), then time (TTN clears in 72 h; RDS worsens until surfactant works). GBS pneumonia mimics both, so most distressed newborns get antibiotics (Ch 21).</div></div><div data-node="us" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>Ultrasound in the abdomen</div><div class="q bk">6-week-old boy: non-bilious vomiting, dehydrated, epigastric &#x27;olive&#x27;. Best test to confirm (X-ray, ultrasound, barium, CT)? <b>→ <mark class="hy">Abdominal ultrasound</mark> (pyloric stenosis)</b><span class="cnt">×5</span></div><div class="why">Why: ultrasound shows bowel wall layers, so a cyst with a gut-wall signature beside the ileum is a duplication cyst, and it diagnoses pyloric stenosis and intussusception without radiation. If the stem changes: target sign in the right abdomen → intussusception.</div><table class="it"><tr class=""><td>Gut signature</td><td>a cyst beside the terminal ileum with a layered bowel wall = enteric duplication cyst</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Gut signature = duplication cyst</span>.</div><div class="cf"><b>MCQ TRAP</b> a cyst with a gut-wall signature is a duplication cyst, not an ovarian cyst.</div></div><div data-node="ne" class="nt R" data-n="3"><div class="hd"><span class="nb bk">3</span>Necrotizing enterocolitis (NEC)</div><div class="q bk">Premature baby with distended abdomen: dilated loops, free air, portal venous gas? <b>→ <mark class="hy">Necrotizing enterocolitis</mark></b><span class="cnt">×2</span></div><div class="why">Why: gas-forming bacteria in a dying bowel wall make bubbly pneumatosis, gas can track to the portal vein, and perforation lets air free; serial films track progression. If the stem changes: free air on a decubitus film in NEC → surgery.</div><table class="it"><tr class=""><td>Who</td><td>&gt; 90% born before 36 weeks; risk rises as birth weight falls; feed intolerance, bilious aspirates, distension, bloody stools</td></tr><tr class=""><td>X-ray, worsening order</td><td>fixed dilated loops → pneumatosis intestinalis (bubbly/linear gas in the bowel wall — the hallmark) → portal venous gas (branching lucencies over the liver) → pneumoperitoneum (perforation → surgery)</td></tr><tr class=""><td>Follow</td><td>repeat films every 6 hours; NPO, antibiotics</td></tr></table><div class="mem"><b>REMEMBER</b> NEC films = <span class="chip">bubbles in the wall, gas in the liver, air in the belly</span>.</div><div class="cf"><b>MCQ TRAP</b> missing portal venous gas or free air.</div></div><div data-node="ob" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Neonatal obstruction</div><div class="why">Why: the gas pattern locates the block: double bubble with no distal gas = duodenal atresia; bilious vomiting with little gas in a sick baby = volvulus until proven otherwise. If the stem changes: bilious vomiting, double bubble, some distal gas → urgent upper GI contrast for malrotation.</div><table class="it"><tr class=""><td>Double bubble, no distal gas</td><td>duodenal atresia (Down syndrome) → NG decompression, surgery, check for Down; some distal gas → stenosis, web or malrotation</td></tr><tr class=""><td>Bilious vomiting, few gas loops, sick baby</td><td>malrotation with midgut volvulus → EMERGENCY upper GI contrast study</td></tr><tr class=""><td>Many dilated loops, no rectal gas</td><td>distal obstruction: ileal atresia, meconium ileus (microcolon on contrast enema), Hirschsprung</td></tr><tr class=""><td>Calcification</td><td>meconium peritonitis (antenatal perforation)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Green vomit = volvulus until proven otherwise</span>.</div><div class="cf"><b>MCQ TRAP</b> double bubble with bilious vomiting — malrotation needs an urgent contrast study; don&#x27;t assume atresia.</div></div><div data-node="fa" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>Pneumoperitoneum (free air)</div><div class="why">Why: free air rises, so a left-side-down or cross-table film shows it, and in a supine baby it outlines the falciform ligament (football sign). If the stem changes: big oval lucency over the abdomen → football sign → perforation.</div><table class="it"><tr class=""><td>Abdominal film</td><td>cheap, portable; best for obstruction, perforation, swallowed objects and lines; read tubes → bones → masses → calcification → gas pattern → free air</td></tr><tr class=""><td>Film</td><td>air rises → left-side-down decubitus or cross-table lateral</td></tr><tr class=""><td>Signs</td><td>football sign (large oval lucency, falciform ligament as the laces); Rigler sign (both sides of the bowel wall visible); continuous diaphragm sign</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Free air rises: football sign</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>RDS</b> respiratory distress syndrome</div><div><b>TTN</b> transient tachypnea of the newborn</div><div><b>MAS</b> meconium aspiration syndrome</div><div><b>Pneumatosis intestinalis</b> gas in the bowel wall</div><div><b>Portal venous gas</b> gas in liver veins</div><div><b>Football sign</b> large free-air lucency</div><div><b>Double bubble</b> stomach + duodenum gas</div><div><b>Duplication cyst</b> cyst with bowel wall</div><div><b>PDA</b> patent ductus arteriosus</div><div><b>CPAP</b> continuous positive airway pressure</div><div><b>NPO</b> nothing by mouth</div><div><b>GBS</b> group B strep</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 25.4</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 25.5</span><div class="t">Kidneys and bones: VUR grades, rickets, DDH, fractures children get<small>Febrile UTI: ultrasound first; VCUG grades reflux · rickets: cupped, frayed metaphyses · DDH: ultrasound before 4–6 months, X-ray after · buckle and greenstick are children&#x27;s fractures · raccoon eyes = skull-base fracture</small></div><div class="r">Ch. 25 · Pediatric Radiology · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:139.5mm"><svg width="134.0mm"
+ viewBox="0.00 0.00 641.00 212.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 208)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M268,-174C268,-174 337,-174 337,-174 342,-174 347,-179 347,-184 347,-184 347,-194 347,-194 347,-199 342,-204 337,-204 337,-204 268,-204 268,-204 263,-204 258,-199 258,-194 258,-194 258,-184 258,-184 258,-179 263,-174 268,-174"/>
+<text text-anchor="start" x="262.5" y="-192.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Kidney or bone</text>
+<text text-anchor="start" x="279.5" y="-181.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">question</text>
+<path fill="none" stroke="#1e2a44" d="M268,-174C268,-174 337,-174 337,-174 342,-174 347,-179 347,-184 347,-184 347,-194 347,-194 347,-199 342,-204 337,-204 337,-204 268,-204 268,-204 263,-204 258,-199 258,-194 258,-194 258,-184 258,-184 258,-179 263,-174 268,-174"/>
+</g>
+<!-- vu -->
+<g id="node2" class="node">
+<title>vu</title>
+<path fill="#ffffff" stroke="transparent" d="M12,-76C12,-76 147,-76 147,-76 153,-76 159,-82 159,-88 159,-88 159,-139 159,-139 159,-145 153,-151 147,-151 147,-151 12,-151 12,-151 6,-151 0,-145 0,-139 0,-139 0,-88 0,-88 0,-82 6,-76 12,-76"/>
+<text text-anchor="start" x="40" y="-138.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Vesicoureteral</text>
+<text text-anchor="start" x="42" y="-127.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">reflux (VCUG)</text>
+<text text-anchor="start" x="37.5" y="-112.1" font-family="Inter" font-size="8.00" fill="#5a527a">Normal ultrasound can</text>
+<text text-anchor="start" x="67.5" y="-103.1" font-family="Inter" font-size="8.00" fill="#5a527a">miss it</text>
+<text text-anchor="start" x="4.5" y="-84.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17.5" y="-84.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21.5" y="-84.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="30.5" y="-84.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① VUR and hydronephrosis</text>
+<path fill="none" stroke="#6d4bd8" d="M12,-76C12,-76 147,-76 147,-76 153,-76 159,-82 159,-88 159,-88 159,-139 159,-139 159,-145 153,-151 147,-151 147,-151 12,-151 12,-151 6,-151 0,-145 0,-139 0,-139 0,-88 0,-88 0,-82 6,-76 12,-76"/>
+</g>
+<!-- s&#45;&gt;vu -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;vu</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M257.88,-177.76C232.11,-171.45 199.05,-162.67 165.32,-151.23"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="165.81,-149.18 159.46,-149.21 164.45,-153.15 165.81,-149.18"/>
+</g>
+<!-- ri -->
+<g id="node3" class="node">
+<title>ri</title>
+<path fill="#fff3d4" stroke="transparent" d="M182,-93C182,-93 271,-93 271,-93 277,-93 283,-99 283,-105 283,-105 283,-122 283,-122 283,-128 277,-134 271,-134 271,-134 182,-134 182,-134 176,-134 170,-128 170,-122 170,-122 170,-105 170,-105 170,-99 176,-93 182,-93"/>
+<text text-anchor="start" x="207.5" y="-120.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Rickets</text>
+<text text-anchor="start" x="174.5" y="-101.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Rickets on X&#45;ray</text>
+<text text-anchor="start" x="262.5" y="-101.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="266.5" y="-101.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M182,-93C182,-93 271,-93 271,-93 277,-93 283,-99 283,-105 283,-105 283,-122 283,-122 283,-128 277,-134 271,-134 271,-134 182,-134 182,-134 176,-134 170,-128 170,-122 170,-122 170,-105 170,-105 170,-99 176,-93 182,-93"/>
+</g>
+<!-- s&#45;&gt;ri -->
+<g id="edge2" class="edge">
+<title>s&#45;&gt;ri</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M287.85,-173.83C277.47,-163.8 263.31,-150.1 251.21,-138.4"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="252.63,-136.85 246.85,-134.18 249.71,-139.87 252.63,-136.85"/>
+</g>
+<!-- dd -->
+<g id="node4" class="node">
+<title>dd</title>
+<path fill="#ece7fb" stroke="transparent" d="M306,-87C306,-87 451,-87 451,-87 457,-87 463,-93 463,-99 463,-99 463,-128 463,-128 463,-134 457,-140 451,-140 451,-140 306,-140 306,-140 300,-140 294,-134 294,-128 294,-128 294,-99 294,-99 294,-93 300,-87 306,-87"/>
+<text text-anchor="start" x="335" y="-126.7" font-family="Inter" font-size="11.00" fill="#221a44">DDH: ultrasound</text>
+<text text-anchor="start" x="350.5" y="-114.7" font-family="Inter" font-size="11.00" fill="#221a44">then X&#45;ray</text>
+<text text-anchor="start" x="298.5" y="-95.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="307.5" y="-95.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Developmental dysplasia…</text>
+<text text-anchor="start" x="442.5" y="-95.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="446.5" y="-95.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#c9bcf3" d="M306,-87C306,-87 451,-87 451,-87 457,-87 463,-93 463,-99 463,-99 463,-128 463,-128 463,-134 457,-140 451,-140 451,-140 306,-140 306,-140 300,-140 294,-134 294,-128 294,-128 294,-99 294,-99 294,-93 300,-87 306,-87"/>
+</g>
+<!-- s&#45;&gt;dd -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;dd</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M317.15,-173.83C325.76,-165.51 336.97,-154.66 347.45,-144.52"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="349.04,-145.91 351.89,-140.23 346.12,-142.89 349.04,-145.91"/>
+</g>
+<!-- fx -->
+<g id="node5" class="node">
+<title>fx</title>
+<path fill="#fbe3e1" stroke="transparent" d="M486,-81C486,-81 621,-81 621,-81 627,-81 633,-87 633,-93 633,-93 633,-134 633,-134 633,-140 627,-146 621,-146 621,-146 486,-146 486,-146 480,-146 474,-140 474,-134 474,-134 474,-93 474,-93 474,-87 480,-81 486,-81"/>
+<text text-anchor="start" x="526.5" y="-132.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Children&#39;s</text>
+<text text-anchor="start" x="519" y="-120.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">fractures and</text>
+<text text-anchor="start" x="531" y="-108.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">red flags</text>
+<text text-anchor="start" x="478.5" y="-89.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="491.5" y="-89.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="495.5" y="-89.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="504.5" y="-89.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Pediatric fractures and…</text>
+<path fill="none" stroke="#e3a29b" d="M486,-81C486,-81 621,-81 621,-81 627,-81 633,-87 633,-93 633,-93 633,-134 633,-134 633,-140 627,-146 621,-146 621,-146 486,-146 486,-146 480,-146 474,-140 474,-134 474,-134 474,-93 474,-93 474,-87 480,-81 486,-81"/>
+</g>
+<!-- s&#45;&gt;fx -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;fx</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M347.14,-180.39C380.9,-174.07 428.18,-164.02 468.5,-151 471.22,-150.12 473.98,-149.19 476.75,-148.21"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="477.52,-150.16 482.45,-146.15 476.09,-146.21 477.52,-150.16"/>
+</g>
+<!-- lg -->
+<g id="node6" class="node">
+<title>lg</title>
+<path fill="#e4f3e7" stroke="transparent" d="M187.5,0C187.5,0 265.5,0 265.5,0 271.5,0 277.5,-6 277.5,-12 277.5,-12 277.5,-41 277.5,-41 277.5,-47 271.5,-53 265.5,-53 265.5,-53 187.5,-53 187.5,-53 181.5,-53 175.5,-47 175.5,-41 175.5,-41 175.5,-12 175.5,-12 175.5,-6 181.5,0 187.5,0"/>
+<text text-anchor="start" x="183" y="-39.7" font-family="Inter" font-size="11.00" fill="#16351f">Bow legs, knock</text>
+<text text-anchor="start" x="190" y="-27.7" font-family="Inter" font-size="11.00" fill="#16351f">knees, Blount</text>
+<text text-anchor="start" x="179.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Leg alignment</text>
+<text text-anchor="start" x="256.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="260.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M187.5,0C187.5,0 265.5,0 265.5,0 271.5,0 277.5,-6 277.5,-12 277.5,-12 277.5,-41 277.5,-41 277.5,-47 271.5,-53 265.5,-53 265.5,-53 187.5,-53 187.5,-53 181.5,-53 175.5,-47 175.5,-41 175.5,-41 175.5,-12 175.5,-12 175.5,-6 181.5,0 187.5,0"/>
+</g>
+<!-- ri&#45;&gt;lg -->
+<g id="edge5" class="edge">
+<title>ri&#45;&gt;lg</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M226.5,-92.79C226.5,-82.85 226.5,-70.57 226.5,-59.34"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="228.6,-59.23 226.5,-53.23 224.4,-59.23 228.6,-59.23"/>
+</g>
+</g>
+</svg>
+</div><div data-node="vu" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>VUR and hydronephrosis</div><div class="q bk">7-year-old: fever, chills, flank pain. First imaging? <b>→ <mark class="hy">Renal ultrasound</mark></b></div><div class="why">Why: a faulty valve lets urine flow back to the kidney; ultrasound may be normal, so the VCUG grades reflux, and higher grades need prophylaxis or surgery. If the stem changes: febrile UTI with normal ultrasound → reflux still possible.</div><table class="it"><tr class=""><td>VUR</td><td>urine flows back from bladder to ureter/kidney; most common &lt; 2 years, found after a febrile UTI; ~80% outgrow it by puberty; repeated pyelonephritis → scars, hypertension, kidney failure</td></tr><tr class=""><td>Tests</td><td>ultrasound: dilated pelvis/calyces (hydronephrosis), wall thickening, obstruction — can&#x27;t exclude reflux · VCUG (contrast via urethral catheter, filmed while voiding) diagnoses and grades VUR and shows the urethra (posterior urethral valves) · nuclear cystogram for follow-up (less radiation) · DMSA scan best for scars</td></tr><tr class=""><td>Grades (VCUG)</td><td>I ureter only, not reaching the pelvis · II reaches pelvis/calyces, no dilatation · III mild dilatation, mild blunting · IV moderate dilatation, progressive blunting, tortuous ureter · V gross dilatation and tortuosity, lost papillary impressions; intrarenal reflux can occur from grade II</td></tr><tr class=""><td>Treat</td><td>I–II surveillance · III–V or recurrent febrile UTI: antibiotic prophylaxis · persistent V or breakthrough infection: surgery (Ch 9)</td></tr></table><div class="mem"><b>REMEMBER</b> VUR grades = <span class="chip">I ureter, II pelvis, III mild dilatation, IV moderate + tortuous, V gross + papillae lost</span>.</div><div class="cf"><b>MCQ TRAP</b> a normal ultrasound does NOT exclude reflux.</div></div><div data-node="fx" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>Pediatric fractures and red flags</div><div class="q bk">Severe head trauma 2 days ago, now raccoon eyes and periorbital bruising? <b>→ <mark class="hy">Basilar skull fracture</mark> (confirm with CT)</b></div><div class="why">Why: children&#x27;s bones are soft with growth plates, so they buckle, bend or break on one side, and growth-plate fractures are graded by Salter–Harris; some patterns suggest abuse. If the stem changes: corner fracture in an infant → skeletal survey.</div><table class="it"><tr class=""><td>Buckle (torus)</td><td>cortex bulges without a break, distal radius after a fall on the hand; stable</td></tr><tr class=""><td>Greenstick</td><td>cortex breaks on one side, bends on the other</td></tr><tr class=""><td>Plastic bowing</td><td>bone bent, no fracture line</td></tr><tr class=""><td>Salter–Harris (growth plate)</td><td>I through physis (may look normal) · II physis + metaphysis (most common) · III physis + epiphysis · IV through all three · V crush (worst) → III–V: orthopedics</td></tr><tr class=""><td>Abuse</td><td>metaphyseal corner, posterior rib or multiple fractures of different ages (Ch 24)</td></tr><tr class=""><td>Skull base</td><td>raccoon eyes or bruising behind the ear (Battle sign) → CT</td></tr></table><div class="mem"><b>REMEMBER</b> Salter–Harris = <span class="chip">SALTR: I Straight across, II Above, III beLow, IV Through all three, V Rammed</span>.</div></div><div data-node="ri" class="nt R" data-n="3"><div class="hd"><span class="nb">3</span>Rickets on X-ray</div><div class="why">Why: without enough vitamin D the growth plate cartilage doesn&#x27;t calcify, so the fastest-growing metaphyses (wrist, knee) widen, cup and fray. If the stem changes: white line returning 2–3 weeks after vitamin D → healing.</div><table class="it"><tr class=""><td>Why</td><td>growth plate cartilage and new bone (osteoid) don&#x27;t mineralize — low calcium or phosphate; most common = nutritional vitamin D deficiency (others: prematurity, liver disease, malabsorption, renal phosphate loss, CKD)</td></tr><tr class=""><td>Clue</td><td>widened tender wrists, delayed walking</td></tr><tr class=""><td>Where</td><td>fastest-growing metaphyses: wrist, knee, front rib ends</td></tr><tr class=""><td>Signs</td><td>wide growth plate; lost zone of provisional calcification (the dense white line); cupping, fraying, splaying of metaphyses; rachitic rosary; osteopenia; delayed epiphyses; bowed long bones; fractures</td></tr><tr class=""><td>Healing</td><td>2–3 weeks after vitamin D: the white line returns (Ch 2)</td></tr></table><div class="mem"><b>REMEMBER</b> Rickets = <span class="chip">cupping, fraying, splaying</span>.</div></div><div data-node="dd" class="nt R" data-n="4"><div class="hd"><span class="nb bk">4</span>Developmental dysplasia of the hip</div><div class="q bk">Routine newborn exam: &#x27;clunk&#x27; on the right hip. Imaging to confirm DDH (dynamic US, X-ray, MRI, CT)? <b>→ <mark class="hy">Dynamic ultrasound</mark></b><span class="cnt">×6</span></div><div class="why">Why: the femoral head is cartilage until 4–6 months, so ultrasound sees it before then and X-ray (Hilgenreiner, Perkin lines) after. If the stem changes: 2-month-old with a clunk → ultrasound.</div><table class="it"><tr class=""><td>&lt; 4–6 months</td><td>femoral head is cartilage (invisible on X-ray) → ultrasound from ~4 weeks: head position, acetabular depth, instability; alpha angle &lt; 60° abnormal</td></tr><tr class=""><td>&gt; 4–6 months</td><td>AP pelvis X-ray: Hilgenreiner&#x27;s line (horizontal through triradiate cartilages) + Perkin&#x27;s line (vertical from lateral acetabular edge); normal ossification center = lower inner quadrant; DDH = upper outer, small/delayed; Shenton&#x27;s line (femoral neck to upper edge of the obturator foramen) broken; acetabular index &gt; ~30° (shallow, steep roof)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Before 4–6 months ultrasound, after X-ray</span>.</div><div class="cf"><b>MCQ TRAP</b> X-ray before the femoral head ossifies (&lt; 4–6 months) — use ultrasound.</div></div><div data-node="lg" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>Leg alignment</div><div class="why">Why: legs normally go from bowed (until about 2) to knock-kneed (peak 3–4) to straight, so X-ray only abnormal patterns. If the stem changes: severe bowing at 3 years, short stature → X-ray for rickets or Blount.</div><table class="it"><tr class=""><td>Normal</td><td>bow legs until ~2 years → knock knees peak 3–4 years → adult alignment by 7–8</td></tr><tr class=""><td>X-ray when</td><td>asymmetric, severe, progressive, wrong age, or short stature → rickets, Blount disease (tibia vara: obese early walker; beaked, depressed medial proximal tibial metaphysis), skeletal dysplasia</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Bowed to 2, knocked at 3–4, straight by 7</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>VUR</b> vesicoureteral reflux</div><div><b>VCUG</b> voiding cystourethrogram</div><div><b>Hydronephrosis</b> swollen kidney pelvis</div><div><b>Metaphysis</b> flared bone end</div><div><b>Hilgenreiner line</b> horizontal hip line</div><div><b>Salter–Harris</b> growth-plate fracture grades</div><div><b>Buckle fracture</b> bulging cortex</div><div><b>Greenstick</b> break on one side</div><div><b>DMSA</b> kidney scar scan</div><div><b>CKD</b> chronic kidney disease</div><div><b>AP</b> front-to-back</div><div><b>CT</b> computed tomography scan</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 25.5</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 25.6</span><div class="t">Tubes and lines: check every course and every tip<small>ETT tip mid-trachea, 1–2 cm above the carina (T2–T3) · NG tip under the left hemidiaphragm; coiled in the upper esophagus = atresia · UVC straight up right of spine (T8–T9) · UAC dips into the pelvis first; avoid L1</small></div><div class="r">Ch. 25 · Pediatric Radiology · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:139.5mm"><svg width="134.0mm"
+ viewBox="0.00 0.00 542.50 147.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 143)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M241.5,-98C241.5,-98 306.5,-98 306.5,-98 312.5,-98 318.5,-104 318.5,-110 318.5,-110 318.5,-127 318.5,-127 318.5,-133 312.5,-139 306.5,-139 306.5,-139 241.5,-139 241.5,-139 235.5,-139 229.5,-133 229.5,-127 229.5,-127 229.5,-110 229.5,-110 229.5,-104 235.5,-98 241.5,-98"/>
+<text text-anchor="start" x="237" y="-126.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Sick neonate:</text>
+<text text-anchor="start" x="234" y="-115.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">tubes and lines</text>
+<text text-anchor="start" x="263.5" y="-104.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">first</text>
+<path fill="none" stroke="#1e2a44" d="M241.5,-98C241.5,-98 306.5,-98 306.5,-98 312.5,-98 318.5,-104 318.5,-110 318.5,-110 318.5,-127 318.5,-127 318.5,-133 312.5,-139 306.5,-139 306.5,-139 241.5,-139 241.5,-139 235.5,-139 229.5,-133 229.5,-127 229.5,-127 229.5,-110 229.5,-110 229.5,-104 235.5,-98 241.5,-98"/>
+</g>
+<!-- et -->
+<g id="node2" class="node">
+<title>et</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-11C12,-11 134,-11 134,-11 140,-11 146,-17 146,-23 146,-23 146,-52 146,-52 146,-58 140,-64 134,-64 134,-64 12,-64 12,-64 6,-64 0,-58 0,-52 0,-52 0,-23 0,-23 0,-17 6,-11 12,-11"/>
+<text text-anchor="start" x="38" y="-50.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Endotracheal</text>
+<text text-anchor="start" x="60.5" y="-38.7" font-family="Inter" font-size="11.00" fill="#3d2b05">tube</text>
+<text text-anchor="start" x="4" y="-19.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-19.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-19.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Endotracheal tube (ETT)</text>
+<path fill="none" stroke="#e3b84f" d="M12,-11C12,-11 134,-11 134,-11 140,-11 146,-17 146,-23 146,-23 146,-52 146,-52 146,-58 140,-64 134,-64 134,-64 12,-64 12,-64 6,-64 0,-58 0,-52 0,-52 0,-23 0,-23 0,-17 6,-11 12,-11"/>
+</g>
+<!-- s&#45;&gt;et -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;et</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M229.28,-103.09C206.03,-95.3 177.27,-85.21 152,-75 145.54,-72.39 138.85,-69.54 132.22,-66.61"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="133,-64.66 126.66,-64.14 131.29,-68.5 133,-64.66"/>
+</g>
+<!-- ng -->
+<g id="node3" class="node">
+<title>ng</title>
+<path fill="#ffffff" stroke="transparent" d="M169.5,0C169.5,0 252.5,0 252.5,0 258.5,0 264.5,-6 264.5,-12 264.5,-12 264.5,-63 264.5,-63 264.5,-69 258.5,-75 252.5,-75 252.5,-75 169.5,-75 169.5,-75 163.5,-75 157.5,-69 157.5,-63 157.5,-63 157.5,-12 157.5,-12 157.5,-6 163.5,0 169.5,0"/>
+<text text-anchor="start" x="175" y="-62.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Nasogastric /</text>
+<text text-anchor="start" x="170.5" y="-51.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">orogastric tube</text>
+<text text-anchor="start" x="178" y="-36.1" font-family="Inter" font-size="8.00" fill="#5a527a">Where the tip lies</text>
+<text text-anchor="start" x="186" y="-27.1" font-family="Inter" font-size="8.00" fill="#5a527a">tells the story</text>
+<text text-anchor="start" x="162" y="-8.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="171" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ NG / OG tube</text>
+<text text-anchor="start" x="244" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="248" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M169.5,0C169.5,0 252.5,0 252.5,0 258.5,0 264.5,-6 264.5,-12 264.5,-12 264.5,-63 264.5,-63 264.5,-69 258.5,-75 252.5,-75 252.5,-75 169.5,-75 169.5,-75 163.5,-75 157.5,-69 157.5,-63 157.5,-63 157.5,-12 157.5,-12 157.5,-6 163.5,0 169.5,0"/>
+</g>
+<!-- s&#45;&gt;ng -->
+<g id="edge2" class="edge">
+<title>s&#45;&gt;ng</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M258.43,-97.97C254.01,-92.44 249.03,-86.19 244,-79.88"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="245.54,-78.44 240.15,-75.06 242.25,-81.06 245.54,-78.44"/>
+</g>
+<!-- uv -->
+<g id="node4" class="node">
+<title>uv</title>
+<path fill="#ece7fb" stroke="transparent" d="M288,-11C288,-11 388,-11 388,-11 394,-11 400,-17 400,-23 400,-23 400,-52 400,-52 400,-58 394,-64 388,-64 388,-64 288,-64 288,-64 282,-64 276,-58 276,-52 276,-52 276,-23 276,-23 276,-17 282,-11 288,-11"/>
+<text text-anchor="start" x="292" y="-50.7" font-family="Inter" font-size="11.00" fill="#221a44">Umbilical venous</text>
+<text text-anchor="start" x="315" y="-38.7" font-family="Inter" font-size="11.00" fill="#221a44">catheter</text>
+<text text-anchor="start" x="280" y="-19.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="293" y="-19.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="297" y="-19.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Umbilical venous…</text>
+<path fill="none" stroke="#c9bcf3" d="M288,-11C288,-11 388,-11 388,-11 394,-11 400,-17 400,-23 400,-23 400,-52 400,-52 400,-58 394,-64 388,-64 388,-64 288,-64 288,-64 282,-64 276,-58 276,-52 276,-52 276,-23 276,-23 276,-17 282,-11 288,-11"/>
+</g>
+<!-- s&#45;&gt;uv -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;uv</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M289.82,-97.97C296.95,-89.18 305.52,-78.59 313.46,-68.8"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="315.14,-70.05 317.29,-64.07 311.88,-67.41 315.14,-70.05"/>
+</g>
+<!-- ua -->
+<g id="node5" class="node">
+<title>ua</title>
+<path fill="#fbe3e1" stroke="transparent" d="M423.5,-5C423.5,-5 522.5,-5 522.5,-5 528.5,-5 534.5,-11 534.5,-17 534.5,-17 534.5,-58 534.5,-58 534.5,-64 528.5,-70 522.5,-70 522.5,-70 423.5,-70 423.5,-70 417.5,-70 411.5,-64 411.5,-58 411.5,-58 411.5,-17 411.5,-17 411.5,-11 417.5,-5 423.5,-5"/>
+<text text-anchor="start" x="448.5" y="-56.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Umbilical</text>
+<text text-anchor="start" x="454.5" y="-44.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">arterial</text>
+<text text-anchor="start" x="450.5" y="-32.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">catheter</text>
+<text text-anchor="start" x="416" y="-13.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Umbilical arterial…</text>
+<text text-anchor="start" x="514" y="-13.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="518" y="-13.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M423.5,-5C423.5,-5 522.5,-5 522.5,-5 528.5,-5 534.5,-11 534.5,-17 534.5,-17 534.5,-58 534.5,-58 534.5,-64 528.5,-70 522.5,-70 522.5,-70 423.5,-70 423.5,-70 417.5,-70 411.5,-64 411.5,-58 411.5,-58 411.5,-17 411.5,-17 411.5,-11 417.5,-5 423.5,-5"/>
+</g>
+<!-- s&#45;&gt;ua -->
+<g id="edge4" class="edge">
+<title>s&#45;&gt;ua</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M318.76,-105.36C344.68,-97.77 377.68,-87.15 406,-75 407.65,-74.29 409.32,-73.55 411,-72.79"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="412.16,-74.57 416.71,-70.13 410.39,-70.76 412.16,-74.57"/>
+</g>
+</g>
+</svg>
+</div><div data-node="et" class="nt L" data-n="1"><div class="hd"><span class="nb">1</span>Endotracheal tube (ETT)</div><div class="why">Why: the right bronchus is straighter, so a deep tube enters it and the left lung collapses; the tip should sit mid-trachea above the carina. If the stem changes: left lung white after intubation → pull the tube back.</div><table class="it"><tr class=""><td>Tip</td><td>mid-trachea, below the clavicles, 1–2 cm above the carina (~T2–T3 in neonates)</td></tr><tr class=""><td>Too deep</td><td>right main bronchus → right lung over-inflates, LEFT lung collapses</td></tr><tr class=""><td>Too high</td><td>accidental extubation</td></tr><tr class=""><td>Gas-filled stomach</td><td>esophageal intubation</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Too deep goes right</span>.</div></div><div data-node="uv" class="nt L" data-n="2"><div class="hd"><span class="nb">2</span>Umbilical venous catheter (UVC)</div><div class="why">Why: the vein runs straight up through the ductus venosus to the IVC, so the tip should sit at the IVC–right atrium junction. If the stem changes: UVC tip in the liver → malpositioned.</div><table class="it"><tr class=""><td>Course</td><td>straight UP from the umbilicus through the ductus venosus into the IVC, right of the spine</td></tr><tr class=""><td>Tip</td><td>IVC–right atrium junction just above the diaphragm (~T8–T9) — not in the liver/portal vein or the heart</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Vein goes straight up</span>.</div></div><div data-node="ng" class="nt R" data-n="3"><div class="hd"><span class="nb bk">3</span>NG / OG tube</div><div class="q bk">Respiratory distress and the NG tube cannot be passed? <b>→ <mark class="hy">Esophageal atresia</mark> (without fistula)</b></div><div class="why">Why: a tube that coils in the upper chest means a blind esophageal pouch, and gas in the stomach then shows a distal fistula. If the stem changes: tube coiled, no stomach gas → pure esophageal atresia.</div><table class="it"><tr class=""><td>Normal</td><td>midline, crosses the diaphragm, tip and side holes in the stomach under the LEFT hemidiaphragm</td></tr><tr class=""><td>Coiled in the upper esophagus</td><td>esophageal atresia (gas in the stomach = distal fistula; no gas = pure atresia)</td></tr><tr class=""><td>In a bronchus</td><td>remove it; never feed through it</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Coiled tube = atresia; stomach gas = fistula</span>.</div><div class="cf"><b>MCQ TRAP</b> gas in the stomach means a distal fistula (the most common type); no stomach gas means pure atresia. If only one atresia option is offered, pick it.</div></div><div data-node="ua" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Umbilical arterial catheter (UAC)</div><div class="why">Why: the artery first loops down into the pelvis before rising in the aorta, and the tip must avoid the renal and gut arteries at L1. If the stem changes: tip at L1 → reposition (high T6–T9 or low L3–L5).</div><table class="it"><tr class=""><td>Course</td><td>first loops DOWN into the pelvis (internal iliac artery), then climbs the aorta LEFT of the spine</td></tr><tr class=""><td>Tip</td><td>high T6–T9 or low L3–L5; avoid L1 (renal and mesenteric arteries → clots, ischemia)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Artery dips down first; avoid L1</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>ETT</b> endotracheal tube</div><div><b>Carina</b> where the trachea splits</div><div><b>NG tube</b> nasogastric tube</div><div><b>UVC</b> umbilical venous catheter</div><div><b>UAC</b> umbilical arterial catheter</div><div><b>IVC</b> inferior vena cava</div><div><b>Ductus venosus</b> fetal liver shunt</div><div><b>Esophageal atresia</b> blind esophagus</div><div><b>NG</b> nasogastric</div><div><b>hemidiaphragm</b> one side of the diaphragm</div><div><b>esophagus</b> food pipe</div><div><b>trachea</b> windpipe</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 25.6</span></div></div></div></div><script>const ANCH=[{"h":1866.56,"a":[[26.45,26.45,1069.61,93.89],[317.86,135.45,486.8,261.08],[26.45,226.09,268.34,448],[26.45,681.09,268.34,581.23],[26.45,1269.09,268.34,500.48],[827.72,226.09,268.34,562.89],[827.72,796.09,268.34,473.06],[317.86,403.53,486.8,111.17]]},{"h":1489.28,"a":[[26.45,26.45,1069.61,72.42],[297.64,113.98,527.23,133.89],[26.45,185.81,268.34,467.66],[26.45,936.81,268.34,456.23],[26.45,660.81,268.34,269.2],[827.72,185.81,268.34,323.02],[827.72,515.81,268.34,697.73],[297.64,254.88,527.23,111.17]]},{"h":1182.72,"a":[[26.45,26.45,1069.61,72.42],[297.64,113.98,527.23,143.28],[26.45,717.03,268.34,368.09],[26.45,194.03,268.34,276.81],[26.45,478.03,268.34,232.14],[827.72,194.03,268.34,475.55],[827.72,677.03,268.34,225.66],[297.64,264.27,527.23,124.17]]},{"h":1565.44,"a":[[26.45,26.45,1069.61,72.42],[312.94,113.98,496.63,271.58],[26.45,221.09,268.34,847.91],[26.45,1076.09,268.34,294],[827.72,221.09,268.34,436.75],[827.72,665.09,268.34,445.52],[827.72,1118.09,268.34,347.83],[312.94,392.56,496.63,111.17]]},{"h":1561.28,"a":[[26.45,26.45,1069.61,72.42],[297.64,113.98,527.23,188.38],[26.45,181.08,268.34,733.22],[26.45,921.08,268.34,482.52],[827.72,181.08,268.34,478.22],[827.72,666.08,268.34,484.08],[827.72,1157.08,268.34,304.69],[297.64,309.36,527.23,111.17]]},{"h":918.72,"a":[[26.45,26.45,1069.61,72.42],[297.64,113.98,527.23,158.09],[26.45,204.89,268.34,273.95],[26.45,485.89,268.34,223.72],[827.72,435.89,268.34,384.47],[827.72,204.89,268.34,223.72],[297.64,279.08,527.23,111.17]]}];</script><script>(function(){
+const S={z:1};let ready=false;
+const wraps=[...document.querySelectorAll(".wrap")];
+const root=document.getElementById("root"),sizer=document.getElementById("sizer");
+function fit(){return Math.min(1,(window.innerWidth-8)/root.offsetWidth)}
+function scale(){return fit()*S.z}
+function apply(){const s=scale();root.style.transform="scale("+s+")";sizer.style.width=root.offsetWidth*s+"px";sizer.style.height=root.offsetHeight*s+"px";if(parent!==window)parent.postMessage({ix:"zoomed",z:S.z},"*")}
+function edgeEnds(g){const t=g.querySelector("title").textContent;const i=t.indexOf("->");return[t.slice(0,i),t.slice(i+2)]}
+wraps.forEach(w=>{
+  const nodes={},kids={},inc={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const id=g.querySelector("title").textContent;nodes[id]=g;kids[id]=[];g.classList.add("ixn")});
+  const edges=[...w.querySelectorAll(".mapbox g.edge")].map(g=>{const [a,b]=edgeEnds(g);if(kids[a])kids[a].push(b);inc[b]=1;return{g,a,b}});
+  const start=Object.keys(nodes).find(id=>!inc[id])||Object.keys(nodes)[0];
+  const roots=Object.keys(nodes).filter(id=>!inc[id]);if(!roots.length)roots.push(start);
+  const st={rev:new Set(roots),open:new Set()};w._st=st;
+  const notes=[...w.querySelectorAll(".nt")];
+  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo"))go(n)})});
+  const terms=w.querySelector(".terms");if(terms){terms.querySelector(".th").addEventListener("click",()=>{if(moved)return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)})}
+  function paint(){
+    for(const id in nodes){nodes[id].classList.toggle("ixh",!st.rev.has(id));nodes[id].classList.toggle("ixc",st.rev.has(id)&&!st.open.has(id))}
+    edges.forEach(e=>e.g.classList.toggle("ixh",!st.open.has(e.a)));
+    notes.forEach(n=>n.classList.toggle("ixh",!st.open.has(n.dataset.node)));
+    if(terms)terms.classList.toggle("ixh",st.open.size===0);
+    layout(w);
+  }
+  w._paint=paint;
+  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved)return;
+    let target=null;
+    if(!st.open.has(id)){st.open.add(id);kids[id].forEach(k=>st.rev.add(k));const k0=kids[id].find(k=>nodes[k]);if(k0)target=nodes[k0]}
+    else{const ns=notes.filter(n=>n.dataset.node===id);const anyClosed=ns.some(n=>!n.classList.contains("ixo"));ns.forEach(n=>n.classList.toggle("ixo",anyClosed));if(anyClosed&&ns[0])target=ns[0]}
+    paint();if(target)go(target,target.tagName==="g")});
+  const bar=document.createElement("div");bar.className="ixbar";
+  bar.innerHTML='<span>Tap the dark box to start · tap a box again to open its notes</span><button data-a="all">Show all</button><button data-a="notes">Open all notes</button><button data-a="reset">Collapse all</button>';
+  w.insertBefore(bar,w.querySelector(".body"));
+  bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==="all"||a==="notes"){for(const id in nodes){st.rev.add(id);st.open.add(id)}if(a==="notes")notes.forEach(n=>n.classList.add("ixo"));if(terms&&a==="notes")terms.classList.add("ixo")}
+    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo")}
+    paint()});
+  paint();
+});
+function go(el,near){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=12;
+  if(near){if(r.top>=m&&r.bottom<=innerHeight-m&&r.left>=0&&r.right<=innerWidth)return;
+    scrollTo({top:scrollY+r.top-innerHeight/2+r.height/2,left:scrollX+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
+  scrollTo({top:scrollY+r.top-m,left:scrollX+r.left-Math.max(m,(innerWidth-r.width)/2),behavior:"smooth"})})}
+function layout(w){
+  const s=scale(),body=w.querySelector(".body"),mb=w.querySelector(".mapbox"),B=body.getBoundingClientRect(),pos={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const r=g.getBoundingClientRect();pos[g.querySelector("title").textContent]=((r.top+r.bottom)/2-B.top)/s});
+  const gap=7;let hL=0,hR=0;
+  ["L","R"].forEach(sd=>{let y=0;
+    [...w.querySelectorAll(".nt."+sd)].filter(n=>!n.classList.contains("ixh")).sort((a,b)=>pos[a.dataset.node]-pos[b.dataset.node]).forEach(n=>{
+      const top=Math.max(Math.max(0,pos[n.dataset.node]-18),y);n.style.top=top+"px";y=top+n.offsetHeight+gap});
+    if(sd==="L")hL=y;else hR=y});
+  const mr=mb.getBoundingClientRect();let mapBottom=(mr.bottom-B.top)/s;const left=(mr.left-B.left)/s,width=mr.width/s;
+  const t=w.querySelector(".terms");
+  if(t&&!t.classList.contains("ixh")){t.style.left=left+"px";t.style.width=width+"px";t.style.top=(mapBottom+gap)+"px";mapBottom+=gap+t.offsetHeight}
+  const cb=w.querySelector(".cbox");
+  if(cb){cb.style.left=left+"px";cb.style.width=width+"px";cb.style.top=(mapBottom+gap)+"px";const vis=[...cb.children].some(n=>!n.classList.contains("ixh"));cb.style.display=vis?"":"none";if(vis)mapBottom+=gap+cb.offsetHeight}
+  body.style.height=(Math.max(mapBottom,hL,hR)+4)+"px";
+  if(ready)ink(w);
+  apply();
+}
+let moved=false,drag=null;
+// ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
+const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg";
+let pen=false,color="yellow",list=[],live=null;
+const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
+  const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
+  const o={el,x,y,w:wd,h,svg,p:i+1,H:ANCH[i].h};el._an=o;return o}));
+function home(k){let best=null,n=0;for(const o of anch[k.p-1]||[]){const c=k.pts.filter(([x,y])=>{x=x*PW-o.x;y=y*o.H-o.y;return x>=-1&&y>=-1&&x<=o.w+1&&y<=o.h+1}).length;if(c>n){n=c;best=o}}return best}
+function nodeAt(o,k){const R=o.el.getBoundingClientRect(),s=scale(),m=k.pts[k.pts.length>>1],x=R.left+(m[0]*PW-o.x)*s,y=R.top+(m[1]*o.H-o.y)*s;
+  return [...o.el.querySelectorAll("g.node")].find(g=>{const r=g.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})}
+function ink(w){const i=wraps.indexOf(w);if(i<0)return;
+  for(const o of anch[i]){const q=o.svg.style;q.left=-o.el.clientLeft+"px";q.top=-o.el.clientTop+"px";q.width=o.el.offsetWidth+"px";q.setProperty("height",o.el.offsetHeight+"px","important");o.svg.replaceChildren()}
+  for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
+    if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
+    const e=document.createElementNS(NS,"path");
+    e.setAttribute("d",k.pts.map(([x,y],n)=>(n?"L":"M")+(x*PW-o.x).toFixed(1)+" "+(y*o.H-o.y).toFixed(1)).join("")+(k.pts.length===1?"h.5":""));
+    e.setAttribute("stroke",COL[k.c]||COL.yellow);e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
+function put(o,e){const R=o.el.getBoundingClientRect(),s=scale(),x=Math.max(0,Math.min(o.el.offsetWidth,(e.clientX-R.left)/s)),y=Math.max(0,Math.min(o.el.offsetHeight,(e.clientY-R.top)/s));
+  return[+((o.x+x)/PW).toFixed(5),+((o.y+y)/o.H).toFixed(5)]}
+document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===false)return;moved=false;
+  const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
+  if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:put(el._an,e),k:null};return}
+  drag={x:e.clientX,y:e.clientY,l:scrollX,t:scrollY,id:e.pointerId}});
+document.addEventListener("pointermove",e=>{
+  if(live){if(e.pointerId!==live.id)return;
+    if(!live.k){if(Math.hypot(e.clientX-live.x,e.clientY-live.y)<6)return;moved=true;live.k={p:live.o.p,c:color,w:+(16/(PW*scale())).toFixed(5),pts:[live.first]}}
+    const a=put(live.o,e),l=live.k.pts[live.k.pts.length-1];if(Math.hypot((a[0]-l[0])*PW,(a[1]-l[1])*live.o.H)*scale()>2){live.k.pts.push(a);ink(wraps[live.o.p-1])}return}
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
+  if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");scrollTo(drag.l-dx,drag.t-dy)});
+function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
+  drag=null;document.body.classList.remove("ixdrag")}
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(k==="escape")c="close";else if(e.ctrlKey||e.metaKey){if(k==="z")c=e.shiftKey?"redo":"undo";else if(k==="y")c="redo"}
+  if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
+addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
+  if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="setzoom"){const cx=(scrollX+innerWidth/2)/sizer.offsetWidth,cy=(scrollY+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
+ready=true;wraps.forEach(ink);
+addEventListener("resize",()=>{apply();wraps.forEach(layout)});
+document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+})();
+</script></body></html>

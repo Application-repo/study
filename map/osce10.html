@@ -1,0 +1,378 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>OSCE · Asthma follow-up history</title><style>
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #1F2937; width: 297mm; }
+.wrap { position: relative; padding: 7mm 7mm 4mm; }
+.ban { background: linear-gradient(90deg, #4A2A9E, #6D4BD8); color: #fff; border-radius: 3mm; padding: 3mm 4.5mm; display: flex; align-items: center; gap: 4mm; }
+.ban .lo { background: rgba(255,255,255,.18); border-radius: 2mm; padding: 1.5mm 2.5mm; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+.ban .t { font-weight: 700; font-size: 14pt; line-height: 1.15; flex: 1; } .ban .t small { display: block; font-weight: 400; font-size: 8.5pt; opacity: .9; margin-top: .6mm; }
+.ban .r { font-size: 7.4pt; opacity: .9; width: 78mm; text-align: right; }
+.body { position: relative; margin-top: 4mm; }
+.mapbox { margin: 0 auto; border: 1.2px solid #6D4BD8; border-radius: 3mm; padding: 2.5mm; background: #fff; }
+.mapbox svg { display: block; margin: 0 auto; height: auto; }
+.nt { position: absolute; width: 71mm; background: #F4F5F8; border: 1px solid #DCDFE6; border-radius: 2.4mm; padding: 1.8mm 2.2mm; }
+.cbox { position: absolute; column-count: 2; column-gap: 3mm; } .cbox .nt { position: static; width: auto; break-inside: avoid; margin-bottom: 3mm; border-top: 3px solid #3B5BB5; }
+.cbox .nt.xw { column-span: all; background: #FFFBEA; border-color: #EBD9A0; border-top-color: #C98A00; }
+.nt.L { left: 0; border-right: 3px solid #6D4BD8; } .nt.R { right: 0; border-left: 3px solid #6D4BD8; }
+.hd { font-weight: 700; color: #4A2A9E; font-size: 8.8pt; margin-bottom: 1mm; display: flex; align-items: center; gap: 1.4mm; }
+.nb { display: inline-flex; width: 5mm; height: 5mm; border-radius: 50%; align-items: center; justify-content: center; font-size: 7.6pt; border: 1.3px solid #6D4BD8; color: #6D4BD8; flex: none; position: relative; }
+.nb.bk { background: #2E9B57; border-color: #2E9B57; color: #fff; }
+.nb.sm { background: #2F6FC0; border-color: #2F6FC0; color: #fff; }
+.q.sm { background: #E4EEFB; border-left: 2.6px solid #2F6FC0; } .q.sm b { color: #1F4E8C; } .sx { display: block; color: #3B4A63; font-size: 6.9pt; margin-top: 0.4mm; }
+.nb.nw { background: #FFF3D4; }
+.q { border-radius: 1.4mm; padding: .9mm 1.6mm; margin: .7mm 0; line-height: 1.32; }
+.q.bk { background: #E3F2E6; border-left: 2.6px solid #2E9B57; } .q.nw { background: #FFF2CC; border-left: 2.6px solid #E3B12A; }
+.q b { color: #5B3CC4; } .cnt { display: none !important; } .cnt { display: inline-block; margin-left: 1mm; background: #2E9B57; color: #fff; font-size: 6.4pt; font-weight: 700; border-radius: 1.2mm; padding: 0 1mm; }
+.why { color: #374151; margin: .9mm 0; line-height: 1.34; }
+table.it { width: 100%; border-collapse: collapse; margin-top: .6mm; } table.it td { padding: .55mm .9mm; vertical-align: top; border-top: 1px solid #E2E4EA; line-height: 1.3; }
+table.it td:first-child { font-weight: 700; width: 25mm; color: #2A2A2A; } table.it tr.bk td { background: #E6F5EB; } table.it tr.bk td:first-child { box-shadow: inset 2.6px 0 0 #2E9B57; }
+.mem { margin-top: 1mm; background: #E9F7EE; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .mem b { color: #1F7A44; font-size: 6.8pt; letter-spacing: .4px; }
+.cf { margin-top: 1mm; background: #FDECEC; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .cf b { color: #B23B3B; font-size: 6.8pt; letter-spacing: .4px; }
+.terms { position: absolute; background: #FFF9EC; border: 1px dashed #E2C27A; border-radius: 2.4mm; padding: 2mm 2.6mm; columns: 2; column-gap: 4mm; font-size: 7.4pt; line-height: 1.32; }
+.terms .th { column-span: all; font-weight: 700; color: #9A6A00; font-size: 7pt; letter-spacing: .5px; margin-bottom: 1mm; } .terms b { color: #7A4F00; } .terms div { break-inside: avoid; }
+mark.hy { -webkit-box-decoration-break: clone; background: #FFE874; padding: 0 .4mm; border-radius: .6mm; color: inherit; } mark.hr { background: #E5484D; color: #fff; padding: 0 .5mm; border-radius: .6mm; }
+.chip { background: #2E9B57; color: #fff; font-weight: 700; padding: 0 1mm; border-radius: 1mm; white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.45; }
+.foot { margin-top: 3mm; font-size: 7pt; color: #4F4870; display: flex; flex-wrap: wrap; gap: 3.5mm; align-items: center; border-top: 1px solid #E3E7F0; padding-top: 1.8mm; }
+.foot .k { display: inline-flex; align-items: center; gap: 1mm; }
+@font-face{font-family:Inter;font-weight:400;font-display:block;src:url(../lib/inter-400.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:block;src:url(../lib/inter-600.woff2)}@font-face{font-family:Inter;font-weight:700;font-display:block;src:url(../lib/inter-700.woff2)}
+html,body{margin:0;background:#E9E6EF}body{width:auto;overflow-x:auto}
+#sizer{position:relative;margin:4px auto}#root{position:absolute;left:0;top:0;width:297mm;transform-origin:0 0}
+.wrap{background:#fff;margin-bottom:6mm}
+.ixh{display:none!important}g.node.ixh,g.edge.ixh{display:inline!important;visibility:hidden}
+g.ixn{cursor:pointer}g.ixc>path,g.ixc>polygon,g.ixc>ellipse{stroke:#D9B84A!important;stroke-width:1.6px!important;filter:drop-shadow(0 0 1.2px rgba(245,197,66,.55))}
+.nt .hd{cursor:pointer}.nt .hd::after{content:"▸";margin-left:auto;color:#8b7fa3;transition:transform .2s}.nt.ixo .hd::after{transform:rotate(90deg)}
+.nt:not(.ixo)>*:not(.hd){display:none}.nt:not(.ixo) .hd{margin-bottom:0}
+.terms .th{cursor:pointer}.terms:not(.ixo)>div:not(.th){display:none}.terms:not(.ixo){columns:1}
+.ixbar{display:flex;gap:3mm;align-items:center;flex-wrap:wrap;margin-top:3mm;font-size:8pt;color:#5b4a7a}
+.ixbar span{flex:1}.ixbar button{font:600 8pt Inter,sans-serif;border:1px solid #b9a8dc;background:#f4effc;color:#3d2466;border-radius:3mm;padding:1.6mm 3mm;cursor:pointer}
+body.ixdrag{cursor:grabbing;user-select:none}
+.ban,.mapbox,.cbox .nt{position:relative}.hd{position:relative}.nt .hd::after{position:absolute;right:-1mm;top:0}
+svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
+svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:none}
+body.ixpen .ban,body.ixpen .mapbox,body.ixpen .terms,body.ixpen .nt{cursor:crosshair}
+</style></head><body><div id="sizer"><div id="root"><div class="wrap"><div class="ban"><span class="lo">OSCE 10.1</span><div class="t">Asthma follow-up history ① — opening, diagnosis, CONTROL (4 weeks), exacerbations<small>History usually from the father of an 8-year-old · when/how diagnosed · control in the last 4 weeks (day symptoms, night waking, reliever use, activity/school) · symptoms better or worse · night/early morning · triggers · last attack, ER visits, admissions, PICU, intubation, oral steroids</small></div><div class="r">OSCE · Asthma follow-up history · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:50.7mm"><svg width="45.2mm"
+ viewBox="0.00 0.00 160.00 463.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 459)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M40.5,-414C40.5,-414 111.5,-414 111.5,-414 117.5,-414 123.5,-420 123.5,-426 123.5,-426 123.5,-443 123.5,-443 123.5,-449 117.5,-455 111.5,-455 111.5,-455 40.5,-455 40.5,-455 34.5,-455 28.5,-449 28.5,-443 28.5,-443 28.5,-426 28.5,-426 28.5,-420 34.5,-414 40.5,-414"/>
+<text text-anchor="start" x="33" y="-442.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Read: asthmatic</text>
+<text text-anchor="start" x="54" y="-431.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">child for</text>
+<text text-anchor="start" x="50.5" y="-420.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">follow&#45;up</text>
+<path fill="none" stroke="#1e2a44" d="M40.5,-414C40.5,-414 111.5,-414 111.5,-414 117.5,-414 123.5,-420 123.5,-426 123.5,-426 123.5,-443 123.5,-443 123.5,-449 117.5,-455 111.5,-455 111.5,-455 40.5,-455 40.5,-455 34.5,-455 28.5,-449 28.5,-443 28.5,-443 28.5,-426 28.5,-426 28.5,-420 34.5,-414 40.5,-414"/>
+</g>
+<!-- in -->
+<g id="node2" class="node">
+<title>in</title>
+<path fill="#fff3d4" stroke="transparent" d="M28,-338C28,-338 124,-338 124,-338 130,-338 136,-344 136,-350 136,-350 136,-379 136,-379 136,-385 130,-391 124,-391 124,-391 28,-391 28,-391 22,-391 16,-385 16,-379 16,-379 16,-350 16,-350 16,-344 22,-338 28,-338"/>
+<text text-anchor="start" x="33.5" y="-377.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Intro + why they</text>
+<text text-anchor="start" x="61" y="-365.7" font-family="Inter" font-size="11.00" fill="#3d2b05">came</text>
+<text text-anchor="start" x="20" y="-346.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="33" y="-346.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="37" y="-346.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Introduction and…</text>
+<path fill="none" stroke="#e3b84f" d="M28,-338C28,-338 124,-338 124,-338 130,-338 136,-344 136,-350 136,-350 136,-379 136,-379 136,-385 130,-391 124,-391 124,-391 28,-391 28,-391 22,-391 16,-385 16,-379 16,-379 16,-350 16,-350 16,-344 22,-338 28,-338"/>
+</g>
+<!-- s&#45;&gt;in -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;in</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M76,-413.83C76,-408.65 76,-402.92 76,-397.27"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="78.1,-397.2 76,-391.2 73.9,-397.2 78.1,-397.2"/>
+</g>
+<!-- dx -->
+<g id="node3" class="node">
+<title>dx</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-262C12,-262 140,-262 140,-262 146,-262 152,-268 152,-274 152,-274 152,-303 152,-303 152,-309 146,-315 140,-315 140,-315 12,-315 12,-315 6,-315 0,-309 0,-303 0,-303 0,-274 0,-274 0,-268 6,-262 12,-262"/>
+<text text-anchor="start" x="32" y="-301.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Diagnosis: when</text>
+<text text-anchor="start" x="59" y="-289.7" font-family="Inter" font-size="11.00" fill="#3d2b05">+ how</text>
+<text text-anchor="start" x="4" y="-270.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Diagnosis: when and how</text>
+<text text-anchor="start" x="131" y="-270.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="135" y="-270.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M12,-262C12,-262 140,-262 140,-262 146,-262 152,-268 152,-274 152,-274 152,-303 152,-303 152,-309 146,-315 140,-315 140,-315 12,-315 12,-315 6,-315 0,-309 0,-303 0,-303 0,-274 0,-274 0,-268 6,-262 12,-262"/>
+</g>
+<!-- in&#45;&gt;dx -->
+<g id="edge2" class="edge">
+<title>in&#45;&gt;dx</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M76,-337.62C76,-332.41 76,-326.87 76,-321.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="78.1,-321.24 76,-315.24 73.9,-321.24 78.1,-321.24"/>
+</g>
+<!-- ct -->
+<g id="node4" class="node">
+<title>ct</title>
+<path fill="#ffffff" stroke="transparent" d="M21.5,-164C21.5,-164 130.5,-164 130.5,-164 136.5,-164 142.5,-170 142.5,-176 142.5,-176 142.5,-227 142.5,-227 142.5,-233 136.5,-239 130.5,-239 130.5,-239 21.5,-239 21.5,-239 15.5,-239 9.5,-233 9.5,-227 9.5,-227 9.5,-176 9.5,-176 9.5,-170 15.5,-164 21.5,-164"/>
+<text text-anchor="start" x="33.5" y="-226.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">CONTROL in the</text>
+<text text-anchor="start" x="43" y="-215.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">last 4 weeks</text>
+<text text-anchor="start" x="48" y="-200.1" font-family="Inter" font-size="8.00" fill="#5a527a">The core of the</text>
+<text text-anchor="start" x="63.5" y="-191.1" font-family="Inter" font-size="8.00" fill="#5a527a">station</text>
+<text text-anchor="start" x="14" y="-172.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="27" y="-172.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="31" y="-172.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Control in the last 4…</text>
+<path fill="none" stroke="#6d4bd8" d="M21.5,-164C21.5,-164 130.5,-164 130.5,-164 136.5,-164 142.5,-170 142.5,-176 142.5,-176 142.5,-227 142.5,-227 142.5,-233 136.5,-239 130.5,-239 130.5,-239 21.5,-239 21.5,-239 15.5,-239 9.5,-233 9.5,-227 9.5,-227 9.5,-176 9.5,-176 9.5,-170 15.5,-164 21.5,-164"/>
+</g>
+<!-- dx&#45;&gt;ct -->
+<g id="edge3" class="edge">
+<title>dx&#45;&gt;ct</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M76,-262C76,-256.75 76,-251.1 76,-245.43"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="78.1,-245.3 76,-239.3 73.9,-245.3 78.1,-245.3"/>
+</g>
+<!-- tr -->
+<g id="node5" class="node">
+<title>tr</title>
+<path fill="#fff3d4" stroke="transparent" d="M24.5,-88C24.5,-88 127.5,-88 127.5,-88 133.5,-88 139.5,-94 139.5,-100 139.5,-100 139.5,-129 139.5,-129 139.5,-135 133.5,-141 127.5,-141 127.5,-141 24.5,-141 24.5,-141 18.5,-141 12.5,-135 12.5,-129 12.5,-129 12.5,-100 12.5,-100 12.5,-94 18.5,-88 24.5,-88"/>
+<text text-anchor="start" x="53" y="-127.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Timing +</text>
+<text text-anchor="start" x="55" y="-115.7" font-family="Inter" font-size="11.00" fill="#3d2b05">triggers</text>
+<text text-anchor="start" x="17" y="-96.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Timing and triggers</text>
+<text text-anchor="start" x="119" y="-96.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="123" y="-96.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M24.5,-88C24.5,-88 127.5,-88 127.5,-88 133.5,-88 139.5,-94 139.5,-100 139.5,-100 139.5,-129 139.5,-129 139.5,-135 133.5,-141 127.5,-141 127.5,-141 24.5,-141 24.5,-141 18.5,-141 12.5,-135 12.5,-129 12.5,-129 12.5,-100 12.5,-100 12.5,-94 18.5,-88 24.5,-88"/>
+</g>
+<!-- ct&#45;&gt;tr -->
+<g id="edge4" class="edge">
+<title>ct&#45;&gt;tr</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M76,-163.96C76,-158.46 76,-152.83 76,-147.44"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="78.1,-147.24 76,-141.24 73.9,-147.24 78.1,-147.24"/>
+</g>
+<!-- ex -->
+<g id="node6" class="node">
+<title>ex</title>
+<path fill="#fbe3e1" stroke="transparent" d="M18.5,0C18.5,0 133.5,0 133.5,0 139.5,0 145.5,-6 145.5,-12 145.5,-12 145.5,-53 145.5,-53 145.5,-59 139.5,-65 133.5,-65 133.5,-65 18.5,-65 18.5,-65 12.5,-65 6.5,-59 6.5,-53 6.5,-53 6.5,-12 6.5,-12 6.5,-6 12.5,0 18.5,0"/>
+<text text-anchor="start" x="44.5" y="-51.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Attacks: last</text>
+<text text-anchor="start" x="55" y="-39.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">one, ER,</text>
+<text text-anchor="start" x="30" y="-27.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">admissions, PICU</text>
+<text text-anchor="start" x="11" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Attacks: last one, ER…</text>
+<text text-anchor="start" x="125" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="129" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M18.5,0C18.5,0 133.5,0 133.5,0 139.5,0 145.5,-6 145.5,-12 145.5,-12 145.5,-53 145.5,-53 145.5,-59 139.5,-65 133.5,-65 133.5,-65 18.5,-65 18.5,-65 12.5,-65 6.5,-59 6.5,-53 6.5,-53 6.5,-12 6.5,-12 6.5,-6 12.5,0 18.5,0"/>
+</g>
+<!-- tr&#45;&gt;ex -->
+<g id="edge5" class="edge">
+<title>tr&#45;&gt;ex</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M76,-87.75C76,-82.45 76,-76.76 76,-71.14"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="78.1,-71.09 76,-65.09 73.9,-71.09 78.1,-71.09"/>
+</g>
+</g>
+</svg>
+</div><div data-node="in" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Introduction and opening question</div><div class="q nw">Examiner: &#x27;Who is giving the history?&#x27; <b>→ <mark class="hy">Confirm the relationship to the child</mark> (mother/father/caregiver) — the history is only as good as the informant</b></div><div class="why">Why: the introduction carries fixed marks (wash, introduce, confirm the child and the informant, privacy, pain) and an open question lets the parent tell the story in their own words. If the stem changes: the history is from the father → confirm he lives with the child and knows the medicines; one past case noted a mother who &quot;didn&#x27;t care&quot; about compliance — check for neglect.</div><table class="it"><tr class=""><td>Wash + greet</td><td>knock, “As-salamu alaykum”, wash hands; ask for a few seconds to read the case</td></tr><tr class=""><td>Introduce</td><td>“Hi, my name is …, I&#x27;m a 5th-year medical student. I&#x27;ve been asked to take a history from you. Is that OK?”</td></tr><tr class=""><td>Confirm</td><td>“Could you tell me your child&#x27;s name and age? And you are his …?” (<mark class="hy">relationship to the child</mark>)</td></tr><tr class=""><td>Privacy + pain</td><td>“I will ensure privacy. Is he in pain right now?”</td></tr><tr class=""><td>Open question</td><td>“What brings you here today? How has his asthma been?” — then listen without interrupting</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Wash, name, relation, privacy, pain, open question</span>.</div><div class="cf"><b>MARKS</b> confirm the informant&#x27;s relationship to the child — a frequent lost mark.</div></div><div data-node="ct" class="nt L" data-n="3"><div class="hd"><span class="nb nw">3</span>Control in the last 4 weeks</div><div class="q nw">Examiner: &#x27;How do you assess asthma control?&#x27; <b>→ <mark class="hy">In the past 4 weeks: daytime symptoms &gt; 2/week, any night waking, reliever &gt; 2/week, any activity limitation — none = controlled, 1–2 = partly, 3–4 = uncontrolled</mark></b></div><div class="q nw">Examiner: &#x27;Batch 6F boy: day symptoms 5/week, night symptoms and reliever &gt; 4/week, limits play, misses school weekly — control?&#x27; <b>→ <mark class="hy">Uncontrolled (all 4 features)</mark> → check technique, adherence, triggers, then step up</b></div><div class="why">Why: control over the last 4 weeks decides whether to step treatment up or down, and the four questions (day symptoms, night waking, reliever use, activity limitation) are the standard GINA check. If the stem changes: symptoms only with colds every 2–3 months → intermittent asthma, as-needed SABA, ideally with low-dose ICS taken whenever SABA is taken.</div><table class="it"><tr class=""><td>Day</td><td>“How many days a week does he have <mark class="hy">daytime symptoms</mark>?”</td></tr><tr class=""><td>Night</td><td>“Does he <mark class="hy">wake at night</mark> with cough or wheeze? How often?”</td></tr><tr class=""><td>Reliever</td><td>“How often does he use the <mark class="hy">blue (rescue) inhaler</mark>?”</td></tr><tr class=""><td>Activity + school</td><td>“Any <mark class="hy">limitation in playing, exercise or sport</mark>? <mark class="hy">School absence</mark> or difficulty?”</td></tr><tr class=""><td>Score</td><td>0 of 4 = controlled · 1–2 = partly controlled · 3–4 = uncontrolled</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Day, night, blue inhaler, play/school — count the yeses</span>.</div><div class="cf"><b>MUST KNOW</b> always ask how asthma affects the child&#x27;s SCHOOL and daily life — the past station ends with &quot;always ask&quot; this.</div></div><div data-node="dx" class="nt R" data-n="2"><div class="hd"><span class="nb">2</span>Diagnosis: when and how</div><div class="why">Why: knowing when and how asthma was diagnosed (symptoms, spirometry, response to treatment) tells you whether the label is secure before you judge control. If the stem changes: an &quot;asthmatic&quot; with clubbing or poor growth → question the diagnosis (CF, bronchiectasis, foreign body).</div><table class="it"><tr class=""><td>Ask</td><td>“When was the asthma diagnosed? What symptoms led to it? How was it confirmed?”</td></tr><tr class=""><td>Symptoms</td><td><mark class="hy">cough, wheeze, shortness of breath, chest tightness</mark> — list them yourself and ask about each (don&#x27;t wait for the parent to list them)</td></tr><tr class=""><td>Trend</td><td>“Are they getting better, worse, or the same?”</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">When diagnosed, how proven, which symptoms</span>.</div><div class="cf"><b>MARKS</b> the &quot;diagnosis — when and how&quot; question is circled on two past sheets; ask it early.</div></div><div data-node="tr" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Timing and triggers</div><div class="why">Why: night and early-morning symptoms are typical of asthma, and identifying triggers (smoke, dust mite, pets, colds, exercise, weather) gives the easiest changes to improve control. If the stem changes: symptoms only with exercise → pre-exercise SABA and check overall control.</div><table class="it"><tr class=""><td>Timing</td><td>“Worse at <mark class="hy">night or early morning</mark>?”</td></tr><tr class=""><td>Triggers</td><td><mark class="hy">colds (viral URTI — commonest)</mark>, dust, <mark class="hy">pets</mark>, <mark class="hy">smoke</mark>, weather change, exercise, cold air, strong smells</td></tr><tr class=""><td>Relief</td><td>what relieves it — reliever? rest?</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Night and morning; colds, dust, pets, smoke, sport</span>.</div></div><div data-node="ex" class="nt R" data-n="5"><div class="hd"><span class="nb nw">5</span>Attacks: last one, ER visits, admissions, PICU</div><div class="q nw">Examiner: &#x27;Who is the high-risk asthmatic?&#x27; <b>→ <mark class="hy">Previous intubation or PICU admission, admission/ER visit in the past year, recent oral steroids, poor ICS adherence, SABA over-use, poor symptom perception, psychosocial problems</mark></b></div><div class="why">Why: past severe attacks (PICU, intubation, many ER visits) are the strongest predictors of a future life-threatening attack, so they mark a high-risk child who needs closer follow-up. If the stem changes: two PICU admissions last year → high-risk asthma — review, step up, written action plan.</div><table class="it"><tr class=""><td>Last attack</td><td>“<mark class="hy">When was the last attack</mark>? What happened? How was it treated?” (very important)</td></tr><tr class=""><td>Frequency</td><td>“How many attacks in the past year?”</td></tr><tr class=""><td>ER + ward</td><td>“How many <mark class="hy">ER visits</mark> and <mark class="hy">hospital admissions</mark>?”</td></tr><tr class=""><td>PICU</td><td>“Ever admitted to <mark class="hy">PICU</mark>? Needed <mark class="hy">oxygen or intubation</mark>?”</td></tr><tr class=""><td>Oral steroids</td><td>courses of prednisolone in the past year</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Last attack, how many, ER, ward, PICU, tube</span>.</div><div class="cf"><b>MARKS</b> ER visits, admissions, PICU and the last attack are each listed as &quot;important points&quot; on the past station.</div></div><div class="terms"><div class="th">TERMS</div><div><b>SABA</b> short-acting β2-agonist (reliever)</div><div><b>ICS</b> inhaled corticosteroid (preventer)</div><div><b>PICU</b> pediatric intensive care unit</div><div><b>GINA</b> Global Initiative for Asthma</div><div><b>URTI</b> upper respiratory tract infection</div><div><b>Exacerbation</b> asthma attack</div><div><b>Control</b> how well symptoms are suppressed</div><div><b>Ventolin</b> salbutamol (blue reliever)</div></div></div><div class="foot"><span class="k"><span class="nb">1</span> number = step order in the station</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = examiner question + model answer</span><span class="k"><b style="color:#B23B3B">red box</b> = MARKS / traps / source conflict</span><span class="k">“quotes” = say it out loud, word for word</span><span class="k">solid arrow = order to perform</span><span style="margin-left:auto">OSCE 10.1</span></div></div><div class="wrap"><div class="ban"><span class="lo">OSCE 10.2</span><div class="t">Asthma follow-up history ② — medicines, compliance, technique, background, triggers at home, ICE<small>Which inhalers (reliever vs preventer), dose, frequency, color · missed doses · spacer · &quot;show me how you use it&quot; · side effects (oral thrush) · feeding, birth, flu vaccine, development · past atopy (eczema, rhinitis) · family atopy · SMOKING at home, carpets, dust, pets · red flags · ICE</small></div><div class="r">OSCE · Asthma follow-up history · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:52.4mm"><svg width="46.9mm"
+ viewBox="0.00 0.00 166.00 530.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 526)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M45.5,-492C45.5,-492 112.5,-492 112.5,-492 117.5,-492 122.5,-497 122.5,-502 122.5,-502 122.5,-512 122.5,-512 122.5,-517 117.5,-522 112.5,-522 112.5,-522 45.5,-522 45.5,-522 40.5,-522 35.5,-517 35.5,-512 35.5,-512 35.5,-502 35.5,-502 35.5,-497 40.5,-492 45.5,-492"/>
+<text text-anchor="start" x="40" y="-510.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Treatment and</text>
+<text text-anchor="start" x="47" y="-499.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">background</text>
+<path fill="none" stroke="#1e2a44" d="M45.5,-492C45.5,-492 112.5,-492 112.5,-492 117.5,-492 122.5,-497 122.5,-502 122.5,-502 122.5,-512 122.5,-512 122.5,-517 117.5,-522 112.5,-522 112.5,-522 45.5,-522 45.5,-522 40.5,-522 35.5,-517 35.5,-512 35.5,-512 35.5,-502 35.5,-502 35.5,-497 40.5,-492 45.5,-492"/>
+</g>
+<!-- dr -->
+<g id="node2" class="node">
+<title>dr</title>
+<path fill="#fbe3e1" stroke="transparent" d="M18,-392C18,-392 140,-392 140,-392 146,-392 152,-398 152,-404 152,-404 152,-457 152,-457 152,-463 146,-469 140,-469 140,-469 18,-469 18,-469 12,-469 6,-463 6,-457 6,-457 6,-404 6,-404 6,-398 12,-392 18,-392"/>
+<text text-anchor="start" x="40.5" y="-455.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Drugs: names,</text>
+<text text-anchor="start" x="61" y="-443.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">doses,</text>
+<text text-anchor="start" x="47" y="-431.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">compliance,</text>
+<text text-anchor="start" x="52" y="-419.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">technique</text>
+<text text-anchor="start" x="10" y="-400.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="23" y="-400.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="27" y="-400.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Drugs: names, doses,…</text>
+<path fill="none" stroke="#e3a29b" d="M18,-392C18,-392 140,-392 140,-392 146,-392 152,-398 152,-404 152,-404 152,-457 152,-457 152,-463 146,-469 140,-469 140,-469 18,-469 18,-469 12,-469 6,-463 6,-457 6,-457 6,-404 6,-404 6,-398 12,-392 18,-392"/>
+</g>
+<!-- s&#45;&gt;dr -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;dr</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M79,-491.99C79,-487.06 79,-481.22 79,-475.15"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="81.1,-475.03 79,-469.03 76.9,-475.03 81.1,-475.03"/>
+</g>
+<!-- fb -->
+<g id="node3" class="node">
+<title>fb</title>
+<path fill="#fff3d4" stroke="transparent" d="M33,-316C33,-316 125,-316 125,-316 131,-316 137,-322 137,-328 137,-328 137,-357 137,-357 137,-363 131,-369 125,-369 125,-369 33,-369 33,-369 27,-369 21,-363 21,-357 21,-357 21,-328 21,-328 21,-322 27,-316 33,-316"/>
+<text text-anchor="start" x="53" y="-355.7" font-family="Inter" font-size="11.00" fill="#3d2b05">FBI&#45;D (flu</text>
+<text text-anchor="start" x="55" y="-343.7" font-family="Inter" font-size="11.00" fill="#3d2b05">vaccine!)</text>
+<text text-anchor="start" x="25" y="-324.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② FBI&#45;D (brief) —…</text>
+<text text-anchor="start" x="116" y="-324.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="120" y="-324.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M33,-316C33,-316 125,-316 125,-316 131,-316 137,-322 137,-328 137,-328 137,-357 137,-357 137,-363 131,-369 125,-369 125,-369 33,-369 33,-369 27,-369 21,-363 21,-357 21,-357 21,-328 21,-328 21,-322 27,-316 33,-316"/>
+</g>
+<!-- dr&#45;&gt;fb -->
+<g id="edge2" class="edge">
+<title>dr&#45;&gt;fb</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M79,-391.78C79,-386.26 79,-380.63 79,-375.25"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="81.1,-375.08 79,-369.08 76.9,-375.08 81.1,-375.08"/>
+</g>
+<!-- pf -->
+<g id="node4" class="node">
+<title>pf</title>
+<path fill="#fff3d4" stroke="transparent" d="M19.5,-240C19.5,-240 138.5,-240 138.5,-240 144.5,-240 150.5,-246 150.5,-252 150.5,-252 150.5,-281 150.5,-281 150.5,-287 144.5,-293 138.5,-293 138.5,-293 19.5,-293 19.5,-293 13.5,-293 7.5,-287 7.5,-281 7.5,-281 7.5,-252 7.5,-252 7.5,-246 13.5,-240 19.5,-240"/>
+<text text-anchor="start" x="46.5" y="-279.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Past atopy +</text>
+<text text-anchor="start" x="43.5" y="-267.7" font-family="Inter" font-size="11.00" fill="#3d2b05">family history</text>
+<text text-anchor="start" x="12" y="-248.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Past atopy and family…</text>
+<text text-anchor="start" x="130" y="-248.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="134" y="-248.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M19.5,-240C19.5,-240 138.5,-240 138.5,-240 144.5,-240 150.5,-246 150.5,-252 150.5,-252 150.5,-281 150.5,-281 150.5,-287 144.5,-293 138.5,-293 138.5,-293 19.5,-293 19.5,-293 13.5,-293 7.5,-287 7.5,-281 7.5,-281 7.5,-252 7.5,-252 7.5,-246 13.5,-240 19.5,-240"/>
+</g>
+<!-- fb&#45;&gt;pf -->
+<g id="edge3" class="edge">
+<title>fb&#45;&gt;pf</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M79,-315.62C79,-310.41 79,-304.87 79,-299.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="81.1,-299.24 79,-293.24 76.9,-299.24 81.1,-299.24"/>
+</g>
+<!-- so -->
+<g id="node5" class="node">
+<title>so</title>
+<path fill="#fff3d4" stroke="transparent" d="M14.5,-152C14.5,-152 143.5,-152 143.5,-152 149.5,-152 155.5,-158 155.5,-164 155.5,-164 155.5,-205 155.5,-205 155.5,-211 149.5,-217 143.5,-217 143.5,-217 14.5,-217 14.5,-217 8.5,-217 2.5,-211 2.5,-205 2.5,-205 2.5,-164 2.5,-164 2.5,-158 8.5,-152 14.5,-152"/>
+<text text-anchor="start" x="38" y="-203.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Social: smoking</text>
+<text text-anchor="start" x="59" y="-191.7" font-family="Inter" font-size="11.00" fill="#3d2b05">+ home</text>
+<text text-anchor="start" x="46" y="-179.7" font-family="Inter" font-size="11.00" fill="#3d2b05">environment</text>
+<text text-anchor="start" x="7" y="-160.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="20" y="-160.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="24" y="-160.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Social: smoking and the…</text>
+<path fill="none" stroke="#e3b84f" d="M14.5,-152C14.5,-152 143.5,-152 143.5,-152 149.5,-152 155.5,-158 155.5,-164 155.5,-164 155.5,-205 155.5,-205 155.5,-211 149.5,-217 143.5,-217 143.5,-217 14.5,-217 14.5,-217 8.5,-217 2.5,-211 2.5,-205 2.5,-205 2.5,-164 2.5,-164 2.5,-158 8.5,-152 14.5,-152"/>
+</g>
+<!-- pf&#45;&gt;so -->
+<g id="edge4" class="edge">
+<title>pf&#45;&gt;so</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M79,-239.75C79,-234.45 79,-228.76 79,-223.14"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="81.1,-223.09 79,-217.09 76.9,-223.09 81.1,-223.09"/>
+</g>
+<!-- rv -->
+<g id="node6" class="node">
+<title>rv</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-76C12,-76 146,-76 146,-76 152,-76 158,-82 158,-88 158,-88 158,-117 158,-117 158,-123 152,-129 146,-129 146,-129 12,-129 12,-129 6,-129 0,-123 0,-117 0,-117 0,-88 0,-88 0,-82 6,-76 12,-76"/>
+<text text-anchor="start" x="36.5" y="-115.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Systemic review</text>
+<text text-anchor="start" x="52.5" y="-103.7" font-family="Inter" font-size="11.00" fill="#3d2b05">/ red flags</text>
+<text text-anchor="start" x="4" y="-84.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Systemic review and red…</text>
+<text text-anchor="start" x="137" y="-84.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="141" y="-84.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M12,-76C12,-76 146,-76 146,-76 152,-76 158,-82 158,-88 158,-88 158,-117 158,-117 158,-123 152,-129 146,-129 146,-129 12,-129 12,-129 6,-129 0,-123 0,-117 0,-117 0,-88 0,-88 0,-82 6,-76 12,-76"/>
+</g>
+<!-- so&#45;&gt;rv -->
+<g id="edge5" class="edge">
+<title>so&#45;&gt;rv</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M79,-151.88C79,-146.48 79,-140.87 79,-135.46"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="81.1,-135.23 79,-129.23 76.9,-135.23 81.1,-135.23"/>
+</g>
+<!-- ic -->
+<g id="node7" class="node">
+<title>ic</title>
+<path fill="#e4f3e7" stroke="transparent" d="M14,0C14,0 144,0 144,0 150,0 156,-6 156,-12 156,-12 156,-41 156,-41 156,-47 150,-53 144,-53 144,-53 14,-53 14,-53 8,-53 2,-47 2,-41 2,-41 2,-12 2,-12 2,-6 8,0 14,0"/>
+<text text-anchor="start" x="33.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#16351f">ICE + summary +</text>
+<text text-anchor="start" x="64.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#16351f">close</text>
+<text text-anchor="start" x="6" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="19" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="23" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑥ ICE, summary and closing</text>
+<path fill="none" stroke="#9ccfa9" d="M14,0C14,0 144,0 144,0 150,0 156,-6 156,-12 156,-12 156,-41 156,-41 156,-47 150,-53 144,-53 144,-53 14,-53 14,-53 8,-53 2,-47 2,-41 2,-41 2,-12 2,-12 2,-6 8,0 14,0"/>
+</g>
+<!-- rv&#45;&gt;ic -->
+<g id="edge6" class="edge">
+<title>rv&#45;&gt;ic</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M79,-75.62C79,-70.41 79,-64.87 79,-59.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="81.1,-59.24 79,-53.24 76.9,-59.24 81.1,-59.24"/>
+</g>
+</g>
+</svg>
+</div><div data-node="dr" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Drugs: names, doses, compliance, technique, side effects</div><div class="q nw">Examiner: &#x27;Before stepping up treatment, check what?&#x27; <b>→ <mark class="hy">Inhaler technique, adherence, triggers (smoke) and the diagnosis</mark></b></div><div class="q nw">Examiner: &#x27;Side effect of inhaled steroids and how to prevent it?&#x27; <b>→ <mark class="hy">Oral thrush and hoarseness — use a spacer and rinse the mouth</mark></b></div><div class="why">Why: most &quot;uncontrolled&quot; asthma is really poor adherence or poor technique, so you must know each medicine, how often it is really taken, and see the child use the inhaler before anyone steps up treatment. If the stem changes: good technique and adherence but still uncontrolled → step up (e.g., low-dose ICS + LABA).</div><table class="it"><tr class=""><td>Names + role</td><td>“Which inhalers does he use? <mark class="hy">Which is the reliever and which the preventer?</mark> (color, name)” — e.g., Ventolin (blue, SABA) + fluticasone 50 mcg 2 puffs twice daily (ICS)</td></tr><tr class=""><td>Dose + frequency</td><td>how many puffs, how many times a day, for how long</td></tr><tr class=""><td>Compliance</td><td>“Does he take every dose? <mark class="hy">Does he miss doses?</mark> Only when sick?” (most important)</td></tr><tr class=""><td>Technique</td><td>“Does he use a <mark class="hy">spacer</mark>? Could you <mark class="hy">show me how he uses it</mark>?”</td></tr><tr class=""><td>Side effects</td><td><mark class="hy">oral thrush</mark>, hoarseness, growth; allergies</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Which, how much, how often, missed?, spacer, show me</span>.</div><div class="cf"><b>MARKS</b> &quot;show me how you use the inhaler&quot; and &quot;do you use a spacer&quot; are highlighted marks on the full-marks sheet.</div></div><div data-node="so" class="nt L" data-n="4"><div class="hd"><span class="nb">4</span>Social: smoking and the home environment</div><div class="why">Why: second-hand smoke and indoor allergens are the triggers you can actually remove, and they are repeatedly emphasized on past sheets (&quot;smoking, smoking, smoking in the house&quot;). If the stem changes: father smokes outside only → still counsel: smoke on clothes and hands is a trigger; offer cessation help.</div><table class="it"><tr class=""><td>Smoking</td><td>“<mark class="hy">Does anyone smoke in or around the home?</mark>” (past case: father smokes outside the house)</td></tr><tr class=""><td>Home</td><td><mark class="hy">carpets, dust, mold</mark>, traditional house, <mark class="hy">pets</mark>, other triggers</td></tr><tr class=""><td>School</td><td>grade, days missed, PE participation</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Smoke, carpets, dust, mold, pets</span>.</div><div class="cf"><b>MARKS</b> smoking exposure is written three times on one past sheet — never forget it.</div></div><div data-node="ic" class="nt L" data-n="6"><div class="hd"><span class="nb nw">6</span>ICE, summary and closing</div><div class="q nw">Examiner: &#x27;Summarize the history.&#x27; <b>→ <mark class="hy">“Mohammed, 8 years old, with uncontrolled asthma: daytime symptoms 5 times a week, night symptoms and Ventolin over 4 times a week, limiting play and missing school weekly; 2 admissions (last 6 months ago), no PICU, 2 ER visits in 4 months; on Ventolin + fluticasone 50 mcg 2 puffs twice daily with good compliance and spacer technique; father smokes outside; carpets and dust; no flu vaccine; eczema as a baby; family asthma.”</mark></b></div><div class="why">Why: ICE shows you care about the parent&#x27;s worries and is scored separately from the medical questions; a summary lets the parent correct mistakes. If the stem changes: the examiner asks for a plan → &quot;uncontrolled asthma: check technique and adherence, remove smoke and dust triggers, flu vaccine, then step up: he is already on medium-dose ICS (fluticasone 200 mcg/day) → medium-dose ICS + LABA and refer to a specialist, written action plan, review in 4–6 weeks&quot;.</div><table class="it"><tr class=""><td>Ideas</td><td>“What do you think might be causing this?”</td></tr><tr class=""><td>Concerns</td><td>“What is your biggest worry at the moment?”</td></tr><tr class=""><td>Expectations</td><td>“What were you hoping we would do for you today?”</td></tr><tr class=""><td>Open + summary</td><td>“Is there anything else you would like to add?” → summarize back → correct anything</td></tr><tr class=""><td>Close</td><td><mark class="hy">thank the parent</mark>, wash hands</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Ideas, worries, hopes — then the 6F summary</span>.</div><div class="cf"><b>MARKS</b> ICE (3 questions) and &quot;thank you&quot; are separate marks on most history sheets.</div></div><div data-node="fb" class="nt R" data-n="2"><div class="hd"><span class="nb">2</span>FBI-D (brief) — remember the flu vaccine</div><div class="why">Why: feeding, birth (prematurity, NICU ventilation) and development matter less here, but the influenza vaccine is a specific mark because flu triggers severe attacks in asthmatics. If the stem changes: born preterm and ventilated → chronic lung disease may be the real diagnosis.</div><table class="it"><tr class=""><td>Feeding</td><td>any dietary or feeding problems?</td></tr><tr class=""><td>Birth</td><td>pregnancy problems? term? neonatal breathing problems / NICU?</td></tr><tr class=""><td>Immunization</td><td>routine vaccines up to date? <mark class="hy">Has he had the influenza vaccine?</mark> (past case: no flu vaccine)</td></tr><tr class=""><td>Development</td><td>appropriate? learning, behavior or <mark class="hy">school difficulties</mark>?</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Every asthmatic gets the flu shot</span>.</div></div><div data-node="pf" class="nt R" data-n="3"><div class="hd"><span class="nb">3</span>Past atopy and family history</div><div class="why">Why: eczema, allergic rhinitis and food allergy in the child, and asthma or atopy in parents and siblings, make asthma more likely and point to allergic triggers. If the stem changes: untreated allergic rhinitis → treating it improves asthma control.</div><table class="it"><tr class=""><td>Past</td><td>hospitalizations, surgery, previous <mark class="hy">bronchiolitis or pneumonia</mark>, <mark class="hy">eczema, allergic rhinitis</mark>, food allergy</td></tr><tr class=""><td>Family</td><td><mark class="hy">asthma, eczema or allergic rhinitis</mark> in parents or siblings (past case: parents and sibling asthmatic)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Atopic triad: eczema, rhinitis, asthma — in him and in the family</span>.</div></div><div data-node="rv" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>Systemic review and red flags</div><div class="why">Why: features outside asthma (fever, productive cough, weight loss, chest pain, fainting) suggest infection, another lung disease or a severe attack. If the stem changes: persistent productive cough with weight loss → TB, CF or bronchiectasis, not simple asthma.</div><table class="it"><tr class=""><td>Ask</td><td>“Any <mark class="hy">fever, persistent productive cough, weight loss, chest pain, severe breathlessness, blue lips or fainting</mark>?”</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Fever, wet cough, thin, chest pain, blue, faint</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>LABA</b> long-acting β2-agonist</div><div><b>Spacer</b> chamber attached to the inhaler</div><div><b>MDI</b> metered-dose inhaler</div><div><b>Oral thrush</b> mouth Candida infection</div><div><b>Atopy</b> allergic tendency</div><div><b>Allergic rhinitis</b> hay fever</div><div><b>Fluticasone</b> inhaled steroid (preventer)</div><div><b>Action plan</b> green/yellow/red written plan</div></div></div><div class="foot"><span class="k"><span class="nb">1</span> number = step order in the station</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = examiner question + model answer</span><span class="k"><b style="color:#B23B3B">red box</b> = MARKS / traps / source conflict</span><span class="k">“quotes” = say it out loud, word for word</span><span class="k">solid arrow = order to perform</span><span style="margin-left:auto">OSCE 10.2</span></div></div></div></div><script>const ANCH=[{"h":1590.72,"a":[[26.45,26.45,1069.61,106.91],[465.45,148.47,191.61,515.2],[26.45,241.8,268.34,527.72],[26.45,776.8,268.34,591.25],[827.72,322.94,268.34,387.67],[827.72,717.94,268.34,297.08],[827.72,1021.94,268.34,497.11],[465.45,670.67,191.61,202.17]]},{"h":1840.0,"a":[[26.45,26.45,1069.61,106.91],[462.23,148.47,198.05,586.78],[26.45,242.88,268.34,586.17],[26.45,835.88,268.34,342.36],[26.45,1184.88,268.34,582.64],[827.72,336.83,268.34,336.16],[827.72,679.83,268.34,278.75],[827.72,965.83,268.34,234.08],[462.23,742.25,198.05,176.17]]}];</script><script>(function(){
+const S={z:1};let ready=false;
+const wraps=[...document.querySelectorAll(".wrap")];
+const root=document.getElementById("root"),sizer=document.getElementById("sizer");
+function fit(){return Math.min(1,(window.innerWidth-8)/root.offsetWidth)}
+function scale(){return fit()*S.z}
+function apply(){const s=scale();root.style.transform="scale("+s+")";sizer.style.width=root.offsetWidth*s+"px";sizer.style.height=root.offsetHeight*s+"px";if(parent!==window)parent.postMessage({ix:"zoomed",z:S.z},"*")}
+function edgeEnds(g){const t=g.querySelector("title").textContent;const i=t.indexOf("->");return[t.slice(0,i),t.slice(i+2)]}
+wraps.forEach(w=>{
+  const nodes={},kids={},inc={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const id=g.querySelector("title").textContent;nodes[id]=g;kids[id]=[];g.classList.add("ixn")});
+  const edges=[...w.querySelectorAll(".mapbox g.edge")].map(g=>{const [a,b]=edgeEnds(g);if(kids[a])kids[a].push(b);inc[b]=1;return{g,a,b}});
+  const start=Object.keys(nodes).find(id=>!inc[id])||Object.keys(nodes)[0];
+  const roots=Object.keys(nodes).filter(id=>!inc[id]);if(!roots.length)roots.push(start);
+  const st={rev:new Set(roots),open:new Set()};w._st=st;
+  const notes=[...w.querySelectorAll(".nt")];
+  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo"))go(n)})});
+  const terms=w.querySelector(".terms");if(terms){terms.querySelector(".th").addEventListener("click",()=>{if(moved)return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)})}
+  function paint(){
+    for(const id in nodes){nodes[id].classList.toggle("ixh",!st.rev.has(id));nodes[id].classList.toggle("ixc",st.rev.has(id)&&!st.open.has(id))}
+    edges.forEach(e=>e.g.classList.toggle("ixh",!st.open.has(e.a)));
+    notes.forEach(n=>n.classList.toggle("ixh",!st.open.has(n.dataset.node)));
+    if(terms)terms.classList.toggle("ixh",st.open.size===0);
+    layout(w);
+  }
+  w._paint=paint;
+  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved)return;
+    let target=null;
+    if(!st.open.has(id)){st.open.add(id);kids[id].forEach(k=>st.rev.add(k));const k0=kids[id].find(k=>nodes[k]);if(k0)target=nodes[k0]}
+    else{const ns=notes.filter(n=>n.dataset.node===id);const anyClosed=ns.some(n=>!n.classList.contains("ixo"));ns.forEach(n=>n.classList.toggle("ixo",anyClosed));if(anyClosed&&ns[0])target=ns[0]}
+    paint();if(target)go(target,target.tagName==="g")});
+  const bar=document.createElement("div");bar.className="ixbar";
+  bar.innerHTML='<span>Tap the dark box to start · tap a box again to open its notes</span><button data-a="all">Show all</button><button data-a="notes">Open all notes</button><button data-a="reset">Collapse all</button>';
+  w.insertBefore(bar,w.querySelector(".body"));
+  bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==="all"||a==="notes"){for(const id in nodes){st.rev.add(id);st.open.add(id)}if(a==="notes")notes.forEach(n=>n.classList.add("ixo"));if(terms&&a==="notes")terms.classList.add("ixo")}
+    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo")}
+    paint()});
+  paint();
+});
+function go(el,near){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=12;
+  if(near){if(r.top>=m&&r.bottom<=innerHeight-m&&r.left>=0&&r.right<=innerWidth)return;
+    scrollTo({top:scrollY+r.top-innerHeight/2+r.height/2,left:scrollX+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
+  scrollTo({top:scrollY+r.top-m,left:scrollX+r.left-Math.max(m,(innerWidth-r.width)/2),behavior:"smooth"})})}
+function layout(w){
+  const s=scale(),body=w.querySelector(".body"),mb=w.querySelector(".mapbox"),B=body.getBoundingClientRect(),pos={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const r=g.getBoundingClientRect();pos[g.querySelector("title").textContent]=((r.top+r.bottom)/2-B.top)/s});
+  const gap=7;let hL=0,hR=0;
+  ["L","R"].forEach(sd=>{let y=0;
+    [...w.querySelectorAll(".nt."+sd)].filter(n=>!n.classList.contains("ixh")).sort((a,b)=>pos[a.dataset.node]-pos[b.dataset.node]).forEach(n=>{
+      const top=Math.max(Math.max(0,pos[n.dataset.node]-18),y);n.style.top=top+"px";y=top+n.offsetHeight+gap});
+    if(sd==="L")hL=y;else hR=y});
+  const mr=mb.getBoundingClientRect();let mapBottom=(mr.bottom-B.top)/s;const left=(mr.left-B.left)/s,width=mr.width/s;
+  const t=w.querySelector(".terms");
+  if(t&&!t.classList.contains("ixh")){t.style.left=left+"px";t.style.width=width+"px";t.style.top=(mapBottom+gap)+"px";mapBottom+=gap+t.offsetHeight}
+  const cb=w.querySelector(".cbox");
+  if(cb){cb.style.left=left+"px";cb.style.width=width+"px";cb.style.top=(mapBottom+gap)+"px";const vis=[...cb.children].some(n=>!n.classList.contains("ixh"));cb.style.display=vis?"":"none";if(vis)mapBottom+=gap+cb.offsetHeight}
+  body.style.height=(Math.max(mapBottom,hL,hR)+4)+"px";
+  if(ready)ink(w);
+  apply();
+}
+let moved=false,drag=null;
+// ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
+const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg";
+let pen=false,color="yellow",list=[],live=null;
+const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
+  const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
+  const o={el,x,y,w:wd,h,svg,p:i+1,H:ANCH[i].h};el._an=o;return o}));
+function home(k){let best=null,n=0;for(const o of anch[k.p-1]||[]){const c=k.pts.filter(([x,y])=>{x=x*PW-o.x;y=y*o.H-o.y;return x>=-1&&y>=-1&&x<=o.w+1&&y<=o.h+1}).length;if(c>n){n=c;best=o}}return best}
+function nodeAt(o,k){const R=o.el.getBoundingClientRect(),s=scale(),m=k.pts[k.pts.length>>1],x=R.left+(m[0]*PW-o.x)*s,y=R.top+(m[1]*o.H-o.y)*s;
+  return [...o.el.querySelectorAll("g.node")].find(g=>{const r=g.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})}
+function ink(w){const i=wraps.indexOf(w);if(i<0)return;
+  for(const o of anch[i]){const q=o.svg.style;q.left=-o.el.clientLeft+"px";q.top=-o.el.clientTop+"px";q.width=o.el.offsetWidth+"px";q.setProperty("height",o.el.offsetHeight+"px","important");o.svg.replaceChildren()}
+  for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
+    if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
+    const e=document.createElementNS(NS,"path");
+    e.setAttribute("d",k.pts.map(([x,y],n)=>(n?"L":"M")+(x*PW-o.x).toFixed(1)+" "+(y*o.H-o.y).toFixed(1)).join("")+(k.pts.length===1?"h.5":""));
+    e.setAttribute("stroke",COL[k.c]||COL.yellow);e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
+function put(o,e){const R=o.el.getBoundingClientRect(),s=scale(),x=Math.max(0,Math.min(o.el.offsetWidth,(e.clientX-R.left)/s)),y=Math.max(0,Math.min(o.el.offsetHeight,(e.clientY-R.top)/s));
+  return[+((o.x+x)/PW).toFixed(5),+((o.y+y)/o.H).toFixed(5)]}
+document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===false)return;moved=false;
+  const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
+  if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:put(el._an,e),k:null};return}
+  drag={x:e.clientX,y:e.clientY,l:scrollX,t:scrollY,id:e.pointerId}});
+document.addEventListener("pointermove",e=>{
+  if(live){if(e.pointerId!==live.id)return;
+    if(!live.k){if(Math.hypot(e.clientX-live.x,e.clientY-live.y)<6)return;moved=true;live.k={p:live.o.p,c:color,w:+(16/(PW*scale())).toFixed(5),pts:[live.first]}}
+    const a=put(live.o,e),l=live.k.pts[live.k.pts.length-1];if(Math.hypot((a[0]-l[0])*PW,(a[1]-l[1])*live.o.H)*scale()>2){live.k.pts.push(a);ink(wraps[live.o.p-1])}return}
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
+  if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");scrollTo(drag.l-dx,drag.t-dy)});
+function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
+  drag=null;document.body.classList.remove("ixdrag")}
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(k==="escape")c="close";else if(e.ctrlKey||e.metaKey){if(k==="z")c=e.shiftKey?"redo":"undo";else if(k==="y")c="redo"}
+  if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
+addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
+  if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="setzoom"){const cx=(scrollX+innerWidth/2)/sizer.offsetWidth,cy=(scrollY+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
+ready=true;wraps.forEach(ink);
+addEventListener("resize",()=>{apply();wraps.forEach(layout)});
+document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+})();
+</script></body></html>

@@ -1,0 +1,1012 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ch. 3 · Development, Behavior &amp; Disability</title><style>
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #1F2937; width: 297mm; }
+.wrap { position: relative; padding: 7mm 7mm 4mm; }
+.ban { background: linear-gradient(90deg, #4A2A9E, #6D4BD8); color: #fff; border-radius: 3mm; padding: 3mm 4.5mm; display: flex; align-items: center; gap: 4mm; }
+.ban .lo { background: rgba(255,255,255,.18); border-radius: 2mm; padding: 1.5mm 2.5mm; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+.ban .t { font-weight: 700; font-size: 14pt; line-height: 1.15; flex: 1; } .ban .t small { display: block; font-weight: 400; font-size: 8.5pt; opacity: .9; margin-top: .6mm; }
+.ban .r { font-size: 7.4pt; opacity: .9; width: 78mm; text-align: right; }
+.body { position: relative; margin-top: 4mm; }
+.mapbox { margin: 0 auto; border: 1.2px solid #6D4BD8; border-radius: 3mm; padding: 2.5mm; background: #fff; }
+.mapbox svg { display: block; margin: 0 auto; height: auto; }
+.nt { position: absolute; width: 71mm; background: #F4F5F8; border: 1px solid #DCDFE6; border-radius: 2.4mm; padding: 1.8mm 2.2mm; }
+.cbox { position: absolute; column-count: 2; column-gap: 3mm; } .cbox .nt { position: static; width: auto; break-inside: avoid; margin-bottom: 3mm; border-top: 3px solid #3B5BB5; }
+.cbox .nt.xw { column-span: all; background: #FFFBEA; border-color: #EBD9A0; border-top-color: #C98A00; }
+.nt.L { left: 0; border-right: 3px solid #6D4BD8; } .nt.R { right: 0; border-left: 3px solid #6D4BD8; }
+.hd { font-weight: 700; color: #4A2A9E; font-size: 8.8pt; margin-bottom: 1mm; display: flex; align-items: center; gap: 1.4mm; }
+.nb { display: inline-flex; width: 5mm; height: 5mm; border-radius: 50%; align-items: center; justify-content: center; font-size: 7.6pt; border: 1.3px solid #6D4BD8; color: #6D4BD8; flex: none; position: relative; }
+.nb.bk { background: #2E9B57; border-color: #2E9B57; color: #fff; }
+.nb.sm { background: #2F6FC0; border-color: #2F6FC0; color: #fff; }
+.q.sm { background: #E4EEFB; border-left: 2.6px solid #2F6FC0; } .q.sm b { color: #1F4E8C; } .sx { display: block; color: #3B4A63; font-size: 6.9pt; margin-top: 0.4mm; }
+.nb.nw { background: #FFF3D4; }
+.q { border-radius: 1.4mm; padding: .9mm 1.6mm; margin: .7mm 0; line-height: 1.32; }
+.q.bk { background: #E3F2E6; border-left: 2.6px solid #2E9B57; } .q.nw { background: #FFF2CC; border-left: 2.6px solid #E3B12A; }
+.q b { color: #5B3CC4; } .cnt { display: none !important; } .cnt { display: inline-block; margin-left: 1mm; background: #2E9B57; color: #fff; font-size: 6.4pt; font-weight: 700; border-radius: 1.2mm; padding: 0 1mm; }
+.why { color: #374151; margin: .9mm 0; line-height: 1.34; }
+table.it { width: 100%; border-collapse: collapse; margin-top: .6mm; } table.it td { padding: .55mm .9mm; vertical-align: top; border-top: 1px solid #E2E4EA; line-height: 1.3; }
+table.it td:first-child { font-weight: 700; width: 25mm; color: #2A2A2A; } table.it tr.bk td { background: #E6F5EB; } table.it tr.bk td:first-child { box-shadow: inset 2.6px 0 0 #2E9B57; }
+.mem { margin-top: 1mm; background: #E9F7EE; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .mem b { color: #1F7A44; font-size: 6.8pt; letter-spacing: .4px; }
+.cf { margin-top: 1mm; background: #FDECEC; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .cf b { color: #B23B3B; font-size: 6.8pt; letter-spacing: .4px; }
+.terms { position: absolute; background: #FFF9EC; border: 1px dashed #E2C27A; border-radius: 2.4mm; padding: 2mm 2.6mm; columns: 2; column-gap: 4mm; font-size: 7.4pt; line-height: 1.32; }
+.terms .th { column-span: all; font-weight: 700; color: #9A6A00; font-size: 7pt; letter-spacing: .5px; margin-bottom: 1mm; } .terms b { color: #7A4F00; } .terms div { break-inside: avoid; }
+mark.hy { -webkit-box-decoration-break: clone; background: #FFE874; padding: 0 .4mm; border-radius: .6mm; color: inherit; } mark.hr { background: #E5484D; color: #fff; padding: 0 .5mm; border-radius: .6mm; }
+.chip { background: #2E9B57; color: #fff; font-weight: 700; padding: 0 1mm; border-radius: 1mm; white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.45; }
+.foot { margin-top: 3mm; font-size: 7pt; color: #4F4870; display: flex; flex-wrap: wrap; gap: 3.5mm; align-items: center; border-top: 1px solid #E3E7F0; padding-top: 1.8mm; }
+.foot .k { display: inline-flex; align-items: center; gap: 1mm; }
+@font-face{font-family:Inter;font-weight:400;font-display:block;src:url(../lib/inter-400.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:block;src:url(../lib/inter-600.woff2)}@font-face{font-family:Inter;font-weight:700;font-display:block;src:url(../lib/inter-700.woff2)}
+html,body{margin:0;background:#E9E6EF}body{width:auto;overflow-x:auto}
+#sizer{position:relative;margin:4px auto}#root{position:absolute;left:0;top:0;width:297mm;transform-origin:0 0}
+.wrap{background:#fff;margin-bottom:6mm}
+.ixh{display:none!important}g.node.ixh,g.edge.ixh{display:inline!important;visibility:hidden}
+g.ixn{cursor:pointer}g.ixc>path,g.ixc>polygon,g.ixc>ellipse{stroke:#D9B84A!important;stroke-width:1.6px!important;filter:drop-shadow(0 0 1.2px rgba(245,197,66,.55))}
+.nt .hd{cursor:pointer}.nt .hd::after{content:"▸";margin-left:auto;color:#8b7fa3;transition:transform .2s}.nt.ixo .hd::after{transform:rotate(90deg)}
+.nt:not(.ixo)>*:not(.hd){display:none}.nt:not(.ixo) .hd{margin-bottom:0}
+.terms .th{cursor:pointer}.terms:not(.ixo)>div:not(.th){display:none}.terms:not(.ixo){columns:1}
+.ixbar{display:flex;gap:3mm;align-items:center;flex-wrap:wrap;margin-top:3mm;font-size:8pt;color:#5b4a7a}
+.ixbar span{flex:1}.ixbar button{font:600 8pt Inter,sans-serif;border:1px solid #b9a8dc;background:#f4effc;color:#3d2466;border-radius:3mm;padding:1.6mm 3mm;cursor:pointer}
+body.ixdrag{cursor:grabbing;user-select:none}
+.ban,.mapbox,.cbox .nt{position:relative}.hd{position:relative}.nt .hd::after{position:absolute;right:-1mm;top:0}
+svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
+svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:none}
+body.ixpen .ban,body.ixpen .mapbox,body.ixpen .terms,body.ixpen .nt{cursor:crosshair}
+</style></head><body><div id="sizer"><div id="root"><div class="wrap"><div class="ban"><span class="lo">LO 3.1a</span><div class="t">How children develop + the first 6 months (Harriet Lane)<small>Place every skill in its row: the answer is the row of the MOST advanced skill</small></div><div class="r">Ch. 3 · Development, Behavior &amp; Disability · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:57.7mm"><svg width="52.2mm"
+ viewBox="0.00 0.00 185.00 420.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 416)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M6.67,-392C6.67,-392 170.33,-392 170.33,-392 173.67,-392 177,-395.33 177,-398.67 177,-398.67 177,-405.33 177,-405.33 177,-408.67 173.67,-412 170.33,-412 170.33,-412 6.67,-412 6.67,-412 3.33,-412 0,-408.67 0,-405.33 0,-405.33 0,-398.67 0,-398.67 0,-395.33 3.33,-392 6.67,-392"/>
+<text text-anchor="start" x="4.5" y="-400.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">What is his developmental age?</text>
+<path fill="none" stroke="#1e2a44" d="M6.67,-392C6.67,-392 170.33,-392 170.33,-392 173.67,-392 177,-395.33 177,-398.67 177,-398.67 177,-405.33 177,-405.33 177,-408.67 173.67,-412 170.33,-412 170.33,-412 6.67,-412 6.67,-412 3.33,-412 0,-408.67 0,-405.33 0,-405.33 0,-398.67 0,-398.67 0,-395.33 3.33,-392 6.67,-392"/>
+</g>
+<!-- pr -->
+<g id="node2" class="node">
+<title>pr</title>
+<path fill="#ece7fb" stroke="transparent" d="M23.5,-316C23.5,-316 153.5,-316 153.5,-316 159.5,-316 165.5,-322 165.5,-328 165.5,-328 165.5,-357 165.5,-357 165.5,-363 159.5,-369 153.5,-369 153.5,-369 23.5,-369 23.5,-369 17.5,-369 11.5,-363 11.5,-357 11.5,-357 11.5,-328 11.5,-328 11.5,-322 17.5,-316 23.5,-316"/>
+<text text-anchor="start" x="15.5" y="-355.7" font-family="Inter" font-size="11.00" fill="#221a44">Principles: 4 domains, fixed</text>
+<text text-anchor="start" x="74" y="-343.7" font-family="Inter" font-size="11.00" fill="#221a44">order</text>
+<text text-anchor="start" x="50.5" y="-324.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="63.5" y="-324.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="67.5" y="-324.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Principles</text>
+<path fill="none" stroke="#c9bcf3" d="M23.5,-316C23.5,-316 153.5,-316 153.5,-316 159.5,-316 165.5,-322 165.5,-328 165.5,-328 165.5,-357 165.5,-357 165.5,-363 159.5,-369 153.5,-369 153.5,-369 23.5,-369 23.5,-369 17.5,-369 11.5,-363 11.5,-357 11.5,-357 11.5,-328 11.5,-328 11.5,-322 17.5,-316 23.5,-316"/>
+</g>
+<!-- s&#45;&gt;pr -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;pr</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M88.5,-391.76C88.5,-387.19 88.5,-381.37 88.5,-375.37"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="90.6,-375.35 88.5,-369.35 86.4,-375.35 90.6,-375.35"/>
+</g>
+<!-- ca -->
+<g id="node3" class="node">
+<title>ca</title>
+<path fill="#ffffff" stroke="transparent" d="M40.5,-228C40.5,-228 136.5,-228 136.5,-228 142.5,-228 148.5,-234 148.5,-240 148.5,-240 148.5,-281 148.5,-281 148.5,-287 142.5,-293 136.5,-293 136.5,-293 40.5,-293 40.5,-293 34.5,-293 28.5,-287 28.5,-281 28.5,-281 28.5,-240 28.5,-240 28.5,-234 34.5,-228 40.5,-228"/>
+<text text-anchor="start" x="57.5" y="-280.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Born early?</text>
+<text text-anchor="start" x="32.5" y="-264.1" font-family="Inter" font-size="8.00" fill="#5a527a">Correct for prematurity until 2</text>
+<text text-anchor="start" x="77.5" y="-255.1" font-family="Inter" font-size="8.00" fill="#5a527a">years</text>
+<text text-anchor="start" x="40.5" y="-236.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Corrected age</text>
+<text text-anchor="start" x="119.5" y="-236.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="123.5" y="-236.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M40.5,-228C40.5,-228 136.5,-228 136.5,-228 142.5,-228 148.5,-234 148.5,-240 148.5,-240 148.5,-281 148.5,-281 148.5,-287 142.5,-293 136.5,-293 136.5,-293 40.5,-293 40.5,-293 34.5,-293 28.5,-287 28.5,-281 28.5,-281 28.5,-240 28.5,-240 28.5,-234 34.5,-228 40.5,-228"/>
+</g>
+<!-- pr&#45;&gt;ca -->
+<g id="edge2" class="edge">
+<title>pr&#45;&gt;ca</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M88.5,-315.75C88.5,-310.45 88.5,-304.76 88.5,-299.14"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="90.6,-299.09 88.5,-293.09 86.4,-299.09 90.6,-299.09"/>
+</g>
+<!-- m2 -->
+<g id="node4" class="node">
+<title>m2</title>
+<path fill="#e4f3e7" stroke="transparent" d="M26,-152C26,-152 151,-152 151,-152 157,-152 163,-158 163,-164 163,-164 163,-193 163,-193 163,-199 157,-205 151,-205 151,-205 26,-205 26,-205 20,-205 14,-199 14,-193 14,-193 14,-164 14,-164 14,-158 20,-152 26,-152"/>
+<text text-anchor="start" x="23.5" y="-191.7" font-family="Inter" font-size="11.00" fill="#16351f">2 m: head midline, social</text>
+<text text-anchor="start" x="18.5" y="-179.7" font-family="Inter" font-size="11.00" fill="#16351f">smile, follows past midline</text>
+<text text-anchor="start" x="39.5" y="-160.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="52.5" y="-160.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="56.5" y="-160.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="65.5" y="-160.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="74.5" y="-160.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② 1–3 months</text>
+<path fill="none" stroke="#9ccfa9" d="M26,-152C26,-152 151,-152 151,-152 157,-152 163,-158 163,-164 163,-164 163,-193 163,-193 163,-199 157,-205 151,-205 151,-205 26,-205 26,-205 20,-205 14,-199 14,-193 14,-193 14,-164 14,-164 14,-158 20,-152 26,-152"/>
+</g>
+<!-- ca&#45;&gt;m2 -->
+<g id="edge3" class="edge">
+<title>ca&#45;&gt;m2</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M88.5,-227.88C88.5,-222.48 88.5,-216.87 88.5,-211.46"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="90.6,-211.23 88.5,-205.23 86.4,-211.23 90.6,-211.23"/>
+</g>
+<!-- m4 -->
+<g id="node5" class="node">
+<title>m4</title>
+<path fill="#e4f3e7" stroke="transparent" d="M24,-76C24,-76 153,-76 153,-76 159,-76 165,-82 165,-88 165,-88 165,-117 165,-117 165,-123 159,-129 153,-129 153,-129 24,-129 24,-129 18,-129 12,-123 12,-117 12,-117 12,-88 12,-88 12,-82 18,-76 24,-76"/>
+<text text-anchor="start" x="16.5" y="-115.7" font-family="Inter" font-size="11.00" fill="#16351f">4 m: rolls, hands to midline,</text>
+<text text-anchor="start" x="37.5" y="-103.7" font-family="Inter" font-size="11.00" fill="#16351f">laughs, no head lag</text>
+<text text-anchor="start" x="43.5" y="-84.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="52.5" y="-84.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="61.5" y="-84.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ 4 months</text>
+<text text-anchor="start" x="117.5" y="-84.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="121.5" y="-84.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M24,-76C24,-76 153,-76 153,-76 159,-76 165,-82 165,-88 165,-88 165,-117 165,-117 165,-123 159,-129 153,-129 153,-129 24,-129 24,-129 18,-129 12,-123 12,-117 12,-117 12,-88 12,-88 12,-82 18,-76 24,-76"/>
+</g>
+<!-- m2&#45;&gt;m4 -->
+<g id="edge4" class="edge">
+<title>m2&#45;&gt;m4</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M88.5,-151.62C88.5,-146.41 88.5,-140.87 88.5,-135.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="90.6,-135.24 88.5,-129.24 86.4,-135.24 90.6,-135.24"/>
+</g>
+<!-- m6 -->
+<g id="node6" class="node">
+<title>m6</title>
+<path fill="#e4f3e7" stroke="transparent" d="M28,0C28,0 149,0 149,0 155,0 161,-6 161,-12 161,-12 161,-41 161,-41 161,-47 155,-53 149,-53 149,-53 28,-53 28,-53 22,-53 16,-47 16,-41 16,-41 16,-12 16,-12 16,-6 22,0 28,0"/>
+<text text-anchor="start" x="22" y="-39.7" font-family="Inter" font-size="11.00" fill="#16351f">6 m: sits alone, transfers,</text>
+<text text-anchor="start" x="20.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#16351f">babbles, knows strangers</text>
+<text text-anchor="start" x="43.5" y="-8.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="52.5" y="-8.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="61.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ 6 months</text>
+<text text-anchor="start" x="117.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="121.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M28,0C28,0 149,0 149,0 155,0 161,-6 161,-12 161,-12 161,-41 161,-41 161,-47 155,-53 149,-53 149,-53 28,-53 28,-53 22,-53 16,-47 16,-41 16,-41 16,-12 16,-12 16,-6 22,0 28,0"/>
+</g>
+<!-- m4&#45;&gt;m6 -->
+<g id="edge5" class="edge">
+<title>m4&#45;&gt;m6</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M88.5,-75.62C88.5,-70.41 88.5,-64.87 88.5,-59.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="90.6,-59.24 88.5,-53.24 86.4,-59.24 90.6,-59.24"/>
+</g>
+</g>
+</svg>
+</div><div data-node="pr" class="nt L" data-n="1"><div class="hd"><span class="nb">1</span>Principles</div><div class="why">Why: development follows the maturing nervous system, so the order is fixed even though the speed varies, and primitive reflexes must fade before voluntary skills appear. Which domains are affected points to the cause. If the stem changes: with normal hearing, language is the best single predictor of later intelligence; a child with CP may have normal intelligence.</div><table class="it"><tr class=""><td>4 domains</td><td>gross motor · vision + fine motor · language + hearing · social/adaptive</td></tr><tr class=""><td>Rules</td><td>sequence constant, rate varies; head → feet, shoulder → fingers; reflexes fade before voluntary skills; needs intact senses + stimulation</td></tr><tr class=""><td>Piaget</td><td>sensorimotor 0–2 · preoperational 2–7 (pretend, magical) · concrete 7–11 · formal 12+ (Senses → pretend → real logic → abstract)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Head to toes, shoulder to fingertips</span>: control spreads down and out.</div></div><div data-node="m2" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>1–3 months</div><div class="q bk">Holds the head in the midline (vertical)? <b>→ <mark class="hy">2 months</mark></b><span class="cnt">×3</span></div><div class="q bk">Lifts or supports the chest when prone? <b>→ <mark class="hy">2 months</mark></b><span class="cnt">×3</span></div><div class="q bk">Recognizes the parents? <b>→ <mark class="hy">2 months</mark></b></div><div class="q bk">Best-matching normal milestones? <b>→ <mark class="hy">Social smile at 8 weeks, rolls at 4 months</mark></b></div><div class="q sm">Infant raises head slightly, head lag when pulled, social smile, follows 180°, doesn&#x27;t reach. Age in weeks? <b>→ 8 weeks (2 months)</b></div><div class="why">Why: by 2 months the neck muscles can hold the head up in the midline and vision matures enough to follow past the midline and recognize faces, so the first social smile appears. If the stem changes: still raising the head only slightly and fixing to midline = 1 month; on forearms and cooing = 3 months.</div><table class="it"><tr class=""><td>1 m</td><td>raises head prone; fixes, follows to midline; alerts to sound; regards a face</td></tr><tr class=""><td>2 m</td><td>head midline, lifts chest; no tight fists; follows PAST midline; social smile; recognizes a parent</td></tr><tr class=""><td>3 m</td><td>on forearms, steady head; hands open; follows in a circle; coos</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Two months, two midlines</span>: head in the midline, eyes past the midline, plus the first smile.</div></div><div data-node="ca" class="nt R" data-n="3"><div class="hd"><span class="nb">3</span>Corrected age</div><div class="why">Why: a preterm baby&#x27;s brain matures by time since conception, not since birth, so his skills are judged by the age he would be if born at term; the gap stops mattering by 2 years. If the stem changes: vaccines are the opposite: they go by chronological age (Ch 5).</div><table class="it"><tr class=""><td>Corrected age</td><td>age − weeks born before 40 (born 28 weeks, now 8 m → judge as 5 m)</td></tr><tr class=""><td>Until</td><td>24 months</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Milestones by when he SHOULD have been born; vaccines by when he WAS born</span>.</div><div class="cf"><b>SOURCE CONFLICT</b> Alhowasi halves the correction in year 2; exam: full correction until 24 months.</div></div><div data-node="m4" class="nt R" data-n="4"><div class="hd"><span class="nb bk">4</span>4 months</div><div class="q bk">Rolls over, hands to midline or reaches, laughs, enjoys looking around? <b>→ <mark class="hy">4 months</mark> (transfers is 6 m; 4 is the nearest option)</b><span class="cnt">×4</span></div><div class="q bk">Laughs, orients to voice (smiling started 2 months ago)? <b>→ <mark class="hy">4 months</mark></b><span class="cnt">×2</span></div><div class="q bk">Abnormal at 5 months? <b>→ <mark class="hy">Head lag</mark> (gone by 4–5 months)</b></div><div class="q sm">Follows 180°, NO head lag when pulled to sit, social smile. Age in weeks? <b>→ 16 weeks (4 months: head lag gone)</b><span class="sx">EXAM: head lag disappears by 4 months; 2-month babies still lag.</span></div><div class="q sm">4-month-old: social smile, imitates faces, reaches with one hand, babbles, up on elbows. Also has? <b>→ Steady head control without support</b></div><div class="why">Why: by 4 months the neck and trunk are strong enough to roll and lift on the wrists, and the hands come together at the midline to reach. Head lag on pull-to-sit is normal at 2 months but should be gone by 4–5 months. If the stem changes: head lag in a 5-month-old = hypotonia → red flag.</div><table class="it"><tr class=""><td>4 m</td><td>rolls; supports on wrists; reaches with both arms; hands to midline; laughs; orients to voice; enjoys looking around</td></tr><tr class=""><td>Trap</td><td><mark class="hr">calling head lag at 5 months normal</mark></td></tr></table><div class="mem"><b>REMEMBER</b> At 4 he is <span class="chip">rolling with laughter</span>: rolls and laughs, and the head lag is gone.</div></div><div data-node="m6" class="nt R" data-n="5"><div class="hd"><span class="nb bk">5</span>6 months</div><div class="q bk">Sits unsupported? <b>→ <mark class="hy">6 months</mark></b><span class="cnt">×5</span></div><div class="q bk">Babbles + sits unsupported / transfers, rakes, babbles: also? <b>→ <mark class="hy">6 months</mark> · sits unsupported</b><span class="cnt">×2</span></div><div class="q bk">Transfers hand to hand? <b>→ <mark class="hy">~6 months</mark> (5 m option = nearest)</b></div><div class="q bk">Recognizes strangers? <b>→ <mark class="hy">6 months</mark></b><span class="cnt">×2</span></div><div class="q bk">Normal for a 6-month-old (of the options)? <b>→ <mark class="hy">Sits with support</mark></b><span class="cnt">×2</span></div><div class="q bk">Sits alone (298) / with support (302) + transfers (options 3/5/7/10 or 4/7/9/12)? <b>→ <mark class="hy">7 months</mark> (5 and 7 are equally near, but sitting alone never comes at 5 m)</b><span class="cnt">×2</span></div><div class="q sm">6-month-old, normal development: gross motor skill present? <b>→ Sits without support</b></div><div class="q sm">Sits unsupported on mother&#x27;s lap, turns to voice, laughs, babbles? <b>→ 6 months</b></div><div class="q sm">Tripod sitting, rolls both ways, reaches but can&#x27;t pick up cereal between 2 fingers? <b>→ 6 months (raking grasp)</b></div><div class="q sm">Crawls, rolls, sits briefly, transfers, radial-palmar grasp, no pincer (3/5/7/9 m)? <b>→ 7 months</b><span class="sx">EXAM: no pincer → under 9 m; other sources allow crawling at 7–9 m.</span></div><div class="why">Why: trunk control now reaches the hips, so he sits alone; the hand grabs with the whole palm (raking) and passes objects across; babbling begins and he can tell family from strangers. If the stem changes: if &#x27;sits unsupported&#x27; isn&#x27;t offered for a 6-month-old, choose &#x27;sits with support&#x27;.</div><table class="it"><tr class=""><td>6 m</td><td>sits unsupported, feet to mouth; one-hand reach, RAKING grasp, transfers; babbles, turns to a bell; knows a stranger</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Six = S</span>: Sits, Swaps hands, Sounds (babble), Stranger known.</div><div class="cf"><b>MCQ TRAP</b> sitting WITH support ≈ 4–6 m, unsupported 6 m. When the exact age is missing, choose the nearest option.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Milestone</b> skill expected by a certain age</div><div><b>Domain</b> area of development</div><div><b>Corrected age</b> age adjusted for prematurity</div><div><b>Head lag</b> head falls back on pull-to-sit</div><div><b>Social smile</b> smiles back at a face</div><div><b>Raking grasp</b> whole-hand scoop</div><div><b>Transfer</b> passes an object hand to hand</div><div><b>Babble</b> repeated consonant sounds (&#x27;baba&#x27;)</div><div><b>gross motor</b> whole-body movement</div><div><b>fine motor</b> hand skills</div><div><b>preterm</b> born early</div><div><b>Piaget</b> stages of thinking</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 3.1a</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 3.1b</span><div class="t">9 to 12 months, stranger anxiety, and the reflexes that come and go<small>Primitive reflexes must FADE for skills to come; protective reactions must APPEAR and stay</small></div><div class="r">Ch. 3 · Development, Behavior &amp; Disability · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:119.8mm"><svg width="114.3mm"
+ viewBox="0.00 0.00 405.00 351.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 347)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M19.67,-323C19.67,-323 149.33,-323 149.33,-323 152.67,-323 156,-326.33 156,-329.67 156,-329.67 156,-336.33 156,-336.33 156,-339.67 152.67,-343 149.33,-343 149.33,-343 19.67,-343 19.67,-343 16.33,-343 13,-339.67 13,-336.33 13,-336.33 13,-329.67 13,-329.67 13,-326.33 16.33,-323 19.67,-323"/>
+<text text-anchor="start" x="17.5" y="-331.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">9–12 months and reflexes</text>
+<path fill="none" stroke="#1e2a44" d="M19.67,-323C19.67,-323 149.33,-323 149.33,-323 152.67,-323 156,-326.33 156,-329.67 156,-329.67 156,-336.33 156,-336.33 156,-339.67 152.67,-343 149.33,-343 149.33,-343 19.67,-343 19.67,-343 16.33,-343 13,-339.67 13,-336.33 13,-336.33 13,-329.67 13,-329.67 13,-326.33 16.33,-323 19.67,-323"/>
+</g>
+<!-- m9 -->
+<g id="node2" class="node">
+<title>m9</title>
+<path fill="#e4f3e7" stroke="transparent" d="M12,-245C12,-245 157,-245 157,-245 163,-245 169,-251 169,-257 169,-257 169,-286 169,-286 169,-292 163,-298 157,-298 157,-298 12,-298 12,-298 6,-298 0,-292 0,-286 0,-286 0,-257 0,-257 0,-251 6,-245 12,-245"/>
+<text text-anchor="start" x="4.5" y="-284.7" font-family="Inter" font-size="11.00" fill="#16351f">9 m: crawls, cruises, immature</text>
+<text text-anchor="start" x="24.5" y="-272.7" font-family="Inter" font-size="11.00" fill="#16351f">pincer, &#39;dada&#39;, bye&#45;bye</text>
+<text text-anchor="start" x="39.5" y="-253.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="52.5" y="-253.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="56.5" y="-253.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="65.5" y="-253.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="74.5" y="-253.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① 9 months</text>
+<path fill="none" stroke="#9ccfa9" d="M12,-245C12,-245 157,-245 157,-245 163,-245 169,-251 169,-257 169,-257 169,-286 169,-286 169,-292 163,-298 157,-298 157,-298 12,-298 12,-298 6,-298 0,-292 0,-286 0,-286 0,-257 0,-257 0,-251 6,-245 12,-245"/>
+</g>
+<!-- s&#45;&gt;m9 -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;m9</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M84.5,-322.96C84.5,-317.89 84.5,-311.21 84.5,-304.38"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="86.6,-304.11 84.5,-298.11 82.4,-304.11 86.6,-304.11"/>
+</g>
+<!-- sa -->
+<g id="node3" class="node">
+<title>sa</title>
+<path fill="#e4f3e7" stroke="transparent" d="M12,-167C12,-167 141,-167 141,-167 147,-167 153,-173 153,-179 153,-179 153,-208 153,-208 153,-214 147,-220 141,-220 141,-220 12,-220 12,-220 6,-220 0,-214 0,-208 0,-208 0,-179 0,-179 0,-173 6,-167 12,-167"/>
+<text text-anchor="start" x="4.5" y="-206.7" font-family="Inter" font-size="11.00" fill="#16351f">Cries at strangers at 9 m →</text>
+<text text-anchor="start" x="58.5" y="-194.7" font-family="Inter" font-size="11.00" fill="#16351f">normal</text>
+<text text-anchor="start" x="15.5" y="-175.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="24.5" y="-175.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="33.5" y="-175.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Stranger anxiety</text>
+<text text-anchor="start" x="121.5" y="-175.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="125.5" y="-175.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M12,-167C12,-167 141,-167 141,-167 147,-167 153,-173 153,-179 153,-179 153,-208 153,-208 153,-214 147,-220 141,-220 141,-220 12,-220 12,-220 6,-220 0,-214 0,-208 0,-208 0,-179 0,-179 0,-173 6,-167 12,-167"/>
+</g>
+<!-- m9&#45;&gt;sa -->
+<g id="edge2" class="edge">
+<title>m9&#45;&gt;sa</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M81.79,-244.77C81.17,-238.83 80.49,-232.44 79.84,-226.27"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="81.92,-225.95 79.21,-220.2 77.75,-226.39 81.92,-225.95"/>
+</g>
+<!-- m12 -->
+<g id="node4" class="node">
+<title>m12</title>
+<path fill="#e4f3e7" stroke="transparent" d="M176.5,-167C176.5,-167 312.5,-167 312.5,-167 318.5,-167 324.5,-173 324.5,-179 324.5,-179 324.5,-208 324.5,-208 324.5,-214 318.5,-220 312.5,-220 312.5,-220 176.5,-220 176.5,-220 170.5,-220 164.5,-214 164.5,-208 164.5,-208 164.5,-179 164.5,-179 164.5,-173 170.5,-167 176.5,-167"/>
+<text text-anchor="start" x="168.5" y="-206.7" font-family="Inter" font-size="11.00" fill="#16351f">12 m: walks, mature pincer, 2</text>
+<text text-anchor="start" x="173.5" y="-194.7" font-family="Inter" font-size="11.00" fill="#16351f">words, comes when called</text>
+<text text-anchor="start" x="197" y="-175.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="210" y="-175.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="214" y="-175.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="223" y="-175.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="232" y="-175.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② 12 months</text>
+<path fill="none" stroke="#9ccfa9" d="M176.5,-167C176.5,-167 312.5,-167 312.5,-167 318.5,-167 324.5,-173 324.5,-179 324.5,-179 324.5,-208 324.5,-208 324.5,-214 318.5,-220 312.5,-220 312.5,-220 176.5,-220 176.5,-220 170.5,-220 164.5,-214 164.5,-208 164.5,-208 164.5,-179 164.5,-179 164.5,-173 170.5,-167 176.5,-167"/>
+</g>
+<!-- m9&#45;&gt;m12 -->
+<g id="edge3" class="edge">
+<title>m9&#45;&gt;m12</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M138.22,-244.98C153.26,-237.84 169.69,-230.03 185.04,-222.74"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="186.13,-224.55 190.65,-220.08 184.33,-220.76 186.13,-224.55"/>
+</g>
+<!-- rf -->
+<g id="node5" class="node">
+<title>rf</title>
+<path fill="#ffffff" stroke="transparent" d="M186.5,-86C186.5,-86 302.5,-86 302.5,-86 308.5,-86 314.5,-92 314.5,-98 314.5,-98 314.5,-130 314.5,-130 314.5,-136 308.5,-142 302.5,-142 302.5,-142 186.5,-142 186.5,-142 180.5,-142 174.5,-136 174.5,-130 174.5,-130 174.5,-98 174.5,-98 174.5,-92 180.5,-86 186.5,-86"/>
+<text text-anchor="start" x="178.5" y="-130.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Primitive reflex present?</text>
+<text text-anchor="start" x="200.5" y="-113.6" font-family="Inter" font-size="8.00" fill="#5a527a">They must fade on time</text>
+<text text-anchor="start" x="190" y="-94.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Primitive reflexes</text>
+<text text-anchor="start" x="282" y="-94.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="286" y="-94.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M186.5,-86C186.5,-86 302.5,-86 302.5,-86 308.5,-86 314.5,-92 314.5,-98 314.5,-98 314.5,-130 314.5,-130 314.5,-136 308.5,-142 302.5,-142 302.5,-142 186.5,-142 186.5,-142 180.5,-142 174.5,-136 174.5,-130 174.5,-130 174.5,-98 174.5,-98 174.5,-92 180.5,-86 186.5,-86"/>
+</g>
+<!-- m12&#45;&gt;rf -->
+<g id="edge4" class="edge">
+<title>m12&#45;&gt;rf</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M244.5,-166.69C244.5,-160.75 244.5,-154.35 244.5,-148.14"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="246.6,-148.02 244.5,-142.02 242.4,-148.02 246.6,-148.02"/>
+</g>
+<!-- ab -->
+<g id="node6" class="node">
+<title>ab</title>
+<path fill="#fbe3e1" stroke="transparent" d="M116.5,0C116.5,0 220.5,0 220.5,0 226.5,0 232.5,-6 232.5,-12 232.5,-12 232.5,-41 232.5,-41 232.5,-47 226.5,-53 220.5,-53 220.5,-53 116.5,-53 116.5,-53 110.5,-53 104.5,-47 104.5,-41 104.5,-41 104.5,-12 104.5,-12 104.5,-6 110.5,0 116.5,0"/>
+<text text-anchor="start" x="108.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Absent, asymmetric or</text>
+<text text-anchor="start" x="108.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">persisting → abnormal</text>
+<text text-anchor="start" x="111.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="124.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="128.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Abnormal reflexes</text>
+<path fill="none" stroke="#e3a29b" d="M116.5,0C116.5,0 220.5,0 220.5,0 226.5,0 232.5,-6 232.5,-12 232.5,-12 232.5,-41 232.5,-41 232.5,-47 226.5,-53 220.5,-53 220.5,-53 116.5,-53 116.5,-53 110.5,-53 104.5,-47 104.5,-41 104.5,-41 104.5,-12 104.5,-12 104.5,-6 110.5,0 116.5,0"/>
+</g>
+<!-- rf&#45;&gt;ab -->
+<g id="edge5" class="edge">
+<title>rf&#45;&gt;ab</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M220.45,-85.95C212.53,-77.03 203.66,-67.06 195.53,-57.91"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="196.91,-56.3 191.35,-53.21 193.77,-59.09 196.91,-56.3"/>
+<text text-anchor="middle" x="228.5" y="-67.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">abnormal</text>
+</g>
+<!-- po -->
+<g id="node7" class="node">
+<title>po</title>
+<path fill="#e4f3e7" stroke="transparent" d="M256,0C256,0 385,0 385,0 391,0 397,-6 397,-12 397,-12 397,-41 397,-41 397,-47 391,-53 385,-53 385,-53 256,-53 256,-53 250,-53 244,-47 244,-41 244,-41 244,-12 244,-12 244,-6 250,0 256,0"/>
+<text text-anchor="start" x="248.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#16351f">Protective reactions appear</text>
+<text text-anchor="start" x="298.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#16351f">and stay</text>
+<text text-anchor="start" x="256.5" y="-8.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="265.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑥ Protective reactions</text>
+<text text-anchor="start" x="368.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="372.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M256,0C256,0 385,0 385,0 391,0 397,-6 397,-12 397,-12 397,-41 397,-41 397,-47 391,-53 385,-53 385,-53 256,-53 256,-53 250,-53 244,-47 244,-41 244,-41 244,-12 244,-12 244,-6 250,0 256,0"/>
+</g>
+<!-- rf&#45;&gt;po -->
+<g id="edge6" class="edge">
+<title>rf&#45;&gt;po</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M268.55,-85.95C276.47,-77.03 285.34,-67.06 293.47,-57.91"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="295.23,-59.09 297.65,-53.21 292.09,-56.3 295.23,-59.09"/>
+<text text-anchor="middle" x="302" y="-67.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">on time</text>
+</g>
+</g>
+</svg>
+</div><div data-node="m9" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>9 months</div><div class="q bk">Turns to name, babbles, imitates &#x27;dada&#x27; when prompted? <b>→ <mark class="hy">9 months</mark></b><span class="cnt">×4</span></div><div class="q bk">Cruises, pincer, says &#x27;mama&#x27;, waves bye-bye (8/10/18/20 m)? <b>→ <mark class="hy">10 months</mark> (nearest)</b></div><div class="q bk">Holds an object with two fingers? <b>→ <mark class="hy">9 months</mark> (immature pincer)</b><span class="cnt">×2</span></div><div class="q bk">Pincer grasp is usually achieved at (4/6/8/12 m)? <b>→ <mark class="hy">12 months</mark> (mature pincer)</b></div><div class="q sm">Tripod sitting, rolls both ways, IMMATURE pincer grasp? <b>→ 9 months</b></div><div class="q sm">Crawls toward the doctor, weak pincer / sits, crawls, pincer, cruises, pulls to stand, &#x27;dada&#x27;? <b>→ 9 months / 10 months (nearest offered)</b></div><div class="q sm">Pulls to stand, holds a crayon with fingers, explores furniture (cruising)? <b>→ 10 months</b></div><div class="why">Why: now mobile (crawling, cruising) and the thumb and finger start to oppose, so he picks things up between two fingers (immature pincer). He copies sounds like &#x27;dada&#x27; but without meaning yet. If the stem changes: mama/dada used with MEANING plus another word = 12 months.</div><table class="it"><tr class=""><td>9 m</td><td>pivots, crawls well, pulls to stand, cruises; immature pincer, pokes with a finger, holds bottle, throws; &#x27;mama/dada&#x27; NON-specific, gestures, waves bye-bye, understands &#x27;no&#x27;; pat-a-cake</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Sound first, meaning later</span>: mama-dada to anyone at 9, with meaning at 12.</div><div class="cf"><b>SOURCE CONFLICT</b> imitates mama/dada non-specifically = 9 m (a J-13A key said 12 m): choose 9 unless the words have meaning. Harriet Lane: crawls 9 m, immature pincer 9, mature 12, walks 12; AMBOSS/Lissauer are later. Exam: Harriet Lane, else the nearest option.</div></div><div data-node="m12" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>12 months</div><div class="q bk">Expected at 1 year? <b>→ <mark class="hy">Stands alone and bangs 2 objects together</mark></b><span class="cnt">×2</span></div><div class="q bk">Walks alone? <b>→ <mark class="hy">12 months</mark></b></div><div class="q bk">2 words other than mama/dada (&#x27;papa, mama&#x27; + &#x27;nana&#x27;)? <b>→ <mark class="hy">12 months</mark></b><span class="cnt">×2</span></div><div class="q bk">Comes when called, cooperates with dressing? <b>→ <mark class="hy">12 months</mark></b></div><div class="q bk">Pincer grasp, says mama + dada, walks alone? <b>→ <mark class="hy">12 months</mark></b></div><div class="q sm">Walks independently, wide-based, arms up for balance? <b>→ 12 months</b></div><div class="q sm">Transfers hand to hand but no pincer yet (24/18/15/12 m options)? <b>→ 12 months is the nearest (true age ~6–8 m)</b><span class="sx">EXAM: doubtful recall: transfers without pincer = 6–8 months; none offered, pick the youngest.</span></div><div class="why">Why: balance and leg strength now allow a first independent step, the pincer becomes precise (tip to tip), and words carry meaning. If the stem changes: not walking at 12 months is still normal: the red flag is 18 months (boys) or 2 years.</div><table class="it"><tr class=""><td>12 m</td><td>walks alone; MATURE pincer, crayon mark, lets go on purpose; 2 words besides mama/dada, jargoning, 1-step command with a gesture; imitates, comes when called, helps dressing</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">One year = one of each</span>: one step alone, one or two real words, a one-step command.</div></div><div data-node="ab" class="nt L" data-n="3"><div class="hd"><span class="nb">3</span>Abnormal reflexes</div><div class="why">Why: an absent reflex means the brain or muscle cannot produce it; a one-sided one means a local problem on that side; one that persists means the cortex is not switching it off (an upper motor neuron lesion). If the stem changes: big baby, shoulder dystocia, no Moro on one arm → Erb palsy or fractured clavicle.</div><table class="it"><tr class=""><td>Absent both sides</td><td>brain dysfunction or hypotonia</td></tr><tr class=""><td>ASYMMETRIC</td><td>Erb palsy, fractured clavicle or humerus, hemiplegia</td></tr><tr class=""><td>Persisting &gt; 6 m</td><td>UMN lesion (CP)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Absent, Asymmetric, Abiding</span>: the three ways a reflex is abnormal.</div></div><div data-node="sa" class="nt R" data-n="4"><div class="hd"><span class="nb bk">4</span>Stranger anxiety</div><div class="q bk">9-month-old cries whenever he sees a stranger; normal otherwise? <b>→ <mark class="hy">Reassure: normal stranger anxiety</mark></b><span class="cnt">×2</span></div><div class="q sm">Developing individuality, recognizes strangers, frightened when separated from parents (in months)? <b>→ 10 months (stranger/separation anxiety ~9–10 m)</b></div><div class="why">Why: once a baby knows his own people (about 6 months), strangers become frightening, from about 6–9 months to 2–3 years; it shows healthy attachment. If the stem changes: a toddler with NO wariness and no shared attention → think of autism, not good adjustment.</div><table class="it"><tr class=""><td>Timeline</td><td>recognizes strangers 6 m · stranger and separation anxiety ~9 m → 2–3 y (Healthy attachment)</td></tr></table><div class="mem"><b>REMEMBER</b> He <span class="chip">knows a stranger at 6, fears one at 9</span>.</div></div><div data-node="rf" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>Primitive reflexes</div><div class="why">Why: primitive reflexes are brainstem patterns that the maturing cortex switches off, so they must fade before the matching voluntary skill appears (the Moro goes before sitting, the grasp before the pincer). If the stem changes: a Moro reflex at 4 months is still normal.</div><table class="it"><tr class=""><td>Moro</td><td>head drop → arms out, then &#x27;embrace&#x27;: gone 3–6 m</td></tr><tr class=""><td>ATNR &#x27;fencer&#x27;</td><td>4–9 m</td></tr><tr class=""><td>Palmar · plantar grasp</td><td>9 m (Harriet Lane)</td></tr><tr class=""><td>Rooting, sucking</td><td>3–4 m</td></tr><tr class=""><td>Stepping · Galant</td><td>2–3 m · 2–6 m</td></tr><tr class=""><td>Others</td><td>symmetric tonic neck 8–9 m; tonic labyrinthine 6–9 m; positive support 2–4 m</td></tr><tr class=""><td>Trap</td><td><mark class="hr">calling a Moro at 4 months abnormal</mark></td></tr></table><div class="mem"><b>REMEMBER</b> Fade times: <span class="chip">Step and Root go first (2–4 m), Moro by 6, Fencer and Grasp by 9</span>.</div><div class="cf"><b>SOURCE CONFLICT</b> palmar grasp: Harriet Lane 9 m, lecture 18 2 m, AMBOSS ~4, Alhowasi ~6 (one key 5–6 m). Choose 9 m if offered, else the 4–6 m option.</div></div><div data-node="po" class="nt R" data-n="6"><div class="hd"><span class="nb bk">6</span>Protective reactions</div><div class="q bk">Protective reaction appearing before walking, lifelong? <b>→ <mark class="hy">Parachute reaction</mark></b><span class="cnt">×2</span></div><div class="why">Why: these reactions protect him from falls in the order he needs them, so they appear and stay for life: forward when learning to sit, then sideways, then backward, then the parachute before walking. If the stem changes: an absent parachute on one side → hemiplegia.</div><table class="it"><tr class=""><td>Head righting · Landau</td><td>6 weeks–3 m · 2–3 m</td></tr><tr class=""><td>Propping</td><td>forward 4–5 m, sideways 6–7, back 8–10</td></tr><tr class=""><td>Parachute</td><td>5–6 m (others 7–9 m) (Stays for life)</td></tr></table><div class="mem"><b>REMEMBER</b> They arrive <span class="chip">in the order he falls</span>: forward, sideways, backward, then the parachute.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Fencer reflex</b> ATNR: arm extends toward the turned face</div><div><b>Cruising</b> walking while holding furniture</div><div><b>Jargoning</b> babble with speech melody</div><div><b>Moro reflex</b> startle: arms out then in</div><div><b>ATNR</b> &#x27;fencer&#x27; reflex when the head turns</div><div><b>Parachute reaction</b> arms out to break a fall</div><div><b>UMN</b> upper motor neuron (brain, spinal cord)</div><div><b>Erb palsy</b> upper brachial-plexus birth injury</div><div><b>babbles</b> repeats syllables (ba-ba)</div><div><b>transfers</b> passes from one hand to the other</div><div><b>pincer</b> thumb–finger grip</div><div><b>immature pincer</b> thumb + side of finger</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 3.1b</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 3.2</span><div class="t">Milestones from 15 months to 5 years<small>Towers 2-3-7 · stairs: 2 feet → alternate up (3) → alternate down (4) · shapes: circle 3, square 4, triangle 5</small></div><div class="r">Ch. 3 · Development, Behavior &amp; Disability · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:55.2mm"><svg width="49.7mm"
+ viewBox="0.00 0.00 176.00 548.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 544)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M16.67,-520C16.67,-520 151.33,-520 151.33,-520 154.67,-520 158,-523.33 158,-526.67 158,-526.67 158,-533.33 158,-533.33 158,-536.67 154.67,-540 151.33,-540 151.33,-540 16.67,-540 16.67,-540 13.33,-540 10,-536.67 10,-533.33 10,-533.33 10,-526.67 10,-526.67 10,-523.33 13.33,-520 16.67,-520"/>
+<text text-anchor="start" x="14" y="-528.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Toddler or preschool child</text>
+<path fill="none" stroke="#1e2a44" d="M16.67,-520C16.67,-520 151.33,-520 151.33,-520 154.67,-520 158,-523.33 158,-526.67 158,-526.67 158,-533.33 158,-533.33 158,-536.67 154.67,-540 151.33,-540 151.33,-540 16.67,-540 16.67,-540 13.33,-540 10,-536.67 10,-533.33 10,-533.33 10,-526.67 10,-526.67 10,-523.33 13.33,-520 16.67,-520"/>
+</g>
+<!-- m15 -->
+<g id="node2" class="node">
+<title>m15</title>
+<path fill="#e4f3e7" stroke="transparent" d="M17.5,-444C17.5,-444 150.5,-444 150.5,-444 156.5,-444 162.5,-450 162.5,-456 162.5,-456 162.5,-485 162.5,-485 162.5,-491 156.5,-497 150.5,-497 150.5,-497 17.5,-497 17.5,-497 11.5,-497 5.5,-491 5.5,-485 5.5,-485 5.5,-456 5.5,-456 5.5,-450 11.5,-444 17.5,-444"/>
+<text text-anchor="start" x="10" y="-483.7" font-family="Inter" font-size="11.00" fill="#16351f">15 m: creeps upstairs, tower</text>
+<text text-anchor="start" x="51" y="-471.7" font-family="Inter" font-size="11.00" fill="#16351f">2, 4–6 words</text>
+<text text-anchor="start" x="37" y="-452.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="50" y="-452.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="54" y="-452.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="63" y="-452.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="72" y="-452.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① 15 months</text>
+<path fill="none" stroke="#9ccfa9" d="M17.5,-444C17.5,-444 150.5,-444 150.5,-444 156.5,-444 162.5,-450 162.5,-456 162.5,-456 162.5,-485 162.5,-485 162.5,-491 156.5,-497 150.5,-497 150.5,-497 17.5,-497 17.5,-497 11.5,-497 5.5,-491 5.5,-485 5.5,-485 5.5,-456 5.5,-456 5.5,-450 11.5,-444 17.5,-444"/>
+</g>
+<!-- s&#45;&gt;m15 -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;m15</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M84,-519.76C84,-515.19 84,-509.37 84,-503.37"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="86.1,-503.35 84,-497.35 81.9,-503.35 86.1,-503.35"/>
+</g>
+<!-- m18 -->
+<g id="node3" class="node">
+<title>m18</title>
+<path fill="#e4f3e7" stroke="transparent" d="M27,-368C27,-368 141,-368 141,-368 147,-368 153,-374 153,-380 153,-380 153,-409 153,-409 153,-415 147,-421 141,-421 141,-421 27,-421 27,-421 21,-421 15,-415 15,-409 15,-409 15,-380 15,-380 15,-374 21,-368 27,-368"/>
+<text text-anchor="start" x="19" y="-407.7" font-family="Inter" font-size="11.00" fill="#16351f">18 m: runs, tower 3, 7–10</text>
+<text text-anchor="start" x="31.5" y="-395.7" font-family="Inter" font-size="11.00" fill="#16351f">words, 5 body parts</text>
+<text text-anchor="start" x="36.5" y="-376.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="45.5" y="-376.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="54.5" y="-376.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ 18 months</text>
+<text text-anchor="start" x="114.5" y="-376.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="118.5" y="-376.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M27,-368C27,-368 141,-368 141,-368 147,-368 153,-374 153,-380 153,-380 153,-409 153,-409 153,-415 147,-421 141,-421 141,-421 27,-421 27,-421 21,-421 15,-415 15,-409 15,-409 15,-380 15,-380 15,-374 21,-368 27,-368"/>
+</g>
+<!-- m15&#45;&gt;m18 -->
+<g id="edge2" class="edge">
+<title>m15&#45;&gt;m18</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M84,-443.62C84,-438.41 84,-432.87 84,-427.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="86.1,-427.24 84,-421.24 81.9,-427.24 86.1,-427.24"/>
+</g>
+<!-- m24 -->
+<g id="node4" class="node">
+<title>m24</title>
+<path fill="#e4f3e7" stroke="transparent" d="M22,-292C22,-292 146,-292 146,-292 152,-292 158,-298 158,-304 158,-304 158,-333 158,-333 158,-339 152,-345 146,-345 146,-345 22,-345 22,-345 16,-345 10,-339 10,-333 10,-333 10,-304 10,-304 10,-298 16,-292 22,-292"/>
+<text text-anchor="start" x="14" y="-331.7" font-family="Inter" font-size="11.00" fill="#16351f">2 y: stairs (2 feet), tower 7,</text>
+<text text-anchor="start" x="14.5" y="-319.7" font-family="Inter" font-size="11.00" fill="#16351f">50 words, 2&#45;word phrases</text>
+<text text-anchor="start" x="42" y="-300.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="55" y="-300.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="59" y="-300.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="68" y="-300.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="77" y="-300.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② 2 years</text>
+<path fill="none" stroke="#9ccfa9" d="M22,-292C22,-292 146,-292 146,-292 152,-292 158,-298 158,-304 158,-304 158,-333 158,-333 158,-339 152,-345 146,-345 146,-345 22,-345 22,-345 16,-345 10,-339 10,-333 10,-333 10,-304 10,-304 10,-298 16,-292 22,-292"/>
+</g>
+<!-- m18&#45;&gt;m24 -->
+<g id="edge3" class="edge">
+<title>m18&#45;&gt;m24</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M84,-367.62C84,-362.41 84,-356.87 84,-351.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="86.1,-351.24 84,-345.24 81.9,-351.24 86.1,-351.24"/>
+</g>
+<!-- m3 -->
+<g id="node5" class="node">
+<title>m3</title>
+<path fill="#e4f3e7" stroke="transparent" d="M27,-216C27,-216 141,-216 141,-216 147,-216 153,-222 153,-228 153,-228 153,-257 153,-257 153,-263 147,-269 141,-269 141,-269 27,-269 27,-269 21,-269 15,-263 15,-257 15,-257 15,-228 15,-228 15,-222 21,-216 27,-216"/>
+<text text-anchor="start" x="19" y="-255.7" font-family="Inter" font-size="11.00" fill="#16351f">3 y: alternates up, circle,</text>
+<text text-anchor="start" x="56" y="-243.7" font-family="Inter" font-size="11.00" fill="#16351f">250 words</text>
+<text text-anchor="start" x="42" y="-224.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="51" y="-224.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="60" y="-224.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑥ 3 years</text>
+<text text-anchor="start" x="109" y="-224.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="113" y="-224.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M27,-216C27,-216 141,-216 141,-216 147,-216 153,-222 153,-228 153,-228 153,-257 153,-257 153,-263 147,-269 141,-269 141,-269 27,-269 27,-269 21,-269 15,-263 15,-257 15,-257 15,-228 15,-228 15,-222 21,-216 27,-216"/>
+</g>
+<!-- m24&#45;&gt;m3 -->
+<g id="edge4" class="edge">
+<title>m24&#45;&gt;m3</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M84,-291.62C84,-286.41 84,-280.87 84,-275.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="86.1,-275.24 84,-269.24 81.9,-275.24 86.1,-275.24"/>
+</g>
+<!-- m4 -->
+<g id="node6" class="node">
+<title>m4</title>
+<path fill="#e4f3e7" stroke="transparent" d="M20.5,-140C20.5,-140 147.5,-140 147.5,-140 153.5,-140 159.5,-146 159.5,-152 159.5,-152 159.5,-181 159.5,-181 159.5,-187 153.5,-193 147.5,-193 147.5,-193 20.5,-193 20.5,-193 14.5,-193 8.5,-187 8.5,-181 8.5,-181 8.5,-152 8.5,-152 8.5,-146 14.5,-140 20.5,-140"/>
+<text text-anchor="start" x="13" y="-179.7" font-family="Inter" font-size="11.00" fill="#16351f">4 y: hops, alternates down,</text>
+<text text-anchor="start" x="46.5" y="-167.7" font-family="Inter" font-size="11.00" fill="#16351f">square, colors</text>
+<text text-anchor="start" x="42.5" y="-148.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="55.5" y="-148.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="59.5" y="-148.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="68.5" y="-148.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="77.5" y="-148.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ 4 years</text>
+<path fill="none" stroke="#9ccfa9" d="M20.5,-140C20.5,-140 147.5,-140 147.5,-140 153.5,-140 159.5,-146 159.5,-152 159.5,-152 159.5,-181 159.5,-181 159.5,-187 153.5,-193 147.5,-193 147.5,-193 20.5,-193 20.5,-193 14.5,-193 8.5,-187 8.5,-181 8.5,-181 8.5,-152 8.5,-152 8.5,-146 14.5,-140 20.5,-140"/>
+</g>
+<!-- m3&#45;&gt;m4 -->
+<g id="edge5" class="edge">
+<title>m3&#45;&gt;m4</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M84,-215.62C84,-210.41 84,-204.87 84,-199.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="86.1,-199.24 84,-193.24 81.9,-199.24 86.1,-199.24"/>
+</g>
+<!-- m5 -->
+<g id="node7" class="node">
+<title>m5</title>
+<path fill="#e4f3e7" stroke="transparent" d="M25.5,-64C25.5,-64 142.5,-64 142.5,-64 148.5,-64 154.5,-70 154.5,-76 154.5,-76 154.5,-105 154.5,-105 154.5,-111 148.5,-117 142.5,-117 142.5,-117 25.5,-117 25.5,-117 19.5,-117 13.5,-111 13.5,-105 13.5,-105 13.5,-76 13.5,-76 13.5,-70 19.5,-64 25.5,-64"/>
+<text text-anchor="start" x="18" y="-103.7" font-family="Inter" font-size="11.00" fill="#16351f">5 y: skips, triangle, prints</text>
+<text text-anchor="start" x="69.5" y="-91.7" font-family="Inter" font-size="11.00" fill="#16351f">name</text>
+<text text-anchor="start" x="42.5" y="-72.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="51.5" y="-72.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="60.5" y="-72.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑦ 5 years</text>
+<text text-anchor="start" x="109.5" y="-72.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="113.5" y="-72.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M25.5,-64C25.5,-64 142.5,-64 142.5,-64 148.5,-64 154.5,-70 154.5,-76 154.5,-76 154.5,-105 154.5,-105 154.5,-111 148.5,-117 142.5,-117 142.5,-117 25.5,-117 25.5,-117 19.5,-117 13.5,-111 13.5,-105 13.5,-105 13.5,-76 13.5,-76 13.5,-70 19.5,-64 25.5,-64"/>
+</g>
+<!-- m4&#45;&gt;m5 -->
+<g id="edge6" class="edge">
+<title>m4&#45;&gt;m5</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M84,-139.62C84,-134.41 84,-128.87 84,-123.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="86.1,-123.24 84,-117.24 81.9,-123.24 86.1,-123.24"/>
+</g>
+<!-- pl -->
+<g id="node8" class="node">
+<title>pl</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,0C12,0 156,0 156,0 162,0 168,-6 168,-12 168,-12 168,-29 168,-29 168,-35 162,-41 156,-41 156,-41 12,-41 12,-41 6,-41 0,-35 0,-29 0,-29 0,-12 0,-12 0,-6 6,0 12,0"/>
+<text text-anchor="start" x="4" y="-27.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Play and speech clarity by age</text>
+<text text-anchor="start" x="31.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="44.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="48.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Play and speech</text>
+<path fill="none" stroke="#e3b84f" d="M12,0C12,0 156,0 156,0 162,0 168,-6 168,-12 168,-12 168,-29 168,-29 168,-35 162,-41 156,-41 156,-41 12,-41 12,-41 6,-41 0,-35 0,-29 0,-29 0,-12 0,-12 0,-6 6,0 12,0"/>
+</g>
+<!-- m5&#45;&gt;pl -->
+<g id="edge7" class="edge">
+<title>m5&#45;&gt;pl</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M84,-63.79C84,-58.39 84,-52.68 84,-47.27"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="86.1,-47.09 84,-41.09 81.9,-47.09 86.1,-47.09"/>
+</g>
+</g>
+</svg>
+</div><div data-node="m15" class="nt L" data-n="1"><div class="hd"><span class="nb bk">1</span>15 months</div><div class="q bk">Scribbles and stacks a tower when shown how? <b>→ <mark class="hy">15 months</mark></b></div><div class="q sm">Walks steadily alone, immature pincer, 4–10 words, points to 2 body parts (months)? <b>→ 15 months (17 if offered instead)</b><span class="sx">EXAM: some versions offer 12/17/19/24: choose 17 (closest to 15–18).</span></div><div class="q sm">Walks backwards, follows simple commands, uses a spoon, points to interests / 5–6 words? <b>→ 15 months</b></div><div class="why">Why: walking is now steady, so he climbs (creeping up stairs) and walks backward; hands copy simple acts (scribble, tower of 2) and he follows a command without a gesture. If the stem changes: a 15-month-old who still cruises is normal (walking red flag = 18 months).</div><table class="it"><tr class=""><td>15 m</td><td>creeps up stairs, walks backward; scribbles + tower of 2 in imitation; 4–6 words, 1-step command without a gesture; spoon + cup (15–18 m)</td></tr></table><div class="mem"><b>REMEMBER</b> Towers <span class="chip">grow 2 – 3 – 7</span>: 2 at 15 months, 3 at 18 months, 7 at 2 years.</div></div><div data-node="m24" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>2 years</div><div class="q bk">Stairs up/down without help, tower of 7, one page at a time, 2-step commands, parallel play? <b>→ <mark class="hy">24 months</mark></b><span class="cnt">×2</span></div><div class="q bk">Well 15-month-old with 2 words: when do 2–4-word sentences come? <b>→ <mark class="hy">24 months</mark></b><span class="cnt">×2</span></div><div class="q bk">Stairs up and down? <b>→ <mark class="hy">24 months</mark></b></div><div class="q bk">Turns pages one at a time? <b>→ <mark class="hy">24 months</mark></b></div><div class="q bk">Good attachment, explores, plays with toys, 2-word phrases? <b>→ <mark class="hy">2 years</mark></b></div><div class="q sm">Jumps on 2 feet, tower of 6, 2-word phrases, compares 2 items? <b>→ 2 years</b></div><div class="why">Why: by 2 years vocabulary explodes (about 50 words), so words start combining into phrases; fine control allows single pages and a tower of 7; play is beside, not with, other children. If the stem changes: fewer than 50 words or no 2-word phrases at 2 = red flag.</div><table class="it"><tr class=""><td>2 y</td><td>up and down steps, 2 feet per step; imitates a stroke, tower of 7, one page at a time, takes off shoes and pants; pronouns mixed up, 2-step commands, 50 words, 2-word sentences; PARALLEL play</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Two-two-two</span>: 2 feet per step, 2-word sentences, 2-step commands.</div></div><div data-node="m4" class="nt L" data-n="3"><div class="hd"><span class="nb bk">3</span>4 years</div><div class="q bk">Alternates feet going DOWN steps? <b>→ <mark class="hy">4 years</mark></b></div><div class="q bk">Alternates down, copies a square, knows colors, cooperative play? <b>→ <mark class="hy">4 years</mark> (competitive play → 5 y)</b><span class="cnt">×3</span></div><div class="q bk">Tells stories, board games, hops, balances 2 s? <b>→ <mark class="hy">4 years</mark></b></div><div class="q bk">Can a normal 4-year-old…? <b>→ <mark class="hy">Hop and skip</mark> (not competitive games, full name, triangle)</b><span class="cnt">×2</span></div><div class="q sm">Articulates words clearly and names colors? <b>→ 4 years</b></div><div class="q sm">4-year-old hops on one foot (not 10 s), draws a square, tells a story, has a preferred friend? <b>→ Normal for age</b></div><div class="why">Why: going down needs more balance and control than going up, so alternating feet down comes a year later (4 y); a square needs a corner, one step beyond the circle. If the stem changes: competitive games with rules = 5 years.</div><table class="it"><tr class=""><td>4 y</td><td>hops, skips, alternates DOWN; square, buttons, dresses self, catches a ball; colors, a song from memory, asks questions; &#x27;tall tales&#x27;, COOPERATIVE play</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Down is harder than up</span>: alternating feet up at 3, down at 4.</div></div><div data-node="pl" class="nt L" data-n="4"><div class="hd"><span class="nb">4</span>Play and speech</div><div class="why">Why: play mirrors social development: first beside others, then with them, then sharing a goal, then competing; speech becomes clearer to strangers as articulation matures. If the stem changes: a 6-year-old who can&#x27;t say &#x27;th&#x27; is normal (&#x27;th&#x27;, &#x27;r&#x27;, &#x27;s&#x27; by 6–8 y).</div><table class="it"><tr class=""><td>Play</td><td>parallel 2 · group 3 · cooperative 4 · competitive 5 (Beside → with → together → against)</td></tr><tr class=""><td>Understood by strangers</td><td>½ at 2 y · ¾ at 3 y · almost all at 4 y (Age ÷ 4)</td></tr><tr class=""><td>One-foot balance</td><td>~2 s at 3–4 y, 5 s by ~5 y</td></tr><tr class=""><td>Toilet training</td><td>2–4 years</td></tr><tr class=""><td>Words ladder</td><td>1–2 at 12 m · 4–6 at 15 · 7–10 at 18 · 50 at 2 y · 250 at 3</td></tr><tr class=""><td>Trap</td><td><mark class="hr">worrying about a 6-year-old who can&#x27;t say &#x27;th&#x27;</mark></td></tr></table><div class="mem"><b>REMEMBER</b> Play: <span class="chip">Parallel 2, Group 3, Co-op 4, Compete 5</span>.</div></div><div data-node="m18" class="nt R" data-n="5"><div class="hd"><span class="nb bk">5</span>18 months</div><div class="q bk">Crawls up stairs, tower of 3, ~10 words? <b>→ <mark class="hy">18 months</mark></b><span class="cnt">×2</span></div><div class="q bk">Walks up and down with a rail, uses a spoon, tower of 3–4? <b>→ <mark class="hy">18 months</mark></b><span class="cnt">×2</span></div><div class="q bk">Feeds self with a spoon (9/12/18/24 m)? <b>→ <mark class="hy">18 months</mark> (15–18 m)</b></div><div class="q bk">At 18 months a child can? <b>→ <mark class="hy">Turn pages in a book</mark> (2–3 at a time)</b></div><div class="q bk">18-month-old can (kick ball / one page at a time / draw a man / full sentence)? <b>→ <mark class="hy">Kick a ball</mark> (best fit, not in your notes; one page at a time is 2 y)</b></div><div class="q sm">Throws a ball, draws a straight line, stacks a few blocks (9/12/15/18)? <b>→ 18 months (throws standing = 18-m row)</b></div><div class="q sm">Says &#x27;hi&#x27;, asks for milk, feeds her doll, points to &#x27;mouth&#x27;, says &#x27;me&#x27;, hugs the doll? <b>→ 18 months (pretend play with a doll, 1-word requests)</b><span class="sx">EXAM: doubtful: using &#x27;me&#x27; (pronouns) pushes toward 24 m.</span></div><div class="why">Why: at 18 months he runs and throws standing, but finger control is still clumsy, so pages turn in clumps; words grow to about 10 and he points to body parts. If the stem changes: not walking or no words at 18 months = red flag.</div><table class="it"><tr class=""><td>18 m</td><td>runs, throws standing; scribbles alone, tower of 3, turns 2–3 pages; mature jargon, 7–10 words, 5 body parts; copies housework, plays near other children</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Pages in clumps at 18, one by one at 2</span>.</div></div><div data-node="m3" class="nt R" data-n="6"><div class="hd"><span class="nb bk">6</span>3 years</div><div class="q bk">Copies a circle? <b>→ <mark class="hy">3 years</mark></b></div><div class="q sm">Knows name, age and gender, rides a tricycle, dresses with help, points to red, can&#x27;t copy a square. Age? <b>→ 3 years</b><span class="sx">EXAM: a square comes at 4; a circle, tricycle and knowing own gender at 3.</span></div><div class="why">Why: by 3 years each leg can carry the body alone for a moment, so he alternates feet going up and pedals a tricycle; sentences reach 3 words and he plays in a group. If the stem changes: copies a circle but not a square + one-foot balance 2 s → 3–4 y (no 3-y option → 4 y).</div><table class="it"><tr class=""><td>3 y</td><td>alternates feet UP, tricycle; circle, undresses, unbuttons; ≥ 250 words, 3-word sentences, plurals, repeats 2 digits; group play, shares, knows full name, age, sex</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Three = three</span>: 3-word sentences, a 3-wheeled tricycle, and up the stairs like a grown-up.</div></div><div data-node="m5" class="nt R" data-n="7"><div class="hd"><span class="nb bk">7</span>5 years</div><div class="q bk">Skips alternating feet, prints first name, draws a triangle? <b>→ <mark class="hy">5 years</mark></b></div><div class="q bk">Hops, prints first name, competitive games? <b>→ <mark class="hy">5 years</mark></b></div><div class="q bk">Skips alternately, draws a 6-part man, removes shoes? <b>→ <mark class="hy">5 years</mark></b></div><div class="q bk">Skips alternately, removes shoes, rides a bicycle, writes FULL name (3/4/5/6 y)? <b>→ <mark class="hy">6 years</mark> (EXAM: no 6-y row in your notes; full name + bicycle are past the 5-y row)</b><span class="cnt">×2</span></div><div class="q bk">Names 4 colors, dresses and undresses, prints first name? <b>→ <mark class="hy">5 years</mark> (most advanced skill)</b></div><div class="q bk">6-year-old who skips and writes his full name can also? <b>→ <mark class="hy">Tell left from right</mark> (not in your notes)</b></div><div class="q sm">Counts 1–10, skips, draws a square/rectangle? <b>→ 5 years</b></div><div class="why">Why: by 5 the pencil can make diagonal lines (triangle) and letters, and play follows rules with winners and losers. If the stem changes: full name + riding a bicycle = 6 years.</div><table class="it"><tr class=""><td>5 y</td><td>skips alternating, jumps low obstacles; triangle, ties shoes, spreads with a knife; prints first name, asks what words mean; COMPETITIVE games, rules, helps at home</td></tr></table><div class="mem"><b>REMEMBER</b> Shapes <span class="chip">add a corner a year</span>: circle 3, square 4, triangle 5.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Parallel play</b> playing beside, not with, others</div><div><b>Cooperative play</b> playing together toward a goal</div><div><b>Tower of 7</b> seven cubes stacked</div><div><b>Tricycle</b> 3-wheeled bike</div><div><b>Intelligible</b> understood by others</div><div><b>Echolalia</b> repeating others&#x27; words</div><div><b>pincer</b> thumb–finger grip</div><div><b>immature pincer</b> thumb + side of finger</div><div><b>cruises</b> walks holding furniture</div><div><b>competitive</b> games with winners</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 3.2</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 3.3</span><div class="t">Assessing development: surveillance, screening, patterns and red flags<small>A red flag means refer NOW: never &#x27;wait and see&#x27; a parent&#x27;s concern</small></div><div class="r">Ch. 3 · Development, Behavior &amp; Disability · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:99.5mm"><svg width="94.0mm"
+ viewBox="0.00 0.00 332.50 508.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 504)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M103.5,-470C103.5,-470 173.5,-470 173.5,-470 178.5,-470 183.5,-475 183.5,-480 183.5,-480 183.5,-490 183.5,-490 183.5,-495 178.5,-500 173.5,-500 173.5,-500 103.5,-500 103.5,-500 98.5,-500 93.5,-495 93.5,-490 93.5,-490 93.5,-480 93.5,-480 93.5,-475 98.5,-470 103.5,-470"/>
+<text text-anchor="start" x="97.5" y="-488.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Is development</text>
+<text text-anchor="start" x="116.5" y="-477.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">normal?</text>
+<path fill="none" stroke="#1e2a44" d="M103.5,-470C103.5,-470 173.5,-470 173.5,-470 178.5,-470 183.5,-475 183.5,-480 183.5,-480 183.5,-490 183.5,-490 183.5,-495 178.5,-500 173.5,-500 173.5,-500 103.5,-500 103.5,-500 98.5,-500 93.5,-495 93.5,-490 93.5,-490 93.5,-480 93.5,-480 93.5,-475 98.5,-470 103.5,-470"/>
+</g>
+<!-- lv -->
+<g id="node2" class="node">
+<title>lv</title>
+<path fill="#ece7fb" stroke="transparent" d="M103.5,-368C103.5,-368 173.5,-368 173.5,-368 179.5,-368 185.5,-374 185.5,-380 185.5,-380 185.5,-433 185.5,-433 185.5,-439 179.5,-445 173.5,-445 173.5,-445 103.5,-445 103.5,-445 97.5,-445 91.5,-439 91.5,-433 91.5,-433 91.5,-380 91.5,-380 91.5,-374 97.5,-368 103.5,-368"/>
+<text text-anchor="start" x="105.5" y="-431.7" font-family="Inter" font-size="11.00" fill="#221a44">Surveillance</text>
+<text text-anchor="start" x="104.5" y="-419.7" font-family="Inter" font-size="11.00" fill="#221a44">every visit →</text>
+<text text-anchor="start" x="113.5" y="-407.7" font-family="Inter" font-size="11.00" fill="#221a44">screen →</text>
+<text text-anchor="start" x="114" y="-395.7" font-family="Inter" font-size="11.00" fill="#221a44">diagnose</text>
+<text text-anchor="start" x="95.5" y="-376.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="108.5" y="-376.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="112.5" y="-376.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Three levels</text>
+<path fill="none" stroke="#c9bcf3" d="M103.5,-368C103.5,-368 173.5,-368 173.5,-368 179.5,-368 185.5,-374 185.5,-380 185.5,-380 185.5,-433 185.5,-433 185.5,-439 179.5,-445 173.5,-445 173.5,-445 103.5,-445 103.5,-445 97.5,-445 91.5,-439 91.5,-433 91.5,-433 91.5,-380 91.5,-380 91.5,-374 97.5,-368 103.5,-368"/>
+</g>
+<!-- s&#45;&gt;lv -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;lv</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M138.5,-469.97C138.5,-464.55 138.5,-458.04 138.5,-451.28"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="140.6,-451.04 138.5,-445.04 136.4,-451.04 140.6,-451.04"/>
+</g>
+<!-- hx -->
+<g id="node3" class="node">
+<title>hx</title>
+<path fill="#ece7fb" stroke="transparent" d="M92,-266C92,-266 185,-266 185,-266 191,-266 197,-272 197,-278 197,-278 197,-331 197,-331 197,-337 191,-343 185,-343 185,-343 92,-343 92,-343 86,-343 80,-337 80,-331 80,-331 80,-278 80,-278 80,-272 86,-266 92,-266"/>
+<text text-anchor="start" x="118" y="-329.7" font-family="Inter" font-size="11.00" fill="#221a44">History:</text>
+<text text-anchor="start" x="115.5" y="-317.7" font-family="Inter" font-size="11.00" fill="#221a44">concern,</text>
+<text text-anchor="start" x="108" y="-305.7" font-family="Inter" font-size="11.00" fill="#221a44">milestones,</text>
+<text text-anchor="start" x="119.5" y="-293.7" font-family="Inter" font-size="11.00" fill="#221a44">causes</text>
+<text text-anchor="start" x="84.5" y="-274.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ History and exam</text>
+<text text-anchor="start" x="176.5" y="-274.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="180.5" y="-274.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#c9bcf3" d="M92,-266C92,-266 185,-266 185,-266 191,-266 197,-272 197,-278 197,-278 197,-331 197,-331 197,-337 191,-343 185,-343 185,-343 92,-343 92,-343 86,-343 80,-337 80,-331 80,-331 80,-278 80,-278 80,-272 86,-266 92,-266"/>
+</g>
+<!-- lv&#45;&gt;hx -->
+<g id="edge2" class="edge">
+<title>lv&#45;&gt;hx</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M138.5,-367.98C138.5,-361.91 138.5,-355.58 138.5,-349.38"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="140.6,-349.23 138.5,-343.23 136.4,-349.23 140.6,-349.23"/>
+</g>
+<!-- pt -->
+<g id="node4" class="node">
+<title>pt</title>
+<path fill="#ffffff" stroke="transparent" d="M105.5,-176C105.5,-176 171.5,-176 171.5,-176 177.5,-176 183.5,-182 183.5,-188 183.5,-188 183.5,-229 183.5,-229 183.5,-235 177.5,-241 171.5,-241 171.5,-241 105.5,-241 105.5,-241 99.5,-241 93.5,-235 93.5,-229 93.5,-229 93.5,-188 93.5,-188 93.5,-182 99.5,-176 105.5,-176"/>
+<text text-anchor="start" x="97.5" y="-228.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Which pattern?</text>
+<text text-anchor="start" x="99" y="-212.1" font-family="Inter" font-size="8.00" fill="#5a527a">Losing is worse than</text>
+<text text-anchor="start" x="129" y="-203.1" font-family="Inter" font-size="8.00" fill="#5a527a">slow</text>
+<text text-anchor="start" x="104" y="-184.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="117" y="-184.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="121" y="-184.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Patterns</text>
+<path fill="none" stroke="#6d4bd8" d="M105.5,-176C105.5,-176 171.5,-176 171.5,-176 177.5,-176 183.5,-182 183.5,-188 183.5,-188 183.5,-229 183.5,-229 183.5,-235 177.5,-241 171.5,-241 171.5,-241 105.5,-241 105.5,-241 99.5,-241 93.5,-235 93.5,-229 93.5,-229 93.5,-188 93.5,-188 93.5,-182 99.5,-176 105.5,-176"/>
+</g>
+<!-- hx&#45;&gt;pt -->
+<g id="edge3" class="edge">
+<title>hx&#45;&gt;pt</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M138.5,-265.81C138.5,-259.68 138.5,-253.33 138.5,-247.2"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="140.6,-247.16 138.5,-241.16 136.4,-247.16 140.6,-247.16"/>
+</g>
+<!-- rg -->
+<g id="node5" class="node">
+<title>rg</title>
+<path fill="#fbe3e1" stroke="transparent" d="M10.67,-100.5C10.67,-100.5 70.33,-100.5 70.33,-100.5 75.67,-100.5 81,-105.83 81,-111.17 81,-111.17 81,-121.83 81,-121.83 81,-127.17 75.67,-132.5 70.33,-132.5 70.33,-132.5 10.67,-132.5 10.67,-132.5 5.33,-132.5 0,-127.17 0,-121.83 0,-121.83 0,-111.17 0,-111.17 0,-105.83 5.33,-100.5 10.67,-100.5"/>
+<text text-anchor="start" x="4.5" y="-119.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Regression →</text>
+<text text-anchor="start" x="23.5" y="-107.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">urgent</text>
+<path fill="none" stroke="#e3a29b" d="M10.67,-100.5C10.67,-100.5 70.33,-100.5 70.33,-100.5 75.67,-100.5 81,-105.83 81,-111.17 81,-111.17 81,-121.83 81,-121.83 81,-127.17 75.67,-132.5 70.33,-132.5 70.33,-132.5 10.67,-132.5 10.67,-132.5 5.33,-132.5 0,-127.17 0,-121.83 0,-121.83 0,-111.17 0,-111.17 0,-105.83 5.33,-100.5 10.67,-100.5"/>
+</g>
+<!-- pt&#45;&gt;rg -->
+<g id="edge4" class="edge">
+<title>pt&#45;&gt;rg</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M101.71,-175.89C97.23,-171.92 92.74,-167.89 88.5,-164 79.13,-155.39 68.97,-145.62 60.43,-137.27"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="61.62,-135.49 55.86,-132.79 58.68,-138.49 61.62,-135.49"/>
+<text text-anchor="middle" x="112.5" y="-157.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">losing skills</text>
+</g>
+<!-- rf -->
+<g id="node6" class="node">
+<title>rf</title>
+<path fill="#fbe3e1" stroke="transparent" d="M104,-90C104,-90 173,-90 173,-90 179,-90 185,-96 185,-102 185,-102 185,-131 185,-131 185,-137 179,-143 173,-143 173,-143 104,-143 104,-143 98,-143 92,-137 92,-131 92,-131 92,-102 92,-102 92,-96 98,-90 104,-90"/>
+<text text-anchor="start" x="96.5" y="-129.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Red flag → refer</text>
+<text text-anchor="start" x="127.5" y="-117.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">now</text>
+<text text-anchor="start" x="97" y="-98.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="106" y="-98.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Red flags</text>
+<text text-anchor="start" x="164" y="-98.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="168" y="-98.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M104,-90C104,-90 173,-90 173,-90 179,-90 185,-96 185,-102 185,-102 185,-131 185,-131 185,-137 179,-143 173,-143 173,-143 104,-143 104,-143 98,-143 92,-137 92,-131 92,-131 92,-102 92,-102 92,-96 98,-90 104,-90"/>
+</g>
+<!-- pt&#45;&gt;rf -->
+<g id="edge5" class="edge">
+<title>pt&#45;&gt;rf</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M138.5,-175.77C138.5,-167.14 138.5,-157.79 138.5,-149.16"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="140.6,-149.02 138.5,-143.02 136.4,-149.02 140.6,-149.02"/>
+<text text-anchor="middle" x="171.5" y="-157.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">late or abnormal</text>
+</g>
+<!-- nm -->
+<g id="node7" class="node">
+<title>nm</title>
+<path fill="#e4f3e7" stroke="transparent" d="M208.5,-90C208.5,-90 312.5,-90 312.5,-90 318.5,-90 324.5,-96 324.5,-102 324.5,-102 324.5,-131 324.5,-131 324.5,-137 318.5,-143 312.5,-143 312.5,-143 208.5,-143 208.5,-143 202.5,-143 196.5,-137 196.5,-131 196.5,-131 196.5,-102 196.5,-102 196.5,-96 202.5,-90 208.5,-90"/>
+<text text-anchor="start" x="215" y="-129.7" font-family="Inter" font-size="11.00" fill="#16351f">Normal variant →</text>
+<text text-anchor="start" x="217.5" y="-117.7" font-family="Inter" font-size="11.00" fill="#16351f">reassure, review</text>
+<text text-anchor="start" x="200.5" y="-98.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="213.5" y="-98.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="217.5" y="-98.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="226.5" y="-98.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="235.5" y="-98.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Normal variants</text>
+<path fill="none" stroke="#9ccfa9" d="M208.5,-90C208.5,-90 312.5,-90 312.5,-90 318.5,-90 324.5,-96 324.5,-102 324.5,-102 324.5,-131 324.5,-131 324.5,-137 318.5,-143 312.5,-143 312.5,-143 208.5,-143 208.5,-143 202.5,-143 196.5,-137 196.5,-131 196.5,-131 196.5,-102 196.5,-102 196.5,-96 202.5,-90 208.5,-90"/>
+</g>
+<!-- pt&#45;&gt;nm -->
+<g id="edge6" class="edge">
+<title>pt&#45;&gt;nm</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M183.73,-179.84C191.46,-174.75 199.31,-169.36 206.5,-164 213.51,-158.78 220.77,-152.89 227.6,-147.11"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="229.06,-148.63 232.26,-143.13 226.33,-145.44 229.06,-148.63"/>
+<text text-anchor="middle" x="242" y="-157.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">within range</text>
+</g>
+<!-- ex -->
+<g id="node8" class="node">
+<title>ex</title>
+<path fill="#ece7fb" stroke="transparent" d="M99,0C99,0 178,0 178,0 184,0 190,-6 190,-12 190,-12 190,-53 190,-53 190,-59 184,-65 178,-65 178,-65 99,-65 99,-65 93,-65 87,-59 87,-53 87,-53 87,-12 87,-12 87,-6 93,0 99,0"/>
+<text text-anchor="start" x="107" y="-51.7" font-family="Inter" font-size="11.00" fill="#221a44">Exam: head,</text>
+<text text-anchor="start" x="111.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#221a44">skin, tone,</text>
+<text text-anchor="start" x="117.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#221a44">reflexes</text>
+<text text-anchor="start" x="91.5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑥ Physical clues</text>
+<text text-anchor="start" x="169.5" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="173.5" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#c9bcf3" d="M99,0C99,0 178,0 178,0 184,0 190,-6 190,-12 190,-12 190,-53 190,-53 190,-59 184,-65 178,-65 178,-65 99,-65 99,-65 93,-65 87,-59 87,-53 87,-53 87,-12 87,-12 87,-6 93,0 99,0"/>
+</g>
+<!-- rf&#45;&gt;ex -->
+<g id="edge7" class="edge">
+<title>rf&#45;&gt;ex</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M138.5,-89.55C138.5,-83.71 138.5,-77.4 138.5,-71.18"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="140.6,-71.03 138.5,-65.03 136.4,-71.03 140.6,-71.03"/>
+</g>
+</g>
+</svg>
+</div><div data-node="lv" class="nt L" data-n="1"><div class="hd"><span class="nb">1</span>Three levels</div><div class="why">Why: no test catches every child, so every visit watches (surveillance), set ages get a short standard screen, and only positives get the full diagnostic work-up. A screen does not diagnose (it detects ~70–80%). If the stem changes: autism-specific screening = M-CHAT-R/F at 18 and 24 months.</div><table class="it"><tr class=""><td>Surveillance</td><td>concerns, history, observation, risk factors: every visit</td></tr><tr class=""><td>Screening</td><td>short standard tool at 9, 18, 30 m; autism at 18 + 24 m</td></tr><tr class=""><td>Diagnostic</td><td>multidisciplinary testing + cause work-up after an abnormal screen or red flag</td></tr><tr class=""><td>Tools</td><td>Denver II, ASQ (0–6 y); M-CHAT-R/F (16–30 m); Vanderbilt (6–12 y, ADHD); Bayley, IQ, Vineland = diagnostic</td></tr><tr class=""><td>KSA program</td><td>newborn hearing test; well-baby visits 2, 4, 6, 9, 12, 18, 24 m; autism evaluation 18 m; preschool vision</td></tr><tr class=""><td>DQ</td><td>developmental age ÷ real age × 100; &lt; 70 = significant delay (Same cut-off as IQ)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">See → Screen → Diagnose</span>: watch everyone, test at set ages, work up the positives.</div></div><div data-node="pt" class="nt L" data-n="2"><div class="hd"><span class="nb">2</span>Patterns</div><div class="why">Why: the pattern points to the cause: slow but in order (delay), out of order (deviancy, e.g., early rolling from high tone), a big gap between domains (dissociation), or losing skills (regression), which means active brain damage now. If the stem changes: motor ≪ language → CP; language ≪ motor → hearing loss.</div><table class="it"><tr class=""><td>Delay</td><td>normal order, late (isolated or global)</td></tr><tr class=""><td>Deviancy</td><td>out of sequence (very early rolling = high tone; early hand preference)</td></tr><tr class=""><td>Dissociation</td><td>big gap between domains</td></tr><tr class=""><td>Regression</td><td>loss of skills: ALWAYS urgent (Rett, autism, infantile spasms, neurodegenerative)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Gaining slowly is delay; losing is damage happening now</span>.</div></div><div data-node="nm" class="nt L" data-n="3"><div class="hd"><span class="nb bk">3</span>Normal variants</div><div class="q bk">11-month-old not walking (his cousin is). Review if not walking by? <b>→ <mark class="hy">18 months</mark></b></div><div class="q bk">Child walks on toes (no age, no other detail)? <b>→ <mark class="hy">Check for neuromuscular disorders</mark> (persistent toe walking = red flag); reassure only if young, intermittent, otherwise normal</b></div><div class="q sm">3-year-old plays alone, speaks 3–4-word phrases, runs, jumps, rough circle, follows complex commands? <b>→ Normal development</b><span class="sx">EXAM: doubtful recall: language, motor and fine motor are normal for 3 y; isolated solo play alone is not a disorder.</span></div><div class="q sm">Healthy 10-month-old, normal exam; family history of developmental delay? <b>→ Full developmental assessment</b></div><div class="why">Why: the normal range is wide, and siblings and twins differ, so a child inside the range is reassured and reviewed. If the stem changes: a BOY not walking at 18 months → CK for Duchenne before reassurance.</div><table class="it"><tr class=""><td>Reassure</td><td>15-month-old cruising; 2 y with 50 words + phrases; 3 y with 250 words; 6 y can&#x27;t say &#x27;th&#x27; (Speech sounds finish at 6–8 y)</td></tr><tr class=""><td>Trap</td><td><mark class="hr">&#x27;babies vary&#x27; for a child past a red-flag age</mark></td></tr></table><div class="mem"><b>REMEMBER</b> Walking limit: <span class="chip">Boys 18 months, girls 2 years</span>; a boy past it gets a CK.</div></div><div data-node="hx" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>History and exam</div><div class="why">Why: parents&#x27; concerns are usually right, and comparison with other children and remembered milestones fills gaps; the history also hunts for a cause across pregnancy, birth and early life. If the stem changes: neglect delays language and social skills more than motor ones, and it improves with stimulation.</div><table class="it"><tr class=""><td>Ask</td><td>&#x27;Any concerns?&#x27; · &#x27;How does he compare?&#x27; · current milestones per domain · past ones remembered (walking, first word, toilet)</td></tr><tr class=""><td>Causes</td><td>pregnancy (infection, valproate, phenytoin, alcohol, diabetes, PKU); birth (prematurity, low Apgar, seizures, high jaundice, low sugar); illness (meningitis, head injury, otitis); senses; consanguinity; social</td></tr><tr class=""><td>Exam method</td><td>observe play on the parent&#x27;s lap; cubes, raisin, crayon, book, bell, ball; find the ceiling in each domain</td></tr></table><div class="mem"><b>REMEMBER</b> History = <span class="chip">the 4 Cs: Concern, Compare, Current, Causes</span>.</div><div class="cf"><b>DOCTOR EMPHASIZED</b> ask &#x27;Any concerns?&#x27; and &#x27;How does he compare with other children?&#x27;: parents&#x27; concerns are usually right.</div></div><div data-node="rf" class="nt R" data-n="5"><div class="hd"><span class="nb bk">5</span>Red flags</div><div class="q bk">Worrying developmental sign? <b>→ <mark class="hy">Not walking at 18 months</mark></b></div><div class="q bk">Red flag for (language) development? <b>→ <mark class="hy">2-year-old with 5 words who knows no body parts</mark></b><span class="cnt">×5</span></div><div class="why">Why: past these ages a delay lies outside normal variation, so the child needs referral now, not &#x27;wait and see&#x27;. If the stem changes: no speech by 18 months → urgent hearing test first.</div><table class="it"><tr class=""><td>Present = refer</td><td>loss of skills; concern about vision or hearing; persistent floppiness; no speech by 18 m; asymmetry or high tone; persistent toe walking; head &gt; 99.6th or &lt; 0.4th or crossing 2 lines</td></tr><tr class=""><td>Cannot do</td><td>sit by 12 m; walk by 18 m (boys, CK!) or 2 y; run by 2.5 y; hold an object by 5 m; reach by 6 m; point to share by 16–18 m</td></tr><tr class=""><td>By age</td><td>2–3 m no smile · 4–6 m head lag, fisting, not reaching · 9–12 m no sitting, babble, gestures · 18 m no walking, words, pointing · 2 y &lt; 50 words, no phrases, NO body parts · 3 y unintelligible, no pretend play</td></tr><tr class=""><td>Handedness &lt; 18 m</td><td>weakness of the other side (hemiplegic CP)</td></tr></table><div class="mem"><b>REMEMBER</b> Motor limits: <span class="chip">Hold 5, Reach 6, Sit 12, Walk 18, Run 30</span> (months).</div><div class="cf"><b>MCQ TRAP</b> language normal vs red flag: 2 y with 50 words + 2-word phrases = normal; 2 y with 5 words who knows no body parts = red flag.</div></div><div data-node="ex" class="nt R" data-n="6"><div class="hd"><span class="nb">6</span>Physical clues</div><div class="why">Why: three looks name the cause (head size, skin, tone) and the reflexes say where the lesion is. If the stem changes: a 10-month-old not sitting, with a small head, high tone and persisting reflexes = global delay with CP → vision and hearing, MRI, team referral (trap: &#x27;babies vary&#x27;).</div><table class="it"><tr class=""><td>Small head</td><td>congenital infection (CMV, Zika), alcohol, chromosomal, hypoxia</td></tr><tr class=""><td>Big head · dysmorphism</td><td>hydrocephalus, storage disease · Down, fragile X (long face, big ears, big testes)</td></tr><tr class=""><td>Skin</td><td>café-au-lait (NF1), ash-leaf spots (tuberous sclerosis); organomegaly (storage) (Brown spots = NF1; white spots = TS)</td></tr><tr class=""><td>Tone</td><td>spastic, brisk, persisting reflexes = UMN (CP) · floppy + normal reflexes = central (Down, Prader–Willi) · floppy + weak + no reflexes = neuromuscular (SMA)</td></tr><tr class=""><td>Boy not walking at 18 m</td><td>big calves, Gowers sign → Duchenne → urgent CK</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Head size, Skin, Tone</span> name the cause; the reflexes decide where.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Surveillance</b> watching development at every visit</div><div><b>Screening</b> short test to pick out who needs more</div><div><b>DQ</b> developmental quotient</div><div><b>Regression</b> losing skills already gained</div><div><b>Dissociation</b> big gap between domains</div><div><b>Café-au-lait</b> flat light-brown patches (NF1)</div><div><b>CK</b> creatine kinase: muscle enzyme</div><div><b>Gowers sign</b> climbs up the legs to stand</div><div><b>fine motor</b> hand skills</div><div><b>domain</b> area of development</div><div><b>milestone</b> skill expected by an age</div><div><b>head lag</b> head falls back when pulled to sit</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 3.3</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 3.4a</span><div class="t">Global delay, intellectual disability and language delay: tell them apart, find the cause<small>Every delayed child: hearing + vision first · genes first-line: microarray + fragile X</small></div><div class="r">Ch. 3 · Development, Behavior &amp; Disability · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:113.0mm"><svg width="107.5mm"
+ viewBox="0.00 0.00 380.50 399.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 395)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M152.17,-371C152.17,-371 235.83,-371 235.83,-371 239.17,-371 242.5,-374.33 242.5,-377.67 242.5,-377.67 242.5,-384.33 242.5,-384.33 242.5,-387.67 239.17,-391 235.83,-391 235.83,-391 152.17,-391 152.17,-391 148.83,-391 145.5,-387.67 145.5,-384.33 145.5,-384.33 145.5,-377.67 145.5,-377.67 145.5,-374.33 148.83,-371 152.17,-371"/>
+<text text-anchor="start" x="150" y="-379.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Delay confirmed</text>
+<path fill="none" stroke="#1e2a44" d="M152.17,-371C152.17,-371 235.83,-371 235.83,-371 239.17,-371 242.5,-374.33 242.5,-377.67 242.5,-377.67 242.5,-384.33 242.5,-384.33 242.5,-387.67 239.17,-391 235.83,-391 235.83,-391 152.17,-391 152.17,-391 148.83,-391 145.5,-387.67 145.5,-384.33 145.5,-384.33 145.5,-377.67 145.5,-377.67 145.5,-374.33 148.83,-371 152.17,-371"/>
+</g>
+<!-- q1 -->
+<g id="node2" class="node">
+<title>q1</title>
+<path fill="#ffffff" stroke="transparent" d="M157.5,-302C157.5,-302 230.5,-302 230.5,-302 236.5,-302 242.5,-308 242.5,-314 242.5,-314 242.5,-334 242.5,-334 242.5,-340 236.5,-346 230.5,-346 230.5,-346 157.5,-346 157.5,-346 151.5,-346 145.5,-340 145.5,-334 145.5,-334 145.5,-314 145.5,-314 145.5,-308 151.5,-302 157.5,-302"/>
+<text text-anchor="start" x="150" y="-334.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Which domains?</text>
+<text text-anchor="start" x="152.5" y="-317.6" font-family="Inter" font-size="8.00" fill="#5a527a">The pattern names the</text>
+<text text-anchor="start" x="178.5" y="-308.6" font-family="Inter" font-size="8.00" fill="#5a527a">problem</text>
+<path fill="none" stroke="#6d4bd8" d="M157.5,-302C157.5,-302 230.5,-302 230.5,-302 236.5,-302 242.5,-308 242.5,-314 242.5,-314 242.5,-334 242.5,-334 242.5,-340 236.5,-346 230.5,-346 230.5,-346 157.5,-346 157.5,-346 151.5,-346 145.5,-340 145.5,-334 145.5,-334 145.5,-314 145.5,-314 145.5,-308 151.5,-302 157.5,-302"/>
+</g>
+<!-- s&#45;&gt;q1 -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;q1</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M194,-370.92C194,-365.78 194,-359.05 194,-352.34"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="196.1,-352.22 194,-346.22 191.9,-352.22 196.1,-352.22"/>
+</g>
+<!-- gd -->
+<g id="node3" class="node">
+<title>gd</title>
+<path fill="#fbe3e1" stroke="transparent" d="M21.5,-204C21.5,-204 94.5,-204 94.5,-204 100.5,-204 106.5,-210 106.5,-216 106.5,-216 106.5,-245 106.5,-245 106.5,-251 100.5,-257 94.5,-257 94.5,-257 21.5,-257 21.5,-257 15.5,-257 9.5,-251 9.5,-245 9.5,-245 9.5,-216 9.5,-216 9.5,-210 15.5,-204 21.5,-204"/>
+<text text-anchor="start" x="14" y="-243.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">≥ 2 domains, &lt; 5</text>
+<text text-anchor="start" x="15" y="-231.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">y → global delay</text>
+<text text-anchor="start" x="15" y="-212.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="28" y="-212.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="32" y="-212.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Global delay</text>
+<path fill="none" stroke="#e3a29b" d="M21.5,-204C21.5,-204 94.5,-204 94.5,-204 100.5,-204 106.5,-210 106.5,-216 106.5,-216 106.5,-245 106.5,-245 106.5,-251 100.5,-257 94.5,-257 94.5,-257 21.5,-257 21.5,-257 15.5,-257 9.5,-251 9.5,-245 9.5,-245 9.5,-216 9.5,-216 9.5,-210 15.5,-204 21.5,-204"/>
+</g>
+<!-- q1&#45;&gt;gd -->
+<g id="edge2" class="edge">
+<title>q1&#45;&gt;gd</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M161.55,-301.9C146.43,-291.99 128.24,-279.98 112,-269 107.92,-266.24 103.69,-263.35 99.46,-260.45"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="100.65,-258.71 94.52,-257.04 98.27,-262.17 100.65,-258.71"/>
+<text text-anchor="middle" x="150.5" y="-283.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">≥ 2</text>
+</g>
+<!-- ld -->
+<g id="node4" class="node">
+<title>ld</title>
+<path fill="#fff3d4" stroke="transparent" d="M129.5,-192C129.5,-192 258.5,-192 258.5,-192 264.5,-192 270.5,-198 270.5,-204 270.5,-204 270.5,-257 270.5,-257 270.5,-263 264.5,-269 258.5,-269 258.5,-269 129.5,-269 129.5,-269 123.5,-269 117.5,-263 117.5,-257 117.5,-257 117.5,-204 117.5,-204 117.5,-198 123.5,-192 129.5,-192"/>
+<text text-anchor="start" x="154" y="-255.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Language only,</text>
+<text text-anchor="start" x="156.5" y="-243.7" font-family="Inter" font-size="11.00" fill="#3d2b05">social + motor</text>
+<text text-anchor="start" x="169" y="-231.7" font-family="Inter" font-size="11.00" fill="#3d2b05">normal →</text>
+<text text-anchor="start" x="154" y="-219.7" font-family="Inter" font-size="11.00" fill="#3d2b05">language delay</text>
+<text text-anchor="start" x="122" y="-200.3" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="131" y="-200.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Isolated language delay</text>
+<text text-anchor="start" x="250" y="-200.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="254" y="-200.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M129.5,-192C129.5,-192 258.5,-192 258.5,-192 264.5,-192 270.5,-198 270.5,-204 270.5,-204 270.5,-257 270.5,-257 270.5,-263 264.5,-269 258.5,-269 258.5,-269 129.5,-269 129.5,-269 123.5,-269 117.5,-263 117.5,-257 117.5,-257 117.5,-204 117.5,-204 117.5,-198 123.5,-192 129.5,-192"/>
+</g>
+<!-- q1&#45;&gt;ld -->
+<g id="edge3" class="edge">
+<title>q1&#45;&gt;ld</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M194,-301.78C194,-293.81 194,-284.43 194,-275.17"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="196.1,-275.11 194,-269.11 191.9,-275.11 196.1,-275.11"/>
+<text text-anchor="middle" x="213" y="-283.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">language</text>
+</g>
+<!-- hl -->
+<g id="node5" class="node">
+<title>hl</title>
+<path fill="#fff3d4" stroke="transparent" d="M293.5,-198C293.5,-198 360.5,-198 360.5,-198 366.5,-198 372.5,-204 372.5,-210 372.5,-210 372.5,-251 372.5,-251 372.5,-257 366.5,-263 360.5,-263 360.5,-263 293.5,-263 293.5,-263 287.5,-263 281.5,-257 281.5,-251 281.5,-251 281.5,-210 281.5,-210 281.5,-204 287.5,-198 293.5,-198"/>
+<text text-anchor="start" x="289" y="-249.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Deaf? autistic?</text>
+<text text-anchor="start" x="298" y="-237.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Rett? → tell</text>
+<text text-anchor="start" x="298.5" y="-225.7" font-family="Inter" font-size="11.00" fill="#3d2b05">them apart</text>
+<text text-anchor="start" x="286" y="-206.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Look&#45;alikes</text>
+<text text-anchor="start" x="352" y="-206.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="356" y="-206.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M293.5,-198C293.5,-198 360.5,-198 360.5,-198 366.5,-198 372.5,-204 372.5,-210 372.5,-210 372.5,-251 372.5,-251 372.5,-257 366.5,-263 360.5,-263 360.5,-263 293.5,-263 293.5,-263 287.5,-263 281.5,-257 281.5,-251 281.5,-251 281.5,-210 281.5,-210 281.5,-204 287.5,-198 293.5,-198"/>
+</g>
+<!-- q1&#45;&gt;hl -->
+<g id="edge4" class="edge">
+<title>q1&#45;&gt;hl</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M226.98,-301.84C242.05,-292.03 260.05,-280.1 276,-269 277.1,-268.23 278.21,-267.46 279.33,-266.67"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="280.58,-268.35 284.26,-263.17 278.15,-264.93 280.58,-268.35"/>
+<text text-anchor="middle" x="280.5" y="-283.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">look&#45;alikes</text>
+</g>
+<!-- ca -->
+<g id="node6" class="node">
+<title>ca</title>
+<path fill="#ece7fb" stroke="transparent" d="M12,-102C12,-102 104,-102 104,-102 110,-102 116,-108 116,-114 116,-114 116,-155 116,-155 116,-161 110,-167 104,-167 104,-167 12,-167 12,-167 6,-167 0,-161 0,-155 0,-155 0,-114 0,-114 0,-108 6,-102 12,-102"/>
+<text text-anchor="start" x="17" y="-153.7" font-family="Inter" font-size="11.00" fill="#221a44">Find the cause:</text>
+<text text-anchor="start" x="24.5" y="-141.7" font-family="Inter" font-size="11.00" fill="#221a44">timing of the</text>
+<text text-anchor="start" x="43" y="-129.7" font-family="Inter" font-size="11.00" fill="#221a44">insult</text>
+<text text-anchor="start" x="4" y="-110.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-110.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-110.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Causes by timing</text>
+<path fill="none" stroke="#c9bcf3" d="M12,-102C12,-102 104,-102 104,-102 110,-102 116,-108 116,-114 116,-114 116,-155 116,-155 116,-161 110,-167 104,-167 104,-167 12,-167 12,-167 6,-167 0,-161 0,-155 0,-155 0,-114 0,-114 0,-108 6,-102 12,-102"/>
+</g>
+<!-- gd&#45;&gt;ca -->
+<g id="edge5" class="edge">
+<title>gd&#45;&gt;ca</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M58,-203.81C58,-194.45 58,-183.66 58,-173.45"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="60.1,-173.19 58,-167.19 55.9,-173.19 60.1,-173.19"/>
+</g>
+<!-- iv -->
+<g id="node7" class="node">
+<title>iv</title>
+<path fill="#ece7fb" stroke="transparent" d="M19.5,0C19.5,0 96.5,0 96.5,0 102.5,0 108.5,-6 108.5,-12 108.5,-12 108.5,-65 108.5,-65 108.5,-71 102.5,-77 96.5,-77 96.5,-77 19.5,-77 19.5,-77 13.5,-77 7.5,-71 7.5,-65 7.5,-65 7.5,-12 7.5,-12 7.5,-6 13.5,0 19.5,0"/>
+<text text-anchor="start" x="28" y="-63.7" font-family="Inter" font-size="11.00" fill="#221a44">Investigate:</text>
+<text text-anchor="start" x="17.5" y="-51.7" font-family="Inter" font-size="11.00" fill="#221a44">hearing, vision,</text>
+<text text-anchor="start" x="28.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#221a44">microarray,</text>
+<text text-anchor="start" x="36" y="-27.7" font-family="Inter" font-size="11.00" fill="#221a44">fragile X</text>
+<text text-anchor="start" x="12" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Investigations</text>
+<text text-anchor="start" x="88" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="92" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#c9bcf3" d="M19.5,0C19.5,0 96.5,0 96.5,0 102.5,0 108.5,-6 108.5,-12 108.5,-12 108.5,-65 108.5,-65 108.5,-71 102.5,-77 96.5,-77 96.5,-77 19.5,-77 19.5,-77 13.5,-77 7.5,-71 7.5,-65 7.5,-65 7.5,-12 7.5,-12 7.5,-6 13.5,0 19.5,0"/>
+</g>
+<!-- ca&#45;&gt;iv -->
+<g id="edge6" class="edge">
+<title>ca&#45;&gt;iv</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M58,-101.94C58,-95.94 58,-89.56 58,-83.26"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="60.1,-83 58,-77 55.9,-83 60.1,-83"/>
+</g>
+</g>
+</svg>
+</div><div data-node="gd" class="nt L" data-n="1"><div class="hd"><span class="nb">1</span>Global delay</div><div class="why">Why: under 5 years a delay may still catch up and IQ cannot be tested reliably, so it is called global delay; after 5, a persisting deficit can be measured as intellectual disability. If the stem changes: one significant delay → still assess every domain.</div><table class="it"><tr class=""><td>Define</td><td>DQ &lt; 70 in ≥ 2 domains under 5 y; persists &gt; 5 y → intellectual disability</td></tr><tr class=""><td>ID (DSM-5)</td><td>deficits in intellect (tested) AND adaptive function, onset in childhood; graded by adaptive function (historically IQ &lt; 70)</td></tr><tr class=""><td>How common</td><td>1–3% (cause found in ~⅔); Saudi ID 8.9/1000; consanguinity raises recessive causes</td></tr><tr class=""><td>Preventable or treatable</td><td>hypothyroidism, PKU, hearing loss, kernicterus, rubella, asphyxia (Find these early)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Under 5 = delay, over 5 = disability</span>.</div></div><div data-node="ca" class="nt L" data-n="2"><div class="hd"><span class="nb">2</span>Causes by timing</div><div class="why">Why: walking the timeline from genes to womb to birth to after birth to home catches every group; Down syndrome is the commonest identifiable genetic cause and fragile X the commonest inherited one. If the stem changes: neglect → language and social more than motor, and it improves with stimulation.</div><table class="it"><tr class=""><td>Chromosomal</td><td>Down (commonest genetic); 22q11, Williams, Angelman, Prader–Willi</td></tr><tr class=""><td>Single gene</td><td>fragile X (commonest INHERITED); Rett; tuberous sclerosis, NF</td></tr><tr class=""><td>Prenatal</td><td>brain malformations, TORCH (toxoplasma, other, rubella, CMV, herpes), Zika, alcohol, valproate or phenytoin, maternal PKU</td></tr><tr class=""><td>Perinatal</td><td>HIE, prematurity (IVH, PVL), kernicterus, hypoglycemia, meningitis</td></tr><tr class=""><td>Postnatal</td><td>meningitis, head injury (abuse), lead, uncontrolled epilepsy</td></tr><tr class=""><td>Metabolic</td><td>hypothyroidism, PKU, organic acidemias, urea cycle, mitochondrial, storage</td></tr><tr class=""><td>Psychosocial</td><td>neglect</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Walk the timeline: genes → womb → birth → after birth → home</span>.</div></div><div data-node="ld" class="nt R" data-n="3"><div class="hd"><span class="nb bk">3</span>Isolated language delay</div><div class="q bk">2½-year-old climbs stairs, sociable, no 2–4-word sentences? <b>→ <mark class="hy">Isolated language delay</mark></b><span class="cnt">×2</span></div><div class="why">Why: normal social interest rules out autism and normal motor skills rule out global delay, so only language is behind; hearing loss is the commonest hidden cause. If the stem changes: no words AND no shared attention → autism, not isolated language delay.</div><table class="it"><tr class=""><td>First step</td><td>formal hearing test (Sound in before words out)</td></tr><tr class=""><td>Then</td><td>speech therapy</td></tr><tr class=""><td>Trap</td><td><mark class="hr">speech therapy before the hearing test</mark></td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">No words? Test the ears first</span>.</div></div><div data-node="hl" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Look-alikes</div><div class="why">Why: two questions sort them: is motor normal, and is social interest normal? A deaf child is social and uses gestures; an autistic child hears but does not share; a child with ID is behind in everything. If the stem changes: a girl normal to 6–18 months who then loses hand use and words, with hand-wringing → Rett (MECP2).</div><table class="it"><tr class=""><td>Hearing loss</td><td>social normal, uses gestures, watches faces; babbling may stop → audiology (OAE, ABR)</td></tr><tr class=""><td>GDD / ID</td><td>all domains, immature play</td></tr><tr class=""><td>Autism</td><td>no joint attention, echolalia, repetitive play, boys 4:1</td></tr><tr class=""><td>Rett</td><td>girls; normal to 6–18 m, then lose hand use and words, hand-wringing, head growth slows</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Rett = the girl who loses her hands</span>.</div></div><div data-node="iv" class="nt R" data-n="5"><div class="hd"><span class="nb">5</span>Investigations</div><div class="why">Why: a deaf or blind child looks delayed, so the senses are tested first in every child; the highest-yield genetic tests (microarray, fragile X) come next, and the rest are targeted by clues. If the stem changes: regression or encephalopathy → urgent metabolic and neurology work-up.</div><table class="it"><tr class=""><td>Every child</td><td>formal hearing + vision</td></tr><tr class=""><td>First-line genetics</td><td>chromosomal microarray + fragile X; MECP2 in a girl with regression; exome if unexplained; recognized trisomy → karyotype</td></tr><tr class=""><td>Targeted</td><td>thyroid; CK (boy, motor delay); lead (pica); metabolic screen if consanguinity, sibling death or episodes; MRI if abnormal neurology or head size</td></tr><tr class=""><td>EEG</td><td>only with seizures (Not a screening test)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Fix the input before you test the brain</span>: hearing and vision first.</div></div><div class="terms"><div class="th">TERMS</div><div><b>GDD</b> global developmental delay</div><div><b>ID</b> intellectual disability</div><div><b>Adaptive function</b> everyday self-care and social skills</div><div><b>Microarray</b> test for missing or extra chromosome pieces</div><div><b>Fragile X</b> inherited X-linked cause of ID</div><div><b>OAE / ABR</b> hearing tests</div><div><b>HIE</b> brain injury from lack of oxygen at birth</div><div><b>Kernicterus</b> brain damage from very high bilirubin</div><div><b>domain</b> area of development</div><div><b>screening</b> short test to find who needs assessment</div><div><b>DQ</b> developmental quotient</div><div><b>IQ</b> intelligence quotient</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 3.4a</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 3.4b</span><div class="t">Managing disability: early intervention, the team, counseling and Saudi services<small>Start therapy before you have a diagnosis · the general pediatrician is the &#x27;medical home&#x27;</small></div><div class="r">Ch. 3 · Development, Behavior &amp; Disability · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:83.7mm"><svg width="78.2mm"
+ viewBox="0.00 0.00 276.50 302.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 298)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M103,-264C103,-264 153,-264 153,-264 158,-264 163,-269 163,-274 163,-274 163,-284 163,-284 163,-289 158,-294 153,-294 153,-294 103,-294 103,-294 98,-294 93,-289 93,-284 93,-284 93,-274 93,-274 93,-269 98,-264 103,-264"/>
+<text text-anchor="start" x="97" y="-282.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Child with a</text>
+<text text-anchor="start" x="103" y="-271.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">disability</text>
+<path fill="none" stroke="#1e2a44" d="M103,-264C103,-264 153,-264 153,-264 158,-264 163,-269 163,-274 163,-274 163,-284 163,-284 163,-289 158,-294 153,-294 153,-294 103,-294 103,-294 98,-294 93,-289 93,-284 93,-284 93,-274 93,-274 93,-269 98,-264 103,-264"/>
+</g>
+<!-- mg -->
+<g id="node2" class="node">
+<title>mg</title>
+<path fill="#ece7fb" stroke="transparent" d="M96,-176C96,-176 160,-176 160,-176 166,-176 172,-182 172,-188 172,-188 172,-229 172,-229 172,-235 166,-241 160,-241 160,-241 96,-241 96,-241 90,-241 84,-235 84,-229 84,-229 84,-188 84,-188 84,-182 90,-176 96,-176"/>
+<text text-anchor="start" x="114.5" y="-227.7" font-family="Inter" font-size="11.00" fill="#221a44">Early</text>
+<text text-anchor="start" x="94" y="-215.7" font-family="Inter" font-size="11.00" fill="#221a44">intervention:</text>
+<text text-anchor="start" x="88" y="-203.7" font-family="Inter" font-size="11.00" fill="#221a44">PT, OT, speech</text>
+<text text-anchor="start" x="91.5" y="-184.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="104.5" y="-184.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="108.5" y="-184.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① The team</text>
+<path fill="none" stroke="#c9bcf3" d="M96,-176C96,-176 160,-176 160,-176 166,-176 172,-182 172,-188 172,-188 172,-229 172,-229 172,-235 166,-241 160,-241 160,-241 96,-241 96,-241 90,-241 84,-235 84,-229 84,-229 84,-188 84,-188 84,-182 90,-176 96,-176"/>
+</g>
+<!-- s&#45;&gt;mg -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;mg</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M128,-263.81C128,-258.97 128,-253.31 128,-247.51"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="130.1,-247.19 128,-241.19 125.9,-247.19 130.1,-247.19"/>
+</g>
+<!-- kn -->
+<g id="node3" class="node">
+<title>kn</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-76C12,-76 104,-76 104,-76 110,-76 116,-82 116,-88 116,-88 116,-141 116,-141 116,-147 110,-153 104,-153 104,-153 12,-153 12,-153 6,-153 0,-147 0,-141 0,-141 0,-88 0,-88 0,-82 6,-76 12,-76"/>
+<text text-anchor="start" x="10" y="-139.7" font-family="Inter" font-size="11.00" fill="#3d2b05">One system down</text>
+<text text-anchor="start" x="35" y="-127.7" font-family="Inter" font-size="11.00" fill="#3d2b05">→ whole</text>
+<text text-anchor="start" x="23" y="-115.7" font-family="Inter" font-size="11.00" fill="#3d2b05">development</text>
+<text text-anchor="start" x="42.5" y="-103.7" font-family="Inter" font-size="11.00" fill="#3d2b05">slows</text>
+<text text-anchor="start" x="4" y="-84.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Knock&#45;on effects</text>
+<text text-anchor="start" x="95" y="-84.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="99" y="-84.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M12,-76C12,-76 104,-76 104,-76 110,-76 116,-82 116,-88 116,-88 116,-141 116,-141 116,-147 110,-153 104,-153 104,-153 12,-153 12,-153 6,-153 0,-147 0,-141 0,-141 0,-88 0,-88 0,-82 6,-76 12,-76"/>
+</g>
+<!-- mg&#45;&gt;kn -->
+<g id="edge2" class="edge">
+<title>mg&#45;&gt;kn</title>
+<path fill="none" stroke="#a996ec" stroke-width="1.1" stroke-dasharray="5,2" d="M103.91,-175.84C99.58,-170.15 95.01,-164.14 90.5,-158.21"/>
+<polygon fill="#a996ec" stroke="#a996ec" stroke-width="1.1" points="92.03,-156.75 86.72,-153.25 88.68,-159.29 92.03,-156.75"/>
+</g>
+<!-- cn -->
+<g id="node4" class="node">
+<title>cn</title>
+<path fill="#ece7fb" stroke="transparent" d="M139.5,-88C139.5,-88 256.5,-88 256.5,-88 262.5,-88 268.5,-94 268.5,-100 268.5,-100 268.5,-129 268.5,-129 268.5,-135 262.5,-141 256.5,-141 256.5,-141 139.5,-141 139.5,-141 133.5,-141 127.5,-135 127.5,-129 127.5,-129 127.5,-100 127.5,-100 127.5,-94 133.5,-88 139.5,-88"/>
+<text text-anchor="start" x="166" y="-127.7" font-family="Inter" font-size="11.00" fill="#221a44">Counsel the</text>
+<text text-anchor="start" x="178.5" y="-115.7" font-family="Inter" font-size="11.00" fill="#221a44">parents</text>
+<text text-anchor="start" x="132" y="-96.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="145" y="-96.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="149" y="-96.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Counseling the parents</text>
+<path fill="none" stroke="#c9bcf3" d="M139.5,-88C139.5,-88 256.5,-88 256.5,-88 262.5,-88 268.5,-94 268.5,-100 268.5,-100 268.5,-129 268.5,-129 268.5,-135 262.5,-141 256.5,-141 256.5,-141 139.5,-141 139.5,-141 133.5,-141 127.5,-135 127.5,-129 127.5,-129 127.5,-100 127.5,-100 127.5,-94 133.5,-88 139.5,-88"/>
+</g>
+<!-- mg&#45;&gt;cn -->
+<g id="edge3" class="edge">
+<title>mg&#45;&gt;cn</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M152.09,-175.84C159.43,-166.19 167.49,-155.61 174.77,-146.03"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="176.54,-147.18 178.5,-141.13 173.2,-144.63 176.54,-147.18"/>
+</g>
+<!-- ks -->
+<g id="node5" class="node">
+<title>ks</title>
+<path fill="#e4f3e7" stroke="transparent" d="M157.5,0C157.5,0 238.5,0 238.5,0 244.5,0 250.5,-6 250.5,-12 250.5,-12 250.5,-41 250.5,-41 250.5,-47 244.5,-53 238.5,-53 238.5,-53 157.5,-53 157.5,-53 151.5,-53 145.5,-47 145.5,-41 145.5,-41 145.5,-12 145.5,-12 145.5,-6 151.5,0 157.5,0"/>
+<text text-anchor="start" x="154.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#16351f">KSA screening +</text>
+<text text-anchor="start" x="156" y="-27.7" font-family="Inter" font-size="11.00" fill="#16351f">MHRSD support</text>
+<text text-anchor="start" x="150" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Saudi services</text>
+<text text-anchor="start" x="230" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="234" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M157.5,0C157.5,0 238.5,0 238.5,0 244.5,0 250.5,-6 250.5,-12 250.5,-12 250.5,-41 250.5,-41 250.5,-47 244.5,-53 238.5,-53 238.5,-53 157.5,-53 157.5,-53 151.5,-53 145.5,-47 145.5,-41 145.5,-41 145.5,-12 145.5,-12 145.5,-6 151.5,0 157.5,0"/>
+</g>
+<!-- cn&#45;&gt;ks -->
+<g id="edge4" class="edge">
+<title>cn&#45;&gt;ks</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M198,-87.7C198,-78.77 198,-68.65 198,-59.3"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="200.1,-59.28 198,-53.28 195.9,-59.28 200.1,-59.28"/>
+</g>
+</g>
+</svg>
+</div><div data-node="mg" class="nt L" data-n="1"><div class="hd"><span class="nb">1</span>The team</div><div class="why">Why: the young brain is most plastic, so therapy starts early, without waiting for a diagnosis, and treatable causes are fixed; each therapist targets one area, coordinated by the general pediatrician. If the stem changes: hearing loss found → hearing aids or a cochlear implant now, not later.</div><table class="it"><tr class=""><td>Aim</td><td>maximum function + independence; start EARLY (The young brain is most plastic)</td></tr><tr class=""><td>Trap</td><td><mark class="hr">waiting for a diagnosis before starting therapy</mark></td></tr><tr class=""><td>Treat the cause</td><td>thyroxine, PKU diet, hearing aids or cochlear implant, antiepileptics (Some causes are fixable)</td></tr><tr class=""><td>Team</td><td>physio, OT, speech + audiology, eyes, psychology, dietitian, orthopedics, social work; general pediatrician = &#x27;medical home&#x27;</td></tr><tr class=""><td>By domain (slide)</td><td>motor → PT + OT · speech or hearing → speech therapy, hearing test, ENT · social or behavior → developmental pediatrician, psychology, psychiatry</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Body → PT, Hands → OT, Mouth → speech</span>.</div></div><div data-node="cn" class="nt L" data-n="2"><div class="hd"><span class="nb">2</span>Counseling the parents</div><div class="why">Why: parents go through grief for the child they expected, so the news is given privately, to both parents, honestly and in small chunks, and guilt is relieved; support must continue at each crisis point. If the stem changes: screen the mother for depression and offer respite care.</div><table class="it"><tr class=""><td>Grief</td><td>shock, denial, anger, guilt, sadness, acceptance (Mourning the expected child)</td></tr><tr class=""><td>How</td><td>private, both parents, honest small chunks, no false reassurance; relieve guilt; genetic counseling</td></tr><tr class=""><td>Ongoing</td><td>screen for depression; respite; crisis points: diagnosis, school, puberty, adulthood</td></tr></table><div class="mem"><b>REMEMBER</b> Grief runs <span class="chip">Shock, Denial, Anger, Guilt, Sadness, Acceptance</span>; break the news with SPIKES (Ch 1).</div></div><div data-node="kn" class="nt R" data-n="3"><div class="hd"><span class="nb">3</span>Knock-on effects</div><div class="why">Why: development is one connected system, so a problem in one part slows the others (a blind baby smiles, reaches and walks later). Children with several disabilities collect predictable extra problems that need active checking. If the stem changes: CP → also check feeding, reflux, hips, scoliosis, seizures.</div><table class="it"><tr class=""><td>Knock-on</td><td>visual loss delays smile, reaching, walking; hearing loss → language, reading, behavior; CP → less exploring, dysarthria, feeding; autism or ID → play, behavior, self-care</td></tr><tr class=""><td>Multiple disabilities</td><td>seizures, feeding, reflux, constipation, vision, hearing, sleep, behavior, contractures, hip dislocation, scoliosis</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Can&#x27;t see → can&#x27;t reach; can&#x27;t hear → can&#x27;t talk; can&#x27;t move → can&#x27;t explore</span>.</div></div><div data-node="ks" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Saudi services</div><div class="why">Why: early detection only helps if families can reach therapy and support, so after diagnosis the family registers with the Ministry of Human Resources and Social Development (MHRSD) through a medical report from the social worker. If the stem changes: hypothyroidism is about 1 in 1,000 on the heel-prick screen.</div><table class="it"><tr class=""><td>Screening</td><td>newborn heel-prick (16 disorders); newborn hearing screen since 2016</td></tr><tr class=""><td>Early intervention</td><td>ideally the first 3 years; primary care screens + refers; tertiary diagnoses + treats</td></tr><tr class=""><td>MHRSD after registration</td><td>monthly aid, equipment, home rehab, day care, vocational (Mowaamah), traffic card, 50% transport discount, autism certificate; 2023 disability law</td></tr></table><div class="mem"><b>REMEMBER</b> KSA: <span class="chip">Heel 16, Hearing 2016, Law 2023</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Early intervention</b> therapy started in the first years</div><div><b>PT / OT</b> physiotherapy / occupational therapy</div><div><b>Medical home</b> one coordinating pediatrician</div><div><b>Respite</b> short break care for parents</div><div><b>MHRSD</b> Saudi Ministry of Human Resources and Social Development</div><div><b>Cochlear implant</b> electronic hearing device in the inner ear</div><div><b>domain</b> area of development</div><div><b>CP</b> cerebral palsy</div><div><b>screening</b> short test to find who needs assessment</div><div><b>ID</b> intellectual disability</div><div><b>hypothyroidism</b> underactive thyroid</div><div><b>PKU</b> phenylketonuria: inherited diet-treatable disease</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 3.4b</span></div></div><div class="wrap"><div class="ban"><span class="lo">LO 3.5</span><div class="t">Behavior: normal stages, autism spectrum disorder and ADHD<small>Normal for age? reassure · excessive, persistent, in ≥ 2 settings and impairing? a disorder</small></div><div class="r">Ch. 3 · Development, Behavior &amp; Disability · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:127.1mm"><svg width="121.6mm"
+ viewBox="0.00 0.00 431.00 339.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 335)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M208,-301C208,-301 246,-301 246,-301 251,-301 256,-306 256,-311 256,-311 256,-321 256,-321 256,-326 251,-331 246,-331 246,-331 208,-331 208,-331 203,-331 198,-326 198,-321 198,-321 198,-311 198,-311 198,-306 203,-301 208,-301"/>
+<text text-anchor="start" x="202" y="-319.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Worrying</text>
+<text text-anchor="start" x="203" y="-308.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">behavior</text>
+<path fill="none" stroke="#1e2a44" d="M208,-301C208,-301 246,-301 246,-301 251,-301 256,-306 256,-311 256,-311 256,-321 256,-321 256,-326 251,-331 246,-331 246,-331 208,-331 208,-331 203,-331 198,-326 198,-321 198,-321 198,-311 198,-311 198,-306 203,-301 208,-301"/>
+</g>
+<!-- nb -->
+<g id="node2" class="node">
+<title>nb</title>
+<path fill="#e4f3e7" stroke="transparent" d="M12,-198C12,-198 122,-198 122,-198 128,-198 134,-204 134,-210 134,-210 134,-264 134,-264 134,-270 128,-276 122,-276 122,-276 12,-276 12,-276 6,-276 0,-270 0,-264 0,-264 0,-210 0,-210 0,-204 6,-198 12,-198"/>
+<text text-anchor="start" x="20.5" y="-263.2" font-family="Inter" font-size="11.00" fill="#16351f">Normal for age →</text>
+<text text-anchor="start" x="46.5" y="-251.2" font-family="Inter" font-size="11.00" fill="#16351f">explain,</text>
+<text text-anchor="start" x="44" y="-239.2" font-family="Inter" font-size="11.00" fill="#16351f">reassure</text>
+<text text-anchor="start" x="10" y="-219.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="23" y="-219.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="27" y="-219.8" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="36" y="-219.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Normal behavior</text>
+<text text-anchor="start" x="4" y="-205.8" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="13" y="-205.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Managing behavior</text>
+<text text-anchor="start" x="113" y="-205.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="117" y="-205.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M12,-198C12,-198 122,-198 122,-198 128,-198 134,-204 134,-210 134,-210 134,-264 134,-264 134,-270 128,-276 122,-276 122,-276 12,-276 12,-276 6,-276 0,-270 0,-264 0,-264 0,-210 0,-210 0,-204 6,-198 12,-198"/>
+</g>
+<!-- s&#45;&gt;nb -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;nb</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M197.84,-302.67C181.94,-295.81 161.84,-286.92 139.97,-276.44"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="140.7,-274.46 134.38,-273.74 138.87,-278.24 140.7,-274.46"/>
+</g>
+<!-- as -->
+<g id="node3" class="node">
+<title>as</title>
+<path fill="#fbe3e1" stroke="transparent" d="M157,-198.5C157,-198.5 297,-198.5 297,-198.5 303,-198.5 309,-204.5 309,-210.5 309,-210.5 309,-263.5 309,-263.5 309,-269.5 303,-275.5 297,-275.5 297,-275.5 157,-275.5 157,-275.5 151,-275.5 145,-269.5 145,-263.5 145,-263.5 145,-210.5 145,-210.5 145,-204.5 151,-198.5 157,-198.5"/>
+<text text-anchor="start" x="205.5" y="-262.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">Social +</text>
+<text text-anchor="start" x="201.5" y="-250.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">repetitive</text>
+<text text-anchor="start" x="198" y="-238.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">features →</text>
+<text text-anchor="start" x="209" y="-226.2" font-family="Inter" font-size="11.00" fill="#3f0f0f">autism</text>
+<text text-anchor="start" x="149" y="-206.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="162" y="-206.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="166" y="-206.8" font-family="Inter" font-size="9.00" fill="#2e9b57">●</text>
+<text text-anchor="start" x="175" y="-206.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Autism spectrum disorder</text>
+<path fill="none" stroke="#e3a29b" d="M157,-198.5C157,-198.5 297,-198.5 297,-198.5 303,-198.5 309,-204.5 309,-210.5 309,-210.5 309,-263.5 309,-263.5 309,-269.5 303,-275.5 297,-275.5 297,-275.5 157,-275.5 157,-275.5 151,-275.5 145,-269.5 145,-263.5 145,-263.5 145,-210.5 145,-210.5 145,-204.5 151,-198.5 157,-198.5"/>
+</g>
+<!-- s&#45;&gt;as -->
+<g id="edge2" class="edge">
+<title>s&#45;&gt;as</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M227,-300.88C227,-295.43 227,-288.87 227,-282.07"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="229.1,-281.79 227,-275.79 224.9,-281.79 229.1,-281.79"/>
+</g>
+<!-- ad -->
+<g id="node5" class="node">
+<title>ad</title>
+<path fill="#fff3d4" stroke="transparent" d="M332.5,-198.5C332.5,-198.5 401.5,-198.5 401.5,-198.5 407.5,-198.5 413.5,-204.5 413.5,-210.5 413.5,-210.5 413.5,-263.5 413.5,-263.5 413.5,-269.5 407.5,-275.5 401.5,-275.5 401.5,-275.5 332.5,-275.5 332.5,-275.5 326.5,-275.5 320.5,-269.5 320.5,-263.5 320.5,-263.5 320.5,-210.5 320.5,-210.5 320.5,-204.5 326.5,-198.5 332.5,-198.5"/>
+<text text-anchor="start" x="332.5" y="-262.2" font-family="Inter" font-size="11.00" fill="#3d2b05">Inattentive or</text>
+<text text-anchor="start" x="325" y="-250.2" font-family="Inter" font-size="11.00" fill="#3d2b05">hyperactive, ≥ 2</text>
+<text text-anchor="start" x="328" y="-238.2" font-family="Inter" font-size="11.00" fill="#3d2b05">settings, ≥ 6 m</text>
+<text text-anchor="start" x="344.5" y="-226.2" font-family="Inter" font-size="11.00" fill="#3d2b05">→ ADHD</text>
+<text text-anchor="start" x="333" y="-206.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="346" y="-206.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="350" y="-206.8" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="359" y="-206.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ ADHD</text>
+<path fill="none" stroke="#e3b84f" d="M332.5,-198.5C332.5,-198.5 401.5,-198.5 401.5,-198.5 407.5,-198.5 413.5,-204.5 413.5,-210.5 413.5,-210.5 413.5,-263.5 413.5,-263.5 413.5,-269.5 407.5,-275.5 401.5,-275.5 401.5,-275.5 332.5,-275.5 332.5,-275.5 326.5,-275.5 320.5,-269.5 320.5,-263.5 320.5,-263.5 320.5,-210.5 320.5,-210.5 320.5,-204.5 326.5,-198.5 332.5,-198.5"/>
+</g>
+<!-- s&#45;&gt;ad -->
+<g id="edge3" class="edge">
+<title>s&#45;&gt;ad</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M256.3,-303.86C273.79,-296.76 296.19,-286.87 315,-276 315.11,-275.94 315.22,-275.87 315.33,-275.81"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="316.19,-277.74 320.25,-272.85 314.03,-274.14 316.19,-277.74"/>
+</g>
+<!-- am -->
+<g id="node4" class="node">
+<title>am</title>
+<path fill="#ece7fb" stroke="transparent" d="M173.5,-103C173.5,-103 280.5,-103 280.5,-103 286.5,-103 292.5,-109 292.5,-115 292.5,-115 292.5,-156 292.5,-156 292.5,-162 286.5,-168 280.5,-168 280.5,-168 173.5,-168 173.5,-168 167.5,-168 161.5,-162 161.5,-156 161.5,-156 161.5,-115 161.5,-115 161.5,-109 167.5,-103 173.5,-103"/>
+<text text-anchor="start" x="182" y="-154.7" font-family="Inter" font-size="11.00" fill="#221a44">Autism: M&#45;CHAT,</text>
+<text text-anchor="start" x="186" y="-142.7" font-family="Inter" font-size="11.00" fill="#221a44">hearing, refer +</text>
+<text text-anchor="start" x="207" y="-130.7" font-family="Inter" font-size="11.00" fill="#221a44">therapy</text>
+<text text-anchor="start" x="166" y="-111.3" font-family="Inter" font-size="9.00" fill="#2f6fc0">●</text>
+<text text-anchor="start" x="175" y="-111.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Autism: what to do</text>
+<text text-anchor="start" x="272" y="-111.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="276" y="-111.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#c9bcf3" d="M173.5,-103C173.5,-103 280.5,-103 280.5,-103 286.5,-103 292.5,-109 292.5,-115 292.5,-115 292.5,-156 292.5,-156 292.5,-162 286.5,-168 280.5,-168 280.5,-168 173.5,-168 173.5,-168 167.5,-168 161.5,-162 161.5,-156 161.5,-156 161.5,-115 161.5,-115 161.5,-109 167.5,-103 173.5,-103"/>
+</g>
+<!-- as&#45;&gt;am -->
+<g id="edge4" class="edge">
+<title>as&#45;&gt;am</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M227,-198.38C227,-190.56 227,-182.31 227,-174.47"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="229.1,-174 227,-168 224.9,-174 229.1,-174"/>
+</g>
+<!-- ru -->
+<g id="node6" class="node">
+<title>ru</title>
+<path fill="#ffffff" stroke="transparent" d="M328.5,-98C328.5,-98 405.5,-98 405.5,-98 411.5,-98 417.5,-104 417.5,-110 417.5,-110 417.5,-161 417.5,-161 417.5,-167 411.5,-173 405.5,-173 405.5,-173 328.5,-173 328.5,-173 322.5,-173 316.5,-167 316.5,-161 316.5,-161 316.5,-110 316.5,-110 316.5,-104 322.5,-98 328.5,-98"/>
+<text text-anchor="start" x="326" y="-160.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Something else</text>
+<text text-anchor="start" x="329" y="-149.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">that mimics it?</text>
+<text text-anchor="start" x="327.5" y="-134.1" font-family="Inter" font-size="8.00" fill="#5a527a">Seizures, ears, sleep</text>
+<text text-anchor="start" x="331" y="-125.1" font-family="Inter" font-size="8.00" fill="#5a527a">look like inattention</text>
+<text text-anchor="start" x="321" y="-106.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑥ ADHD mimics</text>
+<text text-anchor="start" x="397" y="-106.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="401" y="-106.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M328.5,-98C328.5,-98 405.5,-98 405.5,-98 411.5,-98 417.5,-104 417.5,-110 417.5,-110 417.5,-161 417.5,-161 417.5,-167 411.5,-173 405.5,-173 405.5,-173 328.5,-173 328.5,-173 322.5,-173 316.5,-167 316.5,-161 316.5,-161 316.5,-110 316.5,-110 316.5,-104 322.5,-98 328.5,-98"/>
+</g>
+<!-- ad&#45;&gt;ru -->
+<g id="edge5" class="edge">
+<title>ad&#45;&gt;ru</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M367,-198.38C367,-192.19 367,-185.73 367,-179.43"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="369.1,-179.18 367,-173.18 364.9,-179.18 369.1,-179.18"/>
+</g>
+<!-- tx -->
+<g id="node7" class="node">
+<title>tx</title>
+<path fill="#ece7fb" stroke="transparent" d="M323,0C323,0 411,0 411,0 417,0 423,-6 423,-12 423,-12 423,-53 423,-53 423,-59 417,-65 411,-65 411,-65 323,-65 323,-65 317,-65 311,-59 311,-53 311,-53 311,-12 311,-12 311,-6 317,0 323,0"/>
+<text text-anchor="start" x="324.5" y="-51.7" font-family="Inter" font-size="11.00" fill="#221a44">ADHD: behavior</text>
+<text text-anchor="start" x="341" y="-39.7" font-family="Inter" font-size="11.00" fill="#221a44">therapy ±</text>
+<text text-anchor="start" x="323" y="-27.7" font-family="Inter" font-size="11.00" fill="#221a44">stimulant by age</text>
+<text text-anchor="start" x="315" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑦ ADHD treatment</text>
+<text text-anchor="start" x="402" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="406" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#c9bcf3" d="M323,0C323,0 411,0 411,0 417,0 423,-6 423,-12 423,-12 423,-53 423,-53 423,-59 417,-65 411,-65 411,-65 323,-65 323,-65 317,-65 311,-59 311,-53 311,-53 311,-12 311,-12 311,-6 317,0 323,0"/>
+</g>
+<!-- ru&#45;&gt;tx -->
+<g id="edge6" class="edge">
+<title>ru&#45;&gt;tx</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M367,-97.75C367,-89.13 367,-79.92 367,-71.26"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="369.1,-71.06 367,-65.06 364.9,-71.06 369.1,-71.06"/>
+<text text-anchor="middle" x="372.5" y="-79.2" font-family="Inter" font-size="8.50" fill="#5b3cc4">no</text>
+</g>
+</g>
+</svg>
+</div><div data-node="nb" class="nt L" data-n="1"><div class="hd"><span class="nb sm">1</span>Normal behavior</div><div class="q sm">4-year-old wakes, sits up, eyes open, unresponsive 2–3 min, no memory next day? <b>→ Night terror</b></div><div class="q sm">Repeated night episodes of waking screaming with fast heart? <b>→ Reassure (nightmares and night terrors are both benign)</b></div><div class="q sm">2-month-old, crying episodes 1–2 h a few times a week since 1 month: typical age range? <b>→ First 3 months (colic)</b></div><div class="why">Why: these behaviors are common, time-limited stages of normal development, so explanation and simple routines are the treatment. Night terrors come from deep sleep early in the night, so the child is unresponsive and remembers nothing. If the stem changes: a frightening dream he remembers and is comforted from = nightmare.</div><table class="it"><tr class=""><td>Colic</td><td>&gt; 3 h/day, &gt; 3 days/week, gone by 3–4 m</td></tr><tr class=""><td>Stranger and separation anxiety</td><td>6–9 m to 2–3 y: transitional object, routines</td></tr><tr class=""><td>Night terrors</td><td>screaming early in sleep, unresponsive, no memory: don&#x27;t wake him (Deep sleep, not a dream)</td></tr></table><div class="mem"><b>REMEMBER</b> Colic = <span class="chip">the rule of 3s</span>: &gt; 3 hours, &gt; 3 days a week, gone by 3–4 months.</div></div><div data-node="as" class="nt L" data-n="2"><div class="hd"><span class="nb bk">2</span>Autism spectrum disorder</div><div class="q bk">Core feature of autism? <b>→ <mark class="hy">Impaired communication and social skills</mark> (+ restricted repetitive behavior)</b></div><div class="q bk">4-year-old: no eye contact, ignores his name, no social play, echolalia, same tower every time? <b>→ <mark class="hy">Autism spectrum disorder</mark></b></div><div class="why">Why: autism is two boxes: a social-communication deficit (no joint attention: he does not point to share or follow your point) and restricted, repetitive behavior. The red flags are social milestones that never come. If the stem changes: a shy toddler who points, shows toys and shares smiles has joint attention = not autism.</div><table class="it"><tr class=""><td>Core</td><td>no joint attention, poor eye contact, no shared emotion, no imitation + flapping, lining up, echolalia, resists change, sensory issues</td></tr><tr class=""><td>Facts</td><td>boys 4:1; ~20% regress at 1–2 y; genetic (fragile X, tuberous sclerosis); vaccines do NOT cause it</td></tr><tr class=""><td>Warning signs</td><td>no response to name 9–12 m; no babble or gestures 12 m; no pointing or words 16–18 m; no phrases 2 y; any loss of language or social skills (Name → gesture → point → word → phrase)</td></tr><tr class=""><td>Trap</td><td><mark class="hr">calling a shy child who points and shares autistic</mark></td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Shy children still share; autistic children don&#x27;t</span>.</div><div class="cf"><b>MCQ TRAP</b> ignores his name but turns to a sweet wrapper → still test hearing formally; vaccines do NOT cause autism.</div></div><div data-node="ad" class="nt L" data-n="3"><div class="hd"><span class="nb sm">3</span>ADHD</div><div class="q sm">Mother suspects ADHD (restless at home); child calm in clinic? <b>→ Get more information from parents AND teachers (≥ 2 settings)</b></div><div class="q sm">8-year-old, poor concentration, hyperactive at school, sleeps only 1–6 AM? <b>→ Set a consistent sleep schedule (sleep deprivation mimics ADHD)</b></div><div class="q sm">Child with ADHD features: preventive measure (of the options)? <b>→ Avoid prenatal addictive substances</b><span class="sx">EXAM: doubtful recall; prenatal tobacco/alcohol/drug exposure raises ADHD risk.</span></div><div class="why">Why: ADHD is inattention and/or hyperactivity–impulsivity beyond the child&#x27;s developmental level that impairs him in more than one place; symptoms in one setting only suggest a setting problem, not ADHD. If the stem changes: calm in clinic is expected: get reports from parents AND teachers.</div><table class="it"><tr class=""><td>What</td><td>~10%, mostly boys; genetic; doesn&#x27;t lower IQ; types: combined, inattentive, hyperactive</td></tr><tr class=""><td>Criteria (slide)</td><td>≥ 6 months, onset &lt; 12 y, ≥ 2 settings, beyond developmental age; DSM-5 ≥ 6 symptoms</td></tr><tr class=""><td>Assess</td><td>4–18 y; rating scales (Vanderbilt) from parents + teachers; no routine labs</td></tr><tr class=""><td>Coexisting</td><td>learning disorder, anxiety, ODD, tics</td></tr><tr class=""><td>Trap</td><td><mark class="hr">&#x27;calm in clinic&#x27; does not exclude ADHD</mark></td></tr></table><div class="mem"><b>REMEMBER</b> ADHD = <span class="chip">6–12–2</span>: six months, before twelve, two settings.</div><div class="cf"><b>MCQ TRAP</b> symptoms in ONE setting only do not meet the criteria; many short stares provoked by hyperventilation = absence epilepsy, not ADHD.</div></div><div data-node="nb" class="nt R" data-n="4"><div class="hd"><span class="nb sm">4</span>Managing behavior</div><div class="q sm">A 7-year-old only child refuses to go to school; what to do? (A) delay school a year, (B) home schooling, (C) anxiety medication, (D) gentle separation <b>→ D. Gentle separation with early, gradual return to school</b><span class="sx">EXAM: separation anxiety: early return to school with gradual separation and CBT; avoid home schooling and drugs first-line.</span></div><div class="why">Why: behavior that is rewarded (even with angry attention) repeats, and behavior that is ignored fades after a brief worsening (extinction burst), so praise the good and withdraw attention from the bad. If the stem changes: school refusal → early return to school with support (staying home rewards it).</div><table class="it"><tr class=""><td>Tantrums</td><td>18 m–5 y: keep safe, ignore attention-seeking, praise good, time-out 1 min per year of age (Attention feeds it)</td></tr><tr class=""><td>Rules</td><td>praise beats punishment; unrewarded behavior fades after a brief worsening</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Attention is the reward, so remove it</span>: ignore the tantrum, praise the calm.</div></div><div data-node="am" class="nt R" data-n="5"><div class="hd"><span class="nb sm">5</span>Autism: what to do</div><div class="q sm">24-month-old doesn&#x27;t respond to name, no words, no eye contact, lines up toys (screen / hearing / speech therapy)? <b>→ Screen for autism (M-CHAT-R/F)</b><span class="sx">EXAM: a hearing test is still part of the work-up, but the red flags point to autism screening first.</span></div><div class="q sm">12-month-old&#x27;s cousin has autism; mother worried? <b>→ Autism screening starts at 18–24 months (surveillance now)</b></div><div class="why">Why: deafness mimics autism, so every child gets a hearing test; screening triggers both referral and therapy at once, because early intensive behavior therapy changes the outcome. No drug treats the core features. If the stem changes: ignores his name but turns to a sweet wrapper → still test hearing formally.</div><table class="it"><tr class=""><td>Screen</td><td>M-CHAT-R/F at 18 + 24 m; positive after interview → refer for diagnosis AND start early intervention</td></tr><tr class=""><td>Tests</td><td>hearing in every child; microarray + fragile X; EEG or metabolic not routine</td></tr><tr class=""><td>Treat</td><td>early intensive behavior therapy (ABA), parent training, speech, OT, special education</td></tr><tr class=""><td>Drugs</td><td>only for problems: risperidone or aripiprazole (aggression), melatonin (sleep)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">No pill for the core</span>; pills only for the extras (aggression, sleep).</div></div><div data-node="ru" class="nt R" data-n="6"><div class="hd"><span class="nb">6</span>ADHD mimics</div><div class="why">Why: anything that makes a child look inattentive must be excluded before labeling ADHD. Many short staring spells, provoked by hyperventilation, are absence seizures; a sleepless child is inattentive by day. If the stem changes: an 8-year-old sleeping only from 1 to 6 a.m. → fix the sleep schedule first.</div><table class="it"><tr class=""><td>Absence seizures</td><td>brief stares, hyperventilation provokes; EEG 3-Hz spike-and-wave</td></tr><tr class=""><td>Others</td><td>hearing or vision loss, sleep problems (OSA), thyroid, learning disorder or ID, stress</td></tr></table><div class="mem"><b>REMEMBER</b> Mimics = <span class="chip">Seizure, Silence, Sleep, Stress</span>: absences, deafness, sleep loss, stress.</div></div><div data-node="tx" class="nt R" data-n="7"><div class="hd"><span class="nb">7</span>ADHD treatment</div><div class="why">Why: preschoolers respond to parent training, and stimulants have more side effects at that age, so medicine is reserved; from 6 years a stimulant plus behavioral and classroom support works best. Stimulants raise dopamine and norepinephrine, so they act like adrenaline. If the stem changes: before starting → ask about fainting, exercise chest pain, family sudden death; examine the heart.</div><table class="it"><tr class=""><td>4–5 y</td><td>behavior therapy (parent training) alone; medicine only if severe and persistent</td></tr><tr class=""><td>≥ 6 y</td><td>stimulant + behavior therapy + classroom support (Best combined)</td></tr><tr class=""><td>Stimulants</td><td>methylphenidate, amphetamines (long-acting); cardiac history + heart exam, ECG if positive</td></tr><tr class=""><td>Side effects</td><td>poor appetite, weight loss, slow growth (plot), insomnia, belly pain, higher HR and BP, worse tics</td></tr><tr class=""><td>Second line</td><td>atomoxetine, guanfacine, clonidine</td></tr></table><div class="mem"><b>REMEMBER</b> A stimulant acts <span class="chip">like adrenaline</span>: appetite and sleep go down, pulse and pressure go up.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Colic</b> long crying spells in a well young infant</div><div><b>Night terror</b> screaming from deep sleep, no memory</div><div><b>Extinction burst</b> brief worsening before ignored behavior fades</div><div><b>Joint attention</b> sharing focus by pointing or looking</div><div><b>M-CHAT-R/F</b> toddler autism screen</div><div><b>ABA</b> applied behavior analysis therapy</div><div><b>Stimulant</b> drug raising dopamine/norepinephrine</div><div><b>ODD</b> oppositional defiant disorder</div><div><b>milestone</b> skill expected by an age</div><div><b>separation anxiety</b> distress when parted</div><div><b>surveillance</b> watching over time</div><div><b>screening</b> short test to find who needs assessment</div></div></div><div class="foot"><span class="k"><span class="nb bk">1</span> green number = holds bank questions (study first)</span><span class="k"><span class="nb nw">2</span> yellow number = not found in the bank (study after the green)</span><span class="k"><b style="color:#2E9B57">●</b> on the map = that box has bank questions</span><span class="k"><span style="border-left:2.6px solid #2E9B57;background:#E6F5EB;padding:0 1.4mm">green line</span> = a list line the bank asks</span><span class="k"><span style="border-left:2.6px solid #2F6FC0;background:#E4EEFB;padding:0 1.4mm">blue line</span> = SMLE recall (blue ● on the map; blue number = SMLE only)</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = a practice question not from the bank</span><span class="k">solid arrow = order from your notes · dashed = study order</span><span style="margin-left:auto">LO 3.5</span></div></div></div></div><script>const ANCH=[{"h":1870.72,"a":[[26.45,26.45,1069.61,59.41],[452.22,100.97,218.08,468.75],[26.45,171.78,268.34,376.92],[26.45,555.78,268.34,517.48],[827.72,259.22,268.34,291.44],[827.72,557.22,268.34,525.14],[827.72,1089.22,268.34,685.05],[452.22,576.72,218.08,215.17]]},{"h":1697.28,"a":[[26.45,26.45,1069.61,59.41],[334.86,100.97,452.78,395.27],[26.45,173.94,268.34,617.22],[26.45,797.94,268.34,538.63],[26.45,1343.94,268.34,256.64],[827.72,257.13,268.34,334.13],[827.72,598.13,268.34,421.27],[827.72,1026.13,268.34,306.53],[334.86,503.23,452.78,124.17]]},{"h":1965.44,"a":[[26.45,26.45,1069.61,59.41],[456.94,100.97,208.63,605.7],[26.45,171.84,268.34,407.72],[26.45,586.84,268.34,463.5],[26.45,1057.84,268.34,450.33],[26.45,1514.84,268.34,352.06],[827.72,252.95,268.34,566.91],[827.72,826.95,268.34,358.17],[827.72,1191.95,268.34,512.84],[456.94,713.67,208.63,202.17]]},{"h":1916.16,"a":[[26.45,26.45,1069.61,80.88],[373.22,122.44,376.06,563.66],[26.45,219.05,268.34,469.69],[26.45,696.05,268.34,315.81],[26.45,1019.05,268.34,488.86],[827.72,328.03,268.34,466.7],[827.72,802.03,268.34,570.28],[827.72,1379.03,268.34,437.78],[373.22,693.09,376.06,163.17]]},{"h":1353.28,"a":[[26.45,26.45,1069.61,80.88],[347.72,122.44,427.08,446.92],[26.45,290.52,268.34,367.69],[26.45,665.52,268.34,489.34],[827.72,290.52,268.34,266.61],[827.72,564.52,268.34,328.98],[827.72,900.52,268.34,354.92],[347.72,576.36,427.08,150.17]]},{"h":1104.0,"a":[[26.45,26.45,1069.61,80.88],[403.08,122.44,316.34,343.67],[26.45,210.53,268.34,465.45],[26.45,682.53,268.34,323.63],[827.72,311,268.34,318.67],[827.72,637,268.34,350.17],[403.08,473.11,316.34,202.17]]},{"h":1977.28,"a":[[26.45,26.45,1069.61,59.41],[321.06,100.97,480.38,382.34],[26.45,197.89,268.34,458.72],[26.45,663.89,268.34,584.88],[26.45,1255.89,268.34,624.31],[827.72,197.89,268.34,394.13],[827.72,598.89,268.34,506.17],[827.72,1111.89,268.34,265.98],[827.72,1384.89,268.34,438.8],[321.06,490.31,480.38,150.17]]}];</script><script>(function(){
+const S={z:1};let ready=false;
+const wraps=[...document.querySelectorAll(".wrap")];
+const root=document.getElementById("root"),sizer=document.getElementById("sizer");
+function fit(){return Math.min(1,(window.innerWidth-8)/root.offsetWidth)}
+function scale(){return fit()*S.z}
+function apply(){const s=scale();root.style.transform="scale("+s+")";sizer.style.width=root.offsetWidth*s+"px";sizer.style.height=root.offsetHeight*s+"px";if(parent!==window)parent.postMessage({ix:"zoomed",z:S.z},"*")}
+function edgeEnds(g){const t=g.querySelector("title").textContent;const i=t.indexOf("->");return[t.slice(0,i),t.slice(i+2)]}
+wraps.forEach(w=>{
+  const nodes={},kids={},inc={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const id=g.querySelector("title").textContent;nodes[id]=g;kids[id]=[];g.classList.add("ixn")});
+  const edges=[...w.querySelectorAll(".mapbox g.edge")].map(g=>{const [a,b]=edgeEnds(g);if(kids[a])kids[a].push(b);inc[b]=1;return{g,a,b}});
+  const start=Object.keys(nodes).find(id=>!inc[id])||Object.keys(nodes)[0];
+  const roots=Object.keys(nodes).filter(id=>!inc[id]);if(!roots.length)roots.push(start);
+  const st={rev:new Set(roots),open:new Set()};w._st=st;
+  const notes=[...w.querySelectorAll(".nt")];
+  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo"))go(n)})});
+  const terms=w.querySelector(".terms");if(terms){terms.querySelector(".th").addEventListener("click",()=>{if(moved)return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)})}
+  function paint(){
+    for(const id in nodes){nodes[id].classList.toggle("ixh",!st.rev.has(id));nodes[id].classList.toggle("ixc",st.rev.has(id)&&!st.open.has(id))}
+    edges.forEach(e=>e.g.classList.toggle("ixh",!st.open.has(e.a)));
+    notes.forEach(n=>n.classList.toggle("ixh",!st.open.has(n.dataset.node)));
+    if(terms)terms.classList.toggle("ixh",st.open.size===0);
+    layout(w);
+  }
+  w._paint=paint;
+  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved)return;
+    let target=null;
+    if(!st.open.has(id)){st.open.add(id);kids[id].forEach(k=>st.rev.add(k));const k0=kids[id].find(k=>nodes[k]);if(k0)target=nodes[k0]}
+    else{const ns=notes.filter(n=>n.dataset.node===id);const anyClosed=ns.some(n=>!n.classList.contains("ixo"));ns.forEach(n=>n.classList.toggle("ixo",anyClosed));if(anyClosed&&ns[0])target=ns[0]}
+    paint();if(target)go(target,target.tagName==="g")});
+  const bar=document.createElement("div");bar.className="ixbar";
+  bar.innerHTML='<span>Tap the dark box to start · tap a box again to open its notes</span><button data-a="all">Show all</button><button data-a="notes">Open all notes</button><button data-a="reset">Collapse all</button>';
+  w.insertBefore(bar,w.querySelector(".body"));
+  bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==="all"||a==="notes"){for(const id in nodes){st.rev.add(id);st.open.add(id)}if(a==="notes")notes.forEach(n=>n.classList.add("ixo"));if(terms&&a==="notes")terms.classList.add("ixo")}
+    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo")}
+    paint()});
+  paint();
+});
+function go(el,near){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=12;
+  if(near){if(r.top>=m&&r.bottom<=innerHeight-m&&r.left>=0&&r.right<=innerWidth)return;
+    scrollTo({top:scrollY+r.top-innerHeight/2+r.height/2,left:scrollX+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
+  scrollTo({top:scrollY+r.top-m,left:scrollX+r.left-Math.max(m,(innerWidth-r.width)/2),behavior:"smooth"})})}
+function layout(w){
+  const s=scale(),body=w.querySelector(".body"),mb=w.querySelector(".mapbox"),B=body.getBoundingClientRect(),pos={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const r=g.getBoundingClientRect();pos[g.querySelector("title").textContent]=((r.top+r.bottom)/2-B.top)/s});
+  const gap=7;let hL=0,hR=0;
+  ["L","R"].forEach(sd=>{let y=0;
+    [...w.querySelectorAll(".nt."+sd)].filter(n=>!n.classList.contains("ixh")).sort((a,b)=>pos[a.dataset.node]-pos[b.dataset.node]).forEach(n=>{
+      const top=Math.max(Math.max(0,pos[n.dataset.node]-18),y);n.style.top=top+"px";y=top+n.offsetHeight+gap});
+    if(sd==="L")hL=y;else hR=y});
+  const mr=mb.getBoundingClientRect();let mapBottom=(mr.bottom-B.top)/s;const left=(mr.left-B.left)/s,width=mr.width/s;
+  const t=w.querySelector(".terms");
+  if(t&&!t.classList.contains("ixh")){t.style.left=left+"px";t.style.width=width+"px";t.style.top=(mapBottom+gap)+"px";mapBottom+=gap+t.offsetHeight}
+  const cb=w.querySelector(".cbox");
+  if(cb){cb.style.left=left+"px";cb.style.width=width+"px";cb.style.top=(mapBottom+gap)+"px";const vis=[...cb.children].some(n=>!n.classList.contains("ixh"));cb.style.display=vis?"":"none";if(vis)mapBottom+=gap+cb.offsetHeight}
+  body.style.height=(Math.max(mapBottom,hL,hR)+4)+"px";
+  if(ready)ink(w);
+  apply();
+}
+let moved=false,drag=null;
+// ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
+const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg";
+let pen=false,color="yellow",list=[],live=null;
+const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
+  const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
+  const o={el,x,y,w:wd,h,svg,p:i+1,H:ANCH[i].h};el._an=o;return o}));
+function home(k){let best=null,n=0;for(const o of anch[k.p-1]||[]){const c=k.pts.filter(([x,y])=>{x=x*PW-o.x;y=y*o.H-o.y;return x>=-1&&y>=-1&&x<=o.w+1&&y<=o.h+1}).length;if(c>n){n=c;best=o}}return best}
+function nodeAt(o,k){const R=o.el.getBoundingClientRect(),s=scale(),m=k.pts[k.pts.length>>1],x=R.left+(m[0]*PW-o.x)*s,y=R.top+(m[1]*o.H-o.y)*s;
+  return [...o.el.querySelectorAll("g.node")].find(g=>{const r=g.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})}
+function ink(w){const i=wraps.indexOf(w);if(i<0)return;
+  for(const o of anch[i]){const q=o.svg.style;q.left=-o.el.clientLeft+"px";q.top=-o.el.clientTop+"px";q.width=o.el.offsetWidth+"px";q.setProperty("height",o.el.offsetHeight+"px","important");o.svg.replaceChildren()}
+  for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
+    if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
+    const e=document.createElementNS(NS,"path");
+    e.setAttribute("d",k.pts.map(([x,y],n)=>(n?"L":"M")+(x*PW-o.x).toFixed(1)+" "+(y*o.H-o.y).toFixed(1)).join("")+(k.pts.length===1?"h.5":""));
+    e.setAttribute("stroke",COL[k.c]||COL.yellow);e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
+function put(o,e){const R=o.el.getBoundingClientRect(),s=scale(),x=Math.max(0,Math.min(o.el.offsetWidth,(e.clientX-R.left)/s)),y=Math.max(0,Math.min(o.el.offsetHeight,(e.clientY-R.top)/s));
+  return[+((o.x+x)/PW).toFixed(5),+((o.y+y)/o.H).toFixed(5)]}
+document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===false)return;moved=false;
+  const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
+  if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:put(el._an,e),k:null};return}
+  drag={x:e.clientX,y:e.clientY,l:scrollX,t:scrollY,id:e.pointerId}});
+document.addEventListener("pointermove",e=>{
+  if(live){if(e.pointerId!==live.id)return;
+    if(!live.k){if(Math.hypot(e.clientX-live.x,e.clientY-live.y)<6)return;moved=true;live.k={p:live.o.p,c:color,w:+(16/(PW*scale())).toFixed(5),pts:[live.first]}}
+    const a=put(live.o,e),l=live.k.pts[live.k.pts.length-1];if(Math.hypot((a[0]-l[0])*PW,(a[1]-l[1])*live.o.H)*scale()>2){live.k.pts.push(a);ink(wraps[live.o.p-1])}return}
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
+  if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");scrollTo(drag.l-dx,drag.t-dy)});
+function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
+  drag=null;document.body.classList.remove("ixdrag")}
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(k==="escape")c="close";else if(e.ctrlKey||e.metaKey){if(k==="z")c=e.shiftKey?"redo":"undo";else if(k==="y")c="redo"}
+  if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
+addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
+  if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="setzoom"){const cx=(scrollX+innerWidth/2)/sizer.offsetWidth,cy=(scrollY+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
+ready=true;wraps.forEach(ink);
+addEventListener("resize",()=>{apply();wraps.forEach(layout)});
+document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+})();
+</script></body></html>

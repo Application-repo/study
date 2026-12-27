@@ -1,0 +1,350 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>OSCE · Upper limb neurological examination</title><style>
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #1F2937; width: 297mm; }
+.wrap { position: relative; padding: 7mm 7mm 4mm; }
+.ban { background: linear-gradient(90deg, #4A2A9E, #6D4BD8); color: #fff; border-radius: 3mm; padding: 3mm 4.5mm; display: flex; align-items: center; gap: 4mm; }
+.ban .lo { background: rgba(255,255,255,.18); border-radius: 2mm; padding: 1.5mm 2.5mm; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+.ban .t { font-weight: 700; font-size: 14pt; line-height: 1.15; flex: 1; } .ban .t small { display: block; font-weight: 400; font-size: 8.5pt; opacity: .9; margin-top: .6mm; }
+.ban .r { font-size: 7.4pt; opacity: .9; width: 78mm; text-align: right; }
+.body { position: relative; margin-top: 4mm; }
+.mapbox { margin: 0 auto; border: 1.2px solid #6D4BD8; border-radius: 3mm; padding: 2.5mm; background: #fff; }
+.mapbox svg { display: block; margin: 0 auto; height: auto; }
+.nt { position: absolute; width: 71mm; background: #F4F5F8; border: 1px solid #DCDFE6; border-radius: 2.4mm; padding: 1.8mm 2.2mm; }
+.cbox { position: absolute; column-count: 2; column-gap: 3mm; } .cbox .nt { position: static; width: auto; break-inside: avoid; margin-bottom: 3mm; border-top: 3px solid #3B5BB5; }
+.cbox .nt.xw { column-span: all; background: #FFFBEA; border-color: #EBD9A0; border-top-color: #C98A00; }
+.nt.L { left: 0; border-right: 3px solid #6D4BD8; } .nt.R { right: 0; border-left: 3px solid #6D4BD8; }
+.hd { font-weight: 700; color: #4A2A9E; font-size: 8.8pt; margin-bottom: 1mm; display: flex; align-items: center; gap: 1.4mm; }
+.nb { display: inline-flex; width: 5mm; height: 5mm; border-radius: 50%; align-items: center; justify-content: center; font-size: 7.6pt; border: 1.3px solid #6D4BD8; color: #6D4BD8; flex: none; position: relative; }
+.nb.bk { background: #2E9B57; border-color: #2E9B57; color: #fff; }
+.nb.sm { background: #2F6FC0; border-color: #2F6FC0; color: #fff; }
+.q.sm { background: #E4EEFB; border-left: 2.6px solid #2F6FC0; } .q.sm b { color: #1F4E8C; } .sx { display: block; color: #3B4A63; font-size: 6.9pt; margin-top: 0.4mm; }
+.nb.nw { background: #FFF3D4; }
+.q { border-radius: 1.4mm; padding: .9mm 1.6mm; margin: .7mm 0; line-height: 1.32; }
+.q.bk { background: #E3F2E6; border-left: 2.6px solid #2E9B57; } .q.nw { background: #FFF2CC; border-left: 2.6px solid #E3B12A; }
+.q b { color: #5B3CC4; } .cnt { display: none !important; } .cnt { display: inline-block; margin-left: 1mm; background: #2E9B57; color: #fff; font-size: 6.4pt; font-weight: 700; border-radius: 1.2mm; padding: 0 1mm; }
+.why { color: #374151; margin: .9mm 0; line-height: 1.34; }
+table.it { width: 100%; border-collapse: collapse; margin-top: .6mm; } table.it td { padding: .55mm .9mm; vertical-align: top; border-top: 1px solid #E2E4EA; line-height: 1.3; }
+table.it td:first-child { font-weight: 700; width: 25mm; color: #2A2A2A; } table.it tr.bk td { background: #E6F5EB; } table.it tr.bk td:first-child { box-shadow: inset 2.6px 0 0 #2E9B57; }
+.mem { margin-top: 1mm; background: #E9F7EE; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .mem b { color: #1F7A44; font-size: 6.8pt; letter-spacing: .4px; }
+.cf { margin-top: 1mm; background: #FDECEC; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .cf b { color: #B23B3B; font-size: 6.8pt; letter-spacing: .4px; }
+.terms { position: absolute; background: #FFF9EC; border: 1px dashed #E2C27A; border-radius: 2.4mm; padding: 2mm 2.6mm; columns: 2; column-gap: 4mm; font-size: 7.4pt; line-height: 1.32; }
+.terms .th { column-span: all; font-weight: 700; color: #9A6A00; font-size: 7pt; letter-spacing: .5px; margin-bottom: 1mm; } .terms b { color: #7A4F00; } .terms div { break-inside: avoid; }
+mark.hy { -webkit-box-decoration-break: clone; background: #FFE874; padding: 0 .4mm; border-radius: .6mm; color: inherit; } mark.hr { background: #E5484D; color: #fff; padding: 0 .5mm; border-radius: .6mm; }
+.chip { background: #2E9B57; color: #fff; font-weight: 700; padding: 0 1mm; border-radius: 1mm; white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.45; }
+.foot { margin-top: 3mm; font-size: 7pt; color: #4F4870; display: flex; flex-wrap: wrap; gap: 3.5mm; align-items: center; border-top: 1px solid #E3E7F0; padding-top: 1.8mm; }
+.foot .k { display: inline-flex; align-items: center; gap: 1mm; }
+@font-face{font-family:Inter;font-weight:400;font-display:block;src:url(../lib/inter-400.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:block;src:url(../lib/inter-600.woff2)}@font-face{font-family:Inter;font-weight:700;font-display:block;src:url(../lib/inter-700.woff2)}
+html,body{margin:0;background:#E9E6EF}body{width:auto;overflow-x:auto}
+#sizer{position:relative;margin:4px auto}#root{position:absolute;left:0;top:0;width:297mm;transform-origin:0 0}
+.wrap{background:#fff;margin-bottom:6mm}
+.ixh{display:none!important}g.node.ixh,g.edge.ixh{display:inline!important;visibility:hidden}
+g.ixn{cursor:pointer}g.ixc>path,g.ixc>polygon,g.ixc>ellipse{stroke:#D9B84A!important;stroke-width:1.6px!important;filter:drop-shadow(0 0 1.2px rgba(245,197,66,.55))}
+.nt .hd{cursor:pointer}.nt .hd::after{content:"▸";margin-left:auto;color:#8b7fa3;transition:transform .2s}.nt.ixo .hd::after{transform:rotate(90deg)}
+.nt:not(.ixo)>*:not(.hd){display:none}.nt:not(.ixo) .hd{margin-bottom:0}
+.terms .th{cursor:pointer}.terms:not(.ixo)>div:not(.th){display:none}.terms:not(.ixo){columns:1}
+.ixbar{display:flex;gap:3mm;align-items:center;flex-wrap:wrap;margin-top:3mm;font-size:8pt;color:#5b4a7a}
+.ixbar span{flex:1}.ixbar button{font:600 8pt Inter,sans-serif;border:1px solid #b9a8dc;background:#f4effc;color:#3d2466;border-radius:3mm;padding:1.6mm 3mm;cursor:pointer}
+body.ixdrag{cursor:grabbing;user-select:none}
+.ban,.mapbox,.cbox .nt{position:relative}.hd{position:relative}.nt .hd::after{position:absolute;right:-1mm;top:0}
+svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
+svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:none}
+body.ixpen .ban,body.ixpen .mapbox,body.ixpen .terms,body.ixpen .nt{cursor:crosshair}
+</style></head><body><div id="sizer"><div id="root"><div class="wrap"><div class="ban"><span class="lo">OSCE 06.1</span><div class="t">Upper limb neuro exam ① — intro, general look, inspection, pronator drift, tone<small>Sitting, relaxed, shirt off · ask for vitals + growth and say you will plot them · ABCDEFG (3 Ds) · inspect SWIFT PP · pronator drift (eyes closed, palms up) · tone: wrist circles, elbow, quick supination (&quot;spastic catch&quot;), shoulder</small></div><div class="r">OSCE · Upper limb neurological examination · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:52.9mm"><svg width="47.4mm"
+ viewBox="0.00 0.00 168.00 418.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 414)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M50.67,-390C50.67,-390 109.33,-390 109.33,-390 112.67,-390 116,-393.33 116,-396.67 116,-396.67 116,-403.33 116,-403.33 116,-406.67 112.67,-410 109.33,-410 109.33,-410 50.67,-410 50.67,-410 47.33,-410 44,-406.67 44,-403.33 44,-403.33 44,-396.67 44,-396.67 44,-393.33 47.33,-390 50.67,-390"/>
+<text text-anchor="start" x="48" y="-398.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Child sitting</text>
+<path fill="none" stroke="#1e2a44" d="M50.67,-390C50.67,-390 109.33,-390 109.33,-390 112.67,-390 116,-393.33 116,-396.67 116,-396.67 116,-403.33 116,-403.33 116,-406.67 112.67,-410 109.33,-410 109.33,-410 50.67,-410 50.67,-410 47.33,-410 44,-406.67 44,-403.33 44,-403.33 44,-396.67 44,-396.67 44,-393.33 47.33,-390 50.67,-390"/>
+</g>
+<!-- in -->
+<g id="node2" class="node">
+<title>in</title>
+<path fill="#ffffff" stroke="transparent" d="M19,-292C19,-292 141,-292 141,-292 147,-292 153,-298 153,-304 153,-304 153,-355 153,-355 153,-361 147,-367 141,-367 141,-367 19,-367 19,-367 13,-367 7,-361 7,-355 7,-355 7,-304 7,-304 7,-298 13,-292 19,-292"/>
+<text text-anchor="start" x="49.5" y="-354.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Intro + shirt</text>
+<text text-anchor="start" x="72" y="-343.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">off</text>
+<text text-anchor="start" x="40" y="-328.1" font-family="Inter" font-size="8.00" fill="#5a527a">Ask: which part does</text>
+<text text-anchor="start" x="43.5" y="-319.1" font-family="Inter" font-size="8.00" fill="#5a527a">the examiner want?</text>
+<text text-anchor="start" x="11" y="-300.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="24" y="-300.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="28" y="-300.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Introduction (WIPPPE)…</text>
+<path fill="none" stroke="#6d4bd8" d="M19,-292C19,-292 141,-292 141,-292 147,-292 153,-298 153,-304 153,-304 153,-355 153,-355 153,-361 147,-367 141,-367 141,-367 19,-367 19,-367 13,-367 7,-361 7,-355 7,-355 7,-304 7,-304 7,-298 13,-292 19,-292"/>
+</g>
+<!-- s&#45;&gt;in -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;in</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M80,-389.76C80,-385.27 80,-379.52 80,-373.37"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="82.1,-373.12 80,-367.12 77.9,-373.12 82.1,-373.12"/>
+</g>
+<!-- ga -->
+<g id="node3" class="node">
+<title>ga</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-204C12,-204 148,-204 148,-204 154,-204 160,-210 160,-216 160,-216 160,-257 160,-257 160,-263 154,-269 148,-269 148,-269 12,-269 12,-269 6,-269 0,-263 0,-257 0,-257 0,-216 0,-216 0,-210 6,-204 12,-204"/>
+<text text-anchor="start" x="58.5" y="-255.7" font-family="Inter" font-size="11.00" fill="#3d2b05">General</text>
+<text text-anchor="start" x="42" y="-243.7" font-family="Inter" font-size="11.00" fill="#3d2b05">appearance (3</text>
+<text text-anchor="start" x="70.5" y="-231.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Ds)</text>
+<text text-anchor="start" x="4" y="-212.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② General appearance (end…</text>
+<text text-anchor="start" x="139" y="-212.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="143" y="-212.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M12,-204C12,-204 148,-204 148,-204 154,-204 160,-210 160,-216 160,-216 160,-257 160,-257 160,-263 154,-269 148,-269 148,-269 12,-269 12,-269 6,-269 0,-263 0,-257 0,-257 0,-216 0,-216 0,-210 6,-204 12,-204"/>
+</g>
+<!-- in&#45;&gt;ga -->
+<g id="edge2" class="edge">
+<title>in&#45;&gt;ga</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M80,-291.75C80,-286.36 80,-280.8 80,-275.39"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="82.1,-275.12 80,-269.12 77.9,-275.12 82.1,-275.12"/>
+</g>
+<!-- is -->
+<g id="node4" class="node">
+<title>is</title>
+<path fill="#fff3d4" stroke="transparent" d="M31.5,-128C31.5,-128 128.5,-128 128.5,-128 134.5,-128 140.5,-134 140.5,-140 140.5,-140 140.5,-169 140.5,-169 140.5,-175 134.5,-181 128.5,-181 128.5,-181 31.5,-181 31.5,-181 25.5,-181 19.5,-175 19.5,-169 19.5,-169 19.5,-140 19.5,-140 19.5,-134 25.5,-128 31.5,-128"/>
+<text text-anchor="start" x="41" y="-167.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Inspect: SWIFT</text>
+<text text-anchor="start" x="73.5" y="-155.7" font-family="Inter" font-size="11.00" fill="#3d2b05">PP</text>
+<text text-anchor="start" x="24" y="-136.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="37" y="-136.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="41" y="-136.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Inspect: SWIFT PP</text>
+<path fill="none" stroke="#e3b84f" d="M31.5,-128C31.5,-128 128.5,-128 128.5,-128 134.5,-128 140.5,-134 140.5,-140 140.5,-140 140.5,-169 140.5,-169 140.5,-175 134.5,-181 128.5,-181 128.5,-181 31.5,-181 31.5,-181 25.5,-181 19.5,-175 19.5,-169 19.5,-169 19.5,-140 19.5,-140 19.5,-134 25.5,-128 31.5,-128"/>
+</g>
+<!-- ga&#45;&gt;is -->
+<g id="edge3" class="edge">
+<title>ga&#45;&gt;is</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M80,-203.88C80,-198.48 80,-192.87 80,-187.46"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="82.1,-187.23 80,-181.23 77.9,-187.23 82.1,-187.23"/>
+</g>
+<!-- pd -->
+<g id="node5" class="node">
+<title>pd</title>
+<path fill="#fff3d4" stroke="transparent" d="M43,-64C43,-64 117,-64 117,-64 123,-64 129,-70 129,-76 129,-76 129,-93 129,-93 129,-99 123,-105 117,-105 117,-105 43,-105 43,-105 37,-105 31,-99 31,-93 31,-93 31,-76 31,-76 31,-70 37,-64 43,-64"/>
+<text text-anchor="start" x="45" y="-91.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Pronator drift</text>
+<text text-anchor="start" x="35" y="-72.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Pronator drift</text>
+<text text-anchor="start" x="108" y="-72.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="112" y="-72.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M43,-64C43,-64 117,-64 117,-64 123,-64 129,-70 129,-76 129,-76 129,-93 129,-93 129,-99 123,-105 117,-105 117,-105 43,-105 43,-105 37,-105 31,-99 31,-93 31,-93 31,-76 31,-76 31,-70 37,-64 43,-64"/>
+</g>
+<!-- is&#45;&gt;pd -->
+<g id="edge4" class="edge">
+<title>is&#45;&gt;pd</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M80,-127.79C80,-122.39 80,-116.68 80,-111.27"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="82.1,-111.09 80,-105.09 77.9,-111.09 82.1,-111.09"/>
+</g>
+<!-- tn -->
+<g id="node6" class="node">
+<title>tn</title>
+<path fill="#fff3d4" stroke="transparent" d="M61,0C61,0 99,0 99,0 105,0 111,-6 111,-12 111,-12 111,-29 111,-29 111,-35 105,-41 99,-41 99,-41 61,-41 61,-41 55,-41 49,-35 49,-29 49,-29 49,-12 49,-12 49,-6 55,0 61,0"/>
+<text text-anchor="start" x="66.5" y="-27.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Tone</text>
+<text text-anchor="start" x="53" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Tone</text>
+<text text-anchor="start" x="90" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="94" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M61,0C61,0 99,0 99,0 105,0 111,-6 111,-12 111,-12 111,-29 111,-29 111,-35 105,-41 99,-41 99,-41 61,-41 61,-41 55,-41 49,-35 49,-29 49,-29 49,-12 49,-12 49,-6 55,0 61,0"/>
+</g>
+<!-- pd&#45;&gt;tn -->
+<g id="edge5" class="edge">
+<title>pd&#45;&gt;tn</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M80,-63.88C80,-58.68 80,-52.98 80,-47.5"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="82.1,-47.2 80,-41.2 77.9,-47.2 82.1,-47.2"/>
+</g>
+</g>
+</svg>
+</div><div data-node="in" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Introduction (WIPPPE) and exposure</div><div class="q nw">Examiner: &#x27;Why ask about pain first?&#x27; <b>→ <mark class="hy">So you don&#x27;t hurt the child and can examine the painful area last</mark></b></div><div class="why">Why: the opening is scored line by line (hand hygiene, identity, consent, privacy, pain, exposure) before any sign is found. If the stem changes: the examiner says &quot;motor only&quot; → do inspection, tone, power and reflexes; in the exam you are usually asked for only ONE of motor, sensory or cerebellar.</div><table class="it"><tr class=""><td>W — Wash</td><td>knock, greet (“As-salamu alaykum”), read the case (≈ 30 s), then wash hands (say it out loud if there is no sink)</td></tr><tr class=""><td>I — Introduce</td><td>“Hi, my name is …, I&#x27;m a 5th-year medical student. I&#x27;ve been asked to examine your child&#x27;s arms and nerves. I&#x27;ll explain each step as I go. Is that OK with you?”</td></tr><tr class=""><td>P — Patient ID</td><td>“Could you tell me his name and date of birth/age, please?”</td></tr><tr class=""><td>P — Privacy</td><td>“I will ensure privacy by closing the door/curtain.”</td></tr><tr class=""><td>P — Pain</td><td>“Is he in any pain right now?”</td></tr><tr class=""><td>E — Expose + position</td><td><mark class="hy">shirt off</mark> so both arms and shoulders are seen; sitting and relaxed</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">WIPPPE: Wash, Introduce, Patient ID, Privacy, Pain, Expose</span>.</div><div class="cf"><b>MARKS</b> wash · introduce · consent · ID · privacy · pain · exposure — each one is a mark; say them even if rushed.</div></div><div data-node="is" class="nt L" data-n="3"><div class="hd"><span class="nb nw">3</span>Inspect: SWIFT PP</div><div class="q nw">Examiner: &#x27;Wasting with fasciculation of the hand muscles?&#x27; <b>→ <mark class="hy">Lower motor neuron lesion (anterior horn cell, e.g., spinal muscular atrophy)</mark></b></div><div class="why">Why: inspection alone often tells you whether the problem is upper motor neuron (posture, no wasting), lower motor neuron (wasting, fasciculation) or extrapyramidal (involuntary movements). If the stem changes: arm held flexed at the elbow and wrist with a fisted hand → hemiplegic cerebral palsy.</div><table class="it"><tr class=""><td>S — Scars</td><td>surgery, injuries</td></tr><tr class=""><td>W — Wasting</td><td>inspect AND feel; generalized or local, proximal or distal</td></tr><tr class=""><td>I — Involuntary movements</td><td>chorea, dystonia, myoclonus</td></tr><tr class=""><td>F — Fasciculation</td><td>LMN (anterior horn cell)</td></tr><tr class=""><td>T — Tremor</td><td>rest vs intention</td></tr><tr class=""><td>P P — Posture, Pronator drift</td><td>abnormal posture; drift tested next</td></tr><tr class=""><td>Say (normal)</td><td>“No scars, wasting, fasciculation, tremor or abnormal movements; normal posture.”</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">SWIFT PP: Scars, Wasting, Involuntary, Fasciculation, Tremor, Posture, Pronator drift</span>.</div></div><div data-node="ga" class="nt R" data-n="2"><div class="hd"><span class="nb">2</span>General appearance (end of the bed)</div><div class="why">Why: an ill, distressed, dysmorphic or wasted child changes the whole examination, so you state the global picture and ask for vitals and growth before touching. If the stem changes: a dysmorphic child (upslanting eyes, flat nasal bridge, short neck) → say &quot;features suggestive of Down syndrome; I would expect hypotonia&quot;.</div><table class="it"><tr class=""><td>Say (normal)</td><td>“The child appears <mark class="hy">alert and comfortable</mark>, with normal build and color, <mark class="hy">no syndromic features</mark>, no deformity, and is not connected to IV lines, oxygen or monitors.”</td></tr><tr class=""><td>Then say</td><td>“I would like to <mark class="hy">check the vital signs</mark> and <mark class="hy">measure and plot the growth parameters</mark> (weight, height/length, head circumference).”</td></tr><tr class=""><td>A B C D E F G</td><td>Activity/Appearance · Build · Color (pallor, jaundice, cyanosis) · Distress/Deformity/Dysmorphism · Environment (lines, O2, inhalers) · Fitals (vitals) · Growth</td></tr><tr class=""><td>3 Ds</td><td><mark class="hy">Deformity</mark> (missing limb) · <mark class="hy">Distress</mark> (recession, flaring, grunting) · <mark class="hy">Dysmorphism</mark> (stature, syndromic face)</td></tr><tr class=""><td>Vitals note</td><td>BP by sphygmomanometer in children, Doppler in infants</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Three Ds: Deformity, Distress, Dysmorphism</span>.</div><div class="cf"><b>MUST KNOW</b> never skip &quot;vitals and growth parameters&quot; — it is a mark in every pediatric exam station.</div></div><div data-node="pd" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Pronator drift</div><div class="why">Why: with the eyes closed, a subtly weak arm (upper motor neuron) pronates and drifts down, while a cerebellar arm drifts upward and outward, so this quick test screens for both. If the stem changes: one arm drifts down and pronates → mild pyramidal weakness on that side.</div><table class="it"><tr class=""><td>Do</td><td>“Close your eyes and hold your <mark class="hy">arms straight out, palms facing up</mark>, for 20 seconds.”</td></tr><tr class=""><td>Normal</td><td>“No pronator drift.”</td></tr><tr class=""><td>Abnormal → means</td><td>pronation + downward drift = UMN (pyramidal) weakness · upward/outward drift = cerebellar · wandering fingers = proprioception loss</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Palms up, eyes shut — the weak arm turns and falls</span>.</div><div class="cf"><b>SOURCE CONFLICT</b> the sheet says a cerebellar lesion makes the arm go down; standard teaching is downward drift + pronation = UMN, upward/outward drift = cerebellar. Exam: downward + pronation = UMN.</div></div><div data-node="tn" class="nt R" data-n="5"><div class="hd"><span class="nb nw">5</span>Tone</div><div class="q nw">Examiner: &#x27;What is a spastic catch?&#x27; <b>→ <mark class="hy">Sudden resistance on fast supination that then gives way — UMN spasticity (supinator catch)</mark></b></div><div class="why">Why: increased tone means an upper motor neuron or extrapyramidal problem, reduced tone a lower motor neuron, cerebellar or central hypotonia. If the stem changes: an infant → feel tone by holding under the arms (slips through = hypotonia) and pull-to-sit.</div><table class="it"><tr class=""><td>Relax</td><td>“Let your arm go floppy; I&#x27;ll do the moving.” Support at the hand and elbow</td></tr><tr class=""><td>Wrist</td><td>move through full range (circles)</td></tr><tr class=""><td>Elbow</td><td>flex, extend, pronate, supinate; then <mark class="hy">supinate quickly</mark> (spastic catch)</td></tr><tr class=""><td>Shoulder</td><td>flex, extend, abduct, adduct, rotate</td></tr><tr class=""><td>Comment</td><td>“Tone is normal and symmetrical” — or ↑ (spastic / rigid) / ↓ (flaccid); <mark class="hy">compare both arms</mark></td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Wrist circles, fast supinate, shoulder — compare</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>UMN</b> upper motor neuron</div><div><b>LMN</b> lower motor neuron</div><div><b>Pronator drift</b> weak arm turns in and falls</div><div><b>Spasticity</b> velocity-dependent stiffness</div><div><b>Rigidity</b> constant stiffness</div><div><b>Fasciculation</b> visible muscle twitching</div><div><b>Chorea</b> jerky dance-like movements</div><div><b>Dystonia</b> sustained twisting postures</div></div></div><div class="foot"><span class="k"><span class="nb">1</span> number = step order in the station</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = examiner question + model answer</span><span class="k"><b style="color:#B23B3B">red box</b> = MARKS / traps / source conflict</span><span class="k">“quotes” = say it out loud, word for word</span><span class="k">solid arrow = order to perform</span><span style="margin-left:auto">OSCE 06.1</span></div></div><div class="wrap"><div class="ban"><span class="lo">OSCE 06.2</span><div class="t">Upper limb neuro exam ② — power, reflexes, sensation, cerebellum, close<small>Power shoulder → elbow → wrist → fingers, stabilize above, grade 0–5 (infants: pull-to-sit, grip a toy) · biceps C5–6, triceps C7, supinator C6, reinforce · sensation · finger–nose, dysdiadochokinesia · complete with cranial nerves, lower limbs, gait</small></div><div class="r">OSCE · Upper limb neurological examination · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:42.2mm"><svg width="36.7mm"
+ viewBox="0.00 0.00 130.00 375.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 371)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M39.17,-347C39.17,-347 82.83,-347 82.83,-347 86.17,-347 89.5,-350.33 89.5,-353.67 89.5,-353.67 89.5,-360.33 89.5,-360.33 89.5,-363.67 86.17,-367 82.83,-367 82.83,-367 39.17,-367 39.17,-367 35.83,-367 32.5,-363.67 32.5,-360.33 32.5,-360.33 32.5,-353.67 32.5,-353.67 32.5,-350.33 35.83,-347 39.17,-347"/>
+<text text-anchor="start" x="37" y="-355.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Arms out</text>
+<path fill="none" stroke="#1e2a44" d="M39.17,-347C39.17,-347 82.83,-347 82.83,-347 86.17,-347 89.5,-350.33 89.5,-353.67 89.5,-353.67 89.5,-360.33 89.5,-360.33 89.5,-363.67 86.17,-367 82.83,-367 82.83,-367 39.17,-367 39.17,-367 35.83,-367 32.5,-363.67 32.5,-360.33 32.5,-360.33 32.5,-353.67 32.5,-353.67 32.5,-350.33 35.83,-347 39.17,-347"/>
+</g>
+<!-- pw -->
+<g id="node2" class="node">
+<title>pw</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-271C12,-271 110,-271 110,-271 116,-271 122,-277 122,-283 122,-283 122,-312 122,-312 122,-318 116,-324 110,-324 110,-324 12,-324 12,-324 6,-324 0,-318 0,-312 0,-312 0,-283 0,-283 0,-277 6,-271 12,-271"/>
+<text text-anchor="start" x="25" y="-310.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Power (grade</text>
+<text text-anchor="start" x="49.5" y="-298.7" font-family="Inter" font-size="11.00" fill="#3d2b05">0–5)</text>
+<text text-anchor="start" x="4" y="-279.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="17" y="-279.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="21" y="-279.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Power (grade 0–5)</text>
+<path fill="none" stroke="#e3b84f" d="M12,-271C12,-271 110,-271 110,-271 116,-271 122,-277 122,-283 122,-283 122,-312 122,-312 122,-318 116,-324 110,-324 110,-324 12,-324 12,-324 6,-324 0,-318 0,-312 0,-312 0,-283 0,-283 0,-277 6,-271 12,-271"/>
+</g>
+<!-- s&#45;&gt;pw -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;pw</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M61,-346.76C61,-342.19 61,-336.37 61,-330.37"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="63.1,-330.35 61,-324.35 58.9,-330.35 63.1,-330.35"/>
+</g>
+<!-- rx -->
+<g id="node3" class="node">
+<title>rx</title>
+<path fill="#ffffff" stroke="transparent" d="M33.5,-192C33.5,-192 88.5,-192 88.5,-192 94.5,-192 100.5,-198 100.5,-204 100.5,-204 100.5,-236 100.5,-236 100.5,-242 94.5,-248 88.5,-248 88.5,-248 33.5,-248 33.5,-248 27.5,-248 21.5,-242 21.5,-236 21.5,-236 21.5,-204 21.5,-204 21.5,-198 27.5,-192 33.5,-192"/>
+<text text-anchor="start" x="38.5" y="-236.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Reflexes</text>
+<text text-anchor="start" x="29" y="-219.6" font-family="Inter" font-size="8.00" fill="#5a527a">Arm fully relaxed</text>
+<text text-anchor="start" x="26" y="-200.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Reflexes</text>
+<text text-anchor="start" x="80" y="-200.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="84" y="-200.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#6d4bd8" d="M33.5,-192C33.5,-192 88.5,-192 88.5,-192 94.5,-192 100.5,-198 100.5,-204 100.5,-204 100.5,-236 100.5,-236 100.5,-242 94.5,-248 88.5,-248 88.5,-248 33.5,-248 33.5,-248 27.5,-248 21.5,-242 21.5,-236 21.5,-236 21.5,-204 21.5,-204 21.5,-198 27.5,-192 33.5,-192"/>
+</g>
+<!-- pw&#45;&gt;rx -->
+<g id="edge2" class="edge">
+<title>pw&#45;&gt;rx</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M61,-270.94C61,-265.54 61,-259.76 61,-254.12"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="63.1,-254.08 61,-248.08 58.9,-254.08 63.1,-254.08"/>
+</g>
+<!-- se -->
+<g id="node4" class="node">
+<title>se</title>
+<path fill="#fff3d4" stroke="transparent" d="M31.5,-128C31.5,-128 90.5,-128 90.5,-128 96.5,-128 102.5,-134 102.5,-140 102.5,-140 102.5,-157 102.5,-157 102.5,-163 96.5,-169 90.5,-169 90.5,-169 31.5,-169 31.5,-169 25.5,-169 19.5,-163 19.5,-157 19.5,-157 19.5,-140 19.5,-140 19.5,-134 25.5,-128 31.5,-128"/>
+<text text-anchor="start" x="35" y="-155.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Sensation</text>
+<text text-anchor="start" x="24" y="-136.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="37" y="-136.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="41" y="-136.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Sensation</text>
+<path fill="none" stroke="#e3b84f" d="M31.5,-128C31.5,-128 90.5,-128 90.5,-128 96.5,-128 102.5,-134 102.5,-140 102.5,-140 102.5,-157 102.5,-157 102.5,-163 96.5,-169 90.5,-169 90.5,-169 31.5,-169 31.5,-169 25.5,-169 19.5,-163 19.5,-157 19.5,-157 19.5,-140 19.5,-140 19.5,-134 25.5,-128 31.5,-128"/>
+</g>
+<!-- rx&#45;&gt;se -->
+<g id="edge3" class="edge">
+<title>rx&#45;&gt;se</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M61,-191.93C61,-186.45 61,-180.7 61,-175.27"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="63.1,-175.07 61,-169.07 58.9,-175.07 63.1,-175.07"/>
+</g>
+<!-- cb -->
+<g id="node5" class="node">
+<title>cb</title>
+<path fill="#fff3d4" stroke="transparent" d="M18,-64C18,-64 104,-64 104,-64 110,-64 116,-70 116,-76 116,-76 116,-93 116,-93 116,-99 110,-105 104,-105 104,-105 18,-105 18,-105 12,-105 6,-99 6,-93 6,-93 6,-76 6,-76 6,-70 12,-64 18,-64"/>
+<text text-anchor="start" x="18.5" y="-91.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Cerebellar tests</text>
+<text text-anchor="start" x="10" y="-72.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Cerebellar tests</text>
+<text text-anchor="start" x="95" y="-72.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="99" y="-72.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M18,-64C18,-64 104,-64 104,-64 110,-64 116,-70 116,-76 116,-76 116,-93 116,-93 116,-99 110,-105 104,-105 104,-105 18,-105 18,-105 12,-105 6,-99 6,-93 6,-93 6,-76 6,-76 6,-70 12,-64 18,-64"/>
+</g>
+<!-- se&#45;&gt;cb -->
+<g id="edge4" class="edge">
+<title>se&#45;&gt;cb</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M61,-127.88C61,-122.68 61,-116.98 61,-111.5"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="63.1,-111.2 61,-105.2 58.9,-111.2 63.1,-111.2"/>
+</g>
+<!-- cl -->
+<g id="node6" class="node">
+<title>cl</title>
+<path fill="#e4f3e7" stroke="transparent" d="M13,0C13,0 109,0 109,0 115,0 121,-6 121,-12 121,-12 121,-29 121,-29 121,-35 115,-41 109,-41 109,-41 13,-41 13,-41 7,-41 1,-35 1,-29 1,-29 1,-12 1,-12 1,-6 7,0 13,0"/>
+<text text-anchor="start" x="14" y="-27.7" font-family="Inter" font-size="11.00" fill="#16351f">Complete + close</text>
+<text text-anchor="start" x="5" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ Close and present</text>
+<text text-anchor="start" x="100" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="104" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#9ccfa9" d="M13,0C13,0 109,0 109,0 115,0 121,-6 121,-12 121,-12 121,-29 121,-29 121,-35 115,-41 109,-41 109,-41 13,-41 13,-41 7,-41 1,-35 1,-29 1,-29 1,-12 1,-12 1,-6 7,0 13,0"/>
+</g>
+<!-- cb&#45;&gt;cl -->
+<g id="edge5" class="edge">
+<title>cb&#45;&gt;cl</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M61,-63.88C61,-58.68 61,-52.98 61,-47.5"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="63.1,-47.2 61,-41.2 58.9,-47.2 63.1,-47.2"/>
+</g>
+</g>
+</svg>
+</div><div data-node="pw" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Power (grade 0–5)</div><div class="q nw">Examiner: &#x27;How do you test power in an uncooperative toddler?&#x27; <b>→ <mark class="hy">Watch spontaneous movement and reaching for a toy; pull-to-sit for elbow flexors; put a toy in the hand for grip</mark></b></div><div class="why">Why: comparing each movement side to side against resistance finds a pattern (proximal, distal, one side), which localizes the lesion. If the stem changes: weak shoulder abduction and elbow flexion with intact grip after a difficult birth → Erb palsy (C5–C6).</div><table class="it"><tr class=""><td>Rules</td><td><mark class="hy">stabilize the joint above</mark>, systematic proximal → distal, no resistance at the start of the range, <mark class="hy">compare sides</mark></td></tr><tr class=""><td>Shoulder</td><td>flexion · extension · abduction (“wings out, don&#x27;t let me push down”) · adduction</td></tr><tr class=""><td>Elbow</td><td>flexion (biceps; brachioradialis with hand mid-prone) · extension (triceps)</td></tr><tr class=""><td>Wrist</td><td>flexion · extension · adduction · abduction</td></tr><tr class=""><td>Fingers</td><td>flexion (grip my fingers) · extension · abduction (“spread them, don&#x27;t let me close them”)</td></tr><tr class=""><td>Grade</td><td>0 none · 1 flicker · 2 gravity eliminated · 3 against gravity · 4 some resistance · 5 normal</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Shoulder, elbow, wrist, fingers — stabilize, then push</span>.</div><div class="cf"><b>MUST KNOW</b> the doctor said you do NOT need to memorize the nerve roots for the upper limb — focus on technique, comparing sides and grading.</div></div><div data-node="se" class="nt L" data-n="3"><div class="hd"><span class="nb">3</span>Sensation</div><div class="why">Why: superficial sensation (light touch, pain, temperature) and deep sensation (vibration, joint position) travel in different pathways, so testing both localizes the lesion. If the stem changes: glove-shaped loss in both hands → peripheral neuropathy.</div><table class="it"><tr class=""><td>Superficial</td><td>light touch, pain, temperature — show on the sternum first, then test with eyes closed, compare sides</td></tr><tr class=""><td>Deep</td><td>vibration (fork on the distal finger joint → wrist → elbow) · proprioception (hold the sides of the distal phalanx, up/down)</td></tr><tr class=""><td>Say (normal)</td><td>“Sensation is intact and symmetrical in all modalities.”</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Touch, pin, temperature; then fork and finger position</span>.</div></div><div data-node="rx" class="nt R" data-n="2"><div class="hd"><span class="nb">2</span>Reflexes</div><div class="why">Why: brisk reflexes point to an upper motor neuron lesion and absent ones to a lower motor neuron or peripheral nerve problem; comparing sides is the key. If the stem changes: absent reflexes with ascending weakness → Guillain–Barré syndrome.</div><table class="it"><tr class=""><td>Biceps (C5–C6)</td><td>your thumb on the tendon in the <mark class="hy">cubital fossa</mark>, tap your thumb</td></tr><tr class=""><td>Triceps (C7)</td><td>forearm resting at 90°, tap the tendon above the elbow</td></tr><tr class=""><td>Supinator (C6)</td><td>arm semi-flexed and semi-pronated, tap the <mark class="hy">lower radius</mark> (about 10 cm above the wrist)</td></tr><tr class=""><td>Reinforce</td><td>if absent: “clench your teeth” then tap</td></tr><tr class=""><td>Grade</td><td>0 absent · 1 reduced · 2 normal · 3 brisk · 4 with clonus/spread</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Biceps 5-6, supinator 6, triceps 7</span>.</div></div><div data-node="cb" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Cerebellar tests</div><div class="why">Why: cerebellar lesions cause past-pointing, intention tremor and clumsy rapid alternating movements on the same side as the lesion. If the stem changes: intention tremor and past-pointing on the right → right cerebellar lesion.</div><table class="it"><tr class=""><td>Finger–nose</td><td>touch my finger then your nose, faster; move my finger (intention tremor, past-pointing)</td></tr><tr class=""><td>Dysdiadochokinesia</td><td>pat the back of one hand with the palm then the back of the other hand, quickly</td></tr><tr class=""><td>Abnormal → means</td><td>tremor that worsens near the target, overshoot, slow irregular clapping = cerebellar lesion</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Finger-nose, then clap palm and back fast</span>.</div></div><div data-node="cl" class="nt R" data-n="5"><div class="hd"><span class="nb nw">5</span>Close and present</div><div class="q nw">Examiner: &#x27;Summarize your findings.&#x27; <b>→ <mark class="hy">No wasting or abnormal movements, no pronator drift, normal tone, power 5/5 throughout, reflexes 2+ and symmetrical, intact sensation and normal coordination: a normal upper limb neurological examination</mark></b></div><div class="q nw">Examiner: &#x27;To complete your examination?&#x27; <b>→ <mark class="hy">Examine the cranial nerves, the lower limbs and gait, and plot the growth parameters</mark></b></div><div class="why">Why: closing (cover, thank, wash) is scored, and a short structured summary shows you understood your findings. If the stem changes: you found reduced tone, wasting and absent reflexes in one arm → &quot;lower motor neuron signs; I would examine the neck and brachial plexus&quot;.</div><table class="it"><tr class=""><td>Do</td><td><mark class="hy">cover the child, thank</mark> the child and parent, <mark class="hy">wash hands</mark></td></tr><tr class=""><td>Say</td><td>“To complete my examination I would examine the cranial nerves, the lower limbs and gait, and plot the growth parameters.”</td></tr><tr class=""><td>Present</td><td>positives first, then the important negatives, then a one-line conclusion</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Complete: cranial nerves, legs, gait</span>.</div><div class="cf"><b>MARKS LOST</b> leaving the child uncovered, or forgetting to thank and wash at the end.</div></div><div class="terms"><div class="th">TERMS</div><div><b>Cubital fossa</b> front of the elbow</div><div><b>Brachioradialis</b> forearm muscle (supinator reflex)</div><div><b>Reinforcement</b> clenching teeth to boost a reflex</div><div><b>Proprioception</b> sense of joint position</div><div><b>Past-pointing</b> overshooting the target</div><div><b>Intention tremor</b> tremor worse near the target</div><div><b>Erb palsy</b> C5–C6 birth injury</div><div><b>Guillain–Barré</b> acute ascending neuropathy</div></div></div><div class="foot"><span class="k"><span class="nb">1</span> number = step order in the station</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = examiner question + model answer</span><span class="k"><b style="color:#B23B3B">red box</b> = MARKS / traps / source conflict</span><span class="k">“quotes” = say it out loud, word for word</span><span class="k">solid arrow = order to perform</span><span style="margin-left:auto">OSCE 06.2</span></div></div></div></div><script>const ANCH=[{"h":1761.28,"a":[[26.45,26.45,1069.61,93.89],[461.3,135.45,199.92,466.59],[26.45,217.98,268.34,545.23],[26.45,769.98,268.34,462.34],[827.72,317.16,268.34,556.05],[827.72,880.16,268.34,374.5],[827.72,1262.16,268.34,423.55],[461.3,609.05,199.92,176.17]]},{"h":1520.0,"a":[[26.45,26.45,1069.61,106.91],[481.52,148.47,159.48,420.97],[26.45,219.31,268.34,571.98],[26.45,798.31,268.34,323.42],[827.72,302,268.34,331.8],[827.72,641,268.34,309.84],[827.72,958,268.34,487.52],[481.52,576.44,159.48,241.17]]}];</script><script>(function(){
+const S={z:1};let ready=false;
+const wraps=[...document.querySelectorAll(".wrap")];
+const root=document.getElementById("root"),sizer=document.getElementById("sizer");
+function fit(){return Math.min(1,(window.innerWidth-8)/root.offsetWidth)}
+function scale(){return fit()*S.z}
+function apply(){const s=scale();root.style.transform="scale("+s+")";sizer.style.width=root.offsetWidth*s+"px";sizer.style.height=root.offsetHeight*s+"px";if(parent!==window)parent.postMessage({ix:"zoomed",z:S.z},"*")}
+function edgeEnds(g){const t=g.querySelector("title").textContent;const i=t.indexOf("->");return[t.slice(0,i),t.slice(i+2)]}
+wraps.forEach(w=>{
+  const nodes={},kids={},inc={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const id=g.querySelector("title").textContent;nodes[id]=g;kids[id]=[];g.classList.add("ixn")});
+  const edges=[...w.querySelectorAll(".mapbox g.edge")].map(g=>{const [a,b]=edgeEnds(g);if(kids[a])kids[a].push(b);inc[b]=1;return{g,a,b}});
+  const start=Object.keys(nodes).find(id=>!inc[id])||Object.keys(nodes)[0];
+  const roots=Object.keys(nodes).filter(id=>!inc[id]);if(!roots.length)roots.push(start);
+  const st={rev:new Set(roots),open:new Set()};w._st=st;
+  const notes=[...w.querySelectorAll(".nt")];
+  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo"))go(n)})});
+  const terms=w.querySelector(".terms");if(terms){terms.querySelector(".th").addEventListener("click",()=>{if(moved)return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)})}
+  function paint(){
+    for(const id in nodes){nodes[id].classList.toggle("ixh",!st.rev.has(id));nodes[id].classList.toggle("ixc",st.rev.has(id)&&!st.open.has(id))}
+    edges.forEach(e=>e.g.classList.toggle("ixh",!st.open.has(e.a)));
+    notes.forEach(n=>n.classList.toggle("ixh",!st.open.has(n.dataset.node)));
+    if(terms)terms.classList.toggle("ixh",st.open.size===0);
+    layout(w);
+  }
+  w._paint=paint;
+  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved)return;
+    let target=null;
+    if(!st.open.has(id)){st.open.add(id);kids[id].forEach(k=>st.rev.add(k));const k0=kids[id].find(k=>nodes[k]);if(k0)target=nodes[k0]}
+    else{const ns=notes.filter(n=>n.dataset.node===id);const anyClosed=ns.some(n=>!n.classList.contains("ixo"));ns.forEach(n=>n.classList.toggle("ixo",anyClosed));if(anyClosed&&ns[0])target=ns[0]}
+    paint();if(target)go(target,target.tagName==="g")});
+  const bar=document.createElement("div");bar.className="ixbar";
+  bar.innerHTML='<span>Tap the dark box to start · tap a box again to open its notes</span><button data-a="all">Show all</button><button data-a="notes">Open all notes</button><button data-a="reset">Collapse all</button>';
+  w.insertBefore(bar,w.querySelector(".body"));
+  bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==="all"||a==="notes"){for(const id in nodes){st.rev.add(id);st.open.add(id)}if(a==="notes")notes.forEach(n=>n.classList.add("ixo"));if(terms&&a==="notes")terms.classList.add("ixo")}
+    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo")}
+    paint()});
+  paint();
+});
+function go(el,near){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=12;
+  if(near){if(r.top>=m&&r.bottom<=innerHeight-m&&r.left>=0&&r.right<=innerWidth)return;
+    scrollTo({top:scrollY+r.top-innerHeight/2+r.height/2,left:scrollX+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
+  scrollTo({top:scrollY+r.top-m,left:scrollX+r.left-Math.max(m,(innerWidth-r.width)/2),behavior:"smooth"})})}
+function layout(w){
+  const s=scale(),body=w.querySelector(".body"),mb=w.querySelector(".mapbox"),B=body.getBoundingClientRect(),pos={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const r=g.getBoundingClientRect();pos[g.querySelector("title").textContent]=((r.top+r.bottom)/2-B.top)/s});
+  const gap=7;let hL=0,hR=0;
+  ["L","R"].forEach(sd=>{let y=0;
+    [...w.querySelectorAll(".nt."+sd)].filter(n=>!n.classList.contains("ixh")).sort((a,b)=>pos[a.dataset.node]-pos[b.dataset.node]).forEach(n=>{
+      const top=Math.max(Math.max(0,pos[n.dataset.node]-18),y);n.style.top=top+"px";y=top+n.offsetHeight+gap});
+    if(sd==="L")hL=y;else hR=y});
+  const mr=mb.getBoundingClientRect();let mapBottom=(mr.bottom-B.top)/s;const left=(mr.left-B.left)/s,width=mr.width/s;
+  const t=w.querySelector(".terms");
+  if(t&&!t.classList.contains("ixh")){t.style.left=left+"px";t.style.width=width+"px";t.style.top=(mapBottom+gap)+"px";mapBottom+=gap+t.offsetHeight}
+  const cb=w.querySelector(".cbox");
+  if(cb){cb.style.left=left+"px";cb.style.width=width+"px";cb.style.top=(mapBottom+gap)+"px";const vis=[...cb.children].some(n=>!n.classList.contains("ixh"));cb.style.display=vis?"":"none";if(vis)mapBottom+=gap+cb.offsetHeight}
+  body.style.height=(Math.max(mapBottom,hL,hR)+4)+"px";
+  if(ready)ink(w);
+  apply();
+}
+let moved=false,drag=null;
+// ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
+const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg";
+let pen=false,color="yellow",list=[],live=null;
+const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
+  const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
+  const o={el,x,y,w:wd,h,svg,p:i+1,H:ANCH[i].h};el._an=o;return o}));
+function home(k){let best=null,n=0;for(const o of anch[k.p-1]||[]){const c=k.pts.filter(([x,y])=>{x=x*PW-o.x;y=y*o.H-o.y;return x>=-1&&y>=-1&&x<=o.w+1&&y<=o.h+1}).length;if(c>n){n=c;best=o}}return best}
+function nodeAt(o,k){const R=o.el.getBoundingClientRect(),s=scale(),m=k.pts[k.pts.length>>1],x=R.left+(m[0]*PW-o.x)*s,y=R.top+(m[1]*o.H-o.y)*s;
+  return [...o.el.querySelectorAll("g.node")].find(g=>{const r=g.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})}
+function ink(w){const i=wraps.indexOf(w);if(i<0)return;
+  for(const o of anch[i]){const q=o.svg.style;q.left=-o.el.clientLeft+"px";q.top=-o.el.clientTop+"px";q.width=o.el.offsetWidth+"px";q.setProperty("height",o.el.offsetHeight+"px","important");o.svg.replaceChildren()}
+  for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
+    if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
+    const e=document.createElementNS(NS,"path");
+    e.setAttribute("d",k.pts.map(([x,y],n)=>(n?"L":"M")+(x*PW-o.x).toFixed(1)+" "+(y*o.H-o.y).toFixed(1)).join("")+(k.pts.length===1?"h.5":""));
+    e.setAttribute("stroke",COL[k.c]||COL.yellow);e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
+function put(o,e){const R=o.el.getBoundingClientRect(),s=scale(),x=Math.max(0,Math.min(o.el.offsetWidth,(e.clientX-R.left)/s)),y=Math.max(0,Math.min(o.el.offsetHeight,(e.clientY-R.top)/s));
+  return[+((o.x+x)/PW).toFixed(5),+((o.y+y)/o.H).toFixed(5)]}
+document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===false)return;moved=false;
+  const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
+  if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:put(el._an,e),k:null};return}
+  drag={x:e.clientX,y:e.clientY,l:scrollX,t:scrollY,id:e.pointerId}});
+document.addEventListener("pointermove",e=>{
+  if(live){if(e.pointerId!==live.id)return;
+    if(!live.k){if(Math.hypot(e.clientX-live.x,e.clientY-live.y)<6)return;moved=true;live.k={p:live.o.p,c:color,w:+(16/(PW*scale())).toFixed(5),pts:[live.first]}}
+    const a=put(live.o,e),l=live.k.pts[live.k.pts.length-1];if(Math.hypot((a[0]-l[0])*PW,(a[1]-l[1])*live.o.H)*scale()>2){live.k.pts.push(a);ink(wraps[live.o.p-1])}return}
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
+  if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");scrollTo(drag.l-dx,drag.t-dy)});
+function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
+  drag=null;document.body.classList.remove("ixdrag")}
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(k==="escape")c="close";else if(e.ctrlKey||e.metaKey){if(k==="z")c=e.shiftKey?"redo":"undo";else if(k==="y")c="redo"}
+  if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
+addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
+  if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="setzoom"){const cx=(scrollX+innerWidth/2)/sizer.offsetWidth,cy=(scrollY+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
+ready=true;wraps.forEach(ink);
+addEventListener("resize",()=>{apply();wraps.forEach(layout)});
+document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+})();
+</script></body></html>

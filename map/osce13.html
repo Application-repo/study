@@ -1,0 +1,358 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>OSCE · Growth parameters and growth chart</title><style>
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #1F2937; width: 297mm; }
+.wrap { position: relative; padding: 7mm 7mm 4mm; }
+.ban { background: linear-gradient(90deg, #4A2A9E, #6D4BD8); color: #fff; border-radius: 3mm; padding: 3mm 4.5mm; display: flex; align-items: center; gap: 4mm; }
+.ban .lo { background: rgba(255,255,255,.18); border-radius: 2mm; padding: 1.5mm 2.5mm; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+.ban .t { font-weight: 700; font-size: 14pt; line-height: 1.15; flex: 1; } .ban .t small { display: block; font-weight: 400; font-size: 8.5pt; opacity: .9; margin-top: .6mm; }
+.ban .r { font-size: 7.4pt; opacity: .9; width: 78mm; text-align: right; }
+.body { position: relative; margin-top: 4mm; }
+.mapbox { margin: 0 auto; border: 1.2px solid #6D4BD8; border-radius: 3mm; padding: 2.5mm; background: #fff; }
+.mapbox svg { display: block; margin: 0 auto; height: auto; }
+.nt { position: absolute; width: 71mm; background: #F4F5F8; border: 1px solid #DCDFE6; border-radius: 2.4mm; padding: 1.8mm 2.2mm; }
+.cbox { position: absolute; column-count: 2; column-gap: 3mm; } .cbox .nt { position: static; width: auto; break-inside: avoid; margin-bottom: 3mm; border-top: 3px solid #3B5BB5; }
+.cbox .nt.xw { column-span: all; background: #FFFBEA; border-color: #EBD9A0; border-top-color: #C98A00; }
+.nt.L { left: 0; border-right: 3px solid #6D4BD8; } .nt.R { right: 0; border-left: 3px solid #6D4BD8; }
+.hd { font-weight: 700; color: #4A2A9E; font-size: 8.8pt; margin-bottom: 1mm; display: flex; align-items: center; gap: 1.4mm; }
+.nb { display: inline-flex; width: 5mm; height: 5mm; border-radius: 50%; align-items: center; justify-content: center; font-size: 7.6pt; border: 1.3px solid #6D4BD8; color: #6D4BD8; flex: none; position: relative; }
+.nb.bk { background: #2E9B57; border-color: #2E9B57; color: #fff; }
+.nb.sm { background: #2F6FC0; border-color: #2F6FC0; color: #fff; }
+.q.sm { background: #E4EEFB; border-left: 2.6px solid #2F6FC0; } .q.sm b { color: #1F4E8C; } .sx { display: block; color: #3B4A63; font-size: 6.9pt; margin-top: 0.4mm; }
+.nb.nw { background: #FFF3D4; }
+.q { border-radius: 1.4mm; padding: .9mm 1.6mm; margin: .7mm 0; line-height: 1.32; }
+.q.bk { background: #E3F2E6; border-left: 2.6px solid #2E9B57; } .q.nw { background: #FFF2CC; border-left: 2.6px solid #E3B12A; }
+.q b { color: #5B3CC4; } .cnt { display: none !important; } .cnt { display: inline-block; margin-left: 1mm; background: #2E9B57; color: #fff; font-size: 6.4pt; font-weight: 700; border-radius: 1.2mm; padding: 0 1mm; }
+.why { color: #374151; margin: .9mm 0; line-height: 1.34; }
+table.it { width: 100%; border-collapse: collapse; margin-top: .6mm; } table.it td { padding: .55mm .9mm; vertical-align: top; border-top: 1px solid #E2E4EA; line-height: 1.3; }
+table.it td:first-child { font-weight: 700; width: 25mm; color: #2A2A2A; } table.it tr.bk td { background: #E6F5EB; } table.it tr.bk td:first-child { box-shadow: inset 2.6px 0 0 #2E9B57; }
+.mem { margin-top: 1mm; background: #E9F7EE; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .mem b { color: #1F7A44; font-size: 6.8pt; letter-spacing: .4px; }
+.cf { margin-top: 1mm; background: #FDECEC; border-radius: 1.4mm; padding: .9mm 1.6mm; line-height: 1.32; } .cf b { color: #B23B3B; font-size: 6.8pt; letter-spacing: .4px; }
+.terms { position: absolute; background: #FFF9EC; border: 1px dashed #E2C27A; border-radius: 2.4mm; padding: 2mm 2.6mm; columns: 2; column-gap: 4mm; font-size: 7.4pt; line-height: 1.32; }
+.terms .th { column-span: all; font-weight: 700; color: #9A6A00; font-size: 7pt; letter-spacing: .5px; margin-bottom: 1mm; } .terms b { color: #7A4F00; } .terms div { break-inside: avoid; }
+mark.hy { -webkit-box-decoration-break: clone; background: #FFE874; padding: 0 .4mm; border-radius: .6mm; color: inherit; } mark.hr { background: #E5484D; color: #fff; padding: 0 .5mm; border-radius: .6mm; }
+.chip { background: #2E9B57; color: #fff; font-weight: 700; padding: 0 1mm; border-radius: 1mm; white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.45; }
+.foot { margin-top: 3mm; font-size: 7pt; color: #4F4870; display: flex; flex-wrap: wrap; gap: 3.5mm; align-items: center; border-top: 1px solid #E3E7F0; padding-top: 1.8mm; }
+.foot .k { display: inline-flex; align-items: center; gap: 1mm; }
+@font-face{font-family:Inter;font-weight:400;font-display:block;src:url(../lib/inter-400.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:block;src:url(../lib/inter-600.woff2)}@font-face{font-family:Inter;font-weight:700;font-display:block;src:url(../lib/inter-700.woff2)}
+html,body{margin:0;background:#E9E6EF}body{width:auto;overflow-x:auto}
+#sizer{position:relative;margin:4px auto}#root{position:absolute;left:0;top:0;width:297mm;transform-origin:0 0}
+.wrap{background:#fff;margin-bottom:6mm}
+.ixh{display:none!important}g.node.ixh,g.edge.ixh{display:inline!important;visibility:hidden}
+g.ixn{cursor:pointer}g.ixc>path,g.ixc>polygon,g.ixc>ellipse{stroke:#D9B84A!important;stroke-width:1.6px!important;filter:drop-shadow(0 0 1.2px rgba(245,197,66,.55))}
+.nt .hd{cursor:pointer}.nt .hd::after{content:"▸";margin-left:auto;color:#8b7fa3;transition:transform .2s}.nt.ixo .hd::after{transform:rotate(90deg)}
+.nt:not(.ixo)>*:not(.hd){display:none}.nt:not(.ixo) .hd{margin-bottom:0}
+.terms .th{cursor:pointer}.terms:not(.ixo)>div:not(.th){display:none}.terms:not(.ixo){columns:1}
+.ixbar{display:flex;gap:3mm;align-items:center;flex-wrap:wrap;margin-top:3mm;font-size:8pt;color:#5b4a7a}
+.ixbar span{flex:1}.ixbar button{font:600 8pt Inter,sans-serif;border:1px solid #b9a8dc;background:#f4effc;color:#3d2466;border-radius:3mm;padding:1.6mm 3mm;cursor:pointer}
+body.ixdrag{cursor:grabbing;user-select:none}
+.ban,.mapbox,.cbox .nt{position:relative}.hd{position:relative}.nt .hd::after{position:absolute;right:-1mm;top:0}
+svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
+svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:none}
+body.ixpen .ban,body.ixpen .mapbox,body.ixpen .terms,body.ixpen .nt{cursor:crosshair}
+</style></head><body><div id="sizer"><div id="root"><div class="wrap"><div class="ban"><span class="lo">OSCE 13.1</span><div class="t">Growth chart ① — measure correctly, calculate the mid-parental height, choose and plot<small>Height (stadiometer ≥ 2 y) or length (infantometer &lt; 2 y, 2 people) · weight undressed · head circumference (largest of 3) · BMI from 2 y · MPH boy (F + M + 13) ÷ 2, girl (F + M − 13) ÷ 2, plot at 20 y · RIGHT chart: sex (blue/pink — read the title!) and age (0–2 or 2–20)</small></div><div class="r">OSCE · Growth parameters and growth chart · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:49.0mm"><svg width="43.5mm"
+ viewBox="0.00 0.00 154.00 390.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 386)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M44.5,-341C44.5,-341 101.5,-341 101.5,-341 107.5,-341 113.5,-347 113.5,-353 113.5,-353 113.5,-370 113.5,-370 113.5,-376 107.5,-382 101.5,-382 101.5,-382 44.5,-382 44.5,-382 38.5,-382 32.5,-376 32.5,-370 32.5,-370 32.5,-353 32.5,-353 32.5,-347 38.5,-341 44.5,-341"/>
+<text text-anchor="start" x="45.5" y="-369.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Read the 5</text>
+<text text-anchor="start" x="37" y="-358.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">objectives on</text>
+<text text-anchor="start" x="47.5" y="-347.7" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">the paper</text>
+<path fill="none" stroke="#1e2a44" d="M44.5,-341C44.5,-341 101.5,-341 101.5,-341 107.5,-341 113.5,-347 113.5,-353 113.5,-353 113.5,-370 113.5,-370 113.5,-376 107.5,-382 101.5,-382 101.5,-382 44.5,-382 44.5,-382 38.5,-382 32.5,-376 32.5,-370 32.5,-370 32.5,-353 32.5,-353 32.5,-347 38.5,-341 44.5,-341"/>
+</g>
+<!-- in -->
+<g id="node2" class="node">
+<title>in</title>
+<path fill="#fff3d4" stroke="transparent" d="M25,-265C25,-265 121,-265 121,-265 127,-265 133,-271 133,-277 133,-277 133,-306 133,-306 133,-312 127,-318 121,-318 121,-318 25,-318 25,-318 19,-318 13,-312 13,-306 13,-306 13,-277 13,-277 13,-271 19,-265 25,-265"/>
+<text text-anchor="start" x="33.5" y="-304.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Intro + general</text>
+<text text-anchor="start" x="61.5" y="-292.7" font-family="Inter" font-size="11.00" fill="#3d2b05">look</text>
+<text text-anchor="start" x="17" y="-273.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="30" y="-273.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="34" y="-273.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Introduction and…</text>
+<path fill="none" stroke="#e3b84f" d="M25,-265C25,-265 121,-265 121,-265 127,-265 133,-271 133,-277 133,-277 133,-306 133,-306 133,-312 127,-318 121,-318 121,-318 25,-318 25,-318 19,-318 13,-312 13,-306 13,-306 13,-277 13,-277 13,-271 19,-265 25,-265"/>
+</g>
+<!-- s&#45;&gt;in -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;in</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M73,-340.83C73,-335.65 73,-329.92 73,-324.27"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="75.1,-324.2 73,-318.2 70.9,-324.2 75.1,-324.2"/>
+</g>
+<!-- ms -->
+<g id="node3" class="node">
+<title>ms</title>
+<path fill="#fff3d4" stroke="transparent" d="M25,-177C25,-177 121,-177 121,-177 127,-177 133,-183 133,-189 133,-189 133,-230 133,-230 133,-236 127,-242 121,-242 121,-242 25,-242 25,-242 19,-242 13,-236 13,-230 13,-230 13,-189 13,-189 13,-183 19,-177 25,-177"/>
+<text text-anchor="start" x="48.5" y="-228.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Measure:</text>
+<text text-anchor="start" x="35.5" y="-216.7" font-family="Inter" font-size="11.00" fill="#3d2b05">height/length,</text>
+<text text-anchor="start" x="30.5" y="-204.7" font-family="Inter" font-size="11.00" fill="#3d2b05">weight, HC, BMI</text>
+<text text-anchor="start" x="17" y="-185.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Measure correctly</text>
+<text text-anchor="start" x="112" y="-185.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="116" y="-185.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M25,-177C25,-177 121,-177 121,-177 127,-177 133,-183 133,-189 133,-189 133,-230 133,-230 133,-236 127,-242 121,-242 121,-242 25,-242 25,-242 19,-242 13,-236 13,-230 13,-230 13,-189 13,-189 13,-183 19,-177 25,-177"/>
+</g>
+<!-- in&#45;&gt;ms -->
+<g id="edge2" class="edge">
+<title>in&#45;&gt;ms</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M73,-264.75C73,-259.45 73,-253.76 73,-248.14"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="75.1,-248.09 73,-242.09 70.9,-248.09 75.1,-248.09"/>
+</g>
+<!-- mp -->
+<g id="node4" class="node">
+<title>mp</title>
+<path fill="#ffffff" stroke="transparent" d="M17,-88C17,-88 129,-88 129,-88 135,-88 141,-94 141,-100 141,-100 141,-142 141,-142 141,-148 135,-154 129,-154 129,-154 17,-154 17,-154 11,-154 5,-148 5,-142 5,-142 5,-100 5,-100 5,-94 11,-88 17,-88"/>
+<text text-anchor="start" x="37.5" y="-142.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Mid&#45;parental</text>
+<text text-anchor="start" x="56" y="-131.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">height</text>
+<text text-anchor="start" x="31" y="-115.6" font-family="Inter" font-size="8.00" fill="#5a527a">Target range around it</text>
+<text text-anchor="start" x="9" y="-96.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="22" y="-96.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="26" y="-96.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Mid&#45;parental height…</text>
+<path fill="none" stroke="#6d4bd8" d="M17,-88C17,-88 129,-88 129,-88 135,-88 141,-94 141,-100 141,-100 141,-142 141,-142 141,-148 135,-154 129,-154 129,-154 17,-154 17,-154 11,-154 5,-148 5,-142 5,-142 5,-100 5,-100 5,-94 11,-88 17,-88"/>
+</g>
+<!-- ms&#45;&gt;mp -->
+<g id="edge3" class="edge">
+<title>ms&#45;&gt;mp</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M73,-176.78C73,-171.33 73,-165.61 73,-160.01"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="75.1,-160 73,-154 70.9,-160 75.1,-160"/>
+</g>
+<!-- ch -->
+<g id="node5" class="node">
+<title>ch</title>
+<path fill="#fbe3e1" stroke="transparent" d="M12,0C12,0 134,0 134,0 140,0 146,-6 146,-12 146,-12 146,-53 146,-53 146,-59 140,-65 134,-65 134,-65 12,-65 12,-65 6,-65 0,-59 0,-53 0,-53 0,-12 0,-12 0,-6 6,0 12,0"/>
+<text text-anchor="start" x="28" y="-51.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Choose the right</text>
+<text text-anchor="start" x="35.5" y="-39.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">chart + plot (5</text>
+<text text-anchor="start" x="56" y="-27.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">steps)</text>
+<text text-anchor="start" x="4" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Choose the right chart…</text>
+<text text-anchor="start" x="125" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="129" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3a29b" d="M12,0C12,0 134,0 134,0 140,0 146,-6 146,-12 146,-12 146,-53 146,-53 146,-59 140,-65 134,-65 134,-65 12,-65 12,-65 6,-65 0,-59 0,-53 0,-53 0,-12 0,-12 0,-6 6,0 12,0"/>
+</g>
+<!-- mp&#45;&gt;ch -->
+<g id="edge4" class="edge">
+<title>mp&#45;&gt;ch</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M73,-87.79C73,-82.47 73,-76.92 73,-71.48"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="75.1,-71.16 73,-65.16 70.9,-71.16 75.1,-71.16"/>
+</g>
+</g>
+</svg>
+</div><div data-node="in" class="nt L" data-n="1"><div class="hd"><span class="nb">1</span>Introduction and general look</div><div class="why">Why: even a plotting station starts with the WIPPPE marks and a general look, because dysmorphism, wasting or obesity changes how you read the chart. If the stem changes: a short child with a webbed neck → Turner syndrome (karyotype every short girl).</div><table class="it"><tr class=""><td>Intro</td><td>wash, introduce, confirm name and date of birth, privacy, consent, explain: “I will measure his height, weight and head circumference and plot them on a growth chart.”</td></tr><tr class=""><td>General (AABCDEVG)</td><td>Activity, Appearance, Body build (thin, obese), Color, Deformity/Dysmorphism, Environment, Vitals (“assume normal for time”), Growth parameters</td></tr><tr class=""><td>Ask</td><td>for <mark class="hy">previous measurements</mark> (clinic book) — one point cannot show a trend</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">One dot is a guess; a line of dots is a diagnosis</span>.</div></div><div data-node="mp" class="nt L" data-n="3"><div class="hd"><span class="nb nw">3</span>Mid-parental height (target height)</div><div class="q nw">Examiner: &#x27;Father 178 cm, mother 162 cm — boy&#x27;s MPH?&#x27; <b>→ <mark class="hy">(178 + 162 + 13) ÷ 2 = 176.5 cm</mark>, plotted at age 20</b></div><div class="q nw">Examiner: &#x27;At what age do you plot the MPH?&#x27; <b>→ <mark class="hy">At 20 years (the right edge of the 2–20 chart)</mark></b></div><div class="why">Why: a child on a low percentile can be perfectly normal if the parents are short, so the MPH tells you where this child is expected to end up. If the stem changes: a girl → subtract 13 instead of adding it.</div><table class="it"><tr class=""><td>Boy (cm)</td><td><mark class="hy">(father + mother + 13) ÷ 2</mark> (inches: + 5)</td></tr><tr class=""><td>Girl (cm)</td><td><mark class="hy">(father + mother − 13) ÷ 2</mark> (inches: − 5)</td></tr><tr class=""><td>Plot</td><td>at <mark class="hy">age 20</mark> with its target range above and below</td></tr><tr class=""><td>Interpret</td><td>child&#x27;s percentile <mark class="hy">within the target range</mark> = fits the family; far below = look for a cause</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Boys plus 13, girls minus 13, halve it, plot at 20</span>.</div><div class="cf"><b>SOURCE CONFLICT</b> target range — the OSCE sheet says MPH ± 10 cm, its worked answer uses ± 5 cm, and your lecture (master Ch 2.2.5) says MPH ± 8.5 cm. Exam: use ± 8.5 cm (≈ 2 SD) and say &quot;the target range is about ± 8.5 cm&quot;.</div></div><div data-node="ms" class="nt R" data-n="2"><div class="hd"><span class="nb nw">2</span>Measure correctly</div><div class="q nw">Examiner: &#x27;Commonest cause of an abnormal measurement?&#x27; <b>→ <mark class="hy">Measurement error — repeat any deviant value before acting</mark></b></div><div class="q nw">Examiner: &#x27;How do you measure head circumference?&#x27; <b>→ <mark class="hy">Non-stretch tape round the largest occipitofrontal circumference (above the eyebrows/supraorbital ridge, above the ears, over the occipital prominence); record the largest of 3</mark></b></div><div class="why">Why: a wrong measurement gives a wrong diagnosis, so technique (lying vs standing, undressed, largest of three head readings) is scored. If the stem changes: a 15-month-old → length lying down on an infantometer with a helper to extend the legs.</div><table class="it"><tr class=""><td>Length (&lt; 2 y)</td><td><mark class="hy">supine on an infantometer</mark>, two people, legs extended</td></tr><tr class=""><td>Height (≥ 2 y)</td><td><mark class="hy">wall stadiometer</mark>, no shoes, heels, buttocks, shoulders, occiput on the board, head level</td></tr><tr class=""><td>Weight</td><td>calibrated scale, <mark class="hy">undressed</mark> (diaper for infants — subtract its weight; underwear for older children)</td></tr><tr class=""><td>Head circumference</td><td>tape from forehead above the supraorbital ridge, round above the ears to the occipital prominence — <mark class="hy">largest of 3</mark></td></tr><tr class=""><td>BMI</td><td>weight (kg) ÷ height (m)² — used from 2 years (mainly adolescents)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Lie under 2, stand over 2, strip for weight, best of 3 for the head</span>.</div></div><div data-node="ch" class="nt R" data-n="4"><div class="hd"><span class="nb nw">4</span>Choose the right chart and plot (5 steps)</div><div class="q nw">Examiner: &#x27;Which chart for a 15-month-old boy?&#x27; <b>→ <mark class="hy">WHO 0–2 years boys chart (blue)</mark>; CDC/Saudi charts for 2–20 years</b></div><div class="q nw">Examiner: &#x27;How do you plot a preterm baby?&#x27; <b>→ <mark class="hy">At corrected age (chronological age minus weeks born early) until about 2 years</mark></b></div><div class="why">Why: the most common plotting error is the wrong chart (sex or age range), and the exam may give a black-and-white copy where the color clue is gone. If the stem changes: a black-and-white copy → read the title for sex and age range.</div><table class="it"><tr class=""><td>1 Choose</td><td><mark class="hy">sex</mark> (boys blue, girls pink — <mark class="hy">read the title</mark>, copies may be black and white) and <mark class="hy">age</mark> (0–2 or 2–20 years)</td></tr><tr class=""><td>2 Write</td><td>the measurements you took (and any given) in the table on the chart</td></tr><tr class=""><td>3 Plot</td><td>age on the x-axis, measurement on the y-axis — small neat dot</td></tr><tr class=""><td>4 Read</td><td>the <mark class="hy">percentile</mark> each dot falls on (or between)</td></tr><tr class=""><td>5 MPH</td><td>plot the mid-parental height and target range at 20 years</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Sex, age, write, plot, percentile, MPH</span>.</div><div class="cf"><b>MARKS LOST</b> wrong chart (wrong sex or age range) — every later step is then wrong.</div></div><div class="terms"><div class="th">TERMS</div><div><b>MPH</b> mid-parental (target) height</div><div><b>Stadiometer</b> wall height measure</div><div><b>Infantometer</b> length board for babies</div><div><b>HC</b> head circumference</div><div><b>BMI</b> body mass index</div><div><b>Percentile</b> rank among 100 children</div><div><b>SD</b> standard deviation</div><div><b>Corrected age</b> age minus weeks born early</div></div></div><div class="foot"><span class="k"><span class="nb">1</span> number = step order in the station</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = examiner question + model answer</span><span class="k"><b style="color:#B23B3B">red box</b> = MARKS / traps / source conflict</span><span class="k">“quotes” = say it out loud, word for word</span><span class="k">solid arrow = order to perform</span><span style="margin-left:auto">OSCE 13.1</span></div></div><div class="wrap"><div class="ban"><span class="lo">OSCE 13.2</span><div class="t">Growth chart ② — interpret: normal, familial vs constitutional, red flags, head, BMI, worked exam case<small>Normal = 3rd–97th, following its line and the MPH · familial short stature vs constitutional delay · pathological: &lt; 3rd or &gt; 97th, crossing ≥ 2 major lines, &gt; 10 cm from MPH, disproportion · which parameter fell first · head ±2 SD · BMI 5th / 85th / 95th · past station answers</small></div><div class="r">OSCE · Growth parameters and growth chart · start at the dark box, follow the arrows; ◀ ① and ② ▶ send you to the notes</div></div><div class="body"><div class="mapbox" style="width:94.4mm"><svg width="88.9mm"
+ viewBox="0.00 0.00 314.50 421.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 417)">
+<title>G</title>
+<!-- s -->
+<g id="node1" class="node">
+<title>s</title>
+<path fill="#1e2a44" stroke="transparent" d="M124.5,-383C124.5,-383 173.5,-383 173.5,-383 178.5,-383 183.5,-388 183.5,-393 183.5,-393 183.5,-403 183.5,-403 183.5,-408 178.5,-413 173.5,-413 173.5,-413 124.5,-413 124.5,-413 119.5,-413 114.5,-408 114.5,-403 114.5,-403 114.5,-393 114.5,-393 114.5,-388 119.5,-383 124.5,-383"/>
+<text text-anchor="start" x="119" y="-401.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">Dots on the</text>
+<text text-anchor="start" x="135" y="-390.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#ffffff">chart</text>
+<path fill="none" stroke="#1e2a44" d="M124.5,-383C124.5,-383 173.5,-383 173.5,-383 178.5,-383 183.5,-388 183.5,-393 183.5,-393 183.5,-403 183.5,-403 183.5,-408 178.5,-413 173.5,-413 173.5,-413 124.5,-413 124.5,-413 119.5,-413 114.5,-408 114.5,-403 114.5,-403 114.5,-393 114.5,-393 114.5,-388 119.5,-383 124.5,-383"/>
+</g>
+<!-- nm -->
+<g id="node2" class="node">
+<title>nm</title>
+<path fill="#ffffff" stroke="transparent" d="M94,-304C94,-304 204,-304 204,-304 210,-304 216,-310 216,-316 216,-316 216,-348 216,-348 216,-354 210,-360 204,-360 204,-360 94,-360 94,-360 88,-360 82,-354 82,-348 82,-348 82,-316 82,-316 82,-310 88,-304 94,-304"/>
+<text text-anchor="start" x="109.5" y="-348.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1e2a44">Normal or not?</text>
+<text text-anchor="start" x="108" y="-331.6" font-family="Inter" font-size="8.00" fill="#5a527a">Line, percentile, MPH</text>
+<text text-anchor="start" x="86" y="-312.8" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="99" y="-312.8" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="103" y="-312.8" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">① Is the growth normal?</text>
+<path fill="none" stroke="#6d4bd8" d="M94,-304C94,-304 204,-304 204,-304 210,-304 216,-310 216,-316 216,-316 216,-348 216,-348 216,-354 210,-360 204,-360 204,-360 94,-360 94,-360 88,-360 82,-354 82,-348 82,-348 82,-316 82,-316 82,-310 88,-304 94,-304"/>
+</g>
+<!-- s&#45;&gt;nm -->
+<g id="edge1" class="edge">
+<title>s&#45;&gt;nm</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M149,-382.8C149,-377.87 149,-372.13 149,-366.32"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="151.1,-366.04 149,-360.04 146.9,-366.04 151.1,-366.04"/>
+</g>
+<!-- fc -->
+<g id="node3" class="node">
+<title>fc</title>
+<path fill="#fff3d4" stroke="transparent" d="M12,-222C12,-222 128,-222 128,-222 134,-222 140,-228 140,-234 140,-234 140,-263 140,-263 140,-269 134,-275 128,-275 128,-275 12,-275 12,-275 6,-275 0,-269 0,-263 0,-263 0,-234 0,-234 0,-228 6,-222 12,-222"/>
+<text text-anchor="start" x="42.5" y="-261.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Familial vs</text>
+<text text-anchor="start" x="33.5" y="-249.7" font-family="Inter" font-size="11.00" fill="#3d2b05">constitutional</text>
+<text text-anchor="start" x="4" y="-230.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">② Familial short stature…</text>
+<text text-anchor="start" x="119" y="-230.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="123" y="-230.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M12,-222C12,-222 128,-222 128,-222 134,-222 140,-228 140,-234 140,-234 140,-263 140,-263 140,-269 134,-275 128,-275 128,-275 12,-275 12,-275 6,-275 0,-269 0,-263 0,-263 0,-234 0,-234 0,-228 6,-222 12,-222"/>
+</g>
+<!-- nm&#45;&gt;fc -->
+<g id="edge2" class="edge">
+<title>nm&#45;&gt;fc</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M122.69,-303.86C115.12,-296.05 106.81,-287.48 99.08,-279.5"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="100.54,-277.99 94.85,-275.14 97.52,-280.91 100.54,-277.99"/>
+</g>
+<!-- pa -->
+<g id="node4" class="node">
+<title>pa</title>
+<path fill="#fbe3e1" stroke="transparent" d="M163.5,-216C163.5,-216 294.5,-216 294.5,-216 300.5,-216 306.5,-222 306.5,-228 306.5,-228 306.5,-269 306.5,-269 306.5,-275 300.5,-281 294.5,-281 294.5,-281 163.5,-281 163.5,-281 157.5,-281 151.5,-275 151.5,-269 151.5,-269 151.5,-228 151.5,-228 151.5,-222 157.5,-216 163.5,-216"/>
+<text text-anchor="start" x="196.5" y="-267.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">Pathological</text>
+<text text-anchor="start" x="205.5" y="-255.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">growth +</text>
+<text text-anchor="start" x="207.5" y="-243.7" font-family="Inter" font-size="11.00" fill="#3f0f0f">patterns</text>
+<text text-anchor="start" x="156" y="-224.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="169" y="-224.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="173" y="-224.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">③ Pathological growth and…</text>
+<path fill="none" stroke="#e3a29b" d="M163.5,-216C163.5,-216 294.5,-216 294.5,-216 300.5,-216 306.5,-222 306.5,-228 306.5,-228 306.5,-269 306.5,-269 306.5,-275 300.5,-281 294.5,-281 294.5,-281 163.5,-281 163.5,-281 157.5,-281 151.5,-275 151.5,-269 151.5,-269 151.5,-228 151.5,-228 151.5,-222 157.5,-216 163.5,-216"/>
+</g>
+<!-- nm&#45;&gt;pa -->
+<g id="edge3" class="edge">
+<title>nm&#45;&gt;pa</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M175.64,-303.86C181.36,-298.03 187.5,-291.78 193.5,-285.67"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="195.34,-286.79 198.05,-281.03 192.34,-283.84 195.34,-286.79"/>
+</g>
+<!-- hc -->
+<g id="node5" class="node">
+<title>hc</title>
+<path fill="#fff3d4" stroke="transparent" d="M164.5,-140C164.5,-140 293.5,-140 293.5,-140 299.5,-140 305.5,-146 305.5,-152 305.5,-152 305.5,-181 305.5,-181 305.5,-187 299.5,-193 293.5,-193 293.5,-193 164.5,-193 164.5,-193 158.5,-193 152.5,-187 152.5,-181 152.5,-181 152.5,-152 152.5,-152 152.5,-146 158.5,-140 164.5,-140"/>
+<text text-anchor="start" x="215.5" y="-179.7" font-family="Inter" font-size="11.00" fill="#3d2b05">Head</text>
+<text text-anchor="start" x="191.5" y="-167.7" font-family="Inter" font-size="11.00" fill="#3d2b05">circumference</text>
+<text text-anchor="start" x="157" y="-148.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">④ Head circumference for…</text>
+<text text-anchor="start" x="285" y="-148.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="289" y="-148.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M164.5,-140C164.5,-140 293.5,-140 293.5,-140 299.5,-140 305.5,-146 305.5,-152 305.5,-152 305.5,-181 305.5,-181 305.5,-187 299.5,-193 293.5,-193 293.5,-193 164.5,-193 164.5,-193 158.5,-193 152.5,-187 152.5,-181 152.5,-181 152.5,-152 152.5,-152 152.5,-146 158.5,-140 164.5,-140"/>
+</g>
+<!-- pa&#45;&gt;hc -->
+<g id="edge4" class="edge">
+<title>pa&#45;&gt;hc</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M229,-215.88C229,-210.48 229,-204.87 229,-199.46"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="231.1,-199.23 229,-193.23 226.9,-199.23 231.1,-199.23"/>
+</g>
+<!-- bm -->
+<g id="node6" class="node">
+<title>bm</title>
+<path fill="#fff3d4" stroke="transparent" d="M193.5,-76C193.5,-76 264.5,-76 264.5,-76 270.5,-76 276.5,-82 276.5,-88 276.5,-88 276.5,-105 276.5,-105 276.5,-111 270.5,-117 264.5,-117 264.5,-117 193.5,-117 193.5,-117 187.5,-117 181.5,-111 181.5,-105 181.5,-105 181.5,-88 181.5,-88 181.5,-82 187.5,-76 193.5,-76"/>
+<text text-anchor="start" x="197" y="-103.7" font-family="Inter" font-size="11.00" fill="#3d2b05">BMI&#45;for&#45;age</text>
+<text text-anchor="start" x="186" y="-84.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑤ BMI&#45;for&#45;age</text>
+<text text-anchor="start" x="256" y="-84.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="260" y="-84.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">▶</text>
+<path fill="none" stroke="#e3b84f" d="M193.5,-76C193.5,-76 264.5,-76 264.5,-76 270.5,-76 276.5,-82 276.5,-88 276.5,-88 276.5,-105 276.5,-105 276.5,-111 270.5,-117 264.5,-117 264.5,-117 193.5,-117 193.5,-117 187.5,-117 181.5,-111 181.5,-105 181.5,-105 181.5,-88 181.5,-88 181.5,-82 187.5,-76 193.5,-76"/>
+</g>
+<!-- hc&#45;&gt;bm -->
+<g id="edge5" class="edge">
+<title>hc&#45;&gt;bm</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M229,-139.79C229,-134.39 229,-128.68 229,-123.27"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="231.1,-123.09 229,-117.09 226.9,-123.09 231.1,-123.09"/>
+</g>
+<!-- wk -->
+<g id="node7" class="node">
+<title>wk</title>
+<path fill="#e4f3e7" stroke="transparent" d="M172.5,0C172.5,0 285.5,0 285.5,0 291.5,0 297.5,-6 297.5,-12 297.5,-12 297.5,-41 297.5,-41 297.5,-47 291.5,-53 285.5,-53 285.5,-53 172.5,-53 172.5,-53 166.5,-53 160.5,-47 160.5,-41 160.5,-41 160.5,-12 160.5,-12 160.5,-6 166.5,0 172.5,0"/>
+<text text-anchor="start" x="196" y="-39.7" font-family="Inter" font-size="11.00" fill="#16351f">Worked past</text>
+<text text-anchor="start" x="211" y="-27.7" font-family="Inter" font-size="11.00" fill="#16351f">station</text>
+<text text-anchor="start" x="165" y="-8.3" font-family="Inter" font-size="14.00" fill="#6d4bd8">◀</text>
+<text text-anchor="start" x="178" y="-8.3" font-family="Inter" font-size="14.00"> </text>
+<text text-anchor="start" x="182" y="-8.3" font-family="Inter" font-weight="bold" font-size="9.00" fill="#6d4bd8">⑥ Worked past station…</text>
+<path fill="none" stroke="#9ccfa9" d="M172.5,0C172.5,0 285.5,0 285.5,0 291.5,0 297.5,-6 297.5,-12 297.5,-12 297.5,-41 297.5,-41 297.5,-47 291.5,-53 285.5,-53 285.5,-53 172.5,-53 172.5,-53 166.5,-53 160.5,-47 160.5,-41 160.5,-41 160.5,-12 160.5,-12 160.5,-6 166.5,0 172.5,0"/>
+</g>
+<!-- bm&#45;&gt;wk -->
+<g id="edge6" class="edge">
+<title>bm&#45;&gt;wk</title>
+<path fill="none" stroke="#6d4bd8" stroke-width="1.1" d="M229,-75.83C229,-70.65 229,-64.92 229,-59.27"/>
+<polygon fill="#6d4bd8" stroke="#6d4bd8" stroke-width="1.1" points="231.1,-59.2 229,-53.2 226.9,-59.2 231.1,-59.2"/>
+</g>
+</g>
+</svg>
+</div><div data-node="nm" class="nt L" data-n="1"><div class="hd"><span class="nb nw">1</span>Is the growth normal?</div><div class="q nw">Examiner: &#x27;Best single assessment in growth retardation?&#x27; <b>→ <mark class="hy">Height velocity (with clinical evaluation)</mark>; bone age is the most useful investigation</b></div><div class="why">Why: a healthy child grows along one percentile channel between the 3rd and 97th that matches the family, so the line matters more than any single dot. If the stem changes: a child always on the 3rd percentile with short parents → probably healthy (familial).</div><table class="it"><tr class=""><td>Normal</td><td>between the <mark class="hy">3rd and 97th percentiles</mark> · <mark class="hy">following its own percentile line</mark> · consistent with the <mark class="hy">MPH</mark></td></tr><tr class=""><td>Velocity</td><td>prepubertal child growing &lt; about <mark class="hy">5 cm/year</mark> needs evaluation</td></tr><tr class=""><td>Say</td><td>“His height is on the 10th percentile, following the same line since age 3, within his mid-parental target range — normal growth pattern.”</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Inside the lines, on its own line, near the parents</span>.</div></div><div data-node="pa" class="nt L" data-n="3"><div class="hd"><span class="nb nw">3</span>Pathological growth and what the pattern means</div><div class="q nw">Examiner: &#x27;Only height falling, weight preserved — think of?&#x27; <b>→ <mark class="hy">Endocrine cause (GH deficiency, hypothyroidism, Cushing)</mark></b></div><div class="why">Why: crossing lines or falling far from the family target means disease, and the order in which weight, height and head fall points to the cause. If the stem changes: weight, height and head all low from early life → early organic insult (syndrome, congenital infection, fetal alcohol).</div><table class="it"><tr class=""><td>Red flags</td><td><mark class="hy">&lt; 3rd or &gt; 97th</mark> (≥ 2 SD) · <mark class="hy">crossing ≥ 2 major percentile lines</mark> · <mark class="hy">&gt; 10 cm (4 in) from the MPH</mark> · <mark class="hy">disproportion</mark> (e.g., 75th height + weight but 10th head = relative microcephaly)</td></tr><tr class=""><td>Only weight low</td><td>recent <mark class="hy">calorie deprivation</mark> (malnutrition)</td></tr><tr class=""><td>Weight + height + head low</td><td><mark class="hy">serious organic disease</mark> (syndromes, congenital infection)</td></tr><tr class=""><td>Only height low</td><td><mark class="hy">endocrinopathy</mark> (GH deficiency, hypothyroidism, Cushing)</td></tr><tr class=""><td>Weight + height low, head normal</td><td><mark class="hy">endocrine or constitutional delay</mark></td></tr><tr class=""><td>Causes to list</td><td>chronic disease (celiac, chronic diarrhea, malabsorption) · genetic (Turner, Down, CF) · endocrine (congenital hypothyroidism, GH deficiency, steroid excess) · psychosocial (neglect, poor feeding)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Weight alone = food; height alone = hormones; all three = serious disease</span>.</div><div class="cf"><b>MUST KNOW</b> an obese child who is SHORT has an endocrine or genetic cause until proven otherwise; exogenous obesity makes children tall.</div></div><div data-node="wk" class="nt L" data-n="6"><div class="hd"><span class="nb nw">6</span>Worked past station (14-year-old boy)</div><div class="q nw">Examiner: &#x27;Most likely diagnosis?&#x27; <b>→ <mark class="hy">Constitutional growth delay (bone age delayed, normal velocity)</mark></b></div><div class="q nw">Examiner: &#x27;What else would you like to know?&#x27; <b>→ <mark class="hy">Bone age, pubertal stage (Tanner), family history of late puberty, birth weight, chronic illness symptoms, diet</mark></b></div><div class="why">Why: this exact exercise came as the 5-objective station, so practicing it once covers plotting, MPH, interpretation, differentials and &quot;what else&quot;. If the stem changes: bone age equal to chronological age → familial short stature instead.</div><table class="it"><tr class=""><td>Data</td><td>age 3: 90 cm, 13 kg · 5: 100 cm, 15 kg · 8: 110 cm, 20 kg · 10: 125 cm, 25 kg · 14: 155 cm, 44 kg; father 178, mother 162</td></tr><tr class=""><td>1–2 Plot + MPH</td><td>plot heights and weights; <mark class="hy">MPH = 176.5 cm</mark>, target range around it at 20 years</td></tr><tr class=""><td>3 Interpret</td><td>weight normal, height on a low line below the family target</td></tr><tr class=""><td>Bone age 8.5</td><td><mark class="hy">delayed bone age</mark></td></tr><tr class=""><td>4 Differentials</td><td>familial short stature · <mark class="hy">constitutional delay</mark> · endocrine (GH deficiency, hypothyroidism, Cushing) · nutritional (celiac, CF)</td></tr><tr class=""><td>Close</td><td>say findings → investigations (bone age, TFT, celiac screen, IGF-1 if indicated) → management; thank, wash</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Plot, MPH, interpret, bone age, differentials, ask more</span>.</div><div class="cf"><b>SOURCE CONFLICT</b> the sheet&#x27;s worked answer says the height is &quot;not within 2 SD of the target — unlikely familial&quot; using ± 5 cm; with the lecture range (± 8.5 cm) still choose constitutional delay because the bone age is delayed.</div></div><div data-node="fc" class="nt R" data-n="2"><div class="hd"><span class="nb nw">2</span>Familial short stature vs constitutional delay</div><div class="q nw">Examiner: &#x27;Bone age equals chronological age in a short healthy child with short parents?&#x27; <b>→ <mark class="hy">Familial short stature</mark></b></div><div class="q nw">Examiner: &#x27;Short 14-year-old boy, delayed bone age, father was a late bloomer?&#x27; <b>→ <mark class="hy">Constitutional delay of growth and puberty — normal final height</mark></b></div><div class="why">Why: both are healthy children growing parallel to a low line; they differ in the timing of puberty, which the bone age reveals. If the stem changes: bone age delayed and a family history of late puberty → constitutional delay (reassure, final height normal).</div><table class="it"><tr class=""><td>Both</td><td>healthy, <mark class="hy">normal birth weight</mark>, <mark class="hy">normal growth velocity</mark></td></tr><tr class=""><td>Familial short stature</td><td><mark class="hy">family history of short stature</mark> · normal puberty timing · <mark class="hy">bone age normal (= age)</mark> · ends within the MPH (short adult)</td></tr><tr class=""><td>Constitutional delay</td><td><mark class="hy">family history of delayed puberty</mark> · <mark class="hy">delayed bone age</mark> · late spurt · reaches a normal adult height (may sit below the MPH as a child)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Familial = short and on time; constitutional = late but catches up</span>.</div></div><div data-node="hc" class="nt R" data-n="4"><div class="hd"><span class="nb">4</span>Head circumference for age</div><div class="why">Why: head size reflects brain growth, so a small head predicts later cognitive problems and a large one may mean raised pressure. If the stem changes: a head crossing percentiles upward with a bulging fontanelle → hydrocephalus (urgent ultrasound/CT).</div><table class="it"><tr class=""><td>Microcephaly</td><td>&lt; 2 SD below the mean — trisomies, <mark class="hy">fetal alcohol</mark>, <mark class="hy">congenital TORCH infection</mark>, cranial anomalies, neural tube defects</td></tr><tr class=""><td>Macrocephaly</td><td>&gt; 2 SD above — <mark class="hy">hydrocephalus</mark>, neurofibromatosis, tuberous sclerosis, skeletal dysplasia, intracranial hemorrhage, metabolic disease (Tay–Sachs, MSUD)</td></tr><tr class=""><td>First step</td><td>plot it, <mark class="hy">measure the parents&#x27; heads</mark> (familial macrocephaly), follow the trend</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">Small head = brain didn&#x27;t grow; big head = check for pressure</span>.</div></div><div data-node="bm" class="nt R" data-n="5"><div class="hd"><span class="nb nw">5</span>BMI-for-age</div><div class="q nw">Examiner: &#x27;11-year-old girl, BMI 23 — plot and classify.&#x27; <b>→ <mark class="hy">Plot on the girls 2–20 BMI chart; ≥ 95th percentile = obese, 85th–94th = overweight</mark></b></div><div class="why">Why: in children BMI changes with age and sex, so it is classified by percentile, not by adult cut-offs. If the stem changes: BMI ≥ 120% of the 95th percentile → severe obesity (consider bariatric options in adolescents).</div><table class="it"><tr class=""><td>Underweight</td><td>&lt; 5th percentile</td></tr><tr class=""><td>Normal</td><td>5th to &lt; 85th</td></tr><tr class=""><td>Overweight</td><td><mark class="hy">85th to &lt; 95th</mark></td></tr><tr class=""><td>Obese</td><td><mark class="hy">≥ 95th</mark></td></tr><tr class=""><td>Severe obesity</td><td>≥ 120% of the 95th percentile (or BMI ≥ 35)</td></tr></table><div class="mem"><b>REMEMBER</b> <span class="chip">5, 85, 95 — under, over, obese</span>.</div></div><div class="terms"><div class="th">TERMS</div><div><b>FSS</b> familial short stature</div><div><b>CDGP</b> constitutional delay of growth and puberty</div><div><b>Bone age</b> skeletal age from a left-hand X-ray</div><div><b>Microcephaly</b> small head (&lt; 2 SD)</div><div><b>Macrocephaly</b> large head (&gt; 2 SD)</div><div><b>TORCH</b> congenital infections</div><div><b>MSUD</b> maple syrup urine disease</div><div><b>IGF-1</b> growth hormone marker</div></div></div><div class="foot"><span class="k"><span class="nb">1</span> number = step order in the station</span><span class="k"><span style="background:#FFF2CC;border-left:2.6px solid #E3B12A;padding:0 1.4mm">yellow line</span> = examiner question + model answer</span><span class="k"><b style="color:#B23B3B">red box</b> = MARKS / traps / source conflict</span><span class="k">“quotes” = say it out loud, word for word</span><span class="k">solid arrow = order to perform</span><span style="margin-left:auto">OSCE 13.2</span></div></div></div></div><script>const ANCH=[{"h":1470.72,"a":[[26.45,26.45,1069.61,106.91],[468.66,148.47,185.19,437.22],[26.45,241.78,268.34,389.28],[26.45,637.78,268.34,452.55],[827.72,329.33,268.34,552.73],[827.72,889.33,268.34,505.92],[468.66,592.69,185.19,176.17]]},{"h":1988.16,"a":[[26.45,26.45,1069.61,106.91],[382.86,148.47,356.78,470.64],[26.45,231.7,268.34,400.27],[26.45,638.7,268.34,646.75],[26.45,1292.7,268.34,621.33],[827.72,320.91,268.34,432.17],[827.72,759.91,268.34,389.28],[827.72,1155.91,268.34,303.27],[382.86,626.11,356.78,124.17]]}];</script><script>(function(){
+const S={z:1};let ready=false;
+const wraps=[...document.querySelectorAll(".wrap")];
+const root=document.getElementById("root"),sizer=document.getElementById("sizer");
+function fit(){return Math.min(1,(window.innerWidth-8)/root.offsetWidth)}
+function scale(){return fit()*S.z}
+function apply(){const s=scale();root.style.transform="scale("+s+")";sizer.style.width=root.offsetWidth*s+"px";sizer.style.height=root.offsetHeight*s+"px";if(parent!==window)parent.postMessage({ix:"zoomed",z:S.z},"*")}
+function edgeEnds(g){const t=g.querySelector("title").textContent;const i=t.indexOf("->");return[t.slice(0,i),t.slice(i+2)]}
+wraps.forEach(w=>{
+  const nodes={},kids={},inc={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const id=g.querySelector("title").textContent;nodes[id]=g;kids[id]=[];g.classList.add("ixn")});
+  const edges=[...w.querySelectorAll(".mapbox g.edge")].map(g=>{const [a,b]=edgeEnds(g);if(kids[a])kids[a].push(b);inc[b]=1;return{g,a,b}});
+  const start=Object.keys(nodes).find(id=>!inc[id])||Object.keys(nodes)[0];
+  const roots=Object.keys(nodes).filter(id=>!inc[id]);if(!roots.length)roots.push(start);
+  const st={rev:new Set(roots),open:new Set()};w._st=st;
+  const notes=[...w.querySelectorAll(".nt")];
+  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo"))go(n)})});
+  const terms=w.querySelector(".terms");if(terms){terms.querySelector(".th").addEventListener("click",()=>{if(moved)return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)})}
+  function paint(){
+    for(const id in nodes){nodes[id].classList.toggle("ixh",!st.rev.has(id));nodes[id].classList.toggle("ixc",st.rev.has(id)&&!st.open.has(id))}
+    edges.forEach(e=>e.g.classList.toggle("ixh",!st.open.has(e.a)));
+    notes.forEach(n=>n.classList.toggle("ixh",!st.open.has(n.dataset.node)));
+    if(terms)terms.classList.toggle("ixh",st.open.size===0);
+    layout(w);
+  }
+  w._paint=paint;
+  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved)return;
+    let target=null;
+    if(!st.open.has(id)){st.open.add(id);kids[id].forEach(k=>st.rev.add(k));const k0=kids[id].find(k=>nodes[k]);if(k0)target=nodes[k0]}
+    else{const ns=notes.filter(n=>n.dataset.node===id);const anyClosed=ns.some(n=>!n.classList.contains("ixo"));ns.forEach(n=>n.classList.toggle("ixo",anyClosed));if(anyClosed&&ns[0])target=ns[0]}
+    paint();if(target)go(target,target.tagName==="g")});
+  const bar=document.createElement("div");bar.className="ixbar";
+  bar.innerHTML='<span>Tap the dark box to start · tap a box again to open its notes</span><button data-a="all">Show all</button><button data-a="notes">Open all notes</button><button data-a="reset">Collapse all</button>';
+  w.insertBefore(bar,w.querySelector(".body"));
+  bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==="all"||a==="notes"){for(const id in nodes){st.rev.add(id);st.open.add(id)}if(a==="notes")notes.forEach(n=>n.classList.add("ixo"));if(terms&&a==="notes")terms.classList.add("ixo")}
+    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo")}
+    paint()});
+  paint();
+});
+function go(el,near){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=12;
+  if(near){if(r.top>=m&&r.bottom<=innerHeight-m&&r.left>=0&&r.right<=innerWidth)return;
+    scrollTo({top:scrollY+r.top-innerHeight/2+r.height/2,left:scrollX+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
+  scrollTo({top:scrollY+r.top-m,left:scrollX+r.left-Math.max(m,(innerWidth-r.width)/2),behavior:"smooth"})})}
+function layout(w){
+  const s=scale(),body=w.querySelector(".body"),mb=w.querySelector(".mapbox"),B=body.getBoundingClientRect(),pos={};
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const r=g.getBoundingClientRect();pos[g.querySelector("title").textContent]=((r.top+r.bottom)/2-B.top)/s});
+  const gap=7;let hL=0,hR=0;
+  ["L","R"].forEach(sd=>{let y=0;
+    [...w.querySelectorAll(".nt."+sd)].filter(n=>!n.classList.contains("ixh")).sort((a,b)=>pos[a.dataset.node]-pos[b.dataset.node]).forEach(n=>{
+      const top=Math.max(Math.max(0,pos[n.dataset.node]-18),y);n.style.top=top+"px";y=top+n.offsetHeight+gap});
+    if(sd==="L")hL=y;else hR=y});
+  const mr=mb.getBoundingClientRect();let mapBottom=(mr.bottom-B.top)/s;const left=(mr.left-B.left)/s,width=mr.width/s;
+  const t=w.querySelector(".terms");
+  if(t&&!t.classList.contains("ixh")){t.style.left=left+"px";t.style.width=width+"px";t.style.top=(mapBottom+gap)+"px";mapBottom+=gap+t.offsetHeight}
+  const cb=w.querySelector(".cbox");
+  if(cb){cb.style.left=left+"px";cb.style.width=width+"px";cb.style.top=(mapBottom+gap)+"px";const vis=[...cb.children].some(n=>!n.classList.contains("ixh"));cb.style.display=vis?"":"none";if(vis)mapBottom+=gap+cb.offsetHeight}
+  body.style.height=(Math.max(mapBottom,hL,hR)+4)+"px";
+  if(ready)ink(w);
+  apply();
+}
+let moved=false,drag=null;
+// ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
+const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg";
+let pen=false,color="yellow",list=[],live=null;
+const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
+  const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
+  const o={el,x,y,w:wd,h,svg,p:i+1,H:ANCH[i].h};el._an=o;return o}));
+function home(k){let best=null,n=0;for(const o of anch[k.p-1]||[]){const c=k.pts.filter(([x,y])=>{x=x*PW-o.x;y=y*o.H-o.y;return x>=-1&&y>=-1&&x<=o.w+1&&y<=o.h+1}).length;if(c>n){n=c;best=o}}return best}
+function nodeAt(o,k){const R=o.el.getBoundingClientRect(),s=scale(),m=k.pts[k.pts.length>>1],x=R.left+(m[0]*PW-o.x)*s,y=R.top+(m[1]*o.H-o.y)*s;
+  return [...o.el.querySelectorAll("g.node")].find(g=>{const r=g.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})}
+function ink(w){const i=wraps.indexOf(w);if(i<0)return;
+  for(const o of anch[i]){const q=o.svg.style;q.left=-o.el.clientLeft+"px";q.top=-o.el.clientTop+"px";q.width=o.el.offsetWidth+"px";q.setProperty("height",o.el.offsetHeight+"px","important");o.svg.replaceChildren()}
+  for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
+    if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
+    const e=document.createElementNS(NS,"path");
+    e.setAttribute("d",k.pts.map(([x,y],n)=>(n?"L":"M")+(x*PW-o.x).toFixed(1)+" "+(y*o.H-o.y).toFixed(1)).join("")+(k.pts.length===1?"h.5":""));
+    e.setAttribute("stroke",COL[k.c]||COL.yellow);e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
+function put(o,e){const R=o.el.getBoundingClientRect(),s=scale(),x=Math.max(0,Math.min(o.el.offsetWidth,(e.clientX-R.left)/s)),y=Math.max(0,Math.min(o.el.offsetHeight,(e.clientY-R.top)/s));
+  return[+((o.x+x)/PW).toFixed(5),+((o.y+y)/o.H).toFixed(5)]}
+document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===false)return;moved=false;
+  const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
+  if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:put(el._an,e),k:null};return}
+  drag={x:e.clientX,y:e.clientY,l:scrollX,t:scrollY,id:e.pointerId}});
+document.addEventListener("pointermove",e=>{
+  if(live){if(e.pointerId!==live.id)return;
+    if(!live.k){if(Math.hypot(e.clientX-live.x,e.clientY-live.y)<6)return;moved=true;live.k={p:live.o.p,c:color,w:+(16/(PW*scale())).toFixed(5),pts:[live.first]}}
+    const a=put(live.o,e),l=live.k.pts[live.k.pts.length-1];if(Math.hypot((a[0]-l[0])*PW,(a[1]-l[1])*live.o.H)*scale()>2){live.k.pts.push(a);ink(wraps[live.o.p-1])}return}
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
+  if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");scrollTo(drag.l-dx,drag.t-dy)});
+function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
+  drag=null;document.body.classList.remove("ixdrag")}
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(k==="escape")c="close";else if(e.ctrlKey||e.metaKey){if(k==="z")c=e.shiftKey?"redo":"undo";else if(k==="y")c="redo"}
+  if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
+addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
+  if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="setzoom"){const cx=(scrollX+innerWidth/2)/sizer.offsetWidth,cy=(scrollY+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
+ready=true;wraps.forEach(ink);
+addEventListener("resize",()=>{apply();wraps.forEach(layout)});
+document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+})();
+</script></body></html>
