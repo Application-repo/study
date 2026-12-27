@@ -47,6 +47,8 @@ g.ixn{cursor:pointer}g.ixc>path,g.ixc>polygon,g.ixc>ellipse{stroke:#D9B84A!impor
 .ixbar span{flex:1}.ixbar button{font:600 8pt Inter,sans-serif;border:1px solid #b9a8dc;background:#f4effc;color:#3d2466;border-radius:3mm;padding:1.6mm 3mm;cursor:pointer}
 body.ixdrag{cursor:grabbing;user-select:none}
 .ban,.mapbox,.cbox .nt{position:relative}.hd{position:relative}.nt .hd::after{position:absolute;right:-1mm;top:0}
+body.cov .q:not(.rv) b,body.cov .q:not(.rv) .sx,body.cov .nt mark:not(.rv):not(.q *),body.cov .nt .chip:not(.rv),body.cov .terms mark:not(.rv){color:transparent!important;background:#dcd3f2!important;text-shadow:0 0 9px rgba(61,36,102,.6);border-radius:3px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}body.cov .q:not(.rv) b *{color:transparent!important;background:none!important}body.cov .rv{animation:rvv .3s}@keyframes rvv{from{opacity:.2}}
+.nt.ixf,.terms.ixf{animation:ixf .65s 4 alternate}g.ixf>path,g.ixf>polygon{animation:ixg .65s 4 alternate}@keyframes ixf{to{box-shadow:0 0 0 4px #ff6b57,0 0 26px rgba(255,107,87,.6)}}@keyframes ixg{to{stroke:#ff6b57;stroke-width:5px}}
 svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
 svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1414,6 +1416,19 @@ addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
 ready=true;wraps.forEach(ink);
 addEventListener("resize",()=>{apply();wraps.forEach(layout)});
 document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+// jump to one box: open the way to it, make its note readable, and flash it
+let cover=false;const CV=".q b,.q .sx,.nt mark,.nt .chip,.terms mark";
+function jumpTo(m,id){const w=wraps[m];if(!w)return;let el;
+  if(id==="terms"){w._terms();el=w.querySelector(".terms")}
+  else{if(!w._nodes[id])return;const from={},q=[...w._roots];while(q.length){const a=q.shift();if(a===id)break;w._kids[a].forEach(b=>{if(!(b in from)&&!w._roots.includes(b)){from[b]=a;q.push(b)}})}
+    let p=id;const seen=new Set();while(from[p]&&!seen.has(p)){seen.add(p);p=from[p];w._st.rev.add(p);w._st.open.add(p);w._kids[p].forEach(k=>w._st.rev.add(k))}
+    w._show(id);el=[...w.querySelectorAll(".nt")].find(n=>n.dataset.node===id)||w._nodes[id]}
+  if(!el)return;if(innerWidth<760&&el.offsetWidth){const z=innerWidth*.95/(el.offsetWidth*fit());if(z>S.z){S.z=Math.min(4,z);apply();wraps.forEach(layout)}}
+  go(el);el.classList.remove("ixf");void el.getBoundingClientRect();el.classList.add("ixf");setTimeout(()=>el.classList.remove("ixf"),2600)}
+addEventListener("message",e=>{if(e.source!==parent||!e.data)return;const d=e.data;
+  if(d.ix==="goto")jumpTo(d.m|0,String(d.n));
+  if(d.ix==="cover"){cover=!!d.on;document.body.classList.toggle("cov",cover);document.querySelectorAll(".rv").forEach(x=>x.classList.remove("rv"))}});
+document.addEventListener("click",e=>{if(!cover||moved||pen)return;const t=e.target.closest&&e.target.closest(CV);if(!t)return;const q=t.closest(".q"),el=q||t;if(el.classList.contains("rv"))return;el.classList.add("rv");e.stopPropagation();e.preventDefault()},true);
 if(window.VOICE){ // two fingers zoom the map only, never the whole page
  let p=null,raf=0;const at=t=>({d:Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),x:(t[0].clientX+t[1].clientX)/2,y:(t[0].clientY+t[1].clientY)/2});
  SC.addEventListener("touchstart",e=>{if(e.touches.length!==2||pen)return;const a=at(e.touches),R=sizer.getBoundingClientRect();p={d:a.d,z:S.z,x:a.x,y:a.y,fx:(a.x-R.left)/R.width,fy:(a.y-R.top)/R.height};moved=true},{passive:true});
