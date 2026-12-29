@@ -256,7 +256,7 @@ function paint(){
   if(window.APP&&APP.onpaint)APP.onpaint();
 }
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}}
-window.APP={all,groups,done,mark,hue,P,IC,PAL,paint,confetti,jump,saveFile,open:(k,to)=>openPdf(k,to),cur:()=>cur};
+window.APP={all,groups,done,mark,hue,P,IC,PAL,paint,confetti,jump,saveFile,open:(k,to)=>openPdf(k,to),cur:()=>cur,pen:()=>pen,setPen};
 paint();
 
 const sync=document.getElementById("sync");
@@ -366,6 +366,7 @@ const vpen=document.getElementById("vpen");
 vpen.addEventListener("click",()=>{pen=!pen;vpen.setAttribute("aria-pressed",pen);vp.classList.toggle("pen",pen);vp.classList.toggle("zoomed",zoom>1&&!pen);sendHL()});
 document.getElementById("swatches").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;penColor=b.dataset.c;
   document.querySelectorAll("#swatches button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(!pen)vpen.click();else sendHL()});
+function setPen(c){if(c&&COLORS[c]){penColor=c;document.querySelectorAll("#swatches button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===c))}pen=!!c;vpen.setAttribute("aria-pressed",pen);vp.classList.toggle("pen",pen);vp.classList.toggle("zoomed",zoom>1&&!pen);sendHL()}
 function repaintAll(){vp.querySelectorAll(".pg").forEach(inkPaint)}
 function clearAll(){if(!cur||!strokes(cur).length)return;(cleared[cur]=cleared[cur]||[]).push(hl[cur]);hl[cur]=[]}
 function undo(){if(!cur)return;const rd=redo[cur]=redo[cur]||[],s=strokes(cur).pop();
@@ -400,6 +401,7 @@ function sendHL(){const f=vsteps.querySelector("iframe");if(cur&&f&&f.contentWin
 addEventListener("message",e=>{const f=vsteps.querySelector("iframe"),d=e.data||{};if(!f||e.source!==f.contentWindow||mode!=="steps")return;
   if(d.ix==="zoomed"){zoom=d.z;document.getElementById("vz").textContent=Math.round(zoom*100)+"%"}
   if(d.ix==="hl-add"&&cur&&okStroke(d.s)){strokes(cur).push({p:d.s.p,c:d.s.c,w:d.s.w,pts:d.s.pts,...(d.s.r?{r:d.s.r}:{})});redo[cur]=[];saveHL(cur)}
+  if(d.ix==="pen")setPen(COLORS[d.c]?d.c:null);
   if(d.ix==="key"){if(d.c==="undo")undo();if(d.c==="redo")redoIt();if(d.c==="close")closeV()}});
 function fontZoom(){const f=vsteps.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage({ix:"setzoom",z:zoom},"*");document.getElementById("vz").textContent=Math.round(zoom*100)+"%"}
 
@@ -476,6 +478,6 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch((
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 }
 </script>
-<script src="lib/mark.js"></script><script>window.SECN={"ch01":29,"ch02":46,"ch03":40,"ch04":34,"ch05":62,"ch06":48,"ch07":32,"ch08":30,"ch09":33,"ch10":32,"ch11":37,"ch12":45,"ch13":49,"ch14":54,"ch15":40,"ch16":36,"ch17":45,"ch18":28,"ch19":35,"ch20":19,"ch21":46,"ch22":34,"ch23":27,"ch24":30,"ch25":29,"ch26":23,"osce01":12,"osce02":11,"osce03":11,"osce04":10,"osce05":10,"osce06":10,"osce07":9,"osce08":10,"osce09":9,"osce10":11,"osce11":8,"osce12":10,"osce13":10,"osce14":8,"osce15":10,"osce16":10,"osce17":10,"osce18":9,"osce19":10}</script><script src="lib/plus.js"></script>
+<script src="lib/mark.js"></script><script src="lib/wheel.js"></script><script>WHEEL(document.getElementById("vpages"),()=>APP.pen(),c=>APP.setPen(c),()=>!!APP.cur())</script><script>window.SECN={"ch01":29,"ch02":46,"ch03":40,"ch04":34,"ch05":62,"ch06":48,"ch07":32,"ch08":30,"ch09":33,"ch10":32,"ch11":37,"ch12":45,"ch13":49,"ch14":54,"ch15":40,"ch16":36,"ch17":45,"ch18":28,"ch19":35,"ch20":19,"ch21":46,"ch22":34,"ch23":27,"ch24":30,"ch25":29,"ch26":23,"osce01":12,"osce02":11,"osce03":11,"osce04":10,"osce05":10,"osce06":10,"osce07":9,"osce08":10,"osce09":9,"osce10":11,"osce11":8,"osce12":10,"osce13":10,"osce14":8,"osce15":10,"osce16":10,"osce17":10,"osce18":9,"osce19":10}</script><script src="lib/plus.js"></script>
 </body>
 </html>
