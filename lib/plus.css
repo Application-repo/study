@@ -80,3 +80,5 @@ body.empty .hero{align-items:start}body.empty #sky{margin-top:-6vh}@media(max-wi
 .h3{font:600 21px Fredoka,Inter,sans-serif;margin:18px 0 8px}
 .sbr{position:absolute;left:14px;right:14px;bottom:4px;display:flex;align-items:center;gap:8px;font-size:11.500px;color:var(--mute);pointer-events:none}.sbr i{flex:1;height:5px;border-radius:3px;background:linear-gradient(90deg,#2e9b57 var(--w),rgba(19,35,63,.14) var(--w))}
 li:has(.sbr){padding-bottom:22px}
+.ops button{counter-increment:op}.ops{counter-reset:op}
+.aa mark,.lst mark,.qq mark{background:none!important;color:inherit;font-weight:600}
