@@ -1406,9 +1406,12 @@ const at0=(o,e)=>{const R=o.el.getBoundingClientRect(),s=scale();return[(e.clien
 function lineUp(o,rs){const f=v=>+v.toFixed(5),q=rs.map(a=>[f((o.x+a[0])/PW),f((o.y+a[1])/o.H),f((o.x+a[2])/PW),f((o.y+a[3])/o.H)]);return{r:q,pts:q.flatMap(a=>[[a[0],f((a[1]+a[3])/2)],[a[2],f((a[1]+a[3])/2)]])}}
 function put(o,e){const R=o.el.getBoundingClientRect(),s=scale(),x=Math.max(0,Math.min(o.el.offsetWidth,(e.clientX-R.left)/s)),y=Math.max(0,Math.min(o.el.offsetHeight,(e.clientY-R.top)/s));
   return[+((o.x+x)/PW).toFixed(5),+((o.y+y)/o.H).toFixed(5)]}
+const caret=(x,y)=>{if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);return p&&[p.offsetNode,p.offset]}const r=document.caretRangeFromPoint&&document.caretRangeFromPoint(x,y);return r&&[r.startContainer,r.startOffset]};
 document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===false)return;moved=false;
+  // text selected earlier must never be picked up and dragged: drop it, so this drag marks words afresh
+  {const g=getSelection();if(g&&!g.isCollapsed&&!e.shiftKey)g.removeAllRanges()}
   // with a mouse, dragging over note text selects it, like any page; nothing is saved. Dragging empty space still moves the map
-  sel=null;if(!pen&&e.pointerType==="mouse"&&e.target.closest&&e.target.closest(".nt.ixo,.terms.ixo")&&!e.target.closest(".hd,.th,.sdb")){sel={x:e.clientX,y:e.clientY};return}
+  sel=null;if(!pen&&e.pointerType==="mouse"&&e.target.closest&&e.target.closest(".nt.ixo,.terms.ixo")&&!e.target.closest(".hd,.th,.sdb")){sel={x:e.clientX,y:e.clientY,c:caret(e.clientX,e.clientY),n:e.target.closest(".nt,.terms")};return}
   const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
   if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:at0(el._an,e),k:null};return}
   drag={x:e.clientX,y:e.clientY,l:SC.scrollLeft,t:SC.scrollTop,id:e.pointerId}});
@@ -1418,7 +1421,7 @@ document.addEventListener("pointermove",e=>{
     if(!live.W){live.W=wordsOf(live.o.el);const n=MARK.near(live.W,...live.first);live.a=n.d<60?n.i:-1}
     if(live.a<0)return;const b=MARK.near(live.W,...at0(live.o,e)).i;if(b===live.b)return;live.b=b;
     live.k={p:live.o.p,c:color,w:.01,...lineUp(live.o,MARK.rects(live.W,live.a,b))};ink(wraps[live.o.p-1]);return}
-  if(sel){if(e.buttons&1&&Math.hypot(e.clientX-sel.x,e.clientY-sel.y)>5)moved=true;return}
+  if(sel){if(e.buttons&1&&Math.hypot(e.clientX-sel.x,e.clientY-sel.y)>5){moved=true;const b=caret(e.clientX,e.clientY);if(sel.c&&b&&sel.n.contains(b[0]))getSelection().setBaseAndExtent(sel.c[0],sel.c[1],b[0],b[1])}return}
   if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
   if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");SC.scrollTo(drag.l-dx,drag.t-dy)});
 function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
@@ -1430,6 +1433,7 @@ addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
   if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
   if(d.ix==="setzoom"){const cx=(SC.scrollLeft+innerWidth/2)/sizer.offsetWidth,cy=(SC.scrollTop+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);SC.scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
 if(parent!==window)WHEEL(document.documentElement,()=>pen,c=>{pen=!!c;if(c)color=c;document.body.classList.toggle("ixpen",pen);parent.postMessage({ix:"pen",c:c||""},"*")},()=>!live);
+document.addEventListener("dragstart",e=>e.preventDefault());
 ready=true;wraps.forEach(ink);
 addEventListener("resize",()=>{apply();wraps.forEach(layout)});
 document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
