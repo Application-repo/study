@@ -304,7 +304,7 @@ wraps.forEach(w=>{
   w.insertBefore(bar,w.querySelector(".body"));
   bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
     if(a==="all"||a==="notes"){for(const id in nodes){st.rev.add(id);st.open.add(id)}if(a==="notes")notes.forEach(n=>n.classList.add("ixo"));if(terms&&a==="notes")terms.classList.add("ixo");if(a==="notes")segAll(w,false)}
-    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo");segAll(w,false)}
+    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo");segAll(w,true)}
     paint()});
   paint();
 });
@@ -340,7 +340,7 @@ document.querySelectorAll(".nt,.terms").forEach(n=>{n._sg=[...n.querySelectorAll
   else if(e.classList.contains("q"))from=e.querySelector("b");
   else from=e.querySelector("b")&&e.querySelector("b").nextSibling;
   if(!from)return;host.insertBefore(b,from);while(b.nextSibling)b.append(b.nextSibling);
-  e.classList.add("seg");e._s=n;const c=document.createElement("button");c.type="button";c.className="scr";c.setAttribute("aria-label","Open or close this part");c.setAttribute("aria-expanded","true");e._c=c;(e.tagName==="TR"?e.cells[0]:e).prepend(c);
+  e.classList.add("seg","cl");e._s=n;const c=document.createElement("button");c.type="button";c.className="scr";c.setAttribute("aria-label","Open or close this part");c.setAttribute("aria-expanded","false");e._c=c;(e.tagName==="TR"?e.cells[0]:e).prepend(c);
   c.addEventListener("click",ev=>{ev.stopPropagation();if(moved||pen)return;segSet([e],!e.classList.contains("cl"))})});
   n._sg=n._sg.filter(e=>e._s);
   // where there is no narrator listening for the tap, tapping anywhere on the part works too
@@ -349,10 +349,11 @@ document.querySelectorAll(".nt,.terms").forEach(n=>{n._sg=[...n.querySelectorAll
 function segLabel(n){if(n._sa)n._sa.textContent=n._sg.some(e=>e.classList.contains("cl"))?"Open all parts":"Close all parts"}
 function segBox(o,e){const R=o.el.getBoundingClientRect(),r=e.getBoundingClientRect(),s=scale();return[(r.left-R.left)/s,(r.top-R.top)/s,(r.right-R.left)/s,(r.bottom-R.top)/s]}
 function segSet(els,cl){const ws=new Set();els.forEach(e=>{const n=e._s;if(!n||e.classList.contains("cl")===cl)return;
-    if(cl&&!n._sg.some(x=>x.classList.contains("cl"))&&n.offsetHeight)n._base=n._sg.map(x=>segBox({el:n},x));
     e.classList.toggle("cl",cl);e._c.setAttribute("aria-expanded",!cl);segLabel(n);ws.add(n.closest(".wrap"))});ws.forEach(layout)}
 function segAll(w,cl){w.querySelectorAll(".nt,.terms").forEach(n=>segSet(n._sg,cl))}
-const segOff=o=>o.el._sg&&o.el._base&&o.el._sg.some(e=>e.classList.contains("cl"));
+// where every part sits when all are open, as on the printed page: measured once, the first time a section is seen open
+function segBase(n){if(n._base||!n.classList.contains("ixo")||!n.offsetHeight)return n._base;const c=n._sg.filter(e=>e.classList.contains("cl"));c.forEach(e=>e.classList.remove("cl"));n._base=n._sg.map(x=>segBox({el:n},x));c.forEach(e=>e.classList.add("cl"));return n._base}
+const segOff=o=>o.el._sg&&o.el._sg.some(e=>e.classList.contains("cl"))&&segBase(o.el);
 // which part a point is in, and how far that part has moved from its place on the printed page
 function segAt(o,x,y,printed){if(!segOff(o))return null;let best=null,D=1e9;o.el._sg.forEach((e,i)=>{const b=o.el._base[i],c=segBox(o,e),t=printed?b:c,d=Math.max(t[1]-y,0,y-t[3])*4+Math.max(t[0]-x,0,x-t[2]);if(d<D){D=d;best={e,dx:c[0]-b[0],dy:c[1]-b[1]}}});return D<24?best:null}
 function segOut(o,rs){const out=[];for(const k of rs){const a=[k[0]*PW-o.x,k[1]*o.H-o.y,k[2]*PW-o.x,k[3]*o.H-o.y],g=segAt(o,(a[0]+a[2])/2,(a[1]+a[3])/2,true);if(!g){out.push(k);continue}
@@ -416,7 +417,7 @@ if(parent!==window)WHEEL(document.documentElement,()=>pen,c=>{pen=!!c;if(c)color
 document.addEventListener("dragstart",e=>e.preventDefault());
 ready=true;wraps.forEach(ink);
 addEventListener("resize",()=>{apply();wraps.forEach(layout)});
-document.fonts&&document.fonts.ready.then(()=>wraps.forEach(layout));
+document.fonts&&document.fonts.ready.then(()=>{document.querySelectorAll(".nt,.terms").forEach(n=>n._base=null);wraps.forEach(layout)});
 // ---------- Done on a section: the list page asks the questions, then tells us to close and check it
 let SEC=new Set();const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
 function secPaint(){wraps.forEach((w,i)=>{const by={};w.querySelectorAll(".nt").forEach(n=>{const on=SEC.has(i+":"+n.dataset.key);n.classList.toggle("sdn",on);n._db.innerHTML=on?CK+"<span>Done</span><em>Ask me again</em>":"<span>Done</span>";n._db.setAttribute("aria-label",on?"Done. Ask me the questions again":"Done with this section. Ask me the questions");(by[n.dataset.node]=by[n.dataset.node]||[]).push(on)});
