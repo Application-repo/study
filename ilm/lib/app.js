@@ -22,9 +22,9 @@ function confetti(el,n){if(calm.matches||!el)return;const r=el.getBoundingClient
 function jump(k){const li=$$("r-"+k);li.closest("details").open=true;li.scrollIntoView({behavior:calm.matches?"auto":"smooth",block:"center"});li.classList.remove("flash");void li.offsetWidth;li.classList.add("flash");li.querySelector("a").focus({preventScroll:true})}
 function paint(){all.forEach(([k])=>{const li=$$("r-"+k),on=done.has(k);li.classList.toggle("is-done",on);li.querySelector(".y").setAttribute("aria-pressed",mark.has(k));const b=li.querySelector(".d");b.textContent=on?"تم ✓":"تم";b.setAttribute("aria-pressed",on)});
  groups.forEach(([id,,it])=>{const c=it.filter(i=>done.has(i[0])).length;$$("c-"+id).textContent=N(c)+" من "+N(it.length);$$("m-"+id).style.width=100*c/it.length+"%"});
- const t=all.filter(i=>done.has(i[0])).length,T=all.length;$$("total").textContent=N(t)+" من "+N(T);$$("tfill").style.width=(T?100*t/T:0)+"%";const [on,al]=starsUp();
+ const t=all.filter(i=>done.has(i[0])).length,T=all.length;$$("tfill").style.width=(T?100*t/T:0)+"%";starsUp();
  const n=all.find(i=>!done.has(i[0]));$$("next").textContent=n?"التالي: "+n[2].slice(0,26)+(n[2].length>26?"…":""):T?"أتممتها كلها":"أضف خريطة";
- $$("cheer").textContent=!T?"السماء تنتظر أول نجمة":!on?"أتمم قطعة واحدة لتنير أول نجمة":on===al?"أنرت كل النجوم، بارك الله لك في علمك":"أنرت "+pl(on,STR)+" من "+N(al);if(window.APP&&APP.onpaint)APP.onpaint()}
+ if(window.APP&&APP.onpaint)APP.onpaint()}
 function saveLocal(){set("ilmDone",[...done])}
 window.APP={all,groups,done,mark,hue,P:ICON,PAL,paint,confetti,jump,saveFile,pl,LES,lesson:k=>BY.get(k),lessons:()=>LS,ico:k=>ICON[IK((BY.get(k)||{sci:"",book:""}).sci+" "+BY.get(k).book)],open:(k,to)=>openMap(k,to),cur:()=>cur,pen:()=>pen,setPen,pens:()=>pens,setPens,get FOUR(){return FOUR},hex:c=>hexOf(c),penColor:()=>penColor,get,set,reload,hl:()=>hl};
 async function reload(){setup(await STORE.load());render();if(APP.fresh)APP.fresh()}

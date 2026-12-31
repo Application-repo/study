@@ -13,8 +13,6 @@ header{background:linear-gradient(light-dark(#4db1ee,#0a1433),light-dark(#a6dcfa
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;align-items:center;padding-block:28px 64px;position:relative}
 header h1{font-size:clamp(34px,5.6vw,58px)}
 header p{margin:12px 0 18px;max-width:44ch;font-size:17px}
-#total{font:600 clamp(44px,7vw,68px)/1 Plex,sans-serif;display:block}
-#cheer{font-weight:600;margin:4px 0 12px;min-height:1.5em}
 .track{height:18px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.14));border-radius:9px;overflow:hidden;max-width:420px}
 .fill{height:100%;width:0;border-radius:9px;background:#d9a441;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
@@ -139,7 +137,7 @@ li.flash{animation:fl .5s 3 alternate}@keyframes fl{to{transform:scale(1.04)}}
 #sb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the night sky */
 header{--hi:#fff;background:#05070f!important;color:var(--hi);isolation:isolate}#scene{position:absolute;inset:0;z-index:-1;overflow:hidden}#scene canvas{position:absolute;inset:0;width:100%;height:100%}
-header h1,header p,#total,#cheer,#hij,#sync{text-shadow:0 1px 10px rgba(3,6,16,.75)}header .track{background:rgba(255,255,255,.2)}header .bar button{background:rgba(236,242,255,.94);color:#14203a}header .bar #next{background:#f0c266;color:#241700}header .bar button[aria-pressed=true]{background:#f3c969}
+header h1,header p,#hij,#sync{text-shadow:0 1px 10px rgba(3,6,16,.75)}header .track{background:rgba(255,255,255,.2)}header .bar button{background:rgba(236,242,255,.94);color:#14203a}header .bar #next{background:#f0c266;color:#241700}header .bar button[aria-pressed=true]{background:#f3c969}
 #startip{position:absolute;z-index:3;max-width:min(320px,90vw);padding:6px 12px;border-radius:10px;background:rgba(9,15,32,.94);color:#fff;font-size:14px;line-height:1.5;pointer-events:none;border:1px solid rgba(255,255,255,.18)}
 .ns{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 18px;padding:12px 16px;border-radius:18px;background:#070c1c;color:#fff;font-weight:600}.ns i{width:12px;height:12px;border-radius:50%;background:radial-gradient(#fff 30%,rgb(var(--s)) 75%);box-shadow:0 0 10px 3px rgb(var(--s)),0 0 26px 9px rgba(var(--s),.45);animation:lit 1.4s ease-out}@keyframes lit{0%{transform:scale(0)}45%{transform:scale(2.2)}100%{transform:scale(1)}}
 /* the list of lessons inside the map */
