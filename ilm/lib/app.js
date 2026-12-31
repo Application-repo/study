@@ -134,7 +134,13 @@ rf.addEventListener("change",async()=>{const f=rf.files[0];rf.value="";if(!f)ret
   APP.take(d.plus);paint();saveLocal();set("ilmMark",[...mark]);set("ilmHL",hl);sync.textContent="أُضيفت النسخة إلى هذا الجهاز."}catch(e){sync.textContent="هذا ليس ملف نسخة من هذا الموقع."}});
 let ask=null;const inst=$$("inst");addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;inst.hidden=false});inst.addEventListener("click",async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;inst.hidden=true});
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)sync.textContent="لتثبيته: اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».";
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+// ---------- working without internet
+{const off=$$("off"),SW=navigator.serviceWorker;if(!SW)off.hidden=true;else{const had=!!SW.controller,ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;SW.register("sw.js").catch(()=>{});
+ const check=async fix=>{const r=await Promise.race([SW.ready,new Promise((_,j)=>setTimeout(j,fix?60000:15000))]);return new Promise((y,j)=>{const m=new MessageChannel();m.port1.onmessage=e=>y(e.data);r.active.postMessage({ask:"offline",fix},[m.port2]);setTimeout(j,fix?60000:8000)})},show=ok=>{off.textContent=ok?"جاهز بدون نت ✓":"استعمله بدون نت";off.setAttribute("aria-pressed",ok)};
+ check(0).then(d=>show(d.ok)).catch(()=>{});
+ off.addEventListener("click",async()=>{off.disabled=true;off.textContent="جارٍ الحفظ على جهازك…";try{const d=await check(1);show(d.ok);sync.textContent=d.ok?"كل الكتب محفوظة على هذا الجهاز. افتح الموقع بنفس الرابط بدون نت."+(ios?" وعلى الآيفون أضفه إلى الشاشة الرئيسية وافتحه منها مرة ومعك نت.":""):"لم يكتمل الحفظ. تأكد من الاتصال ثم اضغط مرة ثانية."}catch(e){show(false);sync.textContent="لم يكتمل الحفظ. تأكد من الاتصال ثم اضغط مرة ثانية."}off.disabled=false});
+ // a new version (new lessons) shows by itself, but never in the middle of a lesson
+ SW.addEventListener("controllerchange",()=>{if(!had)return;const go=()=>document.querySelector("#vw.open,#pl.open")?setTimeout(go,3000):location.reload();go()})}}if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 {const h=()=>{try{$$("hij").textContent=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){}};h();setInterval(h,6e5)}
 WHEEL(vw,()=>pen,c=>setPen(c),()=>false);swatches();
 SKY.init(document.querySelector("header"));await reload();dispatchEvent(new Event("app"));
