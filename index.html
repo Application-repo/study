@@ -170,7 +170,7 @@ mark.hy{background:#ffe874;color:#1d1626;padding:0 2px;border-radius:3px}mark.hr
 @media(max-width:600px){.vt{gap:8px 6px}.vt b{flex:1 1 calc(100% - 60px)}#vz{display:none}#vmode{margin-right:auto}#vmode button{min-width:0;padding:0 12px}.vt2{order:0;padding:5px 10px}.vt #vdone{min-width:76px}}</style>
 <div id="vw" role="dialog" aria-modal="true" aria-label="Chapter viewer">
 <div class="vt"><button id="vclose" aria-label="Close">✕</button><b id="vtitle"></b><a id="vgame" href="milestones.html" hidden>Play</a><div id="vmode"><button data-m="steps" aria-pressed="true">Interactive</button><button data-m="pdf" aria-pressed="false">PDF</button></div><button id="vout" aria-label="Zoom out">−</button><span id="vz">100%</span><button id="vin" aria-label="Zoom in">+</button><button id="vdone" aria-pressed="false">Done</button></div>
-<div class="vt2"><button id="vquiz">Quiz me</button><button id="vhide" aria-pressed="false">Hide answers</button><button id="vnotes">Notes</button><button id="vpen" aria-pressed="false">Highlight</button><div id="swatches"></div><button id="vcols">Colors</button><button id="vundo" disabled aria-label="Undo (Ctrl+Z)">↶ Undo</button><button id="vredo" disabled aria-label="Redo (Ctrl+Y)">↷ Redo</button><button id="vclear" disabled>Remove all highlights</button><button id="vexp">Export PDF</button><span id="vnote" role="status"></span></div>
+<div class="vt2"><button id="vquiz">Quiz me</button><button id="vhide" aria-pressed="false">Hide answers</button><button id="vnotes">Notes</button><button id="vpen" aria-pressed="false">Highlight</button><div id="swatches"></div><button id="vera" aria-pressed="false">Eraser</button><button id="vcols">Colors</button><button id="vundo" disabled aria-label="Undo (Ctrl+Z)">↶ Undo</button><button id="vredo" disabled aria-label="Redo (Ctrl+Y)">↷ Redo</button><button id="vclear" disabled>Remove all highlights</button><button id="vexp">Export PDF</button><span id="vnote" role="status"></span></div>
 <div id="vpages"><div id="vmsg">Opening…</div></div>
 <div id="vsteps"></div>
 </div>
@@ -256,7 +256,7 @@ function paint(){
   if(window.APP&&APP.onpaint)APP.onpaint();
 }
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}}
-window.APP={all,groups,done,mark,hue,P,IC,PAL,paint,confetti,jump,saveFile,open:(k,to)=>openPdf(k,to),cur:()=>cur,pen:()=>pen,setPen,pens:()=>pens,setPens,get FOUR(){return FOUR},hex:c=>hexOf(c),penColor:()=>penColor};
+window.APP={all,groups,done,mark,hue,P,IC,PAL,paint,confetti,jump,saveFile,open:(k,to)=>openPdf(k,to),cur:()=>cur,pen:()=>erase?"erase":pen,setPen,pens:()=>pens,setPens,get FOUR(){return FOUR},hex:c=>hexOf(c),penColor:()=>penColor};
 paint();
 
 const sync=document.getElementById("sync");
@@ -285,12 +285,12 @@ const vw=document.getElementById("vw"),vp=document.getElementById("vpages"),vdon
 let cur=null,doc=null,zoom=1,io=null,loadId=0,curBuf=null;
 const LEG={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},isCol=c=>typeof c==="string"&&(c in LEG||/^#[0-9a-f]{6}$/i.test(c)),hexOf=c=>LEG[c]||(isCol(c)?c:LEG.yellow),rgbOf=c=>{const h=hexOf(c);return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))};
 const FOUR=[{c:"yellow",n:"Yellow"},{c:"green",n:"Green"},{c:"pink",n:"Pink"},{c:"blue",n:"Blue"}],okPens=v=>Array.isArray(v)?v.filter(p=>p&&isCol(p.c)).slice(0,8).map(p=>({c:p.c,n:String(p.n||"").slice(0,14)})):[];let pens=FOUR;try{const v=okPens(JSON.parse(localStorage.getItem("pedsPens")));if(v.length)pens=v}catch(e){}
-let pen=false,penColor=pens[0].c,live=null;
+let pen=false,erase=false,penColor=pens[0].c,live=null;
 const HKEY="pedsFinalHL";let hl={};
 try{hl=JSON.parse(localStorage.getItem(HKEY))||{}}catch(e){}
 function strokes(k){return hl[k]||(hl[k]=[])}
-const redo={},cleared={};
-function btns(){const k=cur;const has=!!k&&strokes(k).length>0;document.getElementById("vundo").disabled=!has&&!(k&&cleared[k]&&cleared[k].length);document.getElementById("vclear").disabled=!has;document.getElementById("vredo").disabled=!k||!(redo[k]&&redo[k].length)}
+const redo={},hist={};
+function btns(){const k=cur;const has=!!k&&strokes(k).length>0;document.getElementById("vundo").disabled=!has&&!(k&&hist[k]&&hist[k].length);document.getElementById("vclear").disabled=!has;document.getElementById("vredo").disabled=!k||!(redo[k]&&redo[k].length)}
 function saveHL(k){
   try{localStorage.setItem(HKEY,JSON.stringify(hl))}catch(e){}
   sendHL();
@@ -348,7 +348,7 @@ function inkPaint(box){
   const ink=box.querySelector(".ink");if(!ink.width)return;
   const g=ink.getContext("2d"),W=ink.width,H=ink.height,p=+box.dataset.p;
   g.clearRect(0,0,W,H);g.globalCompositeOperation="multiply";g.lineCap="round";g.lineJoin="round";if(!box._W)pageWords(box);
-  const list=strokes(cur).filter(s=>s.p===p);if(live&&live.p===p)list.push(live);
+  let list=strokes(cur).filter(s=>s.p===p);if(live&&live.p===p){if(live.er)list=MARK.cut(list,p,live.r);else list.push(live)}
   for(const s of list){const [r,gg,b]=rgbOf(s.c);g.globalCompositeOperation=s.r?"source-over":"multiply";if(s.r){g.fillStyle=`rgb(${r},${gg},${b})`;for(const q of s.r){g.beginPath();g.roundRect?g.roundRect(q[0]*W,q[1]*H,(q[2]-q[0])*W,(q[3]-q[1])*H,W*.0018):g.rect(q[0]*W,q[1]*H,(q[2]-q[0])*W,(q[3]-q[1])*H);g.fill()}continue}g.strokeStyle=`rgb(${r},${gg},${b})`;g.lineWidth=s.w*W;g.beginPath();
     s.pts.forEach(([x,y],i)=>i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H));if(s.pts.length===1)g.lineTo(s.pts[0][0]*W+.5,s.pts[0][1]*H);g.stroke()}
 }
@@ -366,17 +366,16 @@ function swatches(){document.getElementById("swatches").innerHTML=pens.map(p=>`<
 function setPens(v,c){v=okPens(v);if(!v.length)return;pens=v;penColor=pens.some(p=>p.c===c)?c:pens.some(p=>p.c===penColor)?penColor:pens[0].c;try{localStorage.setItem("pedsPens",JSON.stringify(pens))}catch(e){}swatches();sendHL()}
 // Ctrl + scroll zooms the PDF at the mouse pointer; the map page does its own
 {let raf=0,d=0,ev=null,busy=false;vw.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();d+=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);ev=e;if(raf)return;raf=setTimeout(function go(){if(busy){raf=setTimeout(go,30);return}raf=0;const z=Math.max(1,Math.min(4,zoom*Math.exp(-Math.max(-300,Math.min(300,d))/500)));d=0;if(Math.abs(z-zoom)<.001)return;zoom=z;if(mode==="steps"){fontZoom();return}const R=vp.getBoundingClientRect(),x=ev.clientX-R.left,y=ev.clientY-R.top,fx=(vp.scrollLeft+x)/vp.scrollWidth,fy=(vp.scrollTop+y)/vp.scrollHeight;busy=true;layout().then(()=>{busy=false;vp.scrollLeft=fx*vp.scrollWidth-x;vp.scrollTop=fy*vp.scrollHeight-y})},60)},{passive:false})}
-vpen.addEventListener("click",()=>{pen=!pen;vpen.setAttribute("aria-pressed",pen);vp.classList.toggle("pen",pen);vp.classList.toggle("zoomed",zoom>1&&!pen);sendHL()});
-document.getElementById("swatches").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;penColor=b.dataset.c;
-  document.querySelectorAll("#swatches button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(!pen)vpen.click();else sendHL()});
-function setPen(c){if(c&&isCol(c)){penColor=c;document.querySelectorAll("#swatches button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===c))}pen=!!c;vpen.setAttribute("aria-pressed",pen);vp.classList.toggle("pen",pen);vp.classList.toggle("zoomed",zoom>1&&!pen);sendHL()}
+vpen.addEventListener("click",()=>setPen(pen&&!erase?null:penColor));
+document.getElementById("swatches").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;setPen(b.dataset.c)});
+function setPen(c){erase=c==="erase";if(c&&isCol(c)){penColor=c;document.querySelectorAll("#swatches button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===c))}pen=!!c;vpen.setAttribute("aria-pressed",pen&&!erase);document.getElementById("vera").setAttribute("aria-pressed",erase);vp.classList.toggle("pen",pen);vp.classList.toggle("era",erase);vp.classList.toggle("zoomed",zoom>1&&!pen);if(window.WHEEL)WHEEL.last=penColor;sendHL()}
+document.getElementById("vera").addEventListener("click",()=>setPen(erase?null:"erase"));
 function repaintAll(){vp.querySelectorAll(".pg").forEach(inkPaint)}
-function clearAll(){if(!cur||!strokes(cur).length)return;(cleared[cur]=cleared[cur]||[]).push(hl[cur]);hl[cur]=[]}
-function undo(){if(!cur)return;const rd=redo[cur]=redo[cur]||[],s=strokes(cur).pop();
-  if(s)rd.push(s);else if(cleared[cur]&&cleared[cur].length){hl[cur]=cleared[cur].pop();rd.push("clear")}else return;
-  saveHL(cur);repaintAll()}
-function redoIt(){if(!cur||!redo[cur]||!redo[cur].length)return;const s=redo[cur].pop();if(s==="clear")clearAll();else strokes(cur).push(s);saveHL(cur);repaintAll()}
-document.getElementById("vclear").addEventListener("click",()=>{if(!cur||!strokes(cur).length)return;clearAll();redo[cur]=[];saveHL(cur);repaintAll();
+// every change keeps the list as it was before; with no change left in this visit, Undo takes off the newest highlight
+function change(l){(hist[cur]=hist[cur]||[]).push(strokes(cur).slice());if(hist[cur].length>150)hist[cur].shift();redo[cur]=[];hl[cur]=l;saveHL(cur)}
+function undo(){if(!cur)return;const now=strokes(cur),h=hist[cur]||[];if(!h.length&&!now.length)return;(redo[cur]=redo[cur]||[]).push(now);hl[cur]=h.length?h.pop():now.slice(0,-1);saveHL(cur);repaintAll()}
+function redoIt(){if(!cur||!redo[cur]||!redo[cur].length)return;(hist[cur]=hist[cur]||[]).push(strokes(cur));hl[cur]=redo[cur].pop();saveHL(cur);repaintAll()}
+document.getElementById("vclear").addEventListener("click",()=>{if(!cur||!strokes(cur).length)return;change([]);repaintAll();
   const m=document.getElementById("vnote");m.textContent="Highlights removed. Tap Undo to bring them back.";setTimeout(()=>{if(m.textContent.startsWith("Highlights removed"))m.textContent=""},6000)});
 document.getElementById("vundo").addEventListener("click",undo);
 document.getElementById("vredo").addEventListener("click",redoIt);
@@ -400,11 +399,12 @@ function showSteps(k){
 function sendVV(){const f=vsteps.querySelector("iframe"),v=window.visualViewport;if(!f||!v)return;const r=f.getBoundingClientRect();f.contentWindow.postMessage({ix:"vv",s:v.scale,x:v.offsetLeft-r.left,y:v.offsetTop-r.top,w:v.width,h:v.height},"*")}
 if(window.visualViewport)["resize","scroll"].forEach(n=>visualViewport.addEventListener(n,sendVV));
 function okStroke(s){return s&&Number.isInteger(s.p)&&s.p>0&&isCol(s.c)&&s.w>0&&s.w<1&&Array.isArray(s.pts)&&s.pts.length>0&&s.pts.every(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1]))&&(s.r===undefined||(Array.isArray(s.r)&&s.r.length<400&&s.r.every(q=>Array.isArray(q)&&q.length===4&&q.every(v=>v>=-.05&&v<=1.05))))}
-function sendHL(){const f=vsteps.querySelector("iframe");if(cur&&f&&f.contentWindow)f.contentWindow.postMessage({ix:"hl-state",pens,pen,color:penColor,list:strokes(cur)},"*")}
+function sendHL(){const f=vsteps.querySelector("iframe");if(cur&&f&&f.contentWindow)f.contentWindow.postMessage({ix:"hl-state",pens,pen,erase,color:penColor,list:strokes(cur)},"*")}
 addEventListener("message",e=>{const f=vsteps.querySelector("iframe"),d=e.data||{};if(!f||e.source!==f.contentWindow||mode!=="steps")return;
   if(d.ix==="zoomed"){zoom=d.z;document.getElementById("vz").textContent=Math.round(zoom*100)+"%"}
-  if(d.ix==="hl-add"&&cur&&okStroke(d.s)){strokes(cur).push({p:d.s.p,c:d.s.c,w:d.s.w,pts:d.s.pts,...(d.s.r?{r:d.s.r}:{})});redo[cur]=[];saveHL(cur)}
-  if(d.ix==="pen")setPen(isCol(d.c)?d.c:null);
+  if(d.ix==="hl-add"&&cur&&okStroke(d.s)){change([...strokes(cur),{p:d.s.p,c:d.s.c,w:d.s.w,pts:d.s.pts,...(d.s.r?{r:d.s.r}:{})}])}
+  if(d.ix==="hl-list"&&cur&&Array.isArray(d.list)&&d.list.length<=strokes(cur).length)change(d.list.filter(okStroke));
+  if(d.ix==="pen")setPen(d.c==="erase"||isCol(d.c)?d.c:null);
   if(d.ix==="key"){if(d.c==="undo")undo();if(d.c==="redo")redoIt();if(d.c==="close")closeV()}});
 function fontZoom(){const f=vsteps.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage({ix:"setzoom",z:zoom},"*");document.getElementById("vz").textContent=Math.round(zoom*100)+"%"}
 
@@ -418,14 +418,14 @@ function ptIn(box,e){const r=box.getBoundingClientRect();return[Math.min(1,Math.
 vp.addEventListener("pointerdown",e=>{
   if(e.button>0)return;
   if(pen){const box=e.target.closest(".pg");if(!box||!cur)return;
-    if(!box._W||!box._W.length){pageWords(box);return}const q=ptIn(box,e),x=q[0]*box._v.width,y=q[1]*box._v.height,g=box._A.findIndex(a=>x>=a[0]&&x<=a[0]+a[2]&&y>=a[1]&&y<=a[1]+a[3]),W=box._W.filter(w=>w.g===g),n=MARK.near(W,x,y);if(n.i<0||n.d>45)return;live={p:+box.dataset.p,c:penColor,w:.01,pts:[],r:[],W,a:n.i,x:e.clientX,y:e.clientY};live.box=box;
+    if(!box._W||!box._W.length){pageWords(box);return}const q=ptIn(box,e),x=q[0]*box._v.width,y=q[1]*box._v.height,g=box._A.findIndex(a=>x>=a[0]&&x<=a[0]+a[2]&&y>=a[1]&&y<=a[1]+a[3]),W=box._W.filter(w=>w.g===g),n=MARK.near(W,x,y);if(n.i<0||n.d>45)return;live={er:erase,q,p:+box.dataset.p,c:penColor,w:.01,pts:[],r:[],W,a:n.i,x:e.clientX,y:e.clientY};live.box=box;
     vp.setPointerCapture(e.pointerId);e.preventDefault();inkPaint(box);return}
   if(zoom<=1)return;drag={x:e.clientX,y:e.clientY,l:vp.scrollLeft,t:vp.scrollTop,id:e.pointerId};vp.setPointerCapture(e.pointerId);vp.classList.add("drag");e.preventDefault()});
 vp.addEventListener("pointermove",e=>{
   if(live){if(!live.r.length&&Math.hypot(e.clientX-live.x,e.clientY-live.y)<5)return;const pt=ptIn(live.box,e),v=live.box._v,b=MARK.near(live.W,pt[0]*v.width,pt[1]*v.height).i;if(b!==live.b){live.b=b;live.r=MARK.rects(live.W,live.a,b).map(q=>[q[0]/v.width,q[1]/v.height,q[2]/v.width,q[3]/v.height].map(n=>+n.toFixed(5)));inkPaint(live.box)}return}
   if(!drag||e.pointerId!==drag.id)return;vp.scrollLeft=drag.l-(e.clientX-drag.x);vp.scrollTop=drag.t-(e.clientY-drag.y)});
 const endDrag=e=>{
-  if(live){const box=live.box,L=live;live=null;if(!L.r.length){inkPaint(box);return}const f=n=>+n.toFixed(5);strokes(cur).push({p:L.p,c:L.c,w:L.w,r:L.r,pts:L.r.flatMap(q=>[[q[0],f((q[1]+q[3])/2)],[q[2],f((q[1]+q[3])/2)]])});redo[cur]=[];saveHL(cur);inkPaint(box);return}
+  if(live){const box=live.box,L=live;live=null;if(L.er){if(e.type!=="pointercancel"){const l=strokes(cur),n=L.r.length?MARK.cut(l,L.p,L.r):MARK.hit(l,L.p,L.q[0],L.q[1],L.box._v.height/L.box._v.width);if(L.r.length||n!==l)change(n)}inkPaint(box);return}if(!L.r.length){inkPaint(box);return}const f=n=>+n.toFixed(5);change([...strokes(cur),{p:L.p,c:L.c,w:L.w,r:L.r,pts:L.r.flatMap(q=>[[q[0],f((q[1]+q[3])/2)],[q[2],f((q[1]+q[3])/2)]])}]);inkPaint(box);return}
   if(!drag)return;drag=null;vp.classList.remove("drag")};
 vp.addEventListener("pointerup",endDrag);vp.addEventListener("pointercancel",endDrag);
 const vexp=document.getElementById("vexp"),vmsg2=document.getElementById("vnote");

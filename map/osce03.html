@@ -59,6 +59,7 @@ body.cov .q:not(.rv) b,body.cov .q:not(.rv) .sx,body.cov .nt mark:not(.rv):not(.
 .cl .sbd{display:none}.seg.cl{cursor:pointer}.seg.cl:not(tr)::after,tr.seg.cl td:last-child::after{content:"•••";display:inline-block;margin-left:1.2mm;padding:0 1.6mm;border-radius:2mm;background:#e6defa;color:#5b3cc4;font-size:6pt;letter-spacing:.3mm;line-height:3mm;vertical-align:middle}tr.seg.cl td:last-child::after{margin-left:0}.seg:not(.cl) .sbd{animation:sgo .22s ease-out}@keyframes sgo{from{opacity:.15}}@media(prefers-reduced-motion:reduce){.seg .sbd{animation:none!important}}
 .mnt{display:none;width:100%;margin-top:1.4mm;min-height:7mm;border:1px dashed #b9a8dc;border-radius:1.4mm;background:none;color:#5b3cc4;font:600 8pt/1.4 Inter,sans-serif;cursor:pointer;touch-action:manipulation;padding:1mm 1.6mm;text-align:center}.nt.ixo .mnt{display:block}.mnt.has{background:#FFF8D6;border:0;border-inline-start:2.6px solid #E3B12A;color:#3d2f05;font-weight:400;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere}.mnt b{display:block;font-size:6.8pt;letter-spacing:.4px;color:#8a6500}body.solo .mnt{display:none!important}
 .sal{display:none;width:100%;margin-top:1.2mm;min-height:6.4mm;border:0;background:none;color:#5b3cc4;font:600 8pt Inter,sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer;touch-action:manipulation}.nt.ixo .sal{display:block}body.ixpen .sal{display:none!important}
+body.ixer .ban,body.ixer .mapbox,body.ixer .terms,body.ixer .nt,body.ixer .nt *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='white' stroke='%2313233f' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M9 20 3.5 14.500a1.500 1.500 0 0 1 0-2L12 4a1.500 1.500 0 0 1 2 0l6 6a1.500 1.500 0 0 1 0 2L12 20z'/%3E%3Cpath d='M8 8l8 8'/%3E%3C/svg%3E") 9 23,crosshair!important}
 svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
 svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:none}
@@ -387,7 +388,7 @@ function segOut(o,rs){const fy=foldAt(o);if(fy!=null)return rs.filter(k=>(k[1]+k
 function segIn(o,rs){return segOff(o)?rs.map(a=>{const g=segAt(o,(a[0]+a[2])/2,(a[1]+a[3])/2,false);return g?[a[0]-g.dx,a[1]-g.dy,a[2]-g.dx,a[3]-g.dy]:a}):rs}
 // ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
 const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg",isCol=c=>typeof c==="string"&&(c in COL||/^#[0-9a-f]{6}$/i.test(c)),hexOf=c=>COL[c]||(isCol(c)?c:COL.yellow);
-let pen=false,color="yellow",list=[],live=null;
+let pen=false,erase=false,color="yellow",list=[],live=null;
 const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
   const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
   const o={el,x,y,w:wd,h,svg,p:i+1,H:ANCH[i].h};el._an=o;return o}));
@@ -396,7 +397,7 @@ function nodeAt(o,k){const R=o.el.getBoundingClientRect(),s=scale(),m=k.pts[k.pt
   return [...o.el.querySelectorAll("g.node")].find(g=>{const r=g.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})}
 function ink(w){const i=wraps.indexOf(w);if(i<0)return;
   for(const o of anch[i]){const q=o.svg.style;q.left=-o.el.clientLeft+"px";q.top=-o.el.clientTop+"px";q.width=o.el.offsetWidth+"px";q.setProperty("height",o.el.offsetHeight+"px","important");o.svg.replaceChildren()}
-  for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
+  for(const k of live&&live.k?(live.er?MARK.cut(list,live.k.p,live.k.r):list.concat(live.k)):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
     if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
     if(k.r){for(const [a,b,c,d] of segOut(o,k.r)){const q=document.createElementNS(NS,"rect");q.setAttribute("x",(a*PW-o.x).toFixed(1));q.setAttribute("y",(b*o.H-o.y).toFixed(1));q.setAttribute("width",((c-a)*PW).toFixed(1));q.setAttribute("height",((d-b)*o.H).toFixed(1));q.setAttribute("rx",2);q.setAttribute("fill",hexOf(k.c));o.svg.appendChild(q)}continue}
     const fy=foldAt(o);if(fy!=null&&k.pts[k.pts.length>>1][1]*o.H-o.y>=fy)continue;
@@ -417,7 +418,7 @@ document.addEventListener("pointerdown",e=>{if(e.button>0||live||e.isPrimary===f
   // with a mouse, dragging over note text selects it, like any page; nothing is saved. Dragging empty space still moves the map
   sel=null;if(!pen&&e.pointerType==="mouse"&&e.target.closest&&e.target.closest(".nt.ixo,.terms.ixo")&&!e.target.closest(".hd,.th,button")){sel={x:e.clientX,y:e.clientY,c:caret(e.clientX,e.clientY),n:e.target.closest(".nt,.terms")};return}
   const el=pen&&e.target.closest(".ban,.mapbox,.terms,.nt");
-  if(el){live={o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:at0(el._an,e),k:null};return}
+  if(el){live={er:erase,o:el._an,id:e.pointerId,x:e.clientX,y:e.clientY,first:at0(el._an,e),k:null};return}
   drag={x:e.clientX,y:e.clientY,l:SC.scrollLeft,t:SC.scrollTop,id:e.pointerId}});
 document.addEventListener("pointermove",e=>{
   if(live){if(e.pointerId!==live.id)return;
@@ -428,15 +429,18 @@ document.addEventListener("pointermove",e=>{
   if(sel){if(e.buttons&1&&Math.hypot(e.clientX-sel.x,e.clientY-sel.y)>5){moved=true;const b=caret(e.clientX,e.clientY);if(sel.c&&b&&sel.n.contains(b[0]))getSelection().setBaseAndExtent(sel.c[0],sel.c[1],b[0],b[1])}return}
   if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;
   if(e.pointerType==="touch"&&!pen)return;moved=true;document.body.classList.add("ixdrag");SC.scrollTo(drag.l-dx,drag.t-dy)});
-function up(e){if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
+function up(e){if(live&&live.er&&e.pointerId===live.id){const L=live,k=L.k;live=null;if(e.type==="pointercancel"){ink(wraps[L.o.p-1]);return}
+    if(k)list=MARK.cut(list,k.p,k.r);else if(!moved){const [x,y]=lineUp(L.o,[[L.first[0],L.first[1],L.first[0],L.first[1]]]).pts[0],n=MARK.hit(list,L.o.p,x,y,L.o.H/PW);if(n===list)return;list=n}else return;
+    ink(wraps[L.o.p-1]);parent.postMessage({ix:"hl-list",list},"*");return}
+  if(live&&e.pointerId===live.id){const k=live.k;live=null;if(k){list.push(k);ink(wraps[k.p-1]);parent.postMessage({ix:"hl-add",s:k},"*")}}
   drag=null;document.body.classList.remove("ixdrag")}
 document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
 document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(k==="escape")c="close";else if(e.ctrlKey||e.metaKey){if(k==="z")c=e.shiftKey?"redo":"undo";else if(k==="y")c="redo"}
   if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
 addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
-  if(d.ix==="hl-state"){pen=!!d.pen;color=isCol(d.color)?d.color:"yellow";if(Array.isArray(d.pens))WHEEL.pens=d.pens;if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="hl-state"){pen=!!d.pen;erase=pen&&!!d.erase;color=isCol(d.color)?d.color:"yellow";WHEEL.last=color;if(Array.isArray(d.pens))WHEEL.pens=d.pens;if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);document.body.classList.toggle("ixer",erase);wraps.forEach(ink)}
   if(d.ix==="setzoom"){const cx=(SC.scrollLeft+innerWidth/2)/sizer.offsetWidth,cy=(SC.scrollTop+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);SC.scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
-if(parent!==window)WHEEL(document.documentElement,()=>pen,c=>{pen=!!c;if(c)color=c;document.body.classList.toggle("ixpen",pen);parent.postMessage({ix:"pen",c:c||""},"*")},()=>!live);
+if(parent!==window)WHEEL(document.documentElement,()=>erase?"erase":pen,c=>{pen=!!c;erase=c==="erase";if(c&&!erase)color=c;document.body.classList.toggle("ixpen",pen);document.body.classList.toggle("ixer",erase);parent.postMessage({ix:"pen",c:c||""},"*")},()=>!live);
 document.addEventListener("dragstart",e=>e.preventDefault());
 ready=true;wraps.forEach(ink);
 addEventListener("resize",()=>{apply();wraps.forEach(layout)});
