@@ -173,7 +173,7 @@ li:has(.sbr){padding-bottom:22px}
 h1,h2,h3{letter-spacing:0;line-height:1.3!important}.tl b,.lf b,.bx h3,.task h3{line-height:1.35!important}body{line-height:1.7}
 header{overflow:hidden}#sky{min-height:380px}@media(max-width:760px){#sky{min-height:330px}}
 #hij{display:inline-block;font-weight:600;font-size:15px;margin-bottom:6px;opacity:.9}
-.tools{grid-template-columns:repeat(4,1fr)!important}@media(max-width:1100px){.tools{grid-template-columns:repeat(2,1fr)!important}}
+.tools{grid-template-columns:repeat(5,1fr)!important}@media(max-width:1100px){.tools{grid-template-columns:repeat(2,1fr)!important}.tools #t-c{grid-column:1/-1;order:-1}}
 section.bk{padding:16px 0 20px;background:var(--bg);border-top:1px solid var(--line)}section.bk>details>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:8px 0}section.bk summary::-webkit-details-marker{display:none}
 .bkc{width:58px;height:74px;border-radius:5px 11px 11px 5px;background:linear-gradient(-90deg,rgba(0,0,0,.28),transparent 14%),var(--c);display:grid;place-items:center;box-shadow:0 4px 12px rgba(20,48,46,.25);grid-row:1/3}.bkc svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .bk h2{font-size:clamp(22px,3.6vw,31px)}.bk .bs{font-size:14px;color:var(--mute);align-self:start}.bk .bn{font:600 22px Plex,sans-serif}.bk .mb{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.mb i{display:block;height:100%;background:var(--c);border-radius:4px;transition:width .6s}
@@ -186,3 +186,15 @@ section.bk{padding:16px 0 20px;background:var(--bg);border-top:1px solid var(--l
 .ay{font-family:Mushaf,Plex,sans-serif;color:#0b5a3c;font-size:1.25em;line-height:1.9}.hd0{font-family:Plex,sans-serif;color:#1d4f7c}.rf{font-size:.85em;color:var(--mute)}.chip{background:#1c7c6f;color:#fff;border-radius:4px;padding:0 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}mark.hy{background:none;color:inherit;font-weight:600}
 .qc .qq{line-height:1.6}.ops button{line-height:1.7}#vsteps{background:#e8ece6}.hit{line-height:1.7}
 #ring text{direction:ltr}.lst .ln{min-height:32px}
+
+/* مراجعة: flashcards */
+#pl[data-t=fc]{--p:#dff2e6}#t-c.hot{box-shadow:0 0 0 3px #1c7c6f}
+.fch{text-align:center}.fch strong{display:block;font:600 72px/1.1 Plex,sans-serif}.fch h3{margin:0!important}.fch p{color:var(--mute)}
+.fcw{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:#fff;border-radius:22px;padding:14px 10px 10px;align-items:end;text-align:center;font-size:13px}.fcw i{display:block;background:#1c7c6f;border-radius:5px 5px 2px 2px;margin:2px auto 5px;width:70%}.fcw b{min-height:1.4em;display:block}
+.fcs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fcs div{background:#fff;border-radius:18px;padding:12px 6px;text-align:center;font-size:14px;color:var(--mute)}.fcs b{display:block;font-size:28px;color:#14302e;line-height:1.3}
+.fcard{perspective:1400px;cursor:pointer;border-radius:28px;outline-offset:4px}.fcin{display:grid;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.9,.3,1)}.fcard.on .fcin{transform:rotateY(180deg)}
+.fcf,.fcb{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;min-height:min(46vh,340px);background:#fff;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 32px rgba(20,48,46,.15)}.fcb{transform:rotateY(180deg);background:#f4fbf6}
+.fcf small,.fcb small{color:var(--mute);font-weight:600;font-size:14px}.fcf p,.fcb p{margin:auto 0;font:600 clamp(22px,5.6vw,30px)/1.65 Plex,sans-serif;overflow-wrap:anywhere}.fcb p{color:#0f5a55}.fcf em{font-style:normal;font-size:14px;color:var(--mute)}
+.fcq{text-align:center;font-weight:600;margin:16px 0 8px}.fcg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fcg button{border:0;border-radius:18px;padding:12px 4px;min-height:74px;color:#14302e}.fcg b{display:block;font-size:18px}.fcg span{font-size:12.5px;line-height:1.4;display:block}.fcg .miss{background:#ffb9ad}.fcg .hard{background:#ffdf9c}.fcg .good{background:#a9e3b6}.fcg .easy{background:#a9d8f5}.fcg button:active{transform:scale(.96)}
+.fcx{display:flex;justify-content:space-between;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.fcin{transition:none}}
