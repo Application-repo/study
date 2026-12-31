@@ -64,5 +64,6 @@ function fix(M){M.nodes.forEach((n,i)=>{n.id="n"+i;n.kids=[]});const up=[];M.nod
   let k="s"+hash(norm(s.h));used[k]=(used[k]||0)+1;if(used[k]>1)k+="#"+used[k];s.key=k;build(s)})}
 const near=(a,b)=>{a=norm(a);b=norm(b);return!a||!b||a===b||(a.length>3&&b.length>3&&(a.includes(b)||b.includes(a)))};
 function build(s){s.Q=s.qs.filter(q=>q.a).map(q=>({k:q.k,q:q.q,a:q.a,x:q.x,o:q.o.filter((o,i)=>norm(o)!==norm(q.a)&&q.o.findIndex(z=>norm(z)===norm(o))===i).slice(0,3).map(o=>[o,""])}));
+ (s.rec||[]).forEach(q=>q[1]&&s.Q.push({k:"r",q:q[0],a:q[1],x:"",o:[]}));
  s.parts.filter(p=>p.rows).forEach(p=>{const v=/المفردات|الكلمات|المعاني/.test(p.l||""),R=p.rows.filter(r=>/[^\d٠-٩]/.test(r[0])&&r[1].length<=110);if(R.length<3)return;R.forEach((r,i)=>{const o=[...R.slice(i+1),...R.slice(0,i)].filter(z=>!near(z[1],r[1]));const u=o.filter((z,j)=>o.findIndex(y=>near(y[1],z[1]))===j).slice(0,3);if(u.length>1)s.Q.push({k:"d",q:v?`ما معنى: ${plain(r[0])}؟`:`${s.h}: ما الذي يقابل «${plain(r[0])}»؟`.replace(/[«»]/g,'"'),a:r[1],x:"",o:u.map(z=>[z[1],z[0]])})})})}
 return{hash,N,AR,norm,esc,fm,plain,parse,toText,isMap,near}})();

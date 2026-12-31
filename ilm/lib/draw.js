@@ -7,8 +7,8 @@ function wrap(t,f,w){cx.font=f;const o=[];let l="";for(const x of t.split(/\s+/)
 const mw=(a,f)=>{cx.font=f;return Math.max(0,...a.map(x=>cx.measureText(x).width))};
 // each box: label (branch name), text, small line, then one pointer for each section
 function size(n){const w=n.d===0?210:168;n.L=[];const put=(t,f,lh,c,k)=>wrap(t,f,w).forEach(x=>n.L.push({t:x,f,lh,c,k}));const c=COL[n.ty][2];
- if(n.lab)put(n.lab,F(600,11),16,"#9a6a10");put(n.t,F(n.d===0||n.ty==="q"?600:400,14),20,c);if(n.sub)put(n.sub,F(400,11),16,n.ty==="s"?"#c9e4dc":"#5a6b68");
- (n.ptr||[]).forEach(p=>{const i=n.L.length;put(p.t,F(600,11),22,n.ty==="s"?"#ffd98a":"#8a5a00",p);n.L.slice(i).forEach((l,j)=>{l.lh=j?16:22;l.c1=!j})});
+ if(n.lab)put(n.lab,F(600,13),19,"#9a6a10");put(n.t,F(n.d===0||n.ty==="q"?600:400,13),20,c);if(n.sub)put(n.sub,F(400,13),19,n.ty==="s"?"#c9e4dc":"#5a6b68");
+ (n.ptr||[]).forEach(p=>{const i=n.L.length;put(p.t,F(600,13),23,n.ty==="s"?"#ffd98a":"#8a5a00",p);n.L.slice(i).forEach((l,j)=>{l.lh=j?19:23;l.c1=!j})});
  n.w=Math.max(54,...n.L.map(l=>mw([l.t],l.f)+(l.k?26:0)))+22;n.h=n.L.reduce((s,l)=>s+l.lh,0)+13}
 // children side by side when they fit, otherwise hung one under another from a spine on the right
 function place(n,av){size(n);const K=n.kids;if(!K.length){n.sw=n.w;n.sh=n.h;return}
@@ -33,8 +33,8 @@ function note(s,i,side){const kind=s.qs.length?"bk":"";let h=`<div class="nt ${s
    return[p.k,p.t.split("\n").filter(t=>t[0]!=="~"||(X.push(t.slice(1)),0)).map(t=>{const m=two(t),b=first?"النص":"";first=0;return`<div class="pt matn" dir="auto"><b>${b}</b> ${m?`<span class="cue">${fm(m[1])}</span>${fm(m[2])}`:fm(t)}</div>`}).join("")]}
   if(p.k==="src"&&p.l==="المصدر"){src.push(p.t);return["",""]}
   return[p.k,`<div class="pt ${p.k}"><b>${esc(p.l)}</b> ${fm(p.t).replace(/\n/g,"<br>")}</div>`]});
- // openings behind one button, the text, two short questions, then what explains it. Multiple choice waits for "تم"
- if(X.length)h+=`<div class="pt xtr"><b>قال… إلخ</b> ${X.map(t=>`<span class="xl">${fm(t)}</span>`).join("")}</div>`;
+ // the opening stays in view, then the text, two short questions, then what explains it. Multiple choice waits for "تم"
+ if(X.length)h+=`<div class="opn" dir="auto">${X.map(t=>`<span class="xl">${fm(t)}</span>`).join("")}</div>`;
  h+=parts.filter(p=>p[0]==="matn").map(p=>p[1]).join("");
  h+=s.rec?s.rec.map(q=>`<div class="q bk rec">${fm(q[0])} <b>← ${fm(q[1])}</b></div>`).join(""):s.qs.map(q=>`<div class="q ${q.k==="b"?"bk":"nw"}">${Q[q.k]}${fm(q.q)} <b>← ${fm(q.a)}</b>${q.x?`<span class="sx">${fm(q.x)}</span>`:""}</div>`).join("");
  h+=parts.filter(p=>p[0]!=="matn").map(p=>p[1]).join("");
