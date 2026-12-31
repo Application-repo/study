@@ -5,33 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>خرائط العلم الشرعي</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#4db1ee">
+<meta name="theme-color" content="#05070f">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="خرائط العلم">
 <link rel="stylesheet" href="lib/fonts.css"><link rel="stylesheet" href="lib/app.css">
 </head>
 <body>
-<header>
-<img class="cl" src="img/cloud0.webp" alt="" style="top:4px"><img class="cl" src="img/cloud1.webp" alt="" style="top:52%;width:210px;animation-duration:95s;animation-delay:-50s">
+<header class="dk">
+<div id="scene" aria-hidden="true"></div>
 <div class="wrap hero"><div>
 <span id="hij"></span>
 <h1>خرائط العلم الشرعي</h1>
-<p>كل درس تتمّه يضيء فانوسًا، والشجرة تكبر معك كتابًا بعد كتاب.</p>
+<p>كل قطعة تتمّها تنير نجمة في سمائك، بلون كتابها.</p>
 <span id="total"></span><div id="cheer" role="status"></div>
 <div class="track"><div class="fill" id="tfill"></div></div>
 <div class="bar"><button id="next"></button><button id="adb">أضف خرائط</button><button id="hide" aria-pressed="false">أخفِ ما أتممته</button><button id="inst" hidden>ثبّت التطبيق</button><button id="snd"></button><button id="bk">نسخة احتياطية</button><button id="rs">استرجاع</button><input type="file" id="rf" accept=".json" hidden></div>
 <div id="sync"></div>
-</div><svg id="sky" viewBox="0 0 400 440" aria-hidden="true"></svg></div>
-<svg class="hill" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V26C200 0 380 2 600 22s420 22 600-4v28z"/></svg>
+</div><div id="sky"></div></div>
 </header>
 <section id="today" hidden></section>
-<section id="none" hidden><div class="wrap"><div class="task"><h3>الموقع جاهز لأول خريطة</h3><ol><li>اضغط «أضف خرائط».</li><li>اختر ملف الكتاب، أو الصق نص الخريطة.</li><li>تظهر الدروس هنا مقسمة على الكتب، ومعها أسئلتها وتسميعها.</li></ol></div><button class="big" id="ad2" style="max-width:360px">أضف خرائط</button></div></section>
+<section id="none" hidden><div class="wrap"><div class="task"><h3>الموقع جاهز لأول خريطة</h3><ol><li>اضغط «أضف خرائط».</li><li>اختر ملف الكتاب، أو الصق نص الخريطة.</li><li>تظهر الدروس هنا مقسمة على الكتب، ومعها أسئلتها.</li></ol></div><button class="big" id="ad2" style="max-width:360px">أضف خرائط</button></div></section>
 <main id="list"></main>
 <div id="vw" role="dialog" aria-modal="true" aria-label="الدرس">
-<div class="vt"><button id="vclose" aria-label="إغلاق">✕</button><b id="vtitle"></b><div id="vmode"><button data-m="steps" aria-pressed="true">تفاعلي</button><button data-m="full" aria-pressed="false">كامل</button></div><button id="vout" aria-label="تصغير">−</button><span id="vz"></span><button id="vin" aria-label="تكبير">+</button><button id="vdone" aria-pressed="false">تم</button></div>
-<div class="vt2"><button id="vquiz">اختبرني</button><button id="vhide" aria-pressed="false">أخفِ الأجوبة</button><button id="vhz">تسميع</button><button id="vnotes">ملاحظات</button><button id="vpen" aria-pressed="false">تظليل</button><div id="swatches"></div><button id="vcols">الألوان</button><button id="vundo" disabled>تراجع</button><button id="vredo" disabled>إعادة</button><button id="vclear" disabled>أزل كل التظليل</button><button id="vexp">طباعة أو PDF</button><span id="vnote" role="status"></span></div>
-<div id="vsteps"></div>
+<div class="vt"><button id="vclose" aria-label="إغلاق">✕</button><button id="vprev" aria-label="الدرس السابق">‹</button><button id="vlist" aria-haspopup="true" aria-expanded="false" aria-controls="vls"><b id="vtitle"></b><i aria-hidden="true">▾</i></button><button id="vnext" aria-label="الدرس التالي">›</button><div id="vmode"><button data-m="steps" aria-pressed="true">تفاعلي</button><button data-m="full" aria-pressed="false">كامل</button></div><button id="vout" aria-label="تصغير">−</button><span id="vz"></span><button id="vin" aria-label="تكبير">+</button><button id="vdone" aria-pressed="false">تم</button></div>
+<div class="vt2"><button id="vquiz">اختبرني</button><button id="vhide" aria-pressed="false">أخفِ الأجوبة</button><button id="vnotes">ملاحظات</button><button id="vpen" aria-pressed="false">تظليل</button><div id="swatches"></div><button id="vcols">الألوان</button><button id="vundo" disabled>تراجع</button><button id="vredo" disabled>إعادة</button><button id="vclear" disabled>أزل كل التظليل</button><button id="vexp">طباعة أو PDF</button><span id="vnote" role="status"></span></div>
+<div id="vbody"><div id="vsteps"></div><div id="vls" hidden></div></div>
 </div>
-<script src="lib/parse.js"></script><script src="lib/store.js"></script><script src="lib/wheel.js"></script><script src="lib/tools.js"></script><script src="lib/app.js"></script>
+<script src="lib/parse.js"></script><script src="lib/store.js"></script><script src="lib/wheel.js"></script><script src="lib/sky.js"></script><script src="lib/tools.js"></script><script src="lib/app.js"></script>
 </body>
 </html>
