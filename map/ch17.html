@@ -1206,10 +1206,12 @@ function segSet(els,cl){const ws=new Set();els.forEach(e=>{const n=e._s;if(!n||e
 function segAll(w,cl){w.querySelectorAll(".nt,.terms").forEach(n=>segSet(n._sg,cl))}
 // where every part sits when all are open, as on the printed page: measured once, the first time a section is seen open
 function segBase(n){if(n._base||!n.classList.contains("ixo")||!n.offsetHeight)return n._base;const c=n._sg.filter(e=>e.classList.contains("cl"));c.forEach(e=>e.classList.remove("cl"));n._base=n._sg.map(x=>segBox({el:n},x));c.forEach(e=>e.classList.add("cl"));return n._base}
-const segOff=o=>o.el._sg&&o.el._sg.some(e=>e.classList.contains("cl"))&&segBase(o.el);
+// a folded section shows only the ink on its title: how far down the title goes, or null when the section is open
+const foldAt=o=>{if(!o.el.matches(".nt,.terms")||o.el.classList.contains("ixo"))return null;const h=o.el.querySelector(".hd,.th");return h?h.offsetTop+h.offsetHeight:0};
+const segOff=o=>o.el._sg&&o.el.classList.contains("ixo")&&o.el._sg.some(e=>e.classList.contains("cl"))&&segBase(o.el);
 // which part a point is in, and how far that part has moved from its place on the printed page
 function segAt(o,x,y,printed){if(!segOff(o))return null;let best=null,D=1e9;o.el._sg.forEach((e,i)=>{const b=o.el._base[i],c=segBox(o,e),t=printed?b:c,d=Math.max(t[1]-y,0,y-t[3])*4+Math.max(t[0]-x,0,x-t[2]);if(d<D){D=d;best={e,dx:c[0]-b[0],dy:c[1]-b[1]}}});return D<24?best:null}
-function segOut(o,rs){const out=[];for(const k of rs){const a=[k[0]*PW-o.x,k[1]*o.H-o.y,k[2]*PW-o.x,k[3]*o.H-o.y],g=segAt(o,(a[0]+a[2])/2,(a[1]+a[3])/2,true);if(!g){out.push(k);continue}
+function segOut(o,rs){const fy=foldAt(o);if(fy!=null)return rs.filter(k=>(k[1]+k[3])/2*o.H-o.y<fy);const out=[];for(const k of rs){const a=[k[0]*PW-o.x,k[1]*o.H-o.y,k[2]*PW-o.x,k[3]*o.H-o.y],g=segAt(o,(a[0]+a[2])/2,(a[1]+a[3])/2,true);if(!g){out.push(k);continue}
     const m=[a[0]+g.dx,a[1]+g.dy,a[2]+g.dx,a[3]+g.dy],put=(x0,x1)=>out.push([(x0+o.x)/PW,(m[1]+o.y)/o.H,(x1+o.x)/PW,(m[3]+o.y)/o.H]);
     if(!g.e.classList.contains("cl")){put(m[0],m[2]);continue}
     const R=o.el.getBoundingClientRect(),s=scale(),q=document.createRange();q.selectNodeContents(g.e.tagName==="TR"?g.e.cells[0]:g.e);const mid=(m[1]+m[3])/2;let x0=1e9,x1=-1e9;
@@ -1230,6 +1232,7 @@ function ink(w){const i=wraps.indexOf(w);if(i<0)return;
   for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
     if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
     if(k.r){for(const [a,b,c,d] of segOut(o,k.r)){const q=document.createElementNS(NS,"rect");q.setAttribute("x",(a*PW-o.x).toFixed(1));q.setAttribute("y",(b*o.H-o.y).toFixed(1));q.setAttribute("width",((c-a)*PW).toFixed(1));q.setAttribute("height",((d-b)*o.H).toFixed(1));q.setAttribute("rx",2);q.setAttribute("fill",hexOf(k.c));o.svg.appendChild(q)}continue}
+    const fy=foldAt(o);if(fy!=null&&k.pts[k.pts.length>>1][1]*o.H-o.y>=fy)continue;
     const e=document.createElementNS(NS,"path"),mid=k.pts[k.pts.length>>1],sg=segAt(o,mid[0]*PW-o.x,mid[1]*o.H-o.y,true);if(sg){if(sg.e.classList.contains("cl"))continue;e.setAttribute("transform",`translate(${sg.dx.toFixed(1)} ${sg.dy.toFixed(1)})`)}
     e.setAttribute("d",k.pts.map(([x,y],n)=>(n?"L":"M")+(x*PW-o.x).toFixed(1)+" "+(y*o.H-o.y).toFixed(1)).join("")+(k.pts.length===1?"h.5":""));
     e.setAttribute("stroke",hexOf(k.c));e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
