@@ -1,5 +1,5 @@
 (function(){
-const S={z:1};let ready=false;
+const S={z:1};let ready=false,moved=false,pen=false;
 const wraps=[...document.querySelectorAll(".wrap")];
 const root=document.getElementById("root"),sizer=document.getElementById("sizer");
 // a chapter with audio scrolls inside its own frame, so the player outside it can never be moved or zoomed away
@@ -8,42 +8,69 @@ function fit(){return Math.min(1,(window.innerWidth-8)/root.offsetWidth)}
 function scale(){return fit()*S.z}
 function apply(){const s=scale();root.style.transform="scale("+s+")";sizer.style.width=root.offsetWidth*s+"px";sizer.style.height=root.offsetHeight*s+"px";if(parent!==window)parent.postMessage({ix:"zoomed",z:S.z},"*")}
 function edgeEnds(g){const t=g.querySelector("title").textContent;const i=t.indexOf("->");return[t.slice(0,i),t.slice(i+2)]}
-wraps.forEach(w=>{
-  const nodes={},kids={},inc={};
-  w.querySelectorAll(".mapbox g.node").forEach(g=>{const id=g.querySelector("title").textContent;nodes[id]=g;kids[id]=[];g.classList.add("ixn")});
+wraps.forEach((w,wi)=>{
+  const nodes={},kids={},inc={},ids=[];
+  w.querySelectorAll(".mapbox g.node").forEach(g=>{const id=g.querySelector("title").textContent;nodes[id]=g;ids.push(id);kids[id]=[];g.classList.add("ixn")});
   const edges=[...w.querySelectorAll(".mapbox g.edge")].map(g=>{const [a,b]=edgeEnds(g);if(kids[a])kids[a].push(b);inc[b]=1;return{g,a,b}});
-  const start=Object.keys(nodes).find(id=>!inc[id])||Object.keys(nodes)[0];
-  const roots=Object.keys(nodes).filter(id=>!inc[id]);if(!roots.length)roots.push(start);
+  const roots=ids.filter(id=>!inc[id]);if(!roots.length)roots.push(ids[0]);
   const st={rev:new Set(roots),open:new Set()};w._st=st;
-  const notes=[...w.querySelectorAll(".nt")];
-  notes.forEach(n=>{n.querySelector(".hd").addEventListener("click",e=>{if(moved||window.FULL)return;n.classList.toggle("ixo");layout(w);if(n.classList.contains("ixo")){go(n);if(w._head)w._head(n.dataset.node)}})});
-  const terms=w.querySelector(".terms");if(terms){terms.querySelector(".th").addEventListener("click",()=>{if(moved||window.FULL)return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)})}
+  // the path: one section after another, in the order of the tree. "at" is the furthest one reached, "cur" the only one open
+  const steps=[...w.querySelectorAll(".nt")],last=steps.length-1,terms=w.querySelector(".terms"),mb=w.querySelector(".mapbox");let at=-1,cur=-1,all=!steps.length;
+  const lead=i=>steps[i].dataset.lead||(t=>/[؟?]$/.test(t)?t:"وماذا عن "+t+"؟")(steps[i].querySelector(".hd").lastChild.textContent.trim());
+  const ghost=document.createElement("button");ghost.type="button";ghost.className="gq";mb.append(ghost);
+  function reveal(){const top=all||at>=last?ids.length:at<0?0:ids.indexOf(steps[at].dataset.node)+1;roots.concat(ids.slice(0,top)).forEach(id=>st.rev.add(id))}
   function paint(){
-    for(const id in nodes){nodes[id].classList.toggle("ixh",!st.rev.has(id));nodes[id].classList.toggle("ixc",st.rev.has(id)&&!st.open.has(id))}
-    edges.forEach(e=>e.g.classList.toggle("ixh",!st.open.has(e.a)));
-    notes.forEach(n=>n.classList.toggle("ixh",!st.open.has(n.dataset.node)));
-    if(terms)terms.classList.toggle("ixh",st.open.size===0);
-    layout(w);
-  }
+    if(window.FULL){for(const id in nodes){nodes[id].classList.remove("ixh")}edges.forEach(e=>e.g.classList.remove("ixh"));steps.forEach(n=>n.classList.remove("ixh"));ghost.hidden=true;layout(w);return}
+    reveal();st.open=new Set(cur>=0?[steps[cur].dataset.node]:[]);
+    for(const id in nodes){const on=st.rev.has(id),g=nodes[id];if(on&&g.classList.contains("ixh")&&ready){g.classList.add("nw0");setTimeout(()=>g.classList.remove("nw0"),700)}g.classList.toggle("ixh",!on);g.classList.toggle("ixo",st.open.has(id));g.classList.toggle("ixc",at<0&&!all&&steps[0].dataset.node===id)}
+    edges.forEach(e=>e.g.classList.toggle("ixh",!st.rev.has(e.b)));
+    // only the open branch shows its sections; of these, only one is unfolded
+    steps.forEach((n,i)=>{n.classList.toggle("ixh",!(cur>=0&&n.dataset.node===steps[cur].dataset.node&&(i<=at||all)));n.classList.toggle("ixo",i===cur)});
+    if(terms){const show=all||at>=last;terms.classList.toggle("ixh",!show);if(!show)terms.classList.remove("ixo")}
+    const nx=at+1,first=at<0&&steps.length&&roots.includes(steps[0].dataset.node);ghost.hidden=all||nx>last||first;
+    if(!ghost.hidden){ghost.innerHTML="<i>؟</i><span></span>";ghost.lastChild.textContent=lead(nx);
+      const g=nodes[steps[nx].dataset.node],same=st.rev.has(steps[nx].dataset.node),s=scale(),M=mb.getBoundingClientRect(),r=(g.querySelector("path")||g).getBoundingClientRect(),right=(M.right-r.right)/s,av=mb.offsetWidth-right-8,wd=Math.min(230,Math.max(118,av));
+      ghost.style.width=wd+"px";ghost.style.right=Math.max(4,Math.min(right,mb.offsetWidth-wd-6))-1.5+"px";ghost.style.top=((same?r.bottom+6:r.top)-M.top)/s-1.5+"px"}
+    // never on top of a branch that is already showing
+    if(!ghost.hidden)for(let k=0;k<6;k++){const q=ghost.getBoundingClientRect(),hit=ids.filter(id=>st.rev.has(id)).map(id=>(nodes[id].querySelector("path")||nodes[id]).getBoundingClientRect()).find(b=>Math.min(q.right,b.right)-Math.max(q.left,b.left)>1&&Math.min(q.bottom,b.bottom)-Math.max(q.top,b.top)>1);if(!hit)break;ghost.style.top=ghost.offsetTop+(hit.bottom-q.top)/scale()+7+"px"}
+    // the next question can be taller than the box it stands for
+    mb.style.paddingBottom="";if(!ghost.hidden){const over=ghost.offsetTop+ghost.offsetHeight+8-mb.offsetHeight;if(over>0)mb.style.paddingBottom=over+10+"px"}
+    layout(w)}
   w._paint=paint;
-  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(moved||window.FULL)return;if(w._tap&&w._tap(id))return;
-    let target=null;
-    if(!st.open.has(id)){st.open.add(id);kids[id].forEach(k=>st.rev.add(k));const k0=kids[id].find(k=>nodes[k]);if(k0)target=nodes[k0]}
-    else{const ns=notes.filter(n=>n.dataset.node===id);const anyClosed=ns.some(n=>!n.classList.contains("ixo"));ns.forEach(n=>n.classList.toggle("ixo",anyClosed));if(anyClosed&&ns[0])target=ns[0]}
-    paint();if(target)go(target,target.tagName==="g")});
-  // used by the narrator: open a box and its notes, and bring them into view
-  w._show=id=>{if(!nodes[id])return;for(const a in kids)if(kids[a].includes(id)&&st.rev.has(a))st.open.add(a);st.rev.add(id);st.open.add(id);kids[id].forEach(k=>st.rev.add(k));notes.filter(n=>n.dataset.node===id).forEach(n=>n.classList.add("ixo"));paint()};
-  w._terms=()=>{if(terms){st.open.add(roots[0]);terms.classList.add("ixo");paint()}};
+  const small=()=>innerWidth<760;
+  function open(i,quiet){at=Math.max(at,i);cur=i;paint();if(quiet)return;const n=steps[i];if(small()){const z=innerWidth*.96/(n.offsetWidth*fit());S.z=Math.max(1,Math.min(4,z));apply();wraps.forEach(layout)}go(n,!small()&&n.offsetHeight*scale()<innerHeight-24)}
+  // on a phone the tree itself fills the width whenever no section is open
+  function look(el){S.z=Math.max(1,Math.min(4,innerWidth*.97/(mb.offsetWidth*fit())));apply();wraps.forEach(layout);requestAnimationFrame(()=>{const m=mb.getBoundingClientRect(),r=(el||mb).getBoundingClientRect();SC.scrollTo({left:SC.scrollLeft+m.left+m.width/2-innerWidth/2,top:SC.scrollTop+(m.height<innerHeight-20?m.top-10:r.top+r.height/2-innerHeight/2),behavior:"smooth"})})}
+  w._look=look;
+  function shut(){const g=cur>=0&&nodes[steps[cur].dataset.node];cur=-1;paint();if(small()){look(ghost.hidden?g:ghost);return}if(!ghost.hidden)go(ghost,true);else if(g)go(g,true)}
+  w._open=open;w._shut=shut;w._lead=lead;w._steps=steps;
+  const no=()=>moved||pen||window.FULL;
+  ghost.addEventListener("click",()=>{if(!no())open(at+1)});
+  steps.forEach((n,i)=>{n.querySelector(".hd").addEventListener("click",()=>{if(no())return;i===cur?shut():open(i)});
+    const nw=i<last?w:wraps[wi+1];if(!nw)return;const b=document.createElement("button");b.type="button";b.className="nxq";n._nx=b;b._f=()=>{const j=i<last?i+1:0,W=wraps[i<last?wi:wi+1];if(!W._steps||!W._steps.length)return;b.innerHTML="<i>؟</i><span></span>";b.lastChild.textContent=W._lead(j)};
+    b.addEventListener("click",e=>{e.stopPropagation();if(no())return;if(i<last)open(i+1);else{cur=-1;paint();wraps[wi+1]._open(0)}})});
+  if(terms)terms.querySelector(".th").addEventListener("click",()=>{if(no())return;terms.classList.toggle("ixo");layout(w);if(terms.classList.contains("ixo"))go(terms)});
+  // the circled number on a branch goes straight to its own section
+  w.querySelectorAll(".mapbox .ptr").forEach(p=>p.addEventListener("click",e=>{if(no())return;const i=steps.findIndex(n=>n.dataset.n===p.dataset.n);if(i<0)return;e.stopPropagation();i===cur?shut():open(i)}));
+  // a branch opens on one tap and closes on the next
+  for(const id in nodes)nodes[id].addEventListener("click",()=>{if(no())return;if(w._tap&&w._tap(id))return;if(!st.rev.has(id))return;
+    if(cur>=0&&steps[cur].dataset.node===id){shut();return}
+    const mine=steps.map((n,i)=>i).filter(i=>steps[i].dataset.node===id);if(!mine.length){if(!ghost.hidden)small()?look(ghost):go(ghost,true);return}
+    open(mine[0])});
+  w._show=id=>{const i=steps.findIndex(n=>n.dataset.node===id);if(i>=0)open(i,true)};
+  w._terms=()=>{if(terms){all=true;paint();terms.classList.add("ixo");layout(w)}};
+  // where the reader stopped last time: finished sections stay on the map, and the question after them waits
+  w._resume=on=>{let k=-1;steps.forEach((n,i)=>{if(on.has(wi+":"+n.dataset.key))k=i});if(k>at){at=k;paint()}};
   w._nodes=nodes;w._kids=kids;w._roots=roots;
   const bar=document.createElement("div");bar.className="ixbar";
-  bar.innerHTML='<span>اضغط المربع الداكن لتبدأ، واضغط المربع مرة ثانية ليفتح شرحه</span><button data-a="all">أظهر الخريطة</button><button data-a="notes">افتح كل الشرح</button><button data-a="reset">أغلق الكل</button>';
+  bar.innerHTML='<span>اضغط الفرع ليفتح، واضغطه مرة ثانية ليقفل. واضغط السؤال لتنتقل إلى الفرع الذي بعده.</span><button data-a="all">أظهر الخريطة</button><button data-a="reset">ابدأ من جديد</button>';
   w.insertBefore(bar,w.querySelector(".body"));
-  bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
-    if(a==="all"||a==="notes"){for(const id in nodes){st.rev.add(id);st.open.add(id)}if(a==="notes")notes.forEach(n=>n.classList.add("ixo"));if(terms&&a==="notes")terms.classList.add("ixo");if(a==="notes")segAll(w,false)}
-    if(a==="reset"){st.rev=new Set(roots);st.open=new Set();w._st=st;notes.forEach(n=>n.classList.remove("ixo"));if(terms)terms.classList.remove("ixo");segAll(w,true)}
+  bar.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;cur=-1;
+    if(a==="all")all=true;if(a==="reset"){all=!steps.length;at=-1;st.rev=new Set(roots);segAll(w,true);if(terms)terms.classList.remove("ixo")}
     paint()});
   paint();
 });
+wraps.forEach(w=>(w._steps||[]).forEach(n=>n._nx&&n._nx._f()));
 function go(el,near){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=12;
   if(near){if(r.top>=m&&r.bottom<=innerHeight-m&&r.left>=0&&r.right<=innerWidth)return;
     SC.scrollTo({top:SC.scrollTop+r.top-innerHeight/2+r.height/2,left:SC.scrollLeft+r.left-innerWidth/2+r.width/2,behavior:"smooth"});return}
@@ -65,7 +92,7 @@ function layout(w){
   if(ready)ink(w);
   apply();
 }
-let moved=false,drag=null,sel=null,hadSel=false;
+let drag=null,sel=null,hadSel=false;
 // ---- parts of a section: each question, the why, every table line, the memory aid and the traps open and close on their own.
 // Closed, a part keeps its cue (the question, the left cell, the label) and hides the rest, so it doubles as a self-test.
 const SEGS=".q,.pt,table.it tr,.terms>div:not(.th)";
@@ -104,7 +131,7 @@ function segOut(o,rs){const out=[];for(const k of rs){const a=[k[0]*PW-o.x,k[1]*
 function segIn(o,rs){return segOff(o)?rs.map(a=>{const g=segAt(o,(a[0]+a[2])/2,(a[1]+a[3])/2,false);return g?[a[0]-g.dx,a[1]-g.dy,a[2]-g.dx,a[3]-g.dy]:a}):rs}
 // ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
 const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg",isCol=c=>typeof c==="string"&&(c in COL||/^#[0-9a-f]{6}$/i.test(c)),hexOf=c=>COL[c]||(isCol(c)?c:COL.yellow);
-let pen=false,color="yellow",list=[],live=null;
+let color="yellow",list=[],live=null;
 const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
   const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
   const o={el,x,y,w:wd,h,svg,p:i+1,H:ANCH[i].h};el._an=o;return o}));
@@ -151,6 +178,7 @@ document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(
   if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
 addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
   if(d.ix==="hl-state"){pen=!!d.pen;color=isCol(d.color)?d.color:"yellow";if(Array.isArray(d.pens))WHEEL.pens=d.pens;if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="setzoom"&&!S.f&&d.z===1&&innerWidth<760&&!window.FULL&&parent!==window){S.f=1;wraps[0]._look();return}
   if(d.ix==="setzoom"){const cx=(SC.scrollLeft+innerWidth/2)/sizer.offsetWidth,cy=(SC.scrollTop+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);SC.scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
 if(parent!==window)WHEEL(document.documentElement,()=>pen,c=>{pen=!!c;if(c)color=c;document.body.classList.toggle("ixpen",pen);parent.postMessage({ix:"pen",c:c||""},"*")},()=>!live);
 document.addEventListener("dragstart",e=>e.preventDefault());
@@ -161,20 +189,19 @@ document.fonts&&document.fonts.ready.then(()=>{document.querySelectorAll(".nt,.t
 let SEC=new Set();const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
 function secPaint(){wraps.forEach((w,i)=>{const by={};w.querySelectorAll(".nt").forEach(n=>{const on=SEC.has(i+":"+n.dataset.key);n.classList.toggle("sdn",on);n._db.innerHTML=on?CK+"<span>تم</span><em>اختبرني مرة ثانية</em>":"<span>تم</span>";n._db.setAttribute("aria-label",on?"تم. أعد أسئلة هذا القسم":"انتهيت من هذا القسم. اختبرني");(by[n.dataset.node]=by[n.dataset.node]||[]).push(on)});
   for(const id in w._nodes){const g=w._nodes[id],on=!!by[id]&&by[id].every(Boolean);let t=g.querySelector(".tick");if(on&&!t){const p=[...g.children].find(e=>/^(path|polygon|ellipse)$/.test(e.tagName));if(!p)continue;const b=p.getBBox();t=document.createElementNS("http://www.w3.org/2000/svg","g");t.setAttribute("class","tick");t.setAttribute("transform",`translate(${b.x+b.width-3} ${b.y+3})`);t.innerHTML='<circle r="9"/><path d="m-4.200.300 3 3 5.600-6"/>';g.append(t)}else if(!on&&t)t.remove()}})}
-document.querySelectorAll(".nt").forEach(n=>{const b=document.createElement("button");b.type="button";b.className="sdb";n._db=b;const i=wraps.indexOf(n.closest(".wrap"));b.addEventListener("click",e=>{e.stopPropagation();if(moved||pen)return;parent.postMessage({ix:"sec",m:i,k:n.dataset.key},"*")});n.append(b)});
+document.querySelectorAll(".nt").forEach(n=>{const b=document.createElement("button");b.type="button";b.className="sdb";n._db=b;const i=wraps.indexOf(n.closest(".wrap"));b.addEventListener("click",e=>{e.stopPropagation();if(moved||pen)return;parent.postMessage({ix:"sec",m:i,k:n.dataset.key},"*")});n.append(b);if(n._nx)n.append(n._nx)});
 if(parent===window)document.body.classList.add("solo");
 addEventListener("message",e=>{if(e.source!==parent||!e.data)return;const d=e.data;
   if(d.ix==="notes"){wraps.forEach((w,i)=>{w.querySelectorAll(".nt").forEach(n=>notePaint(n,String((d.on||{})[i+":"+n.dataset.key]||"")));layout(w)})}
-  if(d.ix==="secs"){SEC=new Set(d.on);secPaint();wraps.forEach(layout)}
-  if(d.ix==="secdone"){const w=wraps[d.m];if(!w)return;const n=[...w.querySelectorAll(".nt")].find(x=>x.dataset.key===d.k);SEC.add(d.m+":"+d.k);secPaint();if(!n)return;n.classList.remove("ixo");w._paint();wraps.forEach(layout);const g=w._nodes[n.dataset.node],t=g&&g.querySelector(".tick");go(g||n);n.classList.add("pop");if(t)t.classList.add("tpop");setTimeout(()=>{n.classList.remove("pop");if(t)t.classList.remove("tpop")},1200)}});
+  if(d.ix==="secs"){SEC=new Set(d.on);secPaint();wraps.forEach(w=>w._resume(SEC));wraps.forEach(layout)}
+  if(d.ix==="secdone"){const w=wraps[d.m];if(!w)return;const n=[...w.querySelectorAll(".nt")].find(x=>x.dataset.key===d.k);SEC.add(d.m+":"+d.k);secPaint();if(!n)return;w._shut();wraps.forEach(layout);const g=w._nodes[n.dataset.node],t=g&&g.querySelector(".tick");n.classList.add("pop");if(t)t.classList.add("tpop");setTimeout(()=>{n.classList.remove("pop");if(t)t.classList.remove("tpop")},1200)}});
 secPaint();
 if(window.FULL){document.body.classList.add("full");wraps.forEach(w=>{for(const id in w._nodes){w._st.rev.add(id);w._st.open.add(id)}w.querySelectorAll(".nt,.terms").forEach(n=>n.classList.add("ixo"));segAll(w,false);w._paint()})}
 // jump to one box: open the way to it, make its note readable, and flash it
 let cover=false;const CV=".q b,.q .sx,.nt mark,.nt .chip,.terms mark,.pt.matn .sbd,.pt.dal .sbd";
 function jumpTo(m,id){const w=wraps[m];if(!w)return;let el;
   if(id==="terms"){w._terms();el=w.querySelector(".terms")}
-  else{if(!w._nodes[id])return;const from={},q=[...w._roots];while(q.length){const a=q.shift();if(a===id)break;w._kids[a].forEach(b=>{if(!(b in from)&&!w._roots.includes(b)){from[b]=a;q.push(b)}})}
-    let p=id;const seen=new Set();while(from[p]&&!seen.has(p)){seen.add(p);p=from[p];w._st.rev.add(p);w._st.open.add(p);w._kids[p].forEach(k=>w._st.rev.add(k))}
+  else{if(!w._nodes[id])return;
     w._show(id);el=[...w.querySelectorAll(".nt")].find(n=>n.dataset.node===id)||w._nodes[id]}
   if(!el)return;if(el._sg)segSet(el._sg,false);if(innerWidth<760&&el.offsetWidth){const z=innerWidth*.95/(el.offsetWidth*fit());if(z>S.z){S.z=Math.min(4,z);apply();wraps.forEach(layout)}}
   go(el);el.classList.remove("ixf");void el.getBoundingClientRect();el.classList.add("ixf");setTimeout(()=>el.classList.remove("ixf"),2600)}

@@ -5,8 +5,8 @@ const AR="٠١٢٣٤٥٦٧٨٩",N=x=>String(x).replace(/\d/g,d=>AR[d]);
 // for comparing and searching: no marks, one shape for each letter
 const norm=t=>String(t).toLowerCase().normalize("NFKC").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0610-\u061A]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[^a-z0-9\u0621-\u064a]+/g," ").trim();
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fm=t=>esc(t||"").replace(/﴿([^﴾]*)﴾/g,'<span class="ay">﴿$1﴾</span>').replace(/«([^»]*)»/g,'<span class="hd0">«$1»</span>').replace(/\[([^\[\]]{2,60}?[:：]\s*[\d٠-٩][^\[\]]{0,20})\](?!\])/g,'<span class="rf">[$1]</span>').replace(/==(.+?)==/g,'<mark class="hy">$1</mark>').replace(/!!(.+?)!!/g,'<mark class="hr">$1</mark>').replace(/\[\[(.+?)\]\]/g,'<span class="chip">$1</span>');
-const plain=t=>String(t||"").replace(/==|!!|\[\[|\]\]/g,"").trim();
+const fm=t=>esc(String(t||"").replace(/^~/gm,"")).replace(/﴿([^﴾]*)﴾/g,'<span class="ay">﴿$1﴾</span>').replace(/«([^»]*)»/g,'<span class="hd0">«$1»</span>').replace(/\[([^\[\]]{2,60}?[:：]\s*[\d٠-٩][^\[\]]{0,20})\](?!\])/g,'<span class="rf">[$1]</span>').replace(/==(.+?)==/g,'<mark class="hy">$1</mark>').replace(/!!(.+?)!!/g,'<mark class="hr">$1</mark>').replace(/\[\[(.+?)\]\]/g,'<span class="chip">$1</span>');
+const plain=t=>String(t||"").replace(/^~/gm,"").replace(/==|!!|\[\[|\]\]/g,"").trim();
 // part name -> [style, label]
 const PARTS={"المتن":["matn"],"النص":["matn"],"نص الكتاب":["matn"],"الشرح":["why"],"شرح":["why"],"المعنى":["why"],"لماذا":["why"],"التعليل":["why"],"العلة":["why"],"الدليل":["dal"],"دليل":["dal"],"الآية":["dal"],"الحديث":["dal"],"وجه الدلالة":["wjh"],"التخريج":["src"],"المصدر":["src"],"الراوي":["src"],"الخلاف":["khl"],"القول الأول":["khl"],"القول الثاني":["khl"],"القول الثالث":["khl"],"القول الرابع":["khl"],"الراجح":["rjh"],"المذهب":["rjh"],"الحكم":["rjh"],"المسائل":["msl"],"مسألة":["msl"],"المسألة":["msl"],"فائدة":["msl"],"الفوائد":["msl"],"مثال":["msl"],"أمثلة":["msl"],"القاعدة":["mem"],"الضابط":["mem"],"ضابط":["mem"],"للحفظ":["mem"],"الخلاصة":["mem"],"تنبيه":["cf"],"احذر":["cf"],"سبب النزول":["why"],"سبب الورود":["why"],"السؤال المتوقع":["why"]};
 const PK=Object.keys(PARTS).sort((a,b)=>b.length-a.length),bare=s=>s.replace(/[\u064B-\u0652\u0640]/g,""),PRE=new RegExp("^("+PK.join("|")+")\\s*[:：]\\s*(.*)$","s");
@@ -40,6 +40,8 @@ function parse(text){const books=[];let H={},L=null,M=null,S=null,P=null,st=[],r
    if(d>0&&!M.nodes.length)d=0;if(d===0&&M.nodes.length)d=1;let t=m[3],lab="",ty="",x;
    if((x=t.match(/^\(([^)]{1,30})\)\s*(.+)$/))){lab=x[1];t=x[2]}if((x=t.match(/^\[([^\]]{2,8})\]\s*(.+)$/))&&TYPE[x[1]]){ty=TYPE[x[1]];t=x[2]}
    const [a,b]=cut(t,/\s*\|\s*/);M.nodes.push({t:plain(a),sub:plain(b),lab,ty:ty||(M.nodes.length?(/[؟?]$/.test(plain(a))?"q":"a"):"s"),d});return}
+  if((m=s.match(/^(فهم|الفهم)\s*[:：]\s*(.+)$/))){const [q,a]=cut(m[2],/\s+=\s+|(?<=؟)\s*=\s*/);(S.rec=S.rec||[]).push([q.trim(),a.trim()]);return}
+  if((m=s.match(/^(رابط|الرابط)\s*[:：]\s*(.+)$/))){S.lead=plain(m[2]);return}
   if((m=s.match(/^(س|سؤال|لا تخلط|خلط|لو تغير السؤال)\s*[:：]\s*(.+)$/))){const k=/خلط/.test(m[1])?"x":/لو/.test(m[1])?"w":"b";let [q,r]=cut(m[2],/\s+=\s+|(?<=؟)\s*=\s*/),x="";if(r)[r,x]=cut(r,/\s*::\s*/);const o=r?r.split(/\s*\|\s*/).filter(Boolean):[];S.qs.push(P={q:q.trim(),a:o[0]||"",o:o.slice(1),x:x.trim(),k,Q:1});return}
   const lq=S.qs[S.qs.length-1];
   if(lq&&(m=s.match(/^(ج|الجواب)\s*[:：]\s*(.+)$/))){lq.a=m[2].trim();P=lq;return}

@@ -35,3 +35,12 @@ body.ixpen,body.ixpen *{touch-action:none;user-select:none;-webkit-user-select:n
 #wait{padding:30px;text-align:center;font-size:17px;direction:rtl}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{html,body{background:#fff}#sizer{margin:0;width:auto!important;height:auto!important}#root{position:static;transform:none!important}.wrap{margin:0;break-after:page;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.mnt:not(.has){display:none!important}}
+
+/* the question that leads to the next branch */
+.gq{position:absolute;z-index:3;display:flex;gap:7px;align-items:center;text-align:start;border:1.8px dashed #c98f1d;background:#fff8e4;color:#3d2b05;border-radius:9px;padding:7px 9px;font:600 13px/1.6 Plex,sans-serif;cursor:pointer;animation:gqi .45s ease-out}.gq[hidden]{display:none}.gq i,.nxq i{flex:none;width:22px;height:22px;border-radius:50%;background:#d9a441;color:#241700;font:600 14px/22px Plex,sans-serif;text-align:center}.gq:hover,.nxq:hover{background:#fdeec2}@keyframes gqi{from{opacity:0;transform:translateY(-6px)}}
+.nxq{display:flex;gap:7px;align-items:center;width:100%;margin-top:2mm;text-align:start;border:1.8px dashed #c98f1d;background:#fff8e4;color:#3d2b05;border-radius:9px;padding:8px 9px;font:600 13px/1.6 Plex,sans-serif;cursor:pointer}
+g.node.ixo>path{stroke:#d9a441!important;stroke-width:2.8px!important}g.node.nw0{animation:nwi .6s ease-out}@keyframes nwi{from{opacity:0}}
+body.full .gq,body.full .nxq{display:none!important}@media print{.gq,.nxq{display:none!important}}@media(prefers-reduced-motion:reduce){.gq,g.node.nw0{animation:none}}
+.pt.xtr{border:1px dashed #cfd6cc;color:#5a6b68;font-size:12.5px;margin-top:1.4mm}.pt.xtr b{color:#5a6b68}.xl{display:block}
+.q.rec{font-size:14px;padding:1.4mm 2mm}
+.ptr{cursor:pointer}.ptr:hover circle{stroke-width:3px}
