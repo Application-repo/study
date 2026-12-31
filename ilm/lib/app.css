@@ -44,7 +44,6 @@ li a{flex:1;display:flex;align-items:center;gap:10px;color:inherit;text-decorati
 li:hover .ic svg{transform:rotate(-8deg) scale(1.12)}
 .num{display:block;font-size:13px;color:var(--mute)}
 li.is-done{background:color-mix(in srgb,var(--c) 42%,var(--bg))}li.is-done .num{color:inherit}
-body.hide li.is-done{display:none}
 .y{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--mute);background:transparent;transition:transform .15s}
 .y[aria-pressed=true]{background:#ffd43b;border-color:#e6b800}
 .d{flex:none;min-width:66px;min-height:44px;padding:0 9px;font-size:15px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;transition:transform .15s}
