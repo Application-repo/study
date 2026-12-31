@@ -8,7 +8,7 @@ async function audio(r,e){const c=await caches.open(PDFS),x=await c.match(r.url)
   if(!h)return x;const b=await x.arrayBuffer(),m=/bytes=(\d*)-(\d*)/.exec(h)||[],n=b.byteLength,s=m[1]?+m[1]:Math.max(0,n-+m[2]),t=m[1]&&m[2]?Math.min(+m[2],n-1):n-1;
   return new Response(b.slice(s,t+1),{status:206,headers:{"Content-Type":"audio/mpeg","Accept-Ranges":"bytes","Content-Length":String(t-s+1),"Content-Range":`bytes ${s}-${t}/${n}`}})}
 // saved copy first; the list itself checks the network first
-self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||!r.url.startsWith(self.registration.scope))return;
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||!r.url.startsWith(self.registration.scope)||r.url.includes("/study/ilm/"))return;
   if(r.url.includes("/audio/")){e.respondWith(audio(r,e));return}
   const get=()=>fetch(r).then(x=>{if(x.status===200){const y=x.clone();e.waitUntil(caches.open(r.url.includes("/pdf/")?PDFS:V).then(c=>c.put(r,y)))}return x});
   const top=r.mode==="navigate"&&!r.url.includes("/map/");

@@ -1,0 +1,12 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>خريطة</title><link rel="stylesheet" href="lib/fonts.css"><link rel="stylesheet" href="lib/map.css"></head>
+<body><div id="wait">جارٍ رسم الخريطة…</div><div id="sizer" hidden><div id="root"></div></div>
+<script src="lib/parse.js"></script><script src="lib/store.js"></script><script src="lib/draw.js"></script><script src="lib/mark.js"></script><script src="lib/wheel.js"></script>
+<script>
+(async()=>{const q=new URLSearchParams(location.search),k=q.get("k"),pr=q.has("print"),up=parent!==window&&parent.APP;window.FULL=pr||q.has("full");
+ let l=up?parent.APP.lesson(k):null;if(!l)l=(await STORE.load()).find(x=>x.key===k);const wait=document.getElementById("wait");if(!l){wait.textContent="لم أجد هذا الدرس على هذا الجهاز.";return}
+ document.title=l.title;await Promise.all(["400 14px Plex","600 14px Plex","600 20px Messiri","400 17px Amiri","400 17px Mushaf"].map(f=>document.fonts.load(f,"بسم ٣ 3").catch(()=>{})));
+ const z=document.getElementById("sizer");z.hidden=false;z.style.visibility="hidden";document.getElementById("root").innerHTML=l.maps.map((m,i)=>DRAW.page(m,l,i)).join("");await document.fonts.ready;window.ANCH=DRAW.anchors();
+ const s=document.createElement("script");s.src="lib/ix.js";s.onload=()=>{wait.remove();z.style.visibility="";if(parent!==window)parent.postMessage({ix:"ready"},"*");
+  if(pr){const g=(n,d)=>{try{return JSON.parse(localStorage.getItem(n))||d}catch(e){return d}},nt={};for(const x in g("ilmNotes",{})[k]||{})nt[x]=g("ilmNotes",{})[k][x].t;postMessage({ix:"notes",on:nt},"*");postMessage({ix:"hl-state",pen:false,color:"yellow",list:g("ilmHL",{})[k]||[]},"*");
+   const c=document.createElement("style");setTimeout(()=>{c.textContent=[...document.querySelectorAll(".wrap")].map((w,i)=>{w.style.page="p"+i;return`@page p${i}{size:297mm ${Math.ceil(w.offsetHeight*25.4/96+3)}mm;margin:0}`}).join("");document.head.append(c);print()},500)}};document.body.append(s)})();
+</script></body></html>
