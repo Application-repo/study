@@ -23,7 +23,7 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="lib/plus.css">
+<link rel="stylesheet" href="lib/plus.css"><link rel="stylesheet" href="lib/mine.css">
 </head>
 <body>
 <style>
@@ -170,7 +170,7 @@ mark.hy{background:#ffe874;color:#1d1626;padding:0 2px;border-radius:3px}mark.hr
 @media(max-width:600px){.vt{gap:8px 6px}.vt b{flex:1 1 calc(100% - 60px)}#vz{display:none}#vmode{margin-right:auto}#vmode button{min-width:0;padding:0 12px}.vt2{order:0;padding:5px 10px}.vt #vdone{min-width:76px}}</style>
 <div id="vw" role="dialog" aria-modal="true" aria-label="Chapter viewer">
 <div class="vt"><button id="vclose" aria-label="Close">✕</button><b id="vtitle"></b><a id="vgame" href="milestones.html" hidden>Play</a><div id="vmode"><button data-m="steps" aria-pressed="true">Interactive</button><button data-m="pdf" aria-pressed="false">PDF</button></div><button id="vout" aria-label="Zoom out">−</button><span id="vz">100%</span><button id="vin" aria-label="Zoom in">+</button><button id="vdone" aria-pressed="false">Done</button></div>
-<div class="vt2"><button id="vquiz">Quiz me</button><button id="vhide" aria-pressed="false">Hide answers</button><button id="vpen" aria-pressed="false">Highlight</button><div id="swatches"><button data-c="yellow" aria-pressed="true" aria-label="Yellow" style="background:#ffee58"></button><button data-c="green" aria-pressed="false" aria-label="Green" style="background:#aaf596"></button><button data-c="pink" aria-pressed="false" aria-label="Pink" style="background:#ffafdc"></button><button data-c="blue" aria-pressed="false" aria-label="Blue" style="background:#a0dcff"></button></div><button id="vundo" disabled aria-label="Undo (Ctrl+Z)">↶ Undo</button><button id="vredo" disabled aria-label="Redo (Ctrl+Y)">↷ Redo</button><button id="vclear" disabled>Remove all highlights</button><button id="vexp">Export PDF</button><span id="vnote" role="status"></span></div>
+<div class="vt2"><button id="vquiz">Quiz me</button><button id="vhide" aria-pressed="false">Hide answers</button><button id="vnotes">Notes</button><button id="vpen" aria-pressed="false">Highlight</button><div id="swatches"></div><button id="vcols">Colors</button><button id="vundo" disabled aria-label="Undo (Ctrl+Z)">↶ Undo</button><button id="vredo" disabled aria-label="Redo (Ctrl+Y)">↷ Redo</button><button id="vclear" disabled>Remove all highlights</button><button id="vexp">Export PDF</button><span id="vnote" role="status"></span></div>
 <div id="vpages"><div id="vmsg">Opening…</div></div>
 <div id="vsteps"></div>
 </div>
@@ -256,7 +256,7 @@ function paint(){
   if(window.APP&&APP.onpaint)APP.onpaint();
 }
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}}
-window.APP={all,groups,done,mark,hue,P,IC,PAL,paint,confetti,jump,saveFile,open:(k,to)=>openPdf(k,to),cur:()=>cur,pen:()=>pen,setPen};
+window.APP={all,groups,done,mark,hue,P,IC,PAL,paint,confetti,jump,saveFile,open:(k,to)=>openPdf(k,to),cur:()=>cur,pen:()=>pen,setPen,pens:()=>pens,setPens,get FOUR(){return FOUR},hex:c=>hexOf(c),penColor:()=>penColor};
 paint();
 
 const sync=document.getElementById("sync");
@@ -283,8 +283,9 @@ function toggle(k){
 }
 const vw=document.getElementById("vw"),vp=document.getElementById("vpages"),vdone=document.getElementById("vdone");
 let cur=null,doc=null,zoom=1,io=null,loadId=0,curBuf=null;
-const COLORS={yellow:[255,238,88],green:[170,245,150],pink:[255,175,220],blue:[160,220,255]};
-let pen=false,penColor="yellow",live=null;
+const LEG={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},isCol=c=>typeof c==="string"&&(c in LEG||/^#[0-9a-f]{6}$/i.test(c)),hexOf=c=>LEG[c]||(isCol(c)?c:LEG.yellow),rgbOf=c=>{const h=hexOf(c);return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))};
+const FOUR=[{c:"yellow",n:"Yellow"},{c:"green",n:"Green"},{c:"pink",n:"Pink"},{c:"blue",n:"Blue"}],okPens=v=>Array.isArray(v)?v.filter(p=>p&&isCol(p.c)).slice(0,8).map(p=>({c:p.c,n:String(p.n||"").slice(0,14)})):[];let pens=FOUR;try{const v=okPens(JSON.parse(localStorage.getItem("pedsPens")));if(v.length)pens=v}catch(e){}
+let pen=false,penColor=pens[0].c,live=null;
 const HKEY="pedsFinalHL";let hl={};
 try{hl=JSON.parse(localStorage.getItem(HKEY))||{}}catch(e){}
 function strokes(k){return hl[k]||(hl[k]=[])}
@@ -348,7 +349,7 @@ function inkPaint(box){
   const g=ink.getContext("2d"),W=ink.width,H=ink.height,p=+box.dataset.p;
   g.clearRect(0,0,W,H);g.globalCompositeOperation="multiply";g.lineCap="round";g.lineJoin="round";if(!box._W)pageWords(box);
   const list=strokes(cur).filter(s=>s.p===p);if(live&&live.p===p)list.push(live);
-  for(const s of list){const [r,gg,b]=COLORS[s.c]||COLORS.yellow;g.globalCompositeOperation=s.r?"source-over":"multiply";if(s.r){g.fillStyle=`rgb(${r},${gg},${b})`;for(const q of s.r){g.beginPath();g.roundRect?g.roundRect(q[0]*W,q[1]*H,(q[2]-q[0])*W,(q[3]-q[1])*H,W*.0018):g.rect(q[0]*W,q[1]*H,(q[2]-q[0])*W,(q[3]-q[1])*H);g.fill()}continue}g.strokeStyle=`rgb(${r},${gg},${b})`;g.lineWidth=s.w*W;g.beginPath();
+  for(const s of list){const [r,gg,b]=rgbOf(s.c);g.globalCompositeOperation=s.r?"source-over":"multiply";if(s.r){g.fillStyle=`rgb(${r},${gg},${b})`;for(const q of s.r){g.beginPath();g.roundRect?g.roundRect(q[0]*W,q[1]*H,(q[2]-q[0])*W,(q[3]-q[1])*H,W*.0018):g.rect(q[0]*W,q[1]*H,(q[2]-q[0])*W,(q[3]-q[1])*H);g.fill()}continue}g.strokeStyle=`rgb(${r},${gg},${b})`;g.lineWidth=s.w*W;g.beginPath();
     s.pts.forEach(([x,y],i)=>i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H));if(s.pts.length===1)g.lineTo(s.pts[0][0]*W+.5,s.pts[0][1]*H);g.stroke()}
 }
 function closeV(){if(!cur||closeV.b)return;let an=null,over=0;const fin=()=>{if(over)return;over=1;closeV.b=0;closeV.f=null;if(an)an.cancel();vw.classList.remove("open");document.body.style.overflow=APP.panelOpen&&APP.panelOpen()?"hidden":"";loadId++;if(io)io.disconnect();vp.innerHTML="";vsteps.innerHTML="";doc=null;curBuf=null;const k=cur;cur=null;const a=document.querySelector("#r-"+k+" a");if(a&&!(APP.panelOpen&&APP.panelOpen()))a.focus({preventScroll:true})};if(APP.shut)APP.shut();an=APP.grow&&APP.grow(cur,true);if(an){closeV.b=1;closeV.f=fin;an.finished.then(fin,fin)}else fin()}
@@ -361,12 +362,14 @@ document.getElementById("vin").addEventListener("click",()=>{if(mode==="steps"){
 document.getElementById("vout").addEventListener("click",()=>{if(mode==="steps"){zoom=Math.max(1,zoom/1.5);fontZoom()}else{zoom=Math.max(1,zoom/1.5);layout()}});
 vdone.addEventListener("click",()=>{if(cur)toggle(cur)});
 const vpen=document.getElementById("vpen");
+function swatches(){document.getElementById("swatches").innerHTML=pens.map(p=>`<button data-c="${p.c}" aria-pressed="${p.c===penColor}" style="background:${hexOf(p.c)}"></button>`).join("");document.querySelectorAll("#swatches button").forEach((b,i)=>{b.title=pens[i].n;b.setAttribute("aria-label",(pens[i].n||"Color "+(i+1))+" highlighter")});if(window.WHEEL)WHEEL.pens=pens}
+function setPens(v,c){v=okPens(v);if(!v.length)return;pens=v;penColor=pens.some(p=>p.c===c)?c:pens.some(p=>p.c===penColor)?penColor:pens[0].c;try{localStorage.setItem("pedsPens",JSON.stringify(pens))}catch(e){}swatches();sendHL()}
 // Ctrl + scroll zooms the PDF at the mouse pointer; the map page does its own
 {let raf=0,d=0,ev=null,busy=false;vw.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();d+=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);ev=e;if(raf)return;raf=setTimeout(function go(){if(busy){raf=setTimeout(go,30);return}raf=0;const z=Math.max(1,Math.min(4,zoom*Math.exp(-Math.max(-300,Math.min(300,d))/500)));d=0;if(Math.abs(z-zoom)<.001)return;zoom=z;if(mode==="steps"){fontZoom();return}const R=vp.getBoundingClientRect(),x=ev.clientX-R.left,y=ev.clientY-R.top,fx=(vp.scrollLeft+x)/vp.scrollWidth,fy=(vp.scrollTop+y)/vp.scrollHeight;busy=true;layout().then(()=>{busy=false;vp.scrollLeft=fx*vp.scrollWidth-x;vp.scrollTop=fy*vp.scrollHeight-y})},60)},{passive:false})}
 vpen.addEventListener("click",()=>{pen=!pen;vpen.setAttribute("aria-pressed",pen);vp.classList.toggle("pen",pen);vp.classList.toggle("zoomed",zoom>1&&!pen);sendHL()});
 document.getElementById("swatches").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;penColor=b.dataset.c;
   document.querySelectorAll("#swatches button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(!pen)vpen.click();else sendHL()});
-function setPen(c){if(c&&COLORS[c]){penColor=c;document.querySelectorAll("#swatches button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===c))}pen=!!c;vpen.setAttribute("aria-pressed",pen);vp.classList.toggle("pen",pen);vp.classList.toggle("zoomed",zoom>1&&!pen);sendHL()}
+function setPen(c){if(c&&isCol(c)){penColor=c;document.querySelectorAll("#swatches button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===c))}pen=!!c;vpen.setAttribute("aria-pressed",pen);vp.classList.toggle("pen",pen);vp.classList.toggle("zoomed",zoom>1&&!pen);sendHL()}
 function repaintAll(){vp.querySelectorAll(".pg").forEach(inkPaint)}
 function clearAll(){if(!cur||!strokes(cur).length)return;(cleared[cur]=cleared[cur]||[]).push(hl[cur]);hl[cur]=[]}
 function undo(){if(!cur)return;const rd=redo[cur]=redo[cur]||[],s=strokes(cur).pop();
@@ -392,16 +395,16 @@ function setMode(m){
 document.getElementById("vmode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(b&&b.dataset.m!==mode)setMode(b.dataset.m)});
 function showSteps(k){
   vsteps.innerHTML='<iframe title="Interactive map" src="map/'+k+'.html"></iframe>';
-  const f=vsteps.querySelector("iframe");f.addEventListener("load",()=>{fontZoom();sendHL();if(APP.secs)APP.secs();if(cover)sendCover();if(want){f.contentWindow.postMessage({ix:"goto",m:want.m,n:want.n},"*");want=null}});
+  const f=vsteps.querySelector("iframe");f.addEventListener("load",()=>{fontZoom();sendHL();if(APP.secs)APP.secs();if(APP.notes)APP.notes();if(cover)sendCover();if(want){f.contentWindow.postMessage({ix:"goto",m:want.m,n:want.n},"*");want=null}});
 }
 function sendVV(){const f=vsteps.querySelector("iframe"),v=window.visualViewport;if(!f||!v)return;const r=f.getBoundingClientRect();f.contentWindow.postMessage({ix:"vv",s:v.scale,x:v.offsetLeft-r.left,y:v.offsetTop-r.top,w:v.width,h:v.height},"*")}
 if(window.visualViewport)["resize","scroll"].forEach(n=>visualViewport.addEventListener(n,sendVV));
-function okStroke(s){return s&&Number.isInteger(s.p)&&s.p>0&&COLORS[s.c]&&s.w>0&&s.w<1&&Array.isArray(s.pts)&&s.pts.length>0&&s.pts.every(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1]))&&(s.r===undefined||(Array.isArray(s.r)&&s.r.length<400&&s.r.every(q=>Array.isArray(q)&&q.length===4&&q.every(v=>v>=-.05&&v<=1.05))))}
-function sendHL(){const f=vsteps.querySelector("iframe");if(cur&&f&&f.contentWindow)f.contentWindow.postMessage({ix:"hl-state",pen,color:penColor,list:strokes(cur)},"*")}
+function okStroke(s){return s&&Number.isInteger(s.p)&&s.p>0&&isCol(s.c)&&s.w>0&&s.w<1&&Array.isArray(s.pts)&&s.pts.length>0&&s.pts.every(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1]))&&(s.r===undefined||(Array.isArray(s.r)&&s.r.length<400&&s.r.every(q=>Array.isArray(q)&&q.length===4&&q.every(v=>v>=-.05&&v<=1.05))))}
+function sendHL(){const f=vsteps.querySelector("iframe");if(cur&&f&&f.contentWindow)f.contentWindow.postMessage({ix:"hl-state",pens,pen,color:penColor,list:strokes(cur)},"*")}
 addEventListener("message",e=>{const f=vsteps.querySelector("iframe"),d=e.data||{};if(!f||e.source!==f.contentWindow||mode!=="steps")return;
   if(d.ix==="zoomed"){zoom=d.z;document.getElementById("vz").textContent=Math.round(zoom*100)+"%"}
   if(d.ix==="hl-add"&&cur&&okStroke(d.s)){strokes(cur).push({p:d.s.p,c:d.s.c,w:d.s.w,pts:d.s.pts,...(d.s.r?{r:d.s.r}:{})});redo[cur]=[];saveHL(cur)}
-  if(d.ix==="pen")setPen(COLORS[d.c]?d.c:null);
+  if(d.ix==="pen")setPen(isCol(d.c)?d.c:null);
   if(d.ix==="key"){if(d.c==="undo")undo();if(d.c==="redo")redoIt();if(d.c==="close")closeV()}});
 function fontZoom(){const f=vsteps.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage({ix:"setzoom",z:zoom},"*");document.getElementById("vz").textContent=Math.round(zoom*100)+"%"}
 
@@ -437,12 +440,13 @@ vexp.addEventListener("click",async()=>{
     const pages=pdf.getPages();
     for(const s of strokes(xk)){
       const page=pages[s.p-1];if(!page)continue;
-      const b=page.getCropBox(),[r,g,bb]=COLORS[s.c]||COLORS.yellow;
+      const b=page.getCropBox(),[r,g,bb]=rgbOf(s.c);
       if(s.r){for(const q of s.r)page.drawRectangle({x:b.x+q[0]*b.width,y:b.y+b.height-q[3]*b.height,width:(q[2]-q[0])*b.width,height:(q[3]-q[1])*b.height,color:rgb(r/255,g/255,bb/255),blendMode:BlendMode.Multiply});continue}
       const pts=s.pts.length===1?[s.pts[0],[s.pts[0][0]+.0005,s.pts[0][1]]]:s.pts;
       const path=pts.map(([x,y],i)=>(i?"L":"M")+(x*b.width).toFixed(2)+" "+(y*b.height).toFixed(2)).join(" ");
       page.drawSvgPath(path,{x:b.x,y:b.y+b.height,borderColor:rgb(r/255,g/255,bb/255),borderWidth:s.w*b.width,borderOpacity:1,borderLineCap:LineCapStyle.Round,blendMode:BlendMode.Multiply});
     }
+    if(APP.notePages)await APP.notePages(pdf,xk);
     const bytes=await pdf.save();
     const name=(it[1]+" "+it[2]).replace(/[^A-Za-z0-9 \-]/g," ").replace(/\s+/g," ").trim()+" - highlighted.pdf";
     saveFile(name,new Blob([bytes],{type:"application/pdf"}));
@@ -478,6 +482,6 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch((
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 }
 </script>
-<script src="lib/mark.js"></script><script src="lib/wheel.js"></script><script>WHEEL(document.getElementById("vpages"),()=>APP.pen(),c=>APP.setPen(c),()=>!!APP.cur())</script><script>window.SECN={"ch01":29,"ch02":46,"ch03":40,"ch04":34,"ch05":62,"ch06":48,"ch07":32,"ch08":30,"ch09":33,"ch10":32,"ch11":37,"ch12":45,"ch13":49,"ch14":54,"ch15":40,"ch16":36,"ch17":45,"ch18":28,"ch19":35,"ch20":19,"ch21":46,"ch22":34,"ch23":27,"ch24":30,"ch25":29,"ch26":23,"osce01":12,"osce02":11,"osce03":11,"osce04":10,"osce05":10,"osce06":10,"osce07":9,"osce08":10,"osce09":9,"osce10":11,"osce11":8,"osce12":10,"osce13":10,"osce14":8,"osce15":10,"osce16":10,"osce17":10,"osce18":9,"osce19":10}</script><script src="lib/plus.js"></script>
+<script src="lib/mark.js"></script><script src="lib/wheel.js"></script><script>APP.setPens(APP.pens());WHEEL(document.getElementById("vpages"),()=>APP.pen(),c=>APP.setPen(c),()=>!!APP.cur())</script><script>window.SECN={"ch01":29,"ch02":46,"ch03":40,"ch04":34,"ch05":62,"ch06":48,"ch07":32,"ch08":30,"ch09":33,"ch10":32,"ch11":37,"ch12":45,"ch13":49,"ch14":54,"ch15":40,"ch16":36,"ch17":45,"ch18":28,"ch19":35,"ch20":19,"ch21":46,"ch22":34,"ch23":27,"ch24":30,"ch25":29,"ch26":23,"osce01":12,"osce02":11,"osce03":11,"osce04":10,"osce05":10,"osce06":10,"osce07":9,"osce08":10,"osce09":9,"osce10":11,"osce11":8,"osce12":10,"osce13":10,"osce14":8,"osce15":10,"osce16":10,"osce17":10,"osce18":9,"osce19":10}</script><script src="lib/plus.js"></script><script src="lib/mine.js"></script>
 </body>
 </html>

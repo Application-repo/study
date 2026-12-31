@@ -57,6 +57,7 @@ body.cov .q:not(.rv) b,body.cov .q:not(.rv) .sx,body.cov .nt mark:not(.rv):not(.
 .seg:not(tr),.seg td:first-child{position:relative}.scr{position:absolute;left:-3.2mm;top:0;width:5.6mm;height:100%;max-height:6.4mm;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;z-index:1}.seg td .scr{left:-3.2mm}
 .scr::before{content:"";position:absolute;left:.75mm;top:1.55mm;border:solid transparent;border-width:.85mm .85mm 0;border-top:1.25mm solid #9a8bbd;transition:transform .18s}.cl .scr::before{transform:rotate(-90deg);border-top-color:#5b3cc4}.scr:hover::before{border-top-color:#ff6b57}.scr:focus-visible{outline:2px solid #ff6b57;outline-offset:-1px}
 .cl .sbd{display:none}.seg.cl{cursor:pointer}.seg.cl:not(tr)::after,tr.seg.cl td:last-child::after{content:"•••";display:inline-block;margin-left:1.2mm;padding:0 1.6mm;border-radius:2mm;background:#e6defa;color:#5b3cc4;font-size:6pt;letter-spacing:.3mm;line-height:3mm;vertical-align:middle}tr.seg.cl td:last-child::after{margin-left:0}.seg:not(.cl) .sbd{animation:sgo .22s ease-out}@keyframes sgo{from{opacity:.15}}@media(prefers-reduced-motion:reduce){.seg .sbd{animation:none!important}}
+.mnt{display:none;width:100%;margin-top:1.4mm;min-height:7mm;border:1px dashed #b9a8dc;border-radius:1.4mm;background:none;color:#5b3cc4;font:600 8pt/1.4 Inter,sans-serif;cursor:pointer;touch-action:manipulation;padding:1mm 1.6mm;text-align:center}.nt.ixo .mnt{display:block}.mnt.has{background:#FFF8D6;border:0;border-inline-start:2.6px solid #E3B12A;color:#3d2f05;font-weight:400;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere}.mnt b{display:block;font-size:6.8pt;letter-spacing:.4px;color:#8a6500}body.solo .mnt{display:none!important}
 .sal{display:none;width:100%;margin-top:1.2mm;min-height:6.4mm;border:0;background:none;color:#5b3cc4;font:600 8pt Inter,sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer;touch-action:manipulation}.nt.ixo .sal{display:block}body.ixpen .sal{display:none!important}
 svg.hl{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;overflow:hidden;mix-blend-mode:multiply}
 svg.hl path{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -1215,7 +1216,10 @@ document.querySelectorAll(".nt,.terms").forEach(n=>{n._sg=[...n.querySelectorAll
   n._sg=n._sg.filter(e=>e._s);
   // where there is no narrator listening for the tap, tapping anywhere on the part works too
   n.addEventListener("click",ev=>{if(moved||pen||hadSel||ev.detail>1)return;const e=ev.target.closest(".seg");if(e&&!ev.target.closest("button"))segSet([e],!e.classList.contains("cl"))});
-  if(n.classList.contains("nt")){const a=document.createElement("button");a.type="button";a.className="sal";n._sa=a;a.addEventListener("click",ev=>{ev.stopPropagation();if(moved||pen)return;const cl=!n._sg.some(e=>e.classList.contains("cl"));segSet(n._sg,cl);if(cl)go(n)});n.append(a);segLabel(n)}});
+  if(n.classList.contains("nt")){const a=document.createElement("button");a.type="button";a.className="sal";n._sa=a;a.addEventListener("click",ev=>{ev.stopPropagation();if(moved||pen)return;const cl=!n._sg.some(e=>e.classList.contains("cl"));segSet(n._sg,cl);if(cl)go(n)});n.append(a);segLabel(n);
+    const w=document.createElement("button");w.type="button";w.className="mnt";w.dir="auto";n._nt=w;w.addEventListener("click",ev=>{ev.stopPropagation();if(moved||pen)return;parent.postMessage({ix:"note",m:wraps.indexOf(n.closest(".wrap")),k:n.dataset.key,h:n.querySelector(".hd").textContent.replace(/^\d+/,"").trim()},"*")});a.before(w);notePaint(n,"")}});
+// the reader's own words, shown inside the section they belong to
+function notePaint(n,t){n._nt.classList.toggle("has",!!t);n._nt.replaceChildren();const s=document.createElement("span");if(t){const b=document.createElement("b");b.textContent="MY NOTE";n._nt.append(b);s.textContent=t}else s.textContent="+ Write a note";n._nt.append(s)}
 function segLabel(n){if(n._sa)n._sa.textContent=n._sg.some(e=>e.classList.contains("cl"))?"Open all parts":"Close all parts"}
 function segBox(o,e){const R=o.el.getBoundingClientRect(),r=e.getBoundingClientRect(),s=scale();return[(r.left-R.left)/s,(r.top-R.top)/s,(r.right-R.left)/s,(r.bottom-R.top)/s]}
 function segSet(els,cl){const ws=new Set();els.forEach(e=>{const n=e._s;if(!n||e.classList.contains("cl")===cl)return;
@@ -1234,7 +1238,7 @@ function segOut(o,rs){const out=[];for(const k of rs){const a=[k[0]*PW-o.x,k[1]*
     x0=Math.max(x0,m[0]);x1=Math.min(x1,m[2]);if(x1-x0>2)put(x0,x1)}return out}
 function segIn(o,rs){return segOff(o)?rs.map(a=>{const g=segAt(o,(a[0]+a[2])/2,(a[1]+a[3])/2,false);return g?[a[0]-g.dx,a[1]-g.dy,a[2]-g.dx,a[3]-g.dy]:a}):rs}
 // ---- highlighter: strokes are stored as fractions of the PDF page, so both views and the export share them
-const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg";
+const PW=297*96/25.4,COL={yellow:"#ffee58",green:"#aaf596",pink:"#ffafdc",blue:"#a0dcff"},NS="http://www.w3.org/2000/svg",isCol=c=>typeof c==="string"&&(c in COL||/^#[0-9a-f]{6}$/i.test(c)),hexOf=c=>COL[c]||(isCol(c)?c:COL.yellow);
 let pen=false,color="yellow",list=[],live=null;
 const anch=wraps.map((w,i)=>[...w.querySelectorAll(".ban,.mapbox,.terms,.nt")].map((el,j)=>{
   const [x,y,wd,h]=ANCH[i].a[j],svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hl");el.appendChild(svg);
@@ -1246,10 +1250,10 @@ function ink(w){const i=wraps.indexOf(w);if(i<0)return;
   for(const o of anch[i]){const q=o.svg.style;q.left=-o.el.clientLeft+"px";q.top=-o.el.clientTop+"px";q.width=o.el.offsetWidth+"px";q.setProperty("height",o.el.offsetHeight+"px","important");o.svg.replaceChildren()}
   for(const k of live&&live.k?list.concat(live.k):list){if(k.p!==i+1)continue;const o=k===(live&&live.k)?live.o:home(k);if(!o)continue;
     if(o.el.classList.contains("mapbox")){const g=nodeAt(o,k);if(g&&g.classList.contains("ixh"))continue}
-    if(k.r){for(const [a,b,c,d] of segOut(o,k.r)){const q=document.createElementNS(NS,"rect");q.setAttribute("x",(a*PW-o.x).toFixed(1));q.setAttribute("y",(b*o.H-o.y).toFixed(1));q.setAttribute("width",((c-a)*PW).toFixed(1));q.setAttribute("height",((d-b)*o.H).toFixed(1));q.setAttribute("rx",2);q.setAttribute("fill",COL[k.c]||COL.yellow);o.svg.appendChild(q)}continue}
+    if(k.r){for(const [a,b,c,d] of segOut(o,k.r)){const q=document.createElementNS(NS,"rect");q.setAttribute("x",(a*PW-o.x).toFixed(1));q.setAttribute("y",(b*o.H-o.y).toFixed(1));q.setAttribute("width",((c-a)*PW).toFixed(1));q.setAttribute("height",((d-b)*o.H).toFixed(1));q.setAttribute("rx",2);q.setAttribute("fill",hexOf(k.c));o.svg.appendChild(q)}continue}
     const e=document.createElementNS(NS,"path"),mid=k.pts[k.pts.length>>1],sg=segAt(o,mid[0]*PW-o.x,mid[1]*o.H-o.y,true);if(sg){if(sg.e.classList.contains("cl"))continue;e.setAttribute("transform",`translate(${sg.dx.toFixed(1)} ${sg.dy.toFixed(1)})`)}
     e.setAttribute("d",k.pts.map(([x,y],n)=>(n?"L":"M")+(x*PW-o.x).toFixed(1)+" "+(y*o.H-o.y).toFixed(1)).join("")+(k.pts.length===1?"h.5":""));
-    e.setAttribute("stroke",COL[k.c]||COL.yellow);e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
+    e.setAttribute("stroke",hexOf(k.c));e.setAttribute("stroke-width",(k.w*PW).toFixed(1));o.svg.appendChild(e)}}
 // every visible word of a box, in reading order, in its own unscaled pixels
 function wordsOf(el){const R=el.getBoundingClientRect(),s=scale(),W=[],g=document.createRange(),t=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("title,.sdb,button,style,.ixh,.tick")?2:1});
   while(t.nextNode()){const n=t.currentNode;for(const m of n.data.matchAll(/\S+/g)){g.setStart(n,m.index);g.setEnd(n,m.index+m[0].length);for(const c of g.getClientRects())if(c.width>.5&&c.height>.5)W.push([(c.left-R.left)/s,(c.top-R.top)/s,(c.right-R.left)/s,(c.bottom-R.top)/s])}}return W}
@@ -1281,7 +1285,7 @@ document.addEventListener("pointerup",up);document.addEventListener("pointercanc
 document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();let c="";if(k==="escape")c="close";else if(e.ctrlKey||e.metaKey){if(k==="z")c=e.shiftKey?"redo":"undo";else if(k==="y")c="redo"}
   if(c){e.preventDefault();parent.postMessage({ix:"key",c},"*")}});
 addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
-  if(d.ix==="hl-state"){pen=!!d.pen;color=COL[d.color]?d.color:"yellow";if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
+  if(d.ix==="hl-state"){pen=!!d.pen;color=isCol(d.color)?d.color:"yellow";if(Array.isArray(d.pens))WHEEL.pens=d.pens;if(Array.isArray(d.list))list=d.list;document.body.classList.toggle("ixpen",pen);wraps.forEach(ink)}
   if(d.ix==="setzoom"){const cx=(SC.scrollLeft+innerWidth/2)/sizer.offsetWidth,cy=(SC.scrollTop+innerHeight/2)/sizer.offsetHeight;S.z=Math.max(1,Math.min(4,d.z));apply();wraps.forEach(layout);SC.scrollTo(cx*sizer.offsetWidth-innerWidth/2,cy*sizer.offsetHeight-innerHeight/2)}});
 if(parent!==window)WHEEL(document.documentElement,()=>pen,c=>{pen=!!c;if(c)color=c;document.body.classList.toggle("ixpen",pen);parent.postMessage({ix:"pen",c:c||""},"*")},()=>!live);
 document.addEventListener("dragstart",e=>e.preventDefault());
@@ -1295,6 +1299,7 @@ function secPaint(){wraps.forEach((w,i)=>{const by={};w.querySelectorAll(".nt").
 document.querySelectorAll(".nt").forEach(n=>{const b=document.createElement("button");b.type="button";b.className="sdb";n._db=b;const i=wraps.indexOf(n.closest(".wrap"));b.addEventListener("click",e=>{e.stopPropagation();if(moved||pen)return;parent.postMessage({ix:"sec",m:i,k:n.dataset.key},"*")});n.append(b)});
 if(parent===window)document.body.classList.add("solo");
 addEventListener("message",e=>{if(e.source!==parent||!e.data)return;const d=e.data;
+  if(d.ix==="notes"){wraps.forEach((w,i)=>{w.querySelectorAll(".nt").forEach(n=>notePaint(n,String((d.on||{})[i+":"+n.dataset.key]||"")));layout(w)})}
   if(d.ix==="secs"){SEC=new Set(d.on);secPaint();wraps.forEach(layout)}
   if(d.ix==="secdone"){const w=wraps[d.m];if(!w)return;const n=[...w.querySelectorAll(".nt")].find(x=>x.dataset.key===d.k);SEC.add(d.m+":"+d.k);secPaint();if(!n)return;n.classList.remove("ixo");w._paint();wraps.forEach(layout);const g=w._nodes[n.dataset.node],t=g&&g.querySelector(".tick");go(g||n);n.classList.add("pop");if(t)t.classList.add("tpop");setTimeout(()=>{n.classList.remove("pop");if(t)t.classList.remove("tpop")},1200)}});
 secPaint();
